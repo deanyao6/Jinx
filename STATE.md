@@ -50,6 +50,15 @@ orphan a loaded database.
 
 ## 3. The three environments, and what is in each
 
+**Hibernated 2026-10-21 (Dean).** The three scheduled GitHub workflows are switched off in the
+repo settings, not in the files: `gh workflow disable` on "Daily data jobs", "MLS schedules and
+results" and "NFL ingest (nflverse)". Nothing refreshes schedules, results, rosters, Relive or
+honors on hosted until they are turned back on with `gh workflow enable "<name>"` (and `gh
+workflow run "<name>"` to catch up). CI still runs on push. The hosted pg_cron jobs (mlb-sync,
+mlb-live, send-push, the storyline and wrapped jobs, the welcome wall, close-stale-checkins)
+keep running on the Supabase free tier; they cost nothing and send no mail.
+
+
 | | What it is | State |
 |---|---|---|
 | **local** | Supabase on ports 54421-54427 | 118,831 games, 2000 onward (82,240 MLB + NFL, 36,591 NBA), plus 4,962 MLS 2016 onward. Every migration. Where you develop |
