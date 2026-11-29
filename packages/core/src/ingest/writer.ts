@@ -16,20 +16,38 @@ import {
   type PlayerRef,
   type RowContext,
 } from '../rows.js';
-import type { CanonicalGame, CanonicalGameDetail, GameEvent } from '../types.js';
+import type { CollegeSport, CanonicalGame, CanonicalGameDetail, GameEvent } from '../types.js';
 import { chunk, upsertRows, type MinimalDb, type VenueMaps } from './db.js';
 
 export interface GameWriteContext {
   teamMap: Map<string, string>;
   venueMaps: VenueMaps;
   /** Which provider_ids key to resolve venues by. */
-  venueLookup: 'mlb' | 'nflverse' | 'nba' | 'mls';
+  venueLookup: 'mlb' | 'nflverse' | 'nba' | 'mls' | CollegeSport;
 }
+
+/** Which ESPN venue map a college sport resolves `espn:<id>` through: ESPN numbers venues per sport. */
+export const COLLEGE_VENUE_MAP: Readonly<
+  Record<CollegeSport, 'byEspnFootballVenueId' | 'byEspnVenueId' | 'byEspnSoccerVenueId'>
+> = {
+  ncaaf: 'byEspnFootballVenueId',
+  ncaamb: 'byEspnVenueId',
+  ncaawb: 'byEspnVenueId',
+  ncaams: 'byEspnSoccerVenueId',
+  ncaaws: 'byEspnSoccerVenueId',
+};
 
 export function resolveVenue(ctx: GameWriteContext): RowContext['resolveVenue'] {
   return (providerVenueId, season) => {
     if (!providerVenueId) return null;
     if (ctx.venueLookup === 'mlb') return ctx.venueMaps.byMlbVenueId.get(providerVenueId) ?? null;
+    if (ctx.venueLookup in COLLEGE_VENUE_MAP) {
+      // College games carry ESPN's venue id as `espn:<id>`, or a venue row's id as `venue:<uuid>`.
+      const map = ctx.venueMaps[COLLEGE_VENUE_MAP[ctx.venueLookup as CollegeSport]];
+      if (providerVenueId.startsWith('espn:')) return map.get(providerVenueId.slice(5)) ?? null;
+      if (providerVenueId.startsWith('venue:')) return providerVenueId.slice(6);
+      return map.get(providerVenueId) ?? null;
+    }
     if (ctx.venueLookup === 'nba' || ctx.venueLookup === 'mls') {
       // The NBA parser tags what it has: an ESPN venue id for history, the CDN's arena name
       // for the current season (resolved through venue aliases, so a renamed arena still

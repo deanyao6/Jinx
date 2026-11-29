@@ -11,7 +11,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type { readCsv} from '../nfl/csv.js';
+import type { readCsv } from '../nfl/csv.js';
 import { collectCsv, str, type RawRecord } from '../nfl/csv.js';
 import { fetchAsset, openAsset, type AssetRef } from '../nfl/assets.js';
 

@@ -16,6 +16,20 @@ export const SHORT_NAME_OVERRIDES: Readonly<Record<string, string>> = {
   '2244': 'George Mason', // football's list says "George Mason University"
 };
 
+/**
+ * Football and basketball number a school the same, with exceptions found by the crawl: a
+ * team id that is not its school's id maps here to the school's (basketball) id. Every entry is
+ * one school ESPN numbers twice; the build refuses two ids with one name otherwise.
+ */
+export const SCHOOL_ID_ALIASES: Readonly<Record<string, string>> = {
+  '110242': '2697', // West Florida: football's id since its FCS move; basketball and the rest use 2697
+};
+
+export const schoolIdOf = (teamId: string): string => SCHOOL_ID_ALIASES[teamId] ?? teamId;
+
+/** ESPN groups that are not conferences: exhibition all-star bowls sit under FBS in 2014 and 2015. */
+export const isNotAConference = (name: string): boolean => /all-?star/i.test(name);
+
 export function shortNameFor(id: string, location: string): string {
   return SHORT_NAME_OVERRIDES[id] ?? location.trim();
 }
@@ -70,15 +84,16 @@ export function buildSchools(
     for (const id of ids) {
       const t = byId.get(id);
       if (!t?.location) throw new Error(`${sport}: no ESPN team ${id} in the list`);
-      const known = schools.get(id);
+      const sid = schoolIdOf(id);
+      const known = schools.get(sid);
       if (known) {
         if (!known.sports.includes(sport)) known.sports.push(sport);
         continue;
       }
-      const short = shortNameFor(id, t.location);
-      schools.set(id, {
+      const short = shortNameFor(sid, t.location);
+      schools.set(sid, {
         key: slugify(short),
-        espn_school_id: id,
+        espn_school_id: sid,
         short_name: short,
         name: t.displayName?.trim() || short,
         espn_location: t.location.trim(),
@@ -104,10 +119,22 @@ export function buildSchools(
   return out;
 }
 
-/** A conference's cross-sport key: football's and basketball's Big Ten are one row. */
-export function conferenceKey(name: string, shortName: string): string {
-  const short = shortName.trim();
-  // ESPN abbreviates a few short names oddly ("Am. East", "FBS Indep."); the full name is clearer.
-  if (/\./.test(short)) return slugify(name.replace(/\bConference\b/i, ''));
-  return slugify(short);
+/**
+ * A conference's cross-sport key, from its full name: ESPN's short names differ by sport ("A 10"
+ * and "A10", "Southern" and "SoCon") and its group ids always do (the ACC is 1 in football, 2 in
+ * basketball), but the full names agree once "Conference" or "League" is dropped ("Great West
+ * Conference" in football is "Great West" in basketball).
+ */
+export function conferenceKey(name: string): string {
+  return slugify(name.replace(/\s+(Conference|League)$/i, ''));
 }
+
+/**
+ * Names ESPN gets wrong, by sport and group id: basketball's group 13 is the Metro Atlantic
+ * Athletic Conference (Iona, Siena, Marist), which ESPN labels "Metro Conference".
+ */
+export const CONFERENCE_NAME_FIXES: Readonly<Record<string, { name: string; shortName: string }>> =
+  {
+    'ncaamb:13': { name: 'Metro Atlantic Athletic Conference', shortName: 'MAAC' },
+    'ncaawb:13': { name: 'Metro Atlantic Athletic Conference', shortName: 'MAAC' },
+  };

@@ -12,7 +12,8 @@
  *
  * Near-duplicates inside a conference are left alone (two maroons is the truth). Writes
  * seed/college_colors.json and prints the schools whose accents moved far from ESPN (a CIE76
- * distance over 25), which is the list for Dean's eye.
+ * distance over 12 for the light accent), and the fills taken from the alternate or a grey,
+ * which is the list for Dean's eye.
  *
  *   node scripts/design/college-palettes.mjs          # write
  *   node scripts/design/college-palettes.mjs --check  # fail if the file is out of date
@@ -27,7 +28,7 @@ const OUT = path.join(ROOT, 'seed/college_colors.json');
 const LIGHT = '#ffffff';
 const DARK = '#0e1115';
 const MIN = 4.5;
-const FAR = 25;
+const FAR = 12;
 
 const toRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const toHex = (rgb) => '#' + rgb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('');
@@ -76,18 +77,37 @@ function lab(h) {
 }
 export const distance = (a, b) => Math.hypot(...lab(a).map((v, i) => v - lab(b)[i]));
 
-/** Walk the colour's lightness toward the screen's opposite until it clears MIN on `screen`. */
+function labToHex([L, a, b]) {
+  const fy = (L + 16) / 116;
+  const fx = fy + a / 500;
+  const fz = fy - b / 200;
+  const inv = (t) => (t ** 3 > 0.008856 ? t ** 3 : (t - 16 / 116) / 7.787);
+  const [x, y, z] = [inv(fx) * 0.95047, inv(fy), inv(fz) * 1.08883];
+  const lin = [
+    3.2406 * x - 1.5372 * y - 0.4986 * z,
+    -0.9689 * x + 1.8758 * y + 0.0415 * z,
+    0.0557 * x - 0.204 * y + 1.057 * z,
+  ];
+  const gamma = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+  return toHex(lin.map((v) => gamma(Math.min(1, Math.max(0, v))) * 255));
+}
+
+/**
+ * Walk CIE lightness (down for the light screen, up for the dark one), holding the colour's a*
+ * and b*, until it clears MIN on `screen`. That keeps hue and chroma: a maroon becomes a lighter
+ * maroon, as Atlanta's #9d2235 became #ef8b9b in the hand-tuned MLS set, rather than neon red
+ * (HSL lightness at full saturation) or a grey (mixing toward white).
+ */
 export function tune(hex, screen) {
   if (contrast(hex, screen) >= MIN) return hex;
-  const [h, s, l0] = rgbToHsl(toRgb(hex));
-  const darker = screen === LIGHT;
-  // A saturated mid colour keeps more of itself lightened through a slightly lower saturation.
+  const [L0, a, b] = lab(hex);
+  const up = screen !== LIGHT;
   for (let i = 1; i <= 100; i++) {
-    const l = darker ? l0 * (1 - i / 100) : l0 + (1 - l0) * (i / 100);
-    const out = toHex(hslToRgb([h, darker ? s : Math.min(s, 0.95), l]));
+    const L = up ? L0 + (100 - L0) * (i / 100) : L0 * (1 - i / 100);
+    const out = labToHex([L, a, b]);
     if (contrast(out, screen) >= MIN) return out;
   }
-  return darker ? '#000000' : '#ffffff';
+  return up ? '#ffffff' : '#000000';
 }
 
 const isBlankish = (h) => !h || distance(h, '#ffffff') < 6 || distance(h, '#000000') < 6;
@@ -113,7 +133,9 @@ export function palette(school) {
     secondary_dark_hex: second,
     source: 'espn_tuned',
   };
-  const moved = Math.max(distance(row.primary_light_hex, fill), distance(row.primary_dark_hex, fill));
+  // Dark mode always tints a dark colour a long way (every navy does), so "moved far" is the
+  // light accent: that is where a fan would see their school's colour change.
+  const moved = distance(row.primary_light_hex, fill);
   return { row, moved, fellBack: fill !== primary };
 }
 

@@ -80,9 +80,13 @@ describe('names to keys', () => {
     expect(slugify("Saint Mary's")).toBe('saint-marys');
     expect(slugify('San José State')).toBe('san-jose-state');
   });
-  it('keys a conference the same across sports, and spells out the clipped ones', () => {
-    expect(conferenceKey('Big Ten Conference', 'Big Ten')).toBe('big-ten');
-    expect(conferenceKey('America East Conference', 'Am. East')).toBe('america-east');
+  it('keys a conference the same across sports from its full name', () => {
+    expect(conferenceKey('Big Ten Conference')).toBe('big-ten');
+    expect(conferenceKey('Great West Conference')).toBe(conferenceKey('Great West'));
+    expect(conferenceKey('Southern Conference')).toBe('southern');
+    expect(conferenceKey('Missouri Valley Football Conference')).not.toBe(
+      conferenceKey('Missouri Valley Conference'),
+    );
   });
   it('keeps the overrides to the ones ESPN gets wrong', () => {
     expect(shortNameFor('219', 'Pennsylvania')).toBe('Penn');

@@ -9,3 +9,11 @@ docs/turnstile-ui.html
 design/
 apps/mobile/app.json
 apps/mobile/src/lib/database.types.ts
+# Generated college reference data: ingest/src/college/reference.ts --check and
+# scripts/design/college-palettes.mjs --check fail when these drift, in their own layout.
+seed/college_conferences.json
+seed/college_schools.json
+seed/college_teams.json
+seed/college_team_seasons.json
+seed/college_colors.json
+seed/college_venues.json

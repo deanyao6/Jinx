@@ -25,7 +25,16 @@ import {
 } from '@jinx/core';
 
 import { espnCollege } from './espn.js';
-import { buildSchools, conferenceKey, hex, type SchoolDraft } from './schools.js';
+import { readSdv } from './sdv.js';
+import {
+  CONFERENCE_NAME_FIXES,
+  buildSchools,
+  conferenceKey,
+  hex,
+  isNotAConference,
+  schoolIdOf,
+  type SchoolDraft,
+} from './schools.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const SEED = {
@@ -98,7 +107,9 @@ export async function crawl(log: (s: string) => void = console.log) {
     membership[sport] = new Map();
     const { from, to } = SEASONS[sport];
     for (let season = from; season <= to; season++) {
-      const confs = await espn.conferences(sport, season, season === to);
+      const confs = (await espn.conferences(sport, season, season === to)).filter(
+        (c) => !isNotAConference(c.name),
+      );
       if (!confs.length) throw new Error(`${sport} ${season}: no conferences`);
       membership[sport].set(season, confs);
       for (const c of confs) for (const id of c.teamIds) latestSeason.set(`${sport}:${id}`, season);
@@ -143,11 +154,14 @@ export async function crawl(log: (s: string) => void = console.log) {
     let state: string | null = null;
     for (const sport of ['ncaaf', 'ncaamb', 'ncaawb'] as const) {
       if (!d.sports.includes(sport)) continue;
-      const season = latestSeason.get(`${sport}:${d.espn_school_id}`)!;
+      // The team's own id: a school ESPN numbers twice (SCHOOL_ID_ALIASES) has another in one sport.
+      const teamIdHere =
+        [...ids(sport)].find((id) => schoolIdOf(id) === d.espn_school_id) ?? d.espn_school_id;
+      const season = latestSeason.get(`${sport}:${teamIdHere}`)!;
       const year = COLLEGE_LEAGUES[sport].espnSeasonYear === 'end' ? season + 1 : season;
       try {
         const t = await espn.getJson<CoreTeam>(
-          `${ESPN_CORE}${COLLEGE_LEAGUES[sport].core}/seasons/${year}/teams/${d.espn_school_id}`,
+          `${ESPN_CORE}${COLLEGE_LEAGUES[sport].core}/seasons/${year}/teams/${teamIdHere}`,
           Infinity,
         );
         if (!t.venue?.$ref) continue;
@@ -171,9 +185,10 @@ export async function crawl(log: (s: string) => void = console.log) {
     for (const [season, confs] of membership[sport]) {
       const rows: Array<[string, string | null, string, string | null]> = [];
       const placed = new Set<string>();
-      for (const c of confs) {
+      for (const raw of confs) {
+        const c = { ...raw, ...CONFERENCE_NAME_FIXES[`${sport}:${raw.groupId}`] };
         const independent = /independent/i.test(c.name);
-        const key = independent ? null : conferenceKey(c.name, c.shortName);
+        const key = independent ? null : conferenceKey(c.name);
         if (key) {
           const row = conferences.get(key) ?? {
             key,
@@ -197,13 +212,49 @@ export async function crawl(log: (s: string) => void = console.log) {
     }
   }
 
+  // Football's division per season comes from sportsdataverse's cfb_schedules (CFBD) where it
+  // has one: ESPN's core API files the WAC, an FBS conference through 2012, under FCS for
+  // 2002 to 2012 (crosscheck.ts found it; docs/verification.md).
+  let divisionFixes = 0;
+  for (const [season, rows] of Object.entries(teamSeasons['ncaaf']!)) {
+    let games;
+    try {
+      games = await readSdv('cfb_schedules', Number(season));
+    } catch {
+      continue;
+    }
+    const div = new Map<string, Map<string, number>>();
+    for (const g of games)
+      for (const [id, d] of [
+        [g.homeId, g.homeDivision],
+        [g.awayId, g.awayDivision],
+      ] as const) {
+        if (d !== 'fbs' && d !== 'fcs') continue;
+        const m = div.get(id) ?? new Map<string, number>();
+        m.set(d, (m.get(d) ?? 0) + 1);
+        div.set(id, m);
+      }
+    for (const row of rows) {
+      const votes = div.get(row[0]);
+      if (!votes) continue;
+      const best = [...votes].sort((a, b) => b[1] - a[1])[0]![0];
+      if (best !== row[2]) {
+        row[2] = best;
+        divisionFixes++;
+      }
+    }
+  }
+  log(
+    `football divisions taken from sportsdataverse where ESPN's core API disagreed: ${divisionFixes}`,
+  );
+
   // Teams: one per school per sport.
   const teams: TeamRow[] = [];
   for (const sport of MEMBERSHIP_SPORTS) {
     const byId = new Map(lists[sport].map((t) => [t.id, t]));
     for (const id of ids(sport)) {
       const t = byId.get(id)!;
-      const s = bySchoolId.get(id)!;
+      const s = bySchoolId.get(schoolIdOf(id))!;
       teams.push({
         sport_id: sport,
         provider: providerFor(sport),
@@ -264,27 +315,44 @@ export async function crawl(log: (s: string) => void = console.log) {
 }
 
 const json = (v: unknown) => JSON.stringify(v, null, 1) + '\n';
+/** One row per line: about a fifth of the pretty-printed size, and a diff shows the row that moved. */
+const seasonsJson = (v: TeamSeasonsFile) =>
+  '{\n' +
+  Object.entries(v)
+    .map(
+      ([sport, bySeason]) =>
+        ` ${JSON.stringify(sport)}: {\n` +
+        Object.entries(bySeason)
+          .map(
+            ([season, rows]) =>
+              `  ${JSON.stringify(season)}: [\n${rows.map((r) => '   ' + JSON.stringify(r)).join(',\n')}\n  ]`,
+          )
+          .join(',\n') +
+        '\n }',
+    )
+    .join(',\n') +
+  '\n}\n';
 
 async function main() {
   const write = process.argv.includes('--write');
   const check = process.argv.includes('--check');
   if (write === check) throw new Error('Pass --write or --check');
   const out = await crawl();
-  const files: Array<[string, unknown]> = [
-    [SEED.conferences, out.conferences],
-    [SEED.schools, out.schools],
-    [SEED.teams, out.teams],
-    [SEED.teamSeasons, out.teamSeasons],
+  const files: Array<[string, string]> = [
+    [SEED.conferences, json(out.conferences)],
+    [SEED.schools, json(out.schools)],
+    [SEED.teams, json(out.teams)],
+    [SEED.teamSeasons, seasonsJson(out.teamSeasons)],
   ];
   if (write) {
-    for (const [file, value] of files) await writeFile(file, json(value));
+    for (const [file, text] of files) await writeFile(file, text);
     console.log('wrote', files.map(([f]) => path.relative(REPO, f)).join(', '));
     return;
   }
   let drift = 0;
-  for (const [file, value] of files) {
+  for (const [file, text] of files) {
     const have = await readFile(file, 'utf8').catch(() => '');
-    if (have !== json(value)) {
+    if (have !== text) {
       drift++;
       console.log(`DRIFT ${path.relative(REPO, file)}`);
     }

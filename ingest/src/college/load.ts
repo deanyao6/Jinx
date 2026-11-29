@@ -1,0 +1,265 @@
+/**
+ * Load the college reference seed files into a database (session F). Idempotent: every write is
+ * an upsert on a natural key, so a rerun changes nothing.
+ *
+ *   node scripts/college-local.mjs                      # local, keys read from `supabase status`
+ *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npx tsx ingest/src/college/load.ts   # hosted rollout
+ *
+ * Order: conferences, schools, aliases, venues (new rows, and college ESPN ids merged into the
+ * pro venues they share), teams with school and home venue, team seasons, palettes (one per
+ * school, written to every team of it), then `seed_official_communities()` for the D7
+ * communities. Nothing here loads a game.
+ */
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { createDb, selectAll, upsertRows } from '../db.js';
+
+import type { ConferenceRow, SchoolRow, TeamRow, TeamSeasonsFile } from './reference.js';
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const read = async <T>(f: string): Promise<T> =>
+  JSON.parse(await readFile(path.join(REPO, f), 'utf8')) as T;
+
+interface VenueSeed {
+  key: string;
+  merge_into: string | null;
+  name: string;
+  city: string | null;
+  state: string | null;
+  country: string | null;
+  lat: number | null;
+  lng: number | null;
+  tz?: string | null;
+  elevation_ft?: number | null;
+  geofence_m: number;
+  aliases: string[];
+  games: number;
+  provider_ids: Record<string, string[]>;
+  home_of: Record<string, string[]>;
+}
+interface PaletteSeed {
+  school_key: string;
+  fill_hex: string;
+  on_fill_hex: string;
+  primary_light_hex: string;
+  secondary_light_hex: string;
+  primary_dark_hex: string;
+  secondary_dark_hex: string;
+  source: string;
+}
+
+function mergeIds(
+  a: Record<string, unknown>,
+  b: Record<string, string[]>,
+): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...a };
+  for (const [k, ids] of Object.entries(b)) {
+    const have = Array.isArray(out[k]) ? (out[k] as unknown[]).map(String) : [];
+    out[k] = [...new Set([...have, ...ids])].sort();
+  }
+  return out;
+}
+
+export async function load(log: (s: string) => void = console.log): Promise<void> {
+  const db = createDb();
+  const conferences = await read<ConferenceRow[]>('seed/college_conferences.json');
+  const schools = await read<SchoolRow[]>('seed/college_schools.json');
+  const aliases = await read<{ aliases: Record<string, string[]> }>('seed/college_aliases.json');
+  const teams = await read<TeamRow[]>('seed/college_teams.json');
+  const seasons = await read<TeamSeasonsFile>('seed/college_team_seasons.json');
+  const venues = (await read<{ venues: VenueSeed[] }>('seed/college_venues.json')).venues;
+  const palettes = (await read<{ schools: PaletteSeed[] }>('seed/college_colors.json')).schools;
+
+  await upsertRows(
+    db,
+    'conferences',
+    conferences.map((c) => ({
+      key: c.key,
+      name: c.name,
+      short_name: c.short_name,
+      abbreviation: c.abbreviation,
+      provider_ids: c.provider_ids,
+    })),
+    'key',
+  );
+  const confId = new Map(
+    (await selectAll<{ id: string; key: string }>(db, 'conferences', 'id, key')).map((r) => [
+      r.key,
+      r.id,
+    ]),
+  );
+  log(`conferences: ${confId.size}`);
+
+  await upsertRows(
+    db,
+    'schools',
+    schools.map((s) => ({
+      key: s.key,
+      short_name: s.short_name,
+      name: s.name,
+      espn_location: s.espn_location,
+      mascot: s.mascot,
+      home_city: s.home_city,
+      state: s.state,
+      espn_school_id: s.espn_school_id,
+      color_hex: s.color_hex,
+      alternate_color_hex: s.alternate_color_hex,
+    })),
+    'key',
+  );
+  const schoolId = new Map(
+    (await selectAll<{ id: string; key: string }>(db, 'schools', 'id, key')).map((r) => [
+      r.key,
+      r.id,
+    ]),
+  );
+  log(`schools: ${schoolId.size}`);
+
+  const aliasRows = Object.entries(aliases.aliases).flatMap(([key, list]) => {
+    const id = schoolId.get(key);
+    if (!id) throw new Error(`college_aliases.json names an unknown school "${key}"`);
+    return list.map((alias) => ({ school_id: id, alias }));
+  });
+  await upsertRows(db, 'school_aliases', aliasRows, 'school_id,alias', { ignoreDuplicates: true });
+  log(`school aliases: ${aliasRows.length}`);
+
+  // Venues: college ids join a pro venue's row; the rest are new rows.
+  const existing = await selectAll<{
+    id: string;
+    key: string;
+    provider_ids: Record<string, unknown>;
+  }>(db, 'venues', 'id, key, provider_ids');
+  const byKey = new Map(existing.map((v) => [v.key, v]));
+  const merged = venues.filter((v) => v.merge_into);
+  for (const v of merged) {
+    const row = byKey.get(v.merge_into!);
+    if (!row) throw new Error(`college venue merges into unknown venue "${v.merge_into}"`);
+    const { error } = await db
+      .from('venues')
+      .update({ provider_ids: mergeIds(row.provider_ids, v.provider_ids) })
+      .eq('id', row.id);
+    if (error) throw new Error(`venue ${row.key}: ${error.message}`);
+  }
+  const fresh = venues.filter((v) => !v.merge_into);
+  await upsertRows(
+    db,
+    'venues',
+    fresh.map((v) => ({
+      key: v.key,
+      name: v.name,
+      city: v.city,
+      state: v.state,
+      country: v.country,
+      lat: v.lat,
+      lng: v.lng,
+      tz: v.tz ?? null,
+      elevation_ft: v.elevation_ft ?? null,
+      geofence_m: v.geofence_m,
+      provider_ids: mergeIds(byKey.get(v.key)?.provider_ids ?? {}, v.provider_ids),
+    })),
+    'key',
+  );
+  const venueId = new Map(
+    (await selectAll<{ id: string; key: string }>(db, 'venues', 'id, key')).map((r) => [
+      r.key,
+      r.id,
+    ]),
+  );
+  const aliasesOut = venues.flatMap((v) => {
+    const id = venueId.get(v.merge_into ?? v.key);
+    return id ? v.aliases.map((alias) => ({ venue_id: id, alias })) : [];
+  });
+  await upsertRows(db, 'venue_aliases', aliasesOut, 'venue_id,alias', { ignoreDuplicates: true });
+  log(
+    `venues: ${fresh.length} new, ${merged.length} pro venues gained college ids, ${aliasesOut.length} aliases`,
+  );
+
+  // A team's home is the venue it was home at for the most games (the venue's total breaks ties).
+  const home = new Map<string, { key: string; games: number }>();
+  for (const v of venues)
+    for (const [sport, ids] of Object.entries(v.home_of))
+      for (const id of ids) {
+        const k = `${sport}:${id}`;
+        const cur = home.get(k);
+        if (!cur || v.games > cur.games)
+          home.set(k, { key: v.merge_into ?? v.key, games: v.games });
+      }
+
+  await upsertRows(
+    db,
+    'teams',
+    teams.map((t) => ({
+      sport_id: t.sport_id,
+      name: t.name,
+      city: t.city,
+      abbreviation: t.abbreviation,
+      nickname: t.nickname,
+      provider: t.provider,
+      provider_team_id: t.provider_team_id,
+      franchise_id: t.franchise_id,
+      active: true,
+      school_id: schoolId.get(t.school_key) ?? null,
+      home_venue_id:
+        venueId.get(home.get(`${t.sport_id}:${t.provider_team_id}`)?.key ?? '') ?? null,
+    })),
+    'provider,provider_team_id',
+  );
+  const collegeTeams = await selectAll<{
+    id: string;
+    provider: string;
+    provider_team_id: string;
+    school_id: string | null;
+  }>(db, 'teams', 'id, provider, provider_team_id, school_id', (q) =>
+    q.not('school_id', 'is', null),
+  );
+  const teamId = new Map(collegeTeams.map((t) => [`${t.provider}:${t.provider_team_id}`, t.id]));
+  log(
+    `teams: ${collegeTeams.length}, ${teams.filter((t) => home.has(`${t.sport_id}:${t.provider_team_id}`)).length} with a home venue`,
+  );
+
+  const tsRows: Record<string, unknown>[] = [];
+  for (const [sport, bySeason] of Object.entries(seasons))
+    for (const [season, rows] of Object.entries(bySeason))
+      for (const [espnId, conf, level, division] of rows) {
+        const id = teamId.get(`espn_${sport}:${espnId}`);
+        if (!id) throw new Error(`team season for unknown team ${sport} ${espnId}`);
+        tsRows.push({
+          team_id: id,
+          season: Number(season),
+          conference_id: conf ? (confId.get(conf) ?? null) : null,
+          division_level: level,
+          conference_division: division,
+        });
+      }
+  await upsertRows(db, 'team_seasons', tsRows, 'team_id,season', { chunkSize: 1000 });
+  log(`team seasons: ${tsRows.length}`);
+
+  const palette = new Map(palettes.map((p) => [p.school_key, p]));
+  const keyOfSchool = new Map([...schoolId.entries()].map(([k, id]) => [id, k]));
+  const colorRows = collegeTeams.flatMap((t) => {
+    const p = palette.get(keyOfSchool.get(t.school_id!) ?? '');
+    if (!p) return [];
+    return [
+      {
+        team_id: t.id,
+        fill_hex: p.fill_hex,
+        on_fill_hex: p.on_fill_hex,
+        primary_light_hex: p.primary_light_hex,
+        secondary_light_hex: p.secondary_light_hex,
+        primary_dark_hex: p.primary_dark_hex,
+        secondary_dark_hex: p.secondary_dark_hex,
+        source: p.source === 'hand_tuned' ? 'hand_tuned' : 'espn_tuned',
+      },
+    ];
+  });
+  await upsertRows(db, 'team_colors', colorRows, 'team_id');
+  log(`palettes: ${colorRows.length} team rows from ${palette.size} schools`);
+
+  const { error } = await db.rpc('seed_official_communities');
+  if (error) throw new Error(`seed_official_communities: ${error.message}`);
+  log('communities: seeded');
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) await load();

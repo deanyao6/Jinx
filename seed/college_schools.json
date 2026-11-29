@@ -1,0 +1,6824 @@
+[
+ {
+  "key": "abilene-christian",
+  "espn_school_id": "2000",
+  "short_name": "Abilene Christian",
+  "name": "Abilene Christian Wildcats",
+  "espn_location": "Abilene Christian",
+  "mascot": "Wildcats",
+  "color_hex": "#592d82",
+  "alternate_color_hex": "#b1b3b3",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Abilene",
+  "state": "TX"
+ },
+ {
+  "key": "air-force",
+  "espn_school_id": "2005",
+  "short_name": "Air Force",
+  "name": "Air Force Falcons",
+  "espn_location": "Air Force",
+  "mascot": "Falcons",
+  "color_hex": "#003594",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "USAF Academy",
+  "state": "CO"
+ },
+ {
+  "key": "akron",
+  "espn_school_id": "2006",
+  "short_name": "Akron",
+  "name": "Akron Zips",
+  "espn_location": "Akron",
+  "mascot": "Zips",
+  "color_hex": "#041e42",
+  "alternate_color_hex": "#c5b783",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Akron",
+  "state": "OH"
+ },
+ {
+  "key": "alabama",
+  "espn_school_id": "333",
+  "short_name": "Alabama",
+  "name": "Alabama Crimson Tide",
+  "espn_location": "Alabama",
+  "mascot": "Crimson Tide",
+  "color_hex": "#9e1b32",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Tuscaloosa",
+  "state": "AL"
+ },
+ {
+  "key": "alabama-am",
+  "espn_school_id": "2010",
+  "short_name": "Alabama A&M",
+  "name": "Alabama A&M Bulldogs",
+  "espn_location": "Alabama A&M",
+  "mascot": "Bulldogs",
+  "color_hex": "#790000",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Huntsville",
+  "state": "AL"
+ },
+ {
+  "key": "alabama-state",
+  "espn_school_id": "2011",
+  "short_name": "Alabama State",
+  "name": "Alabama State Hornets",
+  "espn_location": "Alabama State",
+  "mascot": "Hornets",
+  "color_hex": "#e9a900",
+  "alternate_color_hex": "#0a0a0a",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Montgomery",
+  "state": "AL"
+ },
+ {
+  "key": "alcorn-state",
+  "espn_school_id": "2016",
+  "short_name": "Alcorn State",
+  "name": "Alcorn State Braves",
+  "espn_location": "Alcorn State",
+  "mascot": "Braves",
+  "color_hex": "#4b0058",
+  "alternate_color_hex": "#46166a",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lorman",
+  "state": "MS"
+ },
+ {
+  "key": "american-university",
+  "espn_school_id": "44",
+  "short_name": "American University",
+  "name": "American University Eagles",
+  "espn_location": "American University",
+  "mascot": "Eagles",
+  "color_hex": "#c41130",
+  "alternate_color_hex": "#c8102e",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Washington",
+  "state": "DC"
+ },
+ {
+  "key": "app-state",
+  "espn_school_id": "2026",
+  "short_name": "App State",
+  "name": "App State Mountaineers",
+  "espn_location": "App State",
+  "mascot": "Mountaineers",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#ffcd00",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Boone",
+  "state": "NC"
+ },
+ {
+  "key": "arizona",
+  "espn_school_id": "12",
+  "short_name": "Arizona",
+  "name": "Arizona Wildcats",
+  "espn_location": "Arizona",
+  "mascot": "Wildcats",
+  "color_hex": "#cc0033",
+  "alternate_color_hex": "#003366",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Tucson",
+  "state": "AZ"
+ },
+ {
+  "key": "arizona-state",
+  "espn_school_id": "9",
+  "short_name": "Arizona State",
+  "name": "Arizona State Sun Devils",
+  "espn_location": "Arizona State",
+  "mascot": "Sun Devils",
+  "color_hex": "#ffc627",
+  "alternate_color_hex": "#8c1d40",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Tempe",
+  "state": "AZ"
+ },
+ {
+  "key": "arkansas",
+  "espn_school_id": "8",
+  "short_name": "Arkansas",
+  "name": "Arkansas Razorbacks",
+  "espn_location": "Arkansas",
+  "mascot": "Razorbacks",
+  "color_hex": "#a32136",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fayetteville",
+  "state": "AR"
+ },
+ {
+  "key": "arkansas-pine-bluff",
+  "espn_school_id": "2029",
+  "short_name": "Arkansas-Pine Bluff",
+  "name": "Arkansas-Pine Bluff Golden Lions",
+  "espn_location": "Arkansas-Pine Bluff",
+  "mascot": "Golden Lions",
+  "color_hex": "#e0aa0f",
+  "alternate_color_hex": "#eaaa00",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Pine Bluff",
+  "state": "AR"
+ },
+ {
+  "key": "arkansas-state",
+  "espn_school_id": "2032",
+  "short_name": "Arkansas State",
+  "name": "Arkansas State Red Wolves",
+  "espn_location": "Arkansas State",
+  "mascot": "Red Wolves",
+  "color_hex": "#cc092f",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Jonesboro",
+  "state": "AR"
+ },
+ {
+  "key": "army",
+  "espn_school_id": "349",
+  "short_name": "Army",
+  "name": "Army Black Knights",
+  "espn_location": "Army",
+  "mascot": "Black Knights",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#d3bc8d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "West Point",
+  "state": "NY"
+ },
+ {
+  "key": "auburn",
+  "espn_school_id": "2",
+  "short_name": "Auburn",
+  "name": "Auburn Tigers",
+  "espn_location": "Auburn",
+  "mascot": "Tigers",
+  "color_hex": "#002b5c",
+  "alternate_color_hex": "#f26522",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Auburn",
+  "state": "AL"
+ },
+ {
+  "key": "austin-peay",
+  "espn_school_id": "2046",
+  "short_name": "Austin Peay",
+  "name": "Austin Peay Governors",
+  "espn_location": "Austin Peay",
+  "mascot": "Governors",
+  "color_hex": "#8e0b0b",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Clarksville",
+  "state": "TN"
+ },
+ {
+  "key": "ball-state",
+  "espn_school_id": "2050",
+  "short_name": "Ball State",
+  "name": "Ball State Cardinals",
+  "espn_location": "Ball State",
+  "mascot": "Cardinals",
+  "color_hex": "#ba0c2f",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Muncie",
+  "state": "IN"
+ },
+ {
+  "key": "baylor",
+  "espn_school_id": "239",
+  "short_name": "Baylor",
+  "name": "Baylor Bears",
+  "espn_location": "Baylor",
+  "mascot": "Bears",
+  "color_hex": "#154734",
+  "alternate_color_hex": "#ffb81c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Waco",
+  "state": "TX"
+ },
+ {
+  "key": "bellarmine",
+  "espn_school_id": "91",
+  "short_name": "Bellarmine",
+  "name": "Bellarmine Knights",
+  "espn_location": "Bellarmine",
+  "mascot": "Knights",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Louisville",
+  "state": "KY"
+ },
+ {
+  "key": "belmont",
+  "espn_school_id": "2057",
+  "short_name": "Belmont",
+  "name": "Belmont Bruins",
+  "espn_location": "Belmont",
+  "mascot": "Bruins",
+  "color_hex": "#182142",
+  "alternate_color_hex": "#c9262d",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Nashville",
+  "state": "TN"
+ },
+ {
+  "key": "bethune-cookman",
+  "espn_school_id": "2065",
+  "short_name": "Bethune-Cookman",
+  "name": "Bethune-Cookman Wildcats",
+  "espn_location": "Bethune-Cookman",
+  "mascot": "Wildcats",
+  "color_hex": "#7b1831",
+  "alternate_color_hex": "#e9aa12",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Daytona Beach",
+  "state": "FL"
+ },
+ {
+  "key": "binghamton",
+  "espn_school_id": "2066",
+  "short_name": "Binghamton",
+  "name": "Binghamton Bearcats",
+  "espn_location": "Binghamton",
+  "mascot": "Bearcats",
+  "color_hex": "#00614a",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Binghamton",
+  "state": "NY"
+ },
+ {
+  "key": "birmingham-southern",
+  "espn_school_id": "3",
+  "short_name": "Birmingham Southern",
+  "name": "Birmingham Southern Panthers",
+  "espn_location": "Birmingham Southern",
+  "mascot": "Panthers",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaawb"
+  ],
+  "home_city": "Birmingham",
+  "state": "AL"
+ },
+ {
+  "key": "boise-state",
+  "espn_school_id": "68",
+  "short_name": "Boise State",
+  "name": "Boise State Broncos",
+  "espn_location": "Boise State",
+  "mascot": "Broncos",
+  "color_hex": "#0033a0",
+  "alternate_color_hex": "#d64309",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Boise",
+  "state": "ID"
+ },
+ {
+  "key": "boston-college",
+  "espn_school_id": "103",
+  "short_name": "Boston College",
+  "name": "Boston College Eagles",
+  "espn_location": "Boston College",
+  "mascot": "Eagles",
+  "color_hex": "#8c2232",
+  "alternate_color_hex": "#dbcca6",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Chestnut Hill",
+  "state": "MA"
+ },
+ {
+  "key": "boston-university",
+  "espn_school_id": "104",
+  "short_name": "Boston University",
+  "name": "Boston University Terriers",
+  "espn_location": "Boston University",
+  "mascot": "Terriers",
+  "color_hex": "#cc0000",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Boston",
+  "state": "MA"
+ },
+ {
+  "key": "bowling-green",
+  "espn_school_id": "189",
+  "short_name": "Bowling Green",
+  "name": "Bowling Green Falcons",
+  "espn_location": "Bowling Green",
+  "mascot": "Falcons",
+  "color_hex": "#fd5000",
+  "alternate_color_hex": "#4f2c1d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Bowling Green",
+  "state": "OH"
+ },
+ {
+  "key": "bradley",
+  "espn_school_id": "71",
+  "short_name": "Bradley",
+  "name": "Bradley Braves",
+  "espn_location": "Bradley",
+  "mascot": "Braves",
+  "color_hex": "#b70002",
+  "alternate_color_hex": "#c0c0c0",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb"
+  ],
+  "home_city": "Peoria",
+  "state": "IL"
+ },
+ {
+  "key": "brown",
+  "espn_school_id": "225",
+  "short_name": "Brown",
+  "name": "Brown Bears",
+  "espn_location": "Brown",
+  "mascot": "Bears",
+  "color_hex": "#411e09",
+  "alternate_color_hex": "#949300",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Providence",
+  "state": "RI"
+ },
+ {
+  "key": "bryant",
+  "espn_school_id": "2803",
+  "short_name": "Bryant",
+  "name": "Bryant Bulldogs",
+  "espn_location": "Bryant",
+  "mascot": "Bulldogs",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#9f8343",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Smithfield",
+  "state": "RI"
+ },
+ {
+  "key": "bucknell",
+  "espn_school_id": "2083",
+  "short_name": "Bucknell",
+  "name": "Bucknell Bison",
+  "espn_location": "Bucknell",
+  "mascot": "Bison",
+  "color_hex": "#000060",
+  "alternate_color_hex": "#00316e",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lewisburg",
+  "state": "PA"
+ },
+ {
+  "key": "buffalo",
+  "espn_school_id": "2084",
+  "short_name": "Buffalo",
+  "name": "Buffalo Bulls",
+  "espn_location": "Buffalo",
+  "mascot": "Bulls",
+  "color_hex": "#005bbb",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Buffalo",
+  "state": "NY"
+ },
+ {
+  "key": "butler",
+  "espn_school_id": "2086",
+  "short_name": "Butler",
+  "name": "Butler Bulldogs",
+  "espn_location": "Butler",
+  "mascot": "Bulldogs",
+  "color_hex": "#0d1361",
+  "alternate_color_hex": "#00a3e0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Indianapolis",
+  "state": "IN"
+ },
+ {
+  "key": "byu",
+  "espn_school_id": "252",
+  "short_name": "BYU",
+  "name": "BYU Cougars",
+  "espn_location": "BYU",
+  "mascot": "Cougars",
+  "color_hex": "#0047ba",
+  "alternate_color_hex": "#002e5d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Provo",
+  "state": "UT"
+ },
+ {
+  "key": "cal-poly",
+  "espn_school_id": "13",
+  "short_name": "Cal Poly",
+  "name": "Cal Poly Mustangs",
+  "espn_location": "Cal Poly",
+  "mascot": "Mustangs",
+  "color_hex": "#1e4d2b",
+  "alternate_color_hex": "#eed897",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Owings Mills",
+  "state": "MD"
+ },
+ {
+  "key": "cal-state-bakersfield",
+  "espn_school_id": "2934",
+  "short_name": "Cal State Bakersfield",
+  "name": "Cal State Bakersfield Roadrunners",
+  "espn_location": "Cal State Bakersfield",
+  "mascot": "Roadrunners",
+  "color_hex": "#003bab",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Bakersfield",
+  "state": "CA"
+ },
+ {
+  "key": "cal-state-fullerton",
+  "espn_school_id": "2239",
+  "short_name": "Cal State Fullerton",
+  "name": "Cal State Fullerton Titans",
+  "espn_location": "Cal State Fullerton",
+  "mascot": "Titans",
+  "color_hex": "#003767",
+  "alternate_color_hex": "#ff8300",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fullerton",
+  "state": "CA"
+ },
+ {
+  "key": "cal-state-northridge",
+  "espn_school_id": "2463",
+  "short_name": "Cal State Northridge",
+  "name": "Cal State Northridge Matadors",
+  "espn_location": "Cal State Northridge",
+  "mascot": "Matadors",
+  "color_hex": "#b50000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Northridge",
+  "state": "CA"
+ },
+ {
+  "key": "california",
+  "espn_school_id": "25",
+  "short_name": "California",
+  "name": "California Golden Bears",
+  "espn_location": "California",
+  "mascot": "Golden Bears",
+  "color_hex": "#041e42",
+  "alternate_color_hex": "#ffc72c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Berkeley",
+  "state": "CA"
+ },
+ {
+  "key": "california-baptist",
+  "espn_school_id": "2856",
+  "short_name": "California Baptist",
+  "name": "California Baptist Lancers",
+  "espn_location": "California Baptist",
+  "mascot": "Lancers",
+  "color_hex": "#000080",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Riverside",
+  "state": "CA"
+ },
+ {
+  "key": "campbell",
+  "espn_school_id": "2097",
+  "short_name": "Campbell",
+  "name": "Campbell Fighting Camels",
+  "espn_location": "Campbell",
+  "mascot": "Fighting Camels",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Buies Creek",
+  "state": "NC"
+ },
+ {
+  "key": "canisius",
+  "espn_school_id": "2099",
+  "short_name": "Canisius",
+  "name": "Canisius Golden Griffins",
+  "espn_location": "Canisius",
+  "mascot": "Golden Griffins",
+  "color_hex": "#004a81",
+  "alternate_color_hex": "#dda50f",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Buffalo",
+  "state": "NY"
+ },
+ {
+  "key": "centenary-la",
+  "espn_school_id": "2113",
+  "short_name": "Centenary (LA)",
+  "name": "Centenary (LA) Ladies",
+  "espn_location": "Centenary (LA)",
+  "mascot": "Ladies",
+  "color_hex": "#a20b36",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Shreveport",
+  "state": "LA"
+ },
+ {
+  "key": "central-arkansas",
+  "espn_school_id": "2110",
+  "short_name": "Central Arkansas",
+  "name": "Central Arkansas Bears",
+  "espn_location": "Central Arkansas",
+  "mascot": "Bears",
+  "color_hex": "#a7a9ac",
+  "alternate_color_hex": "#8e959a",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Conway",
+  "state": "AR"
+ },
+ {
+  "key": "central-connecticut",
+  "espn_school_id": "2115",
+  "short_name": "Central Connecticut",
+  "name": "Central Connecticut Blue Devils",
+  "espn_location": "Central Connecticut",
+  "mascot": "Blue Devils",
+  "color_hex": "#1b49a2",
+  "alternate_color_hex": "#d1d5d8",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "New Britain",
+  "state": "CT"
+ },
+ {
+  "key": "central-michigan",
+  "espn_school_id": "2117",
+  "short_name": "Central Michigan",
+  "name": "Central Michigan Chippewas",
+  "espn_location": "Central Michigan",
+  "mascot": "Chippewas",
+  "color_hex": "#4c0027",
+  "alternate_color_hex": "#fbab18",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Mount Pleasant",
+  "state": "MI"
+ },
+ {
+  "key": "charleston",
+  "espn_school_id": "232",
+  "short_name": "Charleston",
+  "name": "Charleston Cougars",
+  "espn_location": "Charleston",
+  "mascot": "Cougars",
+  "color_hex": "#7a2531",
+  "alternate_color_hex": "#9e8959",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Charleston",
+  "state": "SC"
+ },
+ {
+  "key": "charleston-southern",
+  "espn_school_id": "2127",
+  "short_name": "Charleston Southern",
+  "name": "Charleston Southern Buccaneers",
+  "espn_location": "Charleston Southern",
+  "mascot": "Buccaneers",
+  "color_hex": "#2e3192",
+  "alternate_color_hex": "#ded090",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Charleston",
+  "state": "SC"
+ },
+ {
+  "key": "charlotte",
+  "espn_school_id": "2429",
+  "short_name": "Charlotte",
+  "name": "Charlotte 49ers",
+  "espn_location": "Charlotte",
+  "mascot": "49ers",
+  "color_hex": "#005035",
+  "alternate_color_hex": "#a49665",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Charlotte",
+  "state": "NC"
+ },
+ {
+  "key": "chattanooga",
+  "espn_school_id": "236",
+  "short_name": "Chattanooga",
+  "name": "Chattanooga Mocs",
+  "espn_location": "Chattanooga",
+  "mascot": "Mocs",
+  "color_hex": "#00386b",
+  "alternate_color_hex": "#dca71d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Chattanooga",
+  "state": "TN"
+ },
+ {
+  "key": "chicago-state",
+  "espn_school_id": "2130",
+  "short_name": "Chicago State",
+  "name": "Chicago State Cougars",
+  "espn_location": "Chicago State",
+  "mascot": "Cougars",
+  "color_hex": "#006700",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Bridgeview",
+  "state": "IL"
+ },
+ {
+  "key": "cincinnati",
+  "espn_school_id": "2132",
+  "short_name": "Cincinnati",
+  "name": "Cincinnati Bearcats",
+  "espn_location": "Cincinnati",
+  "mascot": "Bearcats",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#e00122",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cincinnati",
+  "state": "OH"
+ },
+ {
+  "key": "clemson",
+  "espn_school_id": "228",
+  "short_name": "Clemson",
+  "name": "Clemson Tigers",
+  "espn_location": "Clemson",
+  "mascot": "Tigers",
+  "color_hex": "#f56600",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Clemson",
+  "state": "SC"
+ },
+ {
+  "key": "cleveland-state",
+  "espn_school_id": "325",
+  "short_name": "Cleveland State",
+  "name": "Cleveland State Vikings",
+  "espn_location": "Cleveland State",
+  "mascot": "Vikings",
+  "color_hex": "#006633",
+  "alternate_color_hex": "#231f20",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cleveland",
+  "state": "OH"
+ },
+ {
+  "key": "coastal-carolina",
+  "espn_school_id": "324",
+  "short_name": "Coastal Carolina",
+  "name": "Coastal Carolina Chanticleers",
+  "espn_location": "Coastal Carolina",
+  "mascot": "Chanticleers",
+  "color_hex": "#006f71",
+  "alternate_color_hex": "#a27752",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Conway",
+  "state": "SC"
+ },
+ {
+  "key": "colgate",
+  "espn_school_id": "2142",
+  "short_name": "Colgate",
+  "name": "Colgate Raiders",
+  "espn_location": "Colgate",
+  "mascot": "Raiders",
+  "color_hex": "#821019",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Hamilton",
+  "state": "NY"
+ },
+ {
+  "key": "colorado",
+  "espn_school_id": "38",
+  "short_name": "Colorado",
+  "name": "Colorado Buffaloes",
+  "espn_location": "Colorado",
+  "mascot": "Buffaloes",
+  "color_hex": "#cfb87c",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Boulder",
+  "state": "CO"
+ },
+ {
+  "key": "colorado-state",
+  "espn_school_id": "36",
+  "short_name": "Colorado State",
+  "name": "Colorado State Rams",
+  "espn_location": "Colorado State",
+  "mascot": "Rams",
+  "color_hex": "#004c23",
+  "alternate_color_hex": "#c8c372",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fort Collins",
+  "state": "CO"
+ },
+ {
+  "key": "columbia",
+  "espn_school_id": "171",
+  "short_name": "Columbia",
+  "name": "Columbia Lions",
+  "espn_location": "Columbia",
+  "mascot": "Lions",
+  "color_hex": "#7ba4db",
+  "alternate_color_hex": "#183863",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "New York",
+  "state": "NY"
+ },
+ {
+  "key": "coppin-state",
+  "espn_school_id": "2154",
+  "short_name": "Coppin State",
+  "name": "Coppin State Eagles",
+  "espn_location": "Coppin State",
+  "mascot": "Eagles",
+  "color_hex": "#2e3192",
+  "alternate_color_hex": "#ffd204",
+  "sports": [
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Baltimore",
+  "state": "MD"
+ },
+ {
+  "key": "cornell",
+  "espn_school_id": "172",
+  "short_name": "Cornell",
+  "name": "Cornell Big Red",
+  "espn_location": "Cornell",
+  "mascot": "Big Red",
+  "color_hex": "#b31b1b",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Ithaca",
+  "state": "NY"
+ },
+ {
+  "key": "creighton",
+  "espn_school_id": "156",
+  "short_name": "Creighton",
+  "name": "Creighton Bluejays",
+  "espn_location": "Creighton",
+  "mascot": "Bluejays",
+  "color_hex": "#005ca9",
+  "alternate_color_hex": "#6cadde",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Omaha",
+  "state": "NE"
+ },
+ {
+  "key": "dartmouth",
+  "espn_school_id": "159",
+  "short_name": "Dartmouth",
+  "name": "Dartmouth Big Green",
+  "espn_location": "Dartmouth",
+  "mascot": "Big Green",
+  "color_hex": "#005730",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Hanover",
+  "state": "NH"
+ },
+ {
+  "key": "davidson",
+  "espn_school_id": "2166",
+  "short_name": "Davidson",
+  "name": "Davidson Wildcats",
+  "espn_location": "Davidson",
+  "mascot": "Wildcats",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#e51837",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Davidson",
+  "state": "NC"
+ },
+ {
+  "key": "dayton",
+  "espn_school_id": "2168",
+  "short_name": "Dayton",
+  "name": "Dayton Flyers",
+  "espn_location": "Dayton",
+  "mascot": "Flyers",
+  "color_hex": "#004b8d",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Dayton",
+  "state": "OH"
+ },
+ {
+  "key": "delaware",
+  "espn_school_id": "48",
+  "short_name": "Delaware",
+  "name": "Delaware Blue Hens",
+  "espn_location": "Delaware",
+  "mascot": "Blue Hens",
+  "color_hex": "#00539f",
+  "alternate_color_hex": "#ffd200",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Newark",
+  "state": "DE"
+ },
+ {
+  "key": "delaware-state",
+  "espn_school_id": "2169",
+  "short_name": "Delaware State",
+  "name": "Delaware State Hornets",
+  "espn_location": "Delaware State",
+  "mascot": "Hornets",
+  "color_hex": "#009cdb",
+  "alternate_color_hex": "#d51c28",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Dover",
+  "state": "DE"
+ },
+ {
+  "key": "denver",
+  "espn_school_id": "2172",
+  "short_name": "Denver",
+  "name": "Denver Pioneers",
+  "espn_location": "Denver",
+  "mascot": "Pioneers",
+  "color_hex": "#98002e",
+  "alternate_color_hex": "#a8996e",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Denver",
+  "state": "CO"
+ },
+ {
+  "key": "depaul",
+  "espn_school_id": "305",
+  "short_name": "DePaul",
+  "name": "DePaul Blue Demons",
+  "espn_location": "DePaul",
+  "mascot": "Blue Demons",
+  "color_hex": "#2d649c",
+  "alternate_color_hex": "#ce1125",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Chicago",
+  "state": "IL"
+ },
+ {
+  "key": "detroit-mercy",
+  "espn_school_id": "2174",
+  "short_name": "Detroit Mercy",
+  "name": "Detroit Mercy Titans",
+  "espn_location": "Detroit Mercy",
+  "mascot": "Titans",
+  "color_hex": "#165b9e",
+  "alternate_color_hex": "#d31733",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Detroit",
+  "state": "MI"
+ },
+ {
+  "key": "drake",
+  "espn_school_id": "2181",
+  "short_name": "Drake",
+  "name": "Drake Bulldogs",
+  "espn_location": "Drake",
+  "mascot": "Bulldogs",
+  "color_hex": "#005596",
+  "alternate_color_hex": "#bec0c2",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Des Moines",
+  "state": "IA"
+ },
+ {
+  "key": "drexel",
+  "espn_school_id": "2182",
+  "short_name": "Drexel",
+  "name": "Drexel Dragons",
+  "espn_location": "Drexel",
+  "mascot": "Dragons",
+  "color_hex": "#020260",
+  "alternate_color_hex": "#ffd65a",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Philadelphia",
+  "state": "PA"
+ },
+ {
+  "key": "duke",
+  "espn_school_id": "150",
+  "short_name": "Duke",
+  "name": "Duke Blue Devils",
+  "espn_location": "Duke",
+  "mascot": "Blue Devils",
+  "color_hex": "#00539b",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Durham",
+  "state": "NC"
+ },
+ {
+  "key": "duquesne",
+  "espn_school_id": "2184",
+  "short_name": "Duquesne",
+  "name": "Duquesne Dukes",
+  "espn_location": "Duquesne",
+  "mascot": "Dukes",
+  "color_hex": "#002d62",
+  "alternate_color_hex": "#b90b2e",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Pittsburgh",
+  "state": "PA"
+ },
+ {
+  "key": "east-carolina",
+  "espn_school_id": "151",
+  "short_name": "East Carolina",
+  "name": "East Carolina Pirates",
+  "espn_location": "East Carolina",
+  "mascot": "Pirates",
+  "color_hex": "#582c83",
+  "alternate_color_hex": "#ffc72c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Greenville",
+  "state": "NC"
+ },
+ {
+  "key": "east-tennessee-state",
+  "espn_school_id": "2193",
+  "short_name": "East Tennessee State",
+  "name": "East Tennessee State Buccaneers",
+  "espn_location": "East Tennessee State",
+  "mascot": "Buccaneers",
+  "color_hex": "#002d61",
+  "alternate_color_hex": "#ffc423",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Johnson City",
+  "state": "TN"
+ },
+ {
+  "key": "east-texas-am",
+  "espn_school_id": "2837",
+  "short_name": "East Texas A&M",
+  "name": "East Texas A&M Lions",
+  "espn_location": "East Texas A&M",
+  "mascot": "Lions",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Commerce",
+  "state": "TX"
+ },
+ {
+  "key": "eastern-illinois",
+  "espn_school_id": "2197",
+  "short_name": "Eastern Illinois",
+  "name": "Eastern Illinois Panthers",
+  "espn_location": "Eastern Illinois",
+  "mascot": "Panthers",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#bebab9",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Charleston",
+  "state": "IL"
+ },
+ {
+  "key": "eastern-kentucky",
+  "espn_school_id": "2198",
+  "short_name": "Eastern Kentucky",
+  "name": "Eastern Kentucky Colonels",
+  "espn_location": "Eastern Kentucky",
+  "mascot": "Colonels",
+  "color_hex": "#660819",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Richmond",
+  "state": "KY"
+ },
+ {
+  "key": "eastern-michigan",
+  "espn_school_id": "2199",
+  "short_name": "Eastern Michigan",
+  "name": "Eastern Michigan Eagles",
+  "espn_location": "Eastern Michigan",
+  "mascot": "Eagles",
+  "color_hex": "#006938",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Ypsilanti",
+  "state": "MI"
+ },
+ {
+  "key": "eastern-washington",
+  "espn_school_id": "331",
+  "short_name": "Eastern Washington",
+  "name": "Eastern Washington Eagles",
+  "espn_location": "Eastern Washington",
+  "mascot": "Eagles",
+  "color_hex": "#a10022",
+  "alternate_color_hex": "#abb4bc",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cheney",
+  "state": "WA"
+ },
+ {
+  "key": "elon",
+  "espn_school_id": "2210",
+  "short_name": "Elon",
+  "name": "Elon Phoenix",
+  "espn_location": "Elon",
+  "mascot": "Phoenix",
+  "color_hex": "#020303",
+  "alternate_color_hex": "#b59a57",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Elon",
+  "state": "NC"
+ },
+ {
+  "key": "evansville",
+  "espn_school_id": "339",
+  "short_name": "Evansville",
+  "name": "Evansville Purple Aces",
+  "espn_location": "Evansville",
+  "mascot": "Purple Aces",
+  "color_hex": "#663399",
+  "alternate_color_hex": "#ef6f00",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Evansville",
+  "state": "IN"
+ },
+ {
+  "key": "fairfield",
+  "espn_school_id": "2217",
+  "short_name": "Fairfield",
+  "name": "Fairfield Stags",
+  "espn_location": "Fairfield",
+  "mascot": "Stags",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#ebebeb",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fairfield",
+  "state": "CT"
+ },
+ {
+  "key": "fairleigh-dickinson",
+  "espn_school_id": "161",
+  "short_name": "Fairleigh Dickinson",
+  "name": "Fairleigh Dickinson Knights",
+  "espn_location": "Fairleigh Dickinson",
+  "mascot": "Knights",
+  "color_hex": "#72293c",
+  "alternate_color_hex": "#28334a",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Hackensack",
+  "state": "NJ"
+ },
+ {
+  "key": "florida",
+  "espn_school_id": "57",
+  "short_name": "Florida",
+  "name": "Florida Gators",
+  "espn_location": "Florida",
+  "mascot": "Gators",
+  "color_hex": "#0021a5",
+  "alternate_color_hex": "#fa4616",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Gainesville",
+  "state": "FL"
+ },
+ {
+  "key": "florida-am",
+  "espn_school_id": "50",
+  "short_name": "Florida A&M",
+  "name": "Florida A&M Rattlers",
+  "espn_location": "Florida A&M",
+  "mascot": "Rattlers",
+  "color_hex": "#f89728",
+  "alternate_color_hex": "#00843d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Tallahassee",
+  "state": "FL"
+ },
+ {
+  "key": "florida-atlantic",
+  "espn_school_id": "2226",
+  "short_name": "Florida Atlantic",
+  "name": "Florida Atlantic Owls",
+  "espn_location": "Florida Atlantic",
+  "mascot": "Owls",
+  "color_hex": "#003366",
+  "alternate_color_hex": "#cc0000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Boca Raton",
+  "state": "FL"
+ },
+ {
+  "key": "florida-gulf-coast",
+  "espn_school_id": "526",
+  "short_name": "Florida Gulf Coast",
+  "name": "Florida Gulf Coast Eagles",
+  "espn_location": "Florida Gulf Coast",
+  "mascot": "Eagles",
+  "color_hex": "#00885a",
+  "alternate_color_hex": "#076c3b",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fort Myers",
+  "state": "FL"
+ },
+ {
+  "key": "florida-international",
+  "espn_school_id": "2229",
+  "short_name": "Florida International",
+  "name": "Florida International Panthers",
+  "espn_location": "Florida International",
+  "mascot": "Panthers",
+  "color_hex": "#091f3f",
+  "alternate_color_hex": "#c3993f",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Miami",
+  "state": "FL"
+ },
+ {
+  "key": "florida-state",
+  "espn_school_id": "52",
+  "short_name": "Florida State",
+  "name": "Florida State Seminoles",
+  "espn_location": "Florida State",
+  "mascot": "Seminoles",
+  "color_hex": "#782f40",
+  "alternate_color_hex": "#ceb888",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Tallahassee",
+  "state": "FL"
+ },
+ {
+  "key": "fordham",
+  "espn_school_id": "2230",
+  "short_name": "Fordham",
+  "name": "Fordham Rams",
+  "espn_location": "Fordham",
+  "mascot": "Rams",
+  "color_hex": "#830032",
+  "alternate_color_hex": "#909090",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Bronx",
+  "state": "NY"
+ },
+ {
+  "key": "fresno-state",
+  "espn_school_id": "278",
+  "short_name": "Fresno State",
+  "name": "Fresno State Bulldogs",
+  "espn_location": "Fresno State",
+  "mascot": "Bulldogs",
+  "color_hex": "#b1102b",
+  "alternate_color_hex": "#13284c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fresno",
+  "state": "CA"
+ },
+ {
+  "key": "furman",
+  "espn_school_id": "231",
+  "short_name": "Furman",
+  "name": "Furman Paladins",
+  "espn_location": "Furman",
+  "mascot": "Paladins",
+  "color_hex": "#582c83",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Greenville",
+  "state": "SC"
+ },
+ {
+  "key": "gardner-webb",
+  "espn_school_id": "2241",
+  "short_name": "Gardner-Webb",
+  "name": "Gardner-Webb Runnin' Bulldogs",
+  "espn_location": "Gardner-Webb",
+  "mascot": "Runnin' Bulldogs",
+  "color_hex": "#c12535",
+  "alternate_color_hex": "#909090",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Boiling Springs",
+  "state": "NC"
+ },
+ {
+  "key": "george-mason",
+  "espn_school_id": "2244",
+  "short_name": "George Mason",
+  "name": "George Mason Patriots",
+  "espn_location": "George Mason",
+  "mascot": "Patriots",
+  "color_hex": "#016600",
+  "alternate_color_hex": "#ecb010",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fairfax",
+  "state": "VA"
+ },
+ {
+  "key": "george-washington",
+  "espn_school_id": "45",
+  "short_name": "George Washington",
+  "name": "George Washington Revolutionaries",
+  "espn_location": "George Washington",
+  "mascot": "Revolutionaries",
+  "color_hex": "#002843",
+  "alternate_color_hex": "#e8d2a1",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Washington",
+  "state": "DC"
+ },
+ {
+  "key": "georgetown",
+  "espn_school_id": "46",
+  "short_name": "Georgetown",
+  "name": "Georgetown Hoyas",
+  "espn_location": "Georgetown",
+  "mascot": "Hoyas",
+  "color_hex": "#110e42",
+  "alternate_color_hex": "#001c58",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Washington",
+  "state": "DC"
+ },
+ {
+  "key": "georgia",
+  "espn_school_id": "61",
+  "short_name": "Georgia",
+  "name": "Georgia Bulldogs",
+  "espn_location": "Georgia",
+  "mascot": "Bulldogs",
+  "color_hex": "#ba0c2f",
+  "alternate_color_hex": "#2c2a29",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Athens",
+  "state": "GA"
+ },
+ {
+  "key": "georgia-southern",
+  "espn_school_id": "290",
+  "short_name": "Georgia Southern",
+  "name": "Georgia Southern Eagles",
+  "espn_location": "Georgia Southern",
+  "mascot": "Eagles",
+  "color_hex": "#041e42",
+  "alternate_color_hex": "#a3aaae",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Statesboro",
+  "state": "GA"
+ },
+ {
+  "key": "georgia-state",
+  "espn_school_id": "2247",
+  "short_name": "Georgia State",
+  "name": "Georgia State Panthers",
+  "espn_location": "Georgia State",
+  "mascot": "Panthers",
+  "color_hex": "#0039a6",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Atlanta",
+  "state": "GA"
+ },
+ {
+  "key": "georgia-tech",
+  "espn_school_id": "59",
+  "short_name": "Georgia Tech",
+  "name": "Georgia Tech Yellow Jackets",
+  "espn_location": "Georgia Tech",
+  "mascot": "Yellow Jackets",
+  "color_hex": "#b3a369",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Atlanta",
+  "state": "GA"
+ },
+ {
+  "key": "gonzaga",
+  "espn_school_id": "2250",
+  "short_name": "Gonzaga",
+  "name": "Gonzaga Bulldogs",
+  "espn_location": "Gonzaga",
+  "mascot": "Bulldogs",
+  "color_hex": "#041e42",
+  "alternate_color_hex": "#c8102e",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Spokane",
+  "state": "WA"
+ },
+ {
+  "key": "grambling",
+  "espn_school_id": "2755",
+  "short_name": "Grambling",
+  "name": "Grambling Tigers",
+  "espn_location": "Grambling",
+  "mascot": "Tigers",
+  "color_hex": "#ee8601",
+  "alternate_color_hex": "#ffd10a",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Grambling",
+  "state": "LA"
+ },
+ {
+  "key": "grand-canyon",
+  "espn_school_id": "2253",
+  "short_name": "Grand Canyon",
+  "name": "Grand Canyon Lopes",
+  "espn_location": "Grand Canyon",
+  "mascot": "Lopes",
+  "color_hex": "#522398",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Phoenix",
+  "state": "AZ"
+ },
+ {
+  "key": "green-bay",
+  "espn_school_id": "2739",
+  "short_name": "Green Bay",
+  "name": "Green Bay Phoenix",
+  "espn_location": "Green Bay",
+  "mascot": "Phoenix",
+  "color_hex": "#006633",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Ashwaubenon",
+  "state": "WI"
+ },
+ {
+  "key": "hampton",
+  "espn_school_id": "2261",
+  "short_name": "Hampton",
+  "name": "Hampton Pirates",
+  "espn_location": "Hampton",
+  "mascot": "Pirates",
+  "color_hex": "#0067ac",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Hampton",
+  "state": "VA"
+ },
+ {
+  "key": "hartford",
+  "espn_school_id": "42",
+  "short_name": "Hartford",
+  "name": "Hartford Hawks",
+  "espn_location": "Hartford",
+  "mascot": "Hawks",
+  "color_hex": "#d60008",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "West Hartford",
+  "state": "CT"
+ },
+ {
+  "key": "harvard",
+  "espn_school_id": "108",
+  "short_name": "Harvard",
+  "name": "Harvard Crimson",
+  "espn_location": "Harvard",
+  "mascot": "Crimson",
+  "color_hex": "#990000",
+  "alternate_color_hex": "#dbdbdb",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cambridge",
+  "state": "MA"
+ },
+ {
+  "key": "hawaii",
+  "espn_school_id": "62",
+  "short_name": "Hawai'i",
+  "name": "Hawai'i Rainbow Warriors",
+  "espn_location": "Hawai'i",
+  "mascot": "Rainbow Warriors",
+  "color_hex": "#005737",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Honolulu",
+  "state": "HI"
+ },
+ {
+  "key": "high-point",
+  "espn_school_id": "2272",
+  "short_name": "High Point",
+  "name": "High Point Panthers",
+  "espn_location": "High Point",
+  "mascot": "Panthers",
+  "color_hex": "#330072",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "High Point",
+  "state": "NC"
+ },
+ {
+  "key": "hofstra",
+  "espn_school_id": "2275",
+  "short_name": "Hofstra",
+  "name": "Hofstra Pride",
+  "espn_location": "Hofstra",
+  "mascot": "Pride",
+  "color_hex": "#003594",
+  "alternate_color_hex": "#ffc72c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Hempstead",
+  "state": "NY"
+ },
+ {
+  "key": "holy-cross",
+  "espn_school_id": "107",
+  "short_name": "Holy Cross",
+  "name": "Holy Cross Crusaders",
+  "espn_location": "Holy Cross",
+  "mascot": "Crusaders",
+  "color_hex": "#582c83",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Worcester",
+  "state": "MA"
+ },
+ {
+  "key": "houston",
+  "espn_school_id": "248",
+  "short_name": "Houston",
+  "name": "Houston Cougars",
+  "espn_location": "Houston",
+  "mascot": "Cougars",
+  "color_hex": "#c8102e",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Houston",
+  "state": "TX"
+ },
+ {
+  "key": "houston-christian",
+  "espn_school_id": "2277",
+  "short_name": "Houston Christian",
+  "name": "Houston Christian Huskies",
+  "espn_location": "Houston Christian",
+  "mascot": "Huskies",
+  "color_hex": "#00539c",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Houston",
+  "state": "TX"
+ },
+ {
+  "key": "howard",
+  "espn_school_id": "47",
+  "short_name": "Howard",
+  "name": "Howard Bison",
+  "espn_location": "Howard",
+  "mascot": "Bison",
+  "color_hex": "#003a63",
+  "alternate_color_hex": "#e51937",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Washington",
+  "state": "DC"
+ },
+ {
+  "key": "idaho",
+  "espn_school_id": "70",
+  "short_name": "Idaho",
+  "name": "Idaho Vandals",
+  "espn_location": "Idaho",
+  "mascot": "Vandals",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#8c6e4a",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Moscow",
+  "state": "ID"
+ },
+ {
+  "key": "idaho-state",
+  "espn_school_id": "304",
+  "short_name": "Idaho State",
+  "name": "Idaho State Bengals",
+  "espn_location": "Idaho State",
+  "mascot": "Bengals",
+  "color_hex": "#ef8c00",
+  "alternate_color_hex": "#e9a126",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Pocatello",
+  "state": "ID"
+ },
+ {
+  "key": "illinois",
+  "espn_school_id": "356",
+  "short_name": "Illinois",
+  "name": "Illinois Fighting Illini",
+  "espn_location": "Illinois",
+  "mascot": "Fighting Illini",
+  "color_hex": "#ff5f05",
+  "alternate_color_hex": "#13294b",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lexington",
+  "state": "VA"
+ },
+ {
+  "key": "illinois-state",
+  "espn_school_id": "2287",
+  "short_name": "Illinois State",
+  "name": "Illinois State Redbirds",
+  "espn_location": "Illinois State",
+  "mascot": "Redbirds",
+  "color_hex": "#ce1126",
+  "alternate_color_hex": "#ffe716",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Normal",
+  "state": "IL"
+ },
+ {
+  "key": "incarnate-word",
+  "espn_school_id": "2916",
+  "short_name": "Incarnate Word",
+  "name": "Incarnate Word Cardinals",
+  "espn_location": "Incarnate Word",
+  "mascot": "Cardinals",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#080808",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "San Antonio",
+  "state": "TX"
+ },
+ {
+  "key": "indiana",
+  "espn_school_id": "84",
+  "short_name": "Indiana",
+  "name": "Indiana Hoosiers",
+  "espn_location": "Indiana",
+  "mascot": "Hoosiers",
+  "color_hex": "#970310",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Bloomington",
+  "state": "IN"
+ },
+ {
+  "key": "indiana-state",
+  "espn_school_id": "282",
+  "short_name": "Indiana State",
+  "name": "Indiana State Sycamores",
+  "espn_location": "Indiana State",
+  "mascot": "Sycamores",
+  "color_hex": "#00669a",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Terre Haute",
+  "state": "IN"
+ },
+ {
+  "key": "iona",
+  "espn_school_id": "314",
+  "short_name": "Iona",
+  "name": "Iona Gaels",
+  "espn_location": "Iona",
+  "mascot": "Gaels",
+  "color_hex": "#6f2c3e",
+  "alternate_color_hex": "#f0ab00",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "New Rochelle",
+  "state": "NY"
+ },
+ {
+  "key": "iowa",
+  "espn_school_id": "2294",
+  "short_name": "Iowa",
+  "name": "Iowa Hawkeyes",
+  "espn_location": "Iowa",
+  "mascot": "Hawkeyes",
+  "color_hex": "#231f20",
+  "alternate_color_hex": "#fcd116",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Iowa City",
+  "state": "IA"
+ },
+ {
+  "key": "iowa-state",
+  "espn_school_id": "66",
+  "short_name": "Iowa State",
+  "name": "Iowa State Cyclones",
+  "espn_location": "Iowa State",
+  "mascot": "Cyclones",
+  "color_hex": "#ae192d",
+  "alternate_color_hex": "#ffc72a",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Ames",
+  "state": "IA"
+ },
+ {
+  "key": "iu-indianapolis",
+  "espn_school_id": "85",
+  "short_name": "IU Indianapolis",
+  "name": "IU Indianapolis Jaguars",
+  "espn_location": "IU Indianapolis",
+  "mascot": "Jaguars",
+  "color_hex": "#a81f30",
+  "alternate_color_hex": "#d59f0f",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Indianapolis",
+  "state": "IN"
+ },
+ {
+  "key": "jackson-state",
+  "espn_school_id": "2296",
+  "short_name": "Jackson State",
+  "name": "Jackson State Tigers",
+  "espn_location": "Jackson State",
+  "mascot": "Tigers",
+  "color_hex": "#123297",
+  "alternate_color_hex": "#b5b7ba",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Jackson",
+  "state": "MS"
+ },
+ {
+  "key": "jacksonville",
+  "espn_school_id": "294",
+  "short_name": "Jacksonville",
+  "name": "Jacksonville Dolphins",
+  "espn_location": "Jacksonville",
+  "mascot": "Dolphins",
+  "color_hex": "#00523e",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Jacksonville",
+  "state": "FL"
+ },
+ {
+  "key": "jacksonville-state",
+  "espn_school_id": "55",
+  "short_name": "Jacksonville State",
+  "name": "Jacksonville State Gamecocks",
+  "espn_location": "Jacksonville State",
+  "mascot": "Gamecocks",
+  "color_hex": "#cc0000",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Jacksonville",
+  "state": "AL"
+ },
+ {
+  "key": "james-madison",
+  "espn_school_id": "256",
+  "short_name": "James Madison",
+  "name": "James Madison Dukes",
+  "espn_location": "James Madison",
+  "mascot": "Dukes",
+  "color_hex": "#450084",
+  "alternate_color_hex": "#cbb677",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Harrisonburg",
+  "state": "VA"
+ },
+ {
+  "key": "kansas",
+  "espn_school_id": "2305",
+  "short_name": "Kansas",
+  "name": "Kansas Jayhawks",
+  "espn_location": "Kansas",
+  "mascot": "Jayhawks",
+  "color_hex": "#0051ba",
+  "alternate_color_hex": "#e8000d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lawrence",
+  "state": "KS"
+ },
+ {
+  "key": "kansas-city",
+  "espn_school_id": "140",
+  "short_name": "Kansas City",
+  "name": "Kansas City Roos",
+  "espn_location": "Kansas City",
+  "mascot": "Roos",
+  "color_hex": "#004b87",
+  "alternate_color_hex": "#ffc72c",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Kansas City",
+  "state": "MO"
+ },
+ {
+  "key": "kansas-state",
+  "espn_school_id": "2306",
+  "short_name": "Kansas State",
+  "name": "Kansas State Wildcats",
+  "espn_location": "Kansas State",
+  "mascot": "Wildcats",
+  "color_hex": "#330a57",
+  "alternate_color_hex": "#e2e3e4",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Manhattan",
+  "state": "KS"
+ },
+ {
+  "key": "kennesaw-state",
+  "espn_school_id": "338",
+  "short_name": "Kennesaw State",
+  "name": "Kennesaw State Owls",
+  "espn_location": "Kennesaw State",
+  "mascot": "Owls",
+  "color_hex": "#fdbb30",
+  "alternate_color_hex": "#0b1315",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Kennesaw",
+  "state": "GA"
+ },
+ {
+  "key": "kent-state",
+  "espn_school_id": "2309",
+  "short_name": "Kent State",
+  "name": "Kent State Golden Flashes",
+  "espn_location": "Kent State",
+  "mascot": "Golden Flashes",
+  "color_hex": "#002664",
+  "alternate_color_hex": "#eaab00",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Kent",
+  "state": "OH"
+ },
+ {
+  "key": "kentucky",
+  "espn_school_id": "96",
+  "short_name": "Kentucky",
+  "name": "Kentucky Wildcats",
+  "espn_location": "Kentucky",
+  "mascot": "Wildcats",
+  "color_hex": "#0033a0",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lexington",
+  "state": "KY"
+ },
+ {
+  "key": "la-salle",
+  "espn_school_id": "2325",
+  "short_name": "La Salle",
+  "name": "La Salle Explorers",
+  "espn_location": "La Salle",
+  "mascot": "Explorers",
+  "color_hex": "#003356",
+  "alternate_color_hex": "#ffce00",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Philadelphia",
+  "state": "PA"
+ },
+ {
+  "key": "lafayette",
+  "espn_school_id": "322",
+  "short_name": "Lafayette",
+  "name": "Lafayette Leopards",
+  "espn_location": "Lafayette",
+  "mascot": "Leopards",
+  "color_hex": "#790000",
+  "alternate_color_hex": "#a59474",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Easton",
+  "state": "PA"
+ },
+ {
+  "key": "lamar",
+  "espn_school_id": "2320",
+  "short_name": "Lamar",
+  "name": "Lamar Cardinals",
+  "espn_location": "Lamar",
+  "mascot": "Cardinals",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#ebebeb",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Beaumont",
+  "state": "TX"
+ },
+ {
+  "key": "le-moyne",
+  "espn_school_id": "2330",
+  "short_name": "Le Moyne",
+  "name": "Le Moyne Dolphins",
+  "espn_location": "Le Moyne",
+  "mascot": "Dolphins",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#c60000",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Syracuse",
+  "state": "NY"
+ },
+ {
+  "key": "lehigh",
+  "espn_school_id": "2329",
+  "short_name": "Lehigh",
+  "name": "Lehigh Mountain Hawks",
+  "espn_location": "Lehigh",
+  "mascot": "Mountain Hawks",
+  "color_hex": "#6c2b2a",
+  "alternate_color_hex": "#b69e70",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Bethlehem",
+  "state": "PA"
+ },
+ {
+  "key": "liberty",
+  "espn_school_id": "2335",
+  "short_name": "Liberty",
+  "name": "Liberty Flames",
+  "espn_location": "Liberty",
+  "mascot": "Flames",
+  "color_hex": "#0a254e",
+  "alternate_color_hex": "#b72025",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lynchburg",
+  "state": "VA"
+ },
+ {
+  "key": "lindenwood",
+  "espn_school_id": "2815",
+  "short_name": "Lindenwood",
+  "name": "Lindenwood Lions",
+  "espn_location": "Lindenwood",
+  "mascot": "Lions",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Saint Charles",
+  "state": "MO"
+ },
+ {
+  "key": "lipscomb",
+  "espn_school_id": "288",
+  "short_name": "Lipscomb",
+  "name": "Lipscomb Bisons",
+  "espn_location": "Lipscomb",
+  "mascot": "Bisons",
+  "color_hex": "#20366c",
+  "alternate_color_hex": "#f6b734",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Nashville",
+  "state": "TN"
+ },
+ {
+  "key": "little-rock",
+  "espn_school_id": "2031",
+  "short_name": "Little Rock",
+  "name": "Little Rock Trojans",
+  "espn_location": "Little Rock",
+  "mascot": "Trojans",
+  "color_hex": "#ad0000",
+  "alternate_color_hex": "#898d8f",
+  "sports": [
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Little Rock",
+  "state": "AR"
+ },
+ {
+  "key": "liu-brooklyn",
+  "espn_school_id": "2341",
+  "short_name": "LIU Brooklyn",
+  "name": "LIU Brooklyn Blackbirds",
+  "espn_location": "LIU Brooklyn",
+  "mascot": "Blackbirds",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaaf",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Old Westbury",
+  "state": "NY"
+ },
+ {
+  "key": "long-beach-state",
+  "espn_school_id": "299",
+  "short_name": "Long Beach State",
+  "name": "Long Beach State Beach",
+  "espn_location": "Long Beach State",
+  "mascot": "Beach",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#f1f2f3",
+  "sports": [
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Long Beach",
+  "state": "CA"
+ },
+ {
+  "key": "long-island-university",
+  "espn_school_id": "112358",
+  "short_name": "Long Island University",
+  "name": "Long Island University Sharks",
+  "espn_location": "Long Island University",
+  "mascot": "Sharks",
+  "color_hex": "#50c9f7",
+  "alternate_color_hex": "#ffbf00",
+  "sports": [
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Brooklyn",
+  "state": "NY"
+ },
+ {
+  "key": "longwood",
+  "espn_school_id": "2344",
+  "short_name": "Longwood",
+  "name": "Longwood Lancers",
+  "espn_location": "Longwood",
+  "mascot": "Lancers",
+  "color_hex": "#003273",
+  "alternate_color_hex": "#9ea2a3",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Farmville",
+  "state": "VA"
+ },
+ {
+  "key": "louisiana",
+  "espn_school_id": "309",
+  "short_name": "Louisiana",
+  "name": "Louisiana Ragin' Cajuns",
+  "espn_location": "Louisiana",
+  "mascot": "Ragin' Cajuns",
+  "color_hex": "#ce181e",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lafayette",
+  "state": "LA"
+ },
+ {
+  "key": "louisiana-tech",
+  "espn_school_id": "2348",
+  "short_name": "Louisiana Tech",
+  "name": "Louisiana Tech Bulldogs",
+  "espn_location": "Louisiana Tech",
+  "mascot": "Bulldogs",
+  "color_hex": "#003087",
+  "alternate_color_hex": "#cb333b",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Ruston",
+  "state": "LA"
+ },
+ {
+  "key": "louisville",
+  "espn_school_id": "97",
+  "short_name": "Louisville",
+  "name": "Louisville Cardinals",
+  "espn_location": "Louisville",
+  "mascot": "Cardinals",
+  "color_hex": "#c9001f",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Louisville",
+  "state": "KY"
+ },
+ {
+  "key": "loyola-chicago",
+  "espn_school_id": "2350",
+  "short_name": "Loyola Chicago",
+  "name": "Loyola Chicago Ramblers",
+  "espn_location": "Loyola Chicago",
+  "mascot": "Ramblers",
+  "color_hex": "#9d1244",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Chicago",
+  "state": "IL"
+ },
+ {
+  "key": "loyola-maryland",
+  "espn_school_id": "2352",
+  "short_name": "Loyola Maryland",
+  "name": "Loyola Maryland Greyhounds",
+  "espn_location": "Loyola Maryland",
+  "mascot": "Greyhounds",
+  "color_hex": "#76a7a0",
+  "alternate_color_hex": "#c9cbca",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Baltimore",
+  "state": "MD"
+ },
+ {
+  "key": "loyola-marymount",
+  "espn_school_id": "2351",
+  "short_name": "Loyola Marymount",
+  "name": "Loyola Marymount Lions",
+  "espn_location": "Loyola Marymount",
+  "mascot": "Lions",
+  "color_hex": "#880029",
+  "alternate_color_hex": "#00345b",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Los Angeles",
+  "state": "CA"
+ },
+ {
+  "key": "lsu",
+  "espn_school_id": "99",
+  "short_name": "LSU",
+  "name": "LSU Tigers",
+  "espn_location": "LSU",
+  "mascot": "Tigers",
+  "color_hex": "#461d76",
+  "alternate_color_hex": "#fdd023",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Baton Rouge",
+  "state": "LA"
+ },
+ {
+  "key": "lsu-new-orleans",
+  "espn_school_id": "2443",
+  "short_name": "LSU New Orleans",
+  "name": "LSU New Orleans Privateers",
+  "espn_location": "LSU New Orleans",
+  "mascot": "Privateers",
+  "color_hex": "#461d7c",
+  "alternate_color_hex": "#fdd023",
+  "sports": [
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "New Orleans",
+  "state": "LA"
+ },
+ {
+  "key": "maine",
+  "espn_school_id": "311",
+  "short_name": "Maine",
+  "name": "Maine Black Bears",
+  "espn_location": "Maine",
+  "mascot": "Black Bears",
+  "color_hex": "#127dbe",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Orono",
+  "state": "ME"
+ },
+ {
+  "key": "manhattan",
+  "espn_school_id": "2363",
+  "short_name": "Manhattan",
+  "name": "Manhattan Jaspers",
+  "espn_location": "Manhattan",
+  "mascot": "Jaspers",
+  "color_hex": "#4f8537",
+  "alternate_color_hex": "#b5b7ba",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Riverdale",
+  "state": "NY"
+ },
+ {
+  "key": "marist",
+  "espn_school_id": "2368",
+  "short_name": "Marist",
+  "name": "Marist Red Foxes",
+  "espn_location": "Marist",
+  "mascot": "Red Foxes",
+  "color_hex": "#e53730",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Poughkeepsie",
+  "state": "NY"
+ },
+ {
+  "key": "marquette",
+  "espn_school_id": "269",
+  "short_name": "Marquette",
+  "name": "Marquette Golden Eagles",
+  "espn_location": "Marquette",
+  "mascot": "Golden Eagles",
+  "color_hex": "#003366",
+  "alternate_color_hex": "#ffcc00",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Milwaukee",
+  "state": "WI"
+ },
+ {
+  "key": "marshall",
+  "espn_school_id": "276",
+  "short_name": "Marshall",
+  "name": "Marshall Thundering Herd",
+  "espn_location": "Marshall",
+  "mascot": "Thundering Herd",
+  "color_hex": "#00b140",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Huntington",
+  "state": "WV"
+ },
+ {
+  "key": "maryland",
+  "espn_school_id": "120",
+  "short_name": "Maryland",
+  "name": "Maryland Terrapins",
+  "espn_location": "Maryland",
+  "mascot": "Terrapins",
+  "color_hex": "#ce1126",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "College Park",
+  "state": "MD"
+ },
+ {
+  "key": "maryland-eastern-shore",
+  "espn_school_id": "2379",
+  "short_name": "Maryland Eastern Shore",
+  "name": "Maryland Eastern Shore Hawks",
+  "espn_location": "Maryland Eastern Shore",
+  "mascot": "Hawks",
+  "color_hex": "#5c2301",
+  "alternate_color_hex": "#b5b7ba",
+  "sports": [
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Princess Anne",
+  "state": "MD"
+ },
+ {
+  "key": "massachusetts",
+  "espn_school_id": "113",
+  "short_name": "Massachusetts",
+  "name": "Massachusetts Minutemen",
+  "espn_location": "Massachusetts",
+  "mascot": "Minutemen",
+  "color_hex": "#881c1c",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Amherst",
+  "state": "MA"
+ },
+ {
+  "key": "mcneese",
+  "espn_school_id": "2377",
+  "short_name": "McNeese",
+  "name": "McNeese Cowboys",
+  "espn_location": "McNeese",
+  "mascot": "Cowboys",
+  "color_hex": "#00529c",
+  "alternate_color_hex": "#ffd204",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lake Charles",
+  "state": "LA"
+ },
+ {
+  "key": "memphis",
+  "espn_school_id": "235",
+  "short_name": "Memphis",
+  "name": "Memphis Tigers",
+  "espn_location": "Memphis",
+  "mascot": "Tigers",
+  "color_hex": "#004991",
+  "alternate_color_hex": "#8e908f",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Memphis",
+  "state": "TN"
+ },
+ {
+  "key": "mercer",
+  "espn_school_id": "2382",
+  "short_name": "Mercer",
+  "name": "Mercer Bears",
+  "espn_location": "Mercer",
+  "mascot": "Bears",
+  "color_hex": "#ff7f29",
+  "alternate_color_hex": "#080808",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Macon",
+  "state": "GA"
+ },
+ {
+  "key": "mercyhurst",
+  "espn_school_id": "2385",
+  "short_name": "Mercyhurst",
+  "name": "Mercyhurst Lakers",
+  "espn_location": "Mercyhurst",
+  "mascot": "Lakers",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Erie",
+  "state": "PA"
+ },
+ {
+  "key": "merrimack",
+  "espn_school_id": "2771",
+  "short_name": "Merrimack",
+  "name": "Merrimack Warriors",
+  "espn_location": "Merrimack",
+  "mascot": "Warriors",
+  "color_hex": "#2f4f93",
+  "alternate_color_hex": "#e8c535",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "North Andover",
+  "state": "MA"
+ },
+ {
+  "key": "miami",
+  "espn_school_id": "2390",
+  "short_name": "Miami",
+  "name": "Miami Hurricanes",
+  "espn_location": "Miami",
+  "mascot": "Hurricanes",
+  "color_hex": "#f47423",
+  "alternate_color_hex": "#035131",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Miami Gardens",
+  "state": "FL"
+ },
+ {
+  "key": "miami-oh",
+  "espn_school_id": "193",
+  "short_name": "Miami (OH)",
+  "name": "Miami (OH) RedHawks",
+  "espn_location": "Miami (OH)",
+  "mascot": "RedHawks",
+  "color_hex": "#c41230",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Oxford",
+  "state": "OH"
+ },
+ {
+  "key": "michigan",
+  "espn_school_id": "130",
+  "short_name": "Michigan",
+  "name": "Michigan Wolverines",
+  "espn_location": "Michigan",
+  "mascot": "Wolverines",
+  "color_hex": "#00274c",
+  "alternate_color_hex": "#ffcb05",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Ann Arbor",
+  "state": "MI"
+ },
+ {
+  "key": "michigan-state",
+  "espn_school_id": "127",
+  "short_name": "Michigan State",
+  "name": "Michigan State Spartans",
+  "espn_location": "Michigan State",
+  "mascot": "Spartans",
+  "color_hex": "#173f35",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "East Lansing",
+  "state": "MI"
+ },
+ {
+  "key": "middle-tennessee",
+  "espn_school_id": "2393",
+  "short_name": "Middle Tennessee",
+  "name": "Middle Tennessee Blue Raiders",
+  "espn_location": "Middle Tennessee",
+  "mascot": "Blue Raiders",
+  "color_hex": "#036eb7",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Murfreesboro",
+  "state": "TN"
+ },
+ {
+  "key": "milwaukee",
+  "espn_school_id": "270",
+  "short_name": "Milwaukee",
+  "name": "Milwaukee Panthers",
+  "espn_location": "Milwaukee",
+  "mascot": "Panthers",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#ffc20e",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Milwaukee",
+  "state": "WI"
+ },
+ {
+  "key": "minnesota",
+  "espn_school_id": "135",
+  "short_name": "Minnesota",
+  "name": "Minnesota Golden Gophers",
+  "espn_location": "Minnesota",
+  "mascot": "Golden Gophers",
+  "color_hex": "#5e0a2f",
+  "alternate_color_hex": "#fab41c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Minneapolis",
+  "state": "MN"
+ },
+ {
+  "key": "mississippi-state",
+  "espn_school_id": "344",
+  "short_name": "Mississippi State",
+  "name": "Mississippi State Bulldogs",
+  "espn_location": "Mississippi State",
+  "mascot": "Bulldogs",
+  "color_hex": "#5d1725",
+  "alternate_color_hex": "#c1c6c8",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Starkville",
+  "state": "MS"
+ },
+ {
+  "key": "mississippi-valley-state",
+  "espn_school_id": "2400",
+  "short_name": "Mississippi Valley State",
+  "name": "Mississippi Valley State Delta Devils",
+  "espn_location": "Mississippi Valley State",
+  "mascot": "Delta Devils",
+  "color_hex": "#005328",
+  "alternate_color_hex": "#cf2d34",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Itta Bena",
+  "state": "MS"
+ },
+ {
+  "key": "missouri",
+  "espn_school_id": "142",
+  "short_name": "Missouri",
+  "name": "Missouri Tigers",
+  "espn_location": "Missouri",
+  "mascot": "Tigers",
+  "color_hex": "#f1b82d",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Columbia",
+  "state": "MO"
+ },
+ {
+  "key": "missouri-state",
+  "espn_school_id": "2623",
+  "short_name": "Missouri State",
+  "name": "Missouri State Bears",
+  "espn_location": "Missouri State",
+  "mascot": "Bears",
+  "color_hex": "#5e0009",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Springfield",
+  "state": "MO"
+ },
+ {
+  "key": "monmouth",
+  "espn_school_id": "2405",
+  "short_name": "Monmouth",
+  "name": "Monmouth Hawks",
+  "espn_location": "Monmouth",
+  "mascot": "Hawks",
+  "color_hex": "#051844",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "West Long Branch",
+  "state": "NJ"
+ },
+ {
+  "key": "montana",
+  "espn_school_id": "149",
+  "short_name": "Montana",
+  "name": "Montana Grizzlies",
+  "espn_location": "Montana",
+  "mascot": "Grizzlies",
+  "color_hex": "#751d4a",
+  "alternate_color_hex": "#666666",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Missoula",
+  "state": "MT"
+ },
+ {
+  "key": "montana-state",
+  "espn_school_id": "147",
+  "short_name": "Montana State",
+  "name": "Montana State Bobcats",
+  "espn_location": "Montana State",
+  "mascot": "Bobcats",
+  "color_hex": "#00205c",
+  "alternate_color_hex": "#bc955c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Bozeman",
+  "state": "MT"
+ },
+ {
+  "key": "morehead-state",
+  "espn_school_id": "2413",
+  "short_name": "Morehead State",
+  "name": "Morehead State Eagles",
+  "espn_location": "Morehead State",
+  "mascot": "Eagles",
+  "color_hex": "#094fa3",
+  "alternate_color_hex": "#fed91a",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Morehead",
+  "state": "KY"
+ },
+ {
+  "key": "morgan-state",
+  "espn_school_id": "2415",
+  "short_name": "Morgan State",
+  "name": "Morgan State Bears",
+  "espn_location": "Morgan State",
+  "mascot": "Bears",
+  "color_hex": "#014786",
+  "alternate_color_hex": "#f47937",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Baltimore",
+  "state": "MD"
+ },
+ {
+  "key": "morris-brown",
+  "espn_school_id": "2417",
+  "short_name": "Morris Brown",
+  "name": "Morris Brown Wolverines",
+  "espn_location": "Morris Brown",
+  "mascot": "Wolverines",
+  "color_hex": null,
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb"
+  ],
+  "home_city": null,
+  "state": null
+ },
+ {
+  "key": "mount-st-marys",
+  "espn_school_id": "116",
+  "short_name": "Mount St. Mary's",
+  "name": "Mount St. Mary's Mountaineers",
+  "espn_location": "Mount St. Mary's",
+  "mascot": "Mountaineers",
+  "color_hex": "#005596",
+  "alternate_color_hex": "#ebebeb",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Emmitsburg",
+  "state": "MD"
+ },
+ {
+  "key": "murray-state",
+  "espn_school_id": "93",
+  "short_name": "Murray State",
+  "name": "Murray State Racers",
+  "espn_location": "Murray State",
+  "mascot": "Racers",
+  "color_hex": "#002148",
+  "alternate_color_hex": "#000e00",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Murray",
+  "state": "KY"
+ },
+ {
+  "key": "navy",
+  "espn_school_id": "2426",
+  "short_name": "Navy",
+  "name": "Navy Midshipmen",
+  "espn_location": "Navy",
+  "mascot": "Midshipmen",
+  "color_hex": "#00225b",
+  "alternate_color_hex": "#b5a67c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Annapolis",
+  "state": "MD"
+ },
+ {
+  "key": "nc-state",
+  "espn_school_id": "152",
+  "short_name": "NC State",
+  "name": "NC State Wolfpack",
+  "espn_location": "NC State",
+  "mascot": "Wolfpack",
+  "color_hex": "#cc0000",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Raleigh",
+  "state": "NC"
+ },
+ {
+  "key": "nebraska",
+  "espn_school_id": "158",
+  "short_name": "Nebraska",
+  "name": "Nebraska Cornhuskers",
+  "espn_location": "Nebraska",
+  "mascot": "Cornhuskers",
+  "color_hex": "#e31937",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lincoln",
+  "state": "NE"
+ },
+ {
+  "key": "nevada",
+  "espn_school_id": "2440",
+  "short_name": "Nevada",
+  "name": "Nevada Wolf Pack",
+  "espn_location": "Nevada",
+  "mascot": "Wolf Pack",
+  "color_hex": "#041e42",
+  "alternate_color_hex": "#8a8d8f",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Reno",
+  "state": "NV"
+ },
+ {
+  "key": "new-hampshire",
+  "espn_school_id": "160",
+  "short_name": "New Hampshire",
+  "name": "New Hampshire Wildcats",
+  "espn_location": "New Hampshire",
+  "mascot": "Wildcats",
+  "color_hex": "#004990",
+  "alternate_color_hex": "#c3c4c6",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Durham",
+  "state": "NH"
+ },
+ {
+  "key": "new-haven",
+  "espn_school_id": "2441",
+  "short_name": "New Haven",
+  "name": "New Haven Chargers",
+  "espn_location": "New Haven",
+  "mascot": "Chargers",
+  "color_hex": "#041e42",
+  "alternate_color_hex": "#ffc425",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "West Haven",
+  "state": "CT"
+ },
+ {
+  "key": "new-mexico",
+  "espn_school_id": "167",
+  "short_name": "New Mexico",
+  "name": "New Mexico Lobos",
+  "espn_location": "New Mexico",
+  "mascot": "Lobos",
+  "color_hex": "#ba0c2f",
+  "alternate_color_hex": "#a7a8aa",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Albuquerque",
+  "state": "NM"
+ },
+ {
+  "key": "new-mexico-state",
+  "espn_school_id": "166",
+  "short_name": "New Mexico State",
+  "name": "New Mexico State Aggies",
+  "espn_location": "New Mexico State",
+  "mascot": "Aggies",
+  "color_hex": "#7e141b",
+  "alternate_color_hex": "#231f20",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Las Cruces",
+  "state": "NM"
+ },
+ {
+  "key": "niagara",
+  "espn_school_id": "315",
+  "short_name": "Niagara",
+  "name": "Niagara Purple Eagles",
+  "espn_location": "Niagara",
+  "mascot": "Purple Eagles",
+  "color_hex": "#69207e",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Niagara Falls",
+  "state": "NY"
+ },
+ {
+  "key": "nicholls",
+  "espn_school_id": "2447",
+  "short_name": "Nicholls",
+  "name": "Nicholls Colonels",
+  "espn_location": "Nicholls",
+  "mascot": "Colonels",
+  "color_hex": "#c41230",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Thibodaux",
+  "state": "LA"
+ },
+ {
+  "key": "njit",
+  "espn_school_id": "2885",
+  "short_name": "NJIT",
+  "name": "NJIT Highlanders",
+  "espn_location": "NJIT",
+  "mascot": "Highlanders",
+  "color_hex": "#ee3024",
+  "alternate_color_hex": "#df3e2e",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Newark",
+  "state": "NJ"
+ },
+ {
+  "key": "norfolk-state",
+  "espn_school_id": "2450",
+  "short_name": "Norfolk State",
+  "name": "Norfolk State Spartans",
+  "espn_location": "Norfolk State",
+  "mascot": "Spartans",
+  "color_hex": "#0c8968",
+  "alternate_color_hex": "#fdb813",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Norfolk",
+  "state": "VA"
+ },
+ {
+  "key": "north-alabama",
+  "espn_school_id": "2453",
+  "short_name": "North Alabama",
+  "name": "North Alabama Lions",
+  "espn_location": "North Alabama",
+  "mascot": "Lions",
+  "color_hex": "#663399",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Florence",
+  "state": "AL"
+ },
+ {
+  "key": "north-carolina",
+  "espn_school_id": "153",
+  "short_name": "North Carolina",
+  "name": "North Carolina Tar Heels",
+  "espn_location": "North Carolina",
+  "mascot": "Tar Heels",
+  "color_hex": "#7bafd4",
+  "alternate_color_hex": "#13294b",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Chapel Hill",
+  "state": "NC"
+ },
+ {
+  "key": "north-carolina-at",
+  "espn_school_id": "2448",
+  "short_name": "North Carolina A&T",
+  "name": "North Carolina A&T Aggies",
+  "espn_location": "North Carolina A&T",
+  "mascot": "Aggies",
+  "color_hex": "#0505aa",
+  "alternate_color_hex": "#004684",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Greensboro",
+  "state": "NC"
+ },
+ {
+  "key": "north-carolina-central",
+  "espn_school_id": "2428",
+  "short_name": "North Carolina Central",
+  "name": "North Carolina Central Eagles",
+  "espn_location": "North Carolina Central",
+  "mascot": "Eagles",
+  "color_hex": "#880023",
+  "alternate_color_hex": "#c2c3c0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Durham",
+  "state": "NC"
+ },
+ {
+  "key": "north-dakota",
+  "espn_school_id": "155",
+  "short_name": "North Dakota",
+  "name": "North Dakota Fighting Hawks",
+  "espn_location": "North Dakota",
+  "mascot": "Fighting Hawks",
+  "color_hex": "#00a26b",
+  "alternate_color_hex": "#c2c3c0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Grand Forks",
+  "state": "ND"
+ },
+ {
+  "key": "north-dakota-state",
+  "espn_school_id": "2449",
+  "short_name": "North Dakota State",
+  "name": "North Dakota State Bison",
+  "espn_location": "North Dakota State",
+  "mascot": "Bison",
+  "color_hex": "#01402a",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fargo",
+  "state": "ND"
+ },
+ {
+  "key": "north-florida",
+  "espn_school_id": "2454",
+  "short_name": "North Florida",
+  "name": "North Florida Ospreys",
+  "espn_location": "North Florida",
+  "mascot": "Ospreys",
+  "color_hex": "#004b8d",
+  "alternate_color_hex": "#babcbe",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Jacksonville",
+  "state": "FL"
+ },
+ {
+  "key": "north-texas",
+  "espn_school_id": "249",
+  "short_name": "North Texas",
+  "name": "North Texas Mean Green",
+  "espn_location": "North Texas",
+  "mascot": "Mean Green",
+  "color_hex": "#068f33",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Denton",
+  "state": "TX"
+ },
+ {
+  "key": "northeastern",
+  "espn_school_id": "111",
+  "short_name": "Northeastern",
+  "name": "Northeastern Huskies",
+  "espn_location": "Northeastern",
+  "mascot": "Huskies",
+  "color_hex": "#cc0001",
+  "alternate_color_hex": "#c2c3c0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Boston",
+  "state": "MA"
+ },
+ {
+  "key": "northern-arizona",
+  "espn_school_id": "2464",
+  "short_name": "Northern Arizona",
+  "name": "Northern Arizona Lumberjacks",
+  "espn_location": "Northern Arizona",
+  "mascot": "Lumberjacks",
+  "color_hex": "#003976",
+  "alternate_color_hex": "#1b3069",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Flagstaff",
+  "state": "AZ"
+ },
+ {
+  "key": "northern-colorado",
+  "espn_school_id": "2458",
+  "short_name": "Northern Colorado",
+  "name": "Northern Colorado Bears",
+  "espn_location": "Northern Colorado",
+  "mascot": "Bears",
+  "color_hex": "#13558d",
+  "alternate_color_hex": "#ffc533",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Greeley",
+  "state": "CO"
+ },
+ {
+  "key": "northern-illinois",
+  "espn_school_id": "2459",
+  "short_name": "Northern Illinois",
+  "name": "Northern Illinois Huskies",
+  "espn_location": "Northern Illinois",
+  "mascot": "Huskies",
+  "color_hex": "#c8102e",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Dekalb",
+  "state": "IL"
+ },
+ {
+  "key": "northern-iowa",
+  "espn_school_id": "2460",
+  "short_name": "Northern Iowa",
+  "name": "Northern Iowa Panthers",
+  "espn_location": "Northern Iowa",
+  "mascot": "Panthers",
+  "color_hex": "#473282",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cedar Falls",
+  "state": "IA"
+ },
+ {
+  "key": "northern-kentucky",
+  "espn_school_id": "94",
+  "short_name": "Northern Kentucky",
+  "name": "Northern Kentucky Norse",
+  "espn_location": "Northern Kentucky",
+  "mascot": "Norse",
+  "color_hex": "#ffc82e",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Highland Heights",
+  "state": "KY"
+ },
+ {
+  "key": "northwestern",
+  "espn_school_id": "77",
+  "short_name": "Northwestern",
+  "name": "Northwestern Wildcats",
+  "espn_location": "Northwestern",
+  "mascot": "Wildcats",
+  "color_hex": "#492f92",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Evanston",
+  "state": "IL"
+ },
+ {
+  "key": "northwestern-state",
+  "espn_school_id": "2466",
+  "short_name": "Northwestern State",
+  "name": "Northwestern State Demons",
+  "espn_location": "Northwestern State",
+  "mascot": "Demons",
+  "color_hex": "#492f91",
+  "alternate_color_hex": "#ed6118",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Natchitoches",
+  "state": "LA"
+ },
+ {
+  "key": "notre-dame",
+  "espn_school_id": "87",
+  "short_name": "Notre Dame",
+  "name": "Notre Dame Fighting Irish",
+  "espn_location": "Notre Dame",
+  "mascot": "Fighting Irish",
+  "color_hex": "#062340",
+  "alternate_color_hex": "#c99700",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Notre Dame",
+  "state": "IN"
+ },
+ {
+  "key": "oakland",
+  "espn_school_id": "2473",
+  "short_name": "Oakland",
+  "name": "Oakland Golden Grizzlies",
+  "espn_location": "Oakland",
+  "mascot": "Golden Grizzlies",
+  "color_hex": "#04091c",
+  "alternate_color_hex": "#bc955c",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Rochester",
+  "state": "MI"
+ },
+ {
+  "key": "ohio",
+  "espn_school_id": "195",
+  "short_name": "Ohio",
+  "name": "Ohio Bobcats",
+  "espn_location": "Ohio",
+  "mascot": "Bobcats",
+  "color_hex": "#154734",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Athens",
+  "state": "OH"
+ },
+ {
+  "key": "ohio-state",
+  "espn_school_id": "194",
+  "short_name": "Ohio State",
+  "name": "Ohio State Buckeyes",
+  "espn_location": "Ohio State",
+  "mascot": "Buckeyes",
+  "color_hex": "#ba0c2f",
+  "alternate_color_hex": "#a8adb4",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Columbus",
+  "state": "OH"
+ },
+ {
+  "key": "oklahoma",
+  "espn_school_id": "201",
+  "short_name": "Oklahoma",
+  "name": "Oklahoma Sooners",
+  "espn_location": "Oklahoma",
+  "mascot": "Sooners",
+  "color_hex": "#990000",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Norman",
+  "state": "OK"
+ },
+ {
+  "key": "oklahoma-state",
+  "espn_school_id": "197",
+  "short_name": "Oklahoma State",
+  "name": "Oklahoma State Cowboys",
+  "espn_location": "Oklahoma State",
+  "mascot": "Cowboys",
+  "color_hex": "#fe5c00",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Stillwater",
+  "state": "OK"
+ },
+ {
+  "key": "old-dominion",
+  "espn_school_id": "295",
+  "short_name": "Old Dominion",
+  "name": "Old Dominion Monarchs",
+  "espn_location": "Old Dominion",
+  "mascot": "Monarchs",
+  "color_hex": "#003768",
+  "alternate_color_hex": "#a1d2f1",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Norfolk",
+  "state": "VA"
+ },
+ {
+  "key": "ole-miss",
+  "espn_school_id": "145",
+  "short_name": "Ole Miss",
+  "name": "Ole Miss Rebels",
+  "espn_location": "Ole Miss",
+  "mascot": "Rebels",
+  "color_hex": "#13294b",
+  "alternate_color_hex": "#cf142b",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Oxford",
+  "state": "MS"
+ },
+ {
+  "key": "omaha",
+  "espn_school_id": "2437",
+  "short_name": "Omaha",
+  "name": "Omaha Mavericks",
+  "espn_location": "Omaha",
+  "mascot": "Mavericks",
+  "color_hex": "#e3193e",
+  "alternate_color_hex": "#474648",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Omaha",
+  "state": "NE"
+ },
+ {
+  "key": "oral-roberts",
+  "espn_school_id": "198",
+  "short_name": "Oral Roberts",
+  "name": "Oral Roberts Golden Eagles",
+  "espn_location": "Oral Roberts",
+  "mascot": "Golden Eagles",
+  "color_hex": "#002462",
+  "alternate_color_hex": "#dac792",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Tulsa",
+  "state": "OK"
+ },
+ {
+  "key": "oregon",
+  "espn_school_id": "2483",
+  "short_name": "Oregon",
+  "name": "Oregon Ducks",
+  "espn_location": "Oregon",
+  "mascot": "Ducks",
+  "color_hex": "#00934b",
+  "alternate_color_hex": "#fff41b",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Eugene",
+  "state": "OR"
+ },
+ {
+  "key": "oregon-state",
+  "espn_school_id": "204",
+  "short_name": "Oregon State",
+  "name": "Oregon State Beavers",
+  "espn_location": "Oregon State",
+  "mascot": "Beavers",
+  "color_hex": "#dc4405",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Corvallis",
+  "state": "OR"
+ },
+ {
+  "key": "pacific",
+  "espn_school_id": "279",
+  "short_name": "Pacific",
+  "name": "Pacific Tigers",
+  "espn_location": "Pacific",
+  "mascot": "Tigers",
+  "color_hex": "#f47820",
+  "alternate_color_hex": "#c2c3c0",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Stockton",
+  "state": "CA"
+ },
+ {
+  "key": "penn",
+  "espn_school_id": "219",
+  "short_name": "Penn",
+  "name": "Pennsylvania Quakers",
+  "espn_location": "Pennsylvania",
+  "mascot": "Quakers",
+  "color_hex": "#082a74",
+  "alternate_color_hex": "#a6163d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Philadelphia",
+  "state": "PA"
+ },
+ {
+  "key": "penn-state",
+  "espn_school_id": "213",
+  "short_name": "Penn State",
+  "name": "Penn State Nittany Lions",
+  "espn_location": "Penn State",
+  "mascot": "Nittany Lions",
+  "color_hex": "#061440",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "University Park",
+  "state": "PA"
+ },
+ {
+  "key": "pepperdine",
+  "espn_school_id": "2492",
+  "short_name": "Pepperdine",
+  "name": "Pepperdine Waves",
+  "espn_location": "Pepperdine",
+  "mascot": "Waves",
+  "color_hex": "#003a72",
+  "alternate_color_hex": "#dc762f",
+  "sports": [
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Malibu",
+  "state": "CA"
+ },
+ {
+  "key": "pittsburgh",
+  "espn_school_id": "221",
+  "short_name": "Pittsburgh",
+  "name": "Pittsburgh Panthers",
+  "espn_location": "Pittsburgh",
+  "mascot": "Panthers",
+  "color_hex": "#003594",
+  "alternate_color_hex": "#ffb81c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Pittsburgh",
+  "state": "PA"
+ },
+ {
+  "key": "portland",
+  "espn_school_id": "2501",
+  "short_name": "Portland",
+  "name": "Portland Pilots",
+  "espn_location": "Portland",
+  "mascot": "Pilots",
+  "color_hex": "#330072",
+  "alternate_color_hex": "#a8b3ba",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Portland",
+  "state": "OR"
+ },
+ {
+  "key": "portland-state",
+  "espn_school_id": "2502",
+  "short_name": "Portland State",
+  "name": "Portland State Vikings",
+  "espn_location": "Portland State",
+  "mascot": "Vikings",
+  "color_hex": "#00311e",
+  "alternate_color_hex": "#ebebeb",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Portland",
+  "state": "OR"
+ },
+ {
+  "key": "prairie-view-am",
+  "espn_school_id": "2504",
+  "short_name": "Prairie View A&M",
+  "name": "Prairie View A&M Panthers",
+  "espn_location": "Prairie View A&M",
+  "mascot": "Panthers",
+  "color_hex": "#582c83",
+  "alternate_color_hex": "#eaaa00",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Prairie View",
+  "state": "TX"
+ },
+ {
+  "key": "presbyterian",
+  "espn_school_id": "2506",
+  "short_name": "Presbyterian",
+  "name": "Presbyterian Blue Hose",
+  "espn_location": "Presbyterian",
+  "mascot": "Blue Hose",
+  "color_hex": "#194896",
+  "alternate_color_hex": "#990134",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Clinton",
+  "state": "SC"
+ },
+ {
+  "key": "princeton",
+  "espn_school_id": "163",
+  "short_name": "Princeton",
+  "name": "Princeton Tigers",
+  "espn_location": "Princeton",
+  "mascot": "Tigers",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#ff6000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Princeton",
+  "state": "NJ"
+ },
+ {
+  "key": "providence",
+  "espn_school_id": "2507",
+  "short_name": "Providence",
+  "name": "Providence Friars",
+  "espn_location": "Providence",
+  "mascot": "Friars",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#a3a19e",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Providence",
+  "state": "RI"
+ },
+ {
+  "key": "purdue",
+  "espn_school_id": "2509",
+  "short_name": "Purdue",
+  "name": "Purdue Boilermakers",
+  "espn_location": "Purdue",
+  "mascot": "Boilermakers",
+  "color_hex": "#ceb888",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "West Lafayette",
+  "state": "IN"
+ },
+ {
+  "key": "purdue-fort-wayne",
+  "espn_school_id": "2870",
+  "short_name": "Purdue Fort Wayne",
+  "name": "Purdue Fort Wayne Mastodons",
+  "espn_location": "Purdue Fort Wayne",
+  "mascot": "Mastodons",
+  "color_hex": "#cfb991",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fort Wayne",
+  "state": "IN"
+ },
+ {
+  "key": "queens-university",
+  "espn_school_id": "2511",
+  "short_name": "Queens University",
+  "name": "Queens University Royals",
+  "espn_location": "Queens University",
+  "mascot": "Royals",
+  "color_hex": "#192c66",
+  "alternate_color_hex": "#857040",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Charlotte",
+  "state": "NC"
+ },
+ {
+  "key": "quinnipiac",
+  "espn_school_id": "2514",
+  "short_name": "Quinnipiac",
+  "name": "Quinnipiac Bobcats",
+  "espn_location": "Quinnipiac",
+  "mascot": "Bobcats",
+  "color_hex": "#041b43",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Hamden",
+  "state": "CT"
+ },
+ {
+  "key": "radford",
+  "espn_school_id": "2515",
+  "short_name": "Radford",
+  "name": "Radford Highlanders",
+  "espn_location": "Radford",
+  "mascot": "Highlanders",
+  "color_hex": "#bc1515",
+  "alternate_color_hex": "#c2c3c0",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Radford",
+  "state": "VA"
+ },
+ {
+  "key": "rhode-island",
+  "espn_school_id": "227",
+  "short_name": "Rhode Island",
+  "name": "Rhode Island Rams",
+  "espn_location": "Rhode Island",
+  "mascot": "Rams",
+  "color_hex": "#091f3f",
+  "alternate_color_hex": "#5ab3e8",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Kingston",
+  "state": "RI"
+ },
+ {
+  "key": "rice",
+  "espn_school_id": "242",
+  "short_name": "Rice",
+  "name": "Rice Owls",
+  "espn_location": "Rice",
+  "mascot": "Owls",
+  "color_hex": "#00205b",
+  "alternate_color_hex": "#c1c6c8",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Houston",
+  "state": "TX"
+ },
+ {
+  "key": "richmond",
+  "espn_school_id": "257",
+  "short_name": "Richmond",
+  "name": "Richmond Spiders",
+  "espn_location": "Richmond",
+  "mascot": "Spiders",
+  "color_hex": "#9e0712",
+  "alternate_color_hex": "#b90b2e",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Richmond",
+  "state": "VA"
+ },
+ {
+  "key": "rider",
+  "espn_school_id": "2520",
+  "short_name": "Rider",
+  "name": "Rider Broncs",
+  "espn_location": "Rider",
+  "mascot": "Broncs",
+  "color_hex": "#a80532",
+  "alternate_color_hex": "#ebebeb",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lawrenceville",
+  "state": "NJ"
+ },
+ {
+  "key": "robert-morris",
+  "espn_school_id": "2523",
+  "short_name": "Robert Morris",
+  "name": "Robert Morris Colonials",
+  "espn_location": "Robert Morris",
+  "mascot": "Colonials",
+  "color_hex": "#00214d",
+  "alternate_color_hex": "#a21d2b",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Moon Township",
+  "state": "PA"
+ },
+ {
+  "key": "rutgers",
+  "espn_school_id": "164",
+  "short_name": "Rutgers",
+  "name": "Rutgers Scarlet Knights",
+  "espn_location": "Rutgers",
+  "mascot": "Scarlet Knights",
+  "color_hex": "#ce0e2d",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Piscataway",
+  "state": "NJ"
+ },
+ {
+  "key": "sacramento-state",
+  "espn_school_id": "16",
+  "short_name": "Sacramento State",
+  "name": "Sacramento State Hornets",
+  "espn_location": "Sacramento State",
+  "mascot": "Hornets",
+  "color_hex": "#00573c",
+  "alternate_color_hex": "#cdb97d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Sacramento",
+  "state": "CA"
+ },
+ {
+  "key": "sacred-heart",
+  "espn_school_id": "2529",
+  "short_name": "Sacred Heart",
+  "name": "Sacred Heart Pioneers",
+  "espn_location": "Sacred Heart",
+  "mascot": "Pioneers",
+  "color_hex": "#a40012",
+  "alternate_color_hex": "#c29472",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fairfield",
+  "state": "CT"
+ },
+ {
+  "key": "saint-francis",
+  "espn_school_id": "2598",
+  "short_name": "Saint Francis",
+  "name": "Saint Francis Red Wolves",
+  "espn_location": "Saint Francis",
+  "mascot": "Red Wolves",
+  "color_hex": "#a20012",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Loretto",
+  "state": "PA"
+ },
+ {
+  "key": "saint-josephs",
+  "espn_school_id": "2603",
+  "short_name": "Saint Joseph's",
+  "name": "Saint Joseph's Hawks",
+  "espn_location": "Saint Joseph's",
+  "mascot": "Hawks",
+  "color_hex": "#9e1b32",
+  "alternate_color_hex": "#6c6f70",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Philadelphia",
+  "state": "PA"
+ },
+ {
+  "key": "saint-louis",
+  "espn_school_id": "139",
+  "short_name": "Saint Louis",
+  "name": "Saint Louis Billikens",
+  "espn_location": "Saint Louis",
+  "mascot": "Billikens",
+  "color_hex": "#00539c",
+  "alternate_color_hex": "#ebebeb",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "St. Louis",
+  "state": "MO"
+ },
+ {
+  "key": "saint-marys",
+  "espn_school_id": "2608",
+  "short_name": "Saint Mary's",
+  "name": "Saint Mary's Gaels",
+  "espn_location": "Saint Mary's",
+  "mascot": "Gaels",
+  "color_hex": "#d80024",
+  "alternate_color_hex": "#003057",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Leavenworth",
+  "state": "KS"
+ },
+ {
+  "key": "saint-peters",
+  "espn_school_id": "2612",
+  "short_name": "Saint Peter's",
+  "name": "Saint Peter's Peacocks",
+  "espn_location": "Saint Peter's",
+  "mascot": "Peacocks",
+  "color_hex": "#004cc2",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Springfield",
+  "state": "MO"
+ },
+ {
+  "key": "sam-houston",
+  "espn_school_id": "2534",
+  "short_name": "Sam Houston",
+  "name": "Sam Houston Bearkats",
+  "espn_location": "Sam Houston",
+  "mascot": "Bearkats",
+  "color_hex": "#f56423",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Huntsville",
+  "state": "TX"
+ },
+ {
+  "key": "samford",
+  "espn_school_id": "2535",
+  "short_name": "Samford",
+  "name": "Samford Bulldogs",
+  "espn_location": "Samford",
+  "mascot": "Bulldogs",
+  "color_hex": "#005485",
+  "alternate_color_hex": "#bc0023",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Birmingham",
+  "state": "AL"
+ },
+ {
+  "key": "san-diego",
+  "espn_school_id": "301",
+  "short_name": "San Diego",
+  "name": "San Diego Toreros",
+  "espn_location": "San Diego",
+  "mascot": "Toreros",
+  "color_hex": "#2f99d4",
+  "alternate_color_hex": "#2f99d4",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "San Diego",
+  "state": "CA"
+ },
+ {
+  "key": "san-diego-state",
+  "espn_school_id": "21",
+  "short_name": "San Diego State",
+  "name": "San Diego State Aztecs",
+  "espn_location": "San Diego State",
+  "mascot": "Aztecs",
+  "color_hex": "#a6192e",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "San Diego",
+  "state": "CA"
+ },
+ {
+  "key": "san-francisco",
+  "espn_school_id": "2539",
+  "short_name": "San Francisco",
+  "name": "San Francisco Dons",
+  "espn_location": "San Francisco",
+  "mascot": "Dons",
+  "color_hex": "#005a36",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "San Francisco",
+  "state": "CA"
+ },
+ {
+  "key": "san-jose-state",
+  "espn_school_id": "23",
+  "short_name": "San José State",
+  "name": "San José State Spartans",
+  "espn_location": "San José State",
+  "mascot": "Spartans",
+  "color_hex": "#0038a8",
+  "alternate_color_hex": "#ffb81a",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "San Jose",
+  "state": "CA"
+ },
+ {
+  "key": "santa-clara",
+  "espn_school_id": "2541",
+  "short_name": "Santa Clara",
+  "name": "Santa Clara Broncos",
+  "espn_location": "Santa Clara",
+  "mascot": "Broncos",
+  "color_hex": "#690b0b",
+  "alternate_color_hex": "#101010",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Santa Clara",
+  "state": "CA"
+ },
+ {
+  "key": "savannah-state",
+  "espn_school_id": "2542",
+  "short_name": "Savannah State",
+  "name": "Savannah State Tigers",
+  "espn_location": "Savannah State",
+  "mascot": "Tigers",
+  "color_hex": "#280298",
+  "alternate_color_hex": "#f78f1e",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Savannah",
+  "state": "GA"
+ },
+ {
+  "key": "se-louisiana",
+  "espn_school_id": "2545",
+  "short_name": "SE Louisiana",
+  "name": "SE Louisiana Lions",
+  "espn_location": "SE Louisiana",
+  "mascot": "Lions",
+  "color_hex": "#215732",
+  "alternate_color_hex": "#ffc72c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Hammond",
+  "state": "LA"
+ },
+ {
+  "key": "seattle-u",
+  "espn_school_id": "2547",
+  "short_name": "Seattle U",
+  "name": "Seattle U Redhawks",
+  "espn_location": "Seattle U",
+  "mascot": "Redhawks",
+  "color_hex": "#bf2e1a",
+  "alternate_color_hex": "#c2c3c0",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Seattle",
+  "state": "WA"
+ },
+ {
+  "key": "seton-hall",
+  "espn_school_id": "2550",
+  "short_name": "Seton Hall",
+  "name": "Seton Hall Pirates",
+  "espn_location": "Seton Hall",
+  "mascot": "Pirates",
+  "color_hex": "#0857b1",
+  "alternate_color_hex": "#8a8d8f",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Newark",
+  "state": "NJ"
+ },
+ {
+  "key": "siena",
+  "espn_school_id": "2561",
+  "short_name": "Siena",
+  "name": "Siena Saints",
+  "espn_location": "Siena",
+  "mascot": "Saints",
+  "color_hex": "#037961",
+  "alternate_color_hex": "#eea60f",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Albany",
+  "state": "NY"
+ },
+ {
+  "key": "siu-edwardsville",
+  "espn_school_id": "2565",
+  "short_name": "SIU Edwardsville",
+  "name": "SIU Edwardsville Cougars",
+  "espn_location": "SIU Edwardsville",
+  "mascot": "Cougars",
+  "color_hex": "#eb1c23",
+  "alternate_color_hex": "#080808",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Edwardsville",
+  "state": "IL"
+ },
+ {
+  "key": "smu",
+  "espn_school_id": "2567",
+  "short_name": "SMU",
+  "name": "SMU Mustangs",
+  "espn_location": "SMU",
+  "mascot": "Mustangs",
+  "color_hex": "#a80000",
+  "alternate_color_hex": "#0033a1",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Dallas",
+  "state": "TX"
+ },
+ {
+  "key": "south-alabama",
+  "espn_school_id": "6",
+  "short_name": "South Alabama",
+  "name": "South Alabama Jaguars",
+  "espn_location": "South Alabama",
+  "mascot": "Jaguars",
+  "color_hex": "#00205b",
+  "alternate_color_hex": "#bf0d3e",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Mobile",
+  "state": "AL"
+ },
+ {
+  "key": "south-carolina",
+  "espn_school_id": "2579",
+  "short_name": "South Carolina",
+  "name": "South Carolina Gamecocks",
+  "espn_location": "South Carolina",
+  "mascot": "Gamecocks",
+  "color_hex": "#73000a",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Columbia",
+  "state": "SC"
+ },
+ {
+  "key": "south-carolina-state",
+  "espn_school_id": "2569",
+  "short_name": "South Carolina State",
+  "name": "South Carolina State Bulldogs",
+  "espn_location": "South Carolina State",
+  "mascot": "Bulldogs",
+  "color_hex": "#7d1315",
+  "alternate_color_hex": "#104897",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Orangeburg",
+  "state": "SC"
+ },
+ {
+  "key": "south-carolina-upstate",
+  "espn_school_id": "2908",
+  "short_name": "South Carolina Upstate",
+  "name": "South Carolina Upstate Spartans",
+  "espn_location": "South Carolina Upstate",
+  "mascot": "Spartans",
+  "color_hex": "#008545",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Spartanburg",
+  "state": "SC"
+ },
+ {
+  "key": "south-dakota",
+  "espn_school_id": "233",
+  "short_name": "South Dakota",
+  "name": "South Dakota Coyotes",
+  "espn_location": "South Dakota",
+  "mascot": "Coyotes",
+  "color_hex": "#cd1241",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Vermillion",
+  "state": "SD"
+ },
+ {
+  "key": "south-dakota-state",
+  "espn_school_id": "2571",
+  "short_name": "South Dakota State",
+  "name": "South Dakota State Jackrabbits",
+  "espn_location": "South Dakota State",
+  "mascot": "Jackrabbits",
+  "color_hex": "#0033a0",
+  "alternate_color_hex": "#ffd100",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Brookings",
+  "state": "SD"
+ },
+ {
+  "key": "south-florida",
+  "espn_school_id": "58",
+  "short_name": "South Florida",
+  "name": "South Florida Bulls",
+  "espn_location": "South Florida",
+  "mascot": "Bulls",
+  "color_hex": "#006747",
+  "alternate_color_hex": "#cfc493",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Tampa",
+  "state": "FL"
+ },
+ {
+  "key": "southeast-missouri-state",
+  "espn_school_id": "2546",
+  "short_name": "Southeast Missouri State",
+  "name": "Southeast Missouri State Redhawks",
+  "espn_location": "Southeast Missouri State",
+  "mascot": "Redhawks",
+  "color_hex": "#c8102e",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cape Girardeau",
+  "state": "MO"
+ },
+ {
+  "key": "southern",
+  "espn_school_id": "2582",
+  "short_name": "Southern",
+  "name": "Southern Jaguars",
+  "espn_location": "Southern",
+  "mascot": "Jaguars",
+  "color_hex": "#004b97",
+  "alternate_color_hex": "#ffc82d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Baton Rouge",
+  "state": "LA"
+ },
+ {
+  "key": "southern-illinois",
+  "espn_school_id": "79",
+  "short_name": "Southern Illinois",
+  "name": "Southern Illinois Salukis",
+  "espn_location": "Southern Illinois",
+  "mascot": "Salukis",
+  "color_hex": "#85283d",
+  "alternate_color_hex": "#c2c3c0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Carbondale",
+  "state": "IL"
+ },
+ {
+  "key": "southern-indiana",
+  "espn_school_id": "88",
+  "short_name": "Southern Indiana",
+  "name": "Southern Indiana Screaming Eagles",
+  "espn_location": "Southern Indiana",
+  "mascot": "Screaming Eagles",
+  "color_hex": "#cf102d",
+  "alternate_color_hex": "#002d5d",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Evansville",
+  "state": "IN"
+ },
+ {
+  "key": "southern-miss",
+  "espn_school_id": "2572",
+  "short_name": "Southern Miss",
+  "name": "Southern Miss Golden Eagles",
+  "espn_location": "Southern Miss",
+  "mascot": "Golden Eagles",
+  "color_hex": "#ffc72c",
+  "alternate_color_hex": "#231f20",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Hattiesburg",
+  "state": "MS"
+ },
+ {
+  "key": "southern-utah",
+  "espn_school_id": "253",
+  "short_name": "Southern Utah",
+  "name": "Southern Utah Thunderbirds",
+  "espn_location": "Southern Utah",
+  "mascot": "Thunderbirds",
+  "color_hex": "#c72026",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cedar City",
+  "state": "UT"
+ },
+ {
+  "key": "st-bonaventure",
+  "espn_school_id": "179",
+  "short_name": "St. Bonaventure",
+  "name": "St. Bonaventure Bonnies",
+  "espn_location": "St. Bonaventure",
+  "mascot": "Bonnies",
+  "color_hex": "#70261d",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Saint Bonaventure",
+  "state": "NY"
+ },
+ {
+  "key": "st-francis-brooklyn",
+  "espn_school_id": "2597",
+  "short_name": "St. Francis Brooklyn",
+  "name": "St. Francis Brooklyn Terriers",
+  "espn_location": "St. Francis Brooklyn",
+  "mascot": "Terriers",
+  "color_hex": "#113682",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Brooklyn",
+  "state": "NY"
+ },
+ {
+  "key": "st-johns",
+  "espn_school_id": "2599",
+  "short_name": "St. John's",
+  "name": "St. John's Red Storm",
+  "espn_location": "St. John's",
+  "mascot": "Red Storm",
+  "color_hex": "#d10000",
+  "alternate_color_hex": "#101010",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Queens",
+  "state": "NY"
+ },
+ {
+  "key": "st-thomas",
+  "espn_school_id": "2900",
+  "short_name": "St. Thomas",
+  "name": "St. Thomas Tommies",
+  "espn_location": "St. Thomas",
+  "mascot": "Tommies",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Saint Paul",
+  "state": "MN"
+ },
+ {
+  "key": "stanford",
+  "espn_school_id": "24",
+  "short_name": "Stanford",
+  "name": "Stanford Cardinal",
+  "espn_location": "Stanford",
+  "mascot": "Cardinal",
+  "color_hex": "#8c1515",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Stanford",
+  "state": "CA"
+ },
+ {
+  "key": "stephen-f-austin",
+  "espn_school_id": "2617",
+  "short_name": "Stephen F. Austin",
+  "name": "Stephen F. Austin Lumberjacks",
+  "espn_location": "Stephen F. Austin",
+  "mascot": "Lumberjacks",
+  "color_hex": "#393996",
+  "alternate_color_hex": "#bec0c2",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Nacogdoches",
+  "state": "TX"
+ },
+ {
+  "key": "stetson",
+  "espn_school_id": "56",
+  "short_name": "Stetson",
+  "name": "Stetson Hatters",
+  "espn_location": "Stetson",
+  "mascot": "Hatters",
+  "color_hex": "#0a5640",
+  "alternate_color_hex": "#56854e",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "DeLand",
+  "state": "FL"
+ },
+ {
+  "key": "stonehill",
+  "espn_school_id": "284",
+  "short_name": "Stonehill",
+  "name": "Stonehill Skyhawks",
+  "espn_location": "Stonehill",
+  "mascot": "Skyhawks",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "North Easton",
+  "state": "MA"
+ },
+ {
+  "key": "stony-brook",
+  "espn_school_id": "2619",
+  "short_name": "Stony Brook",
+  "name": "Stony Brook Seawolves",
+  "espn_location": "Stony Brook",
+  "mascot": "Seawolves",
+  "color_hex": "#990000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Stony Brook",
+  "state": "NY"
+ },
+ {
+  "key": "syracuse",
+  "espn_school_id": "183",
+  "short_name": "Syracuse",
+  "name": "Syracuse Orange",
+  "espn_location": "Syracuse",
+  "mascot": "Orange",
+  "color_hex": "#000e54",
+  "alternate_color_hex": "#ff431b",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Syracuse",
+  "state": "NY"
+ },
+ {
+  "key": "tarleton-state",
+  "espn_school_id": "2627",
+  "short_name": "Tarleton State",
+  "name": "Tarleton State Texans",
+  "espn_location": "Tarleton State",
+  "mascot": "Texans",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Stephenville",
+  "state": "TX"
+ },
+ {
+  "key": "tcu",
+  "espn_school_id": "2628",
+  "short_name": "TCU",
+  "name": "TCU Horned Frogs",
+  "espn_location": "TCU",
+  "mascot": "Horned Frogs",
+  "color_hex": "#4d1979",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Fort Worth",
+  "state": "TX"
+ },
+ {
+  "key": "temple",
+  "espn_school_id": "218",
+  "short_name": "Temple",
+  "name": "Temple Owls",
+  "espn_location": "Temple",
+  "mascot": "Owls",
+  "color_hex": "#a41e35",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Philadelphia",
+  "state": "PA"
+ },
+ {
+  "key": "tennessee",
+  "espn_school_id": "2633",
+  "short_name": "Tennessee",
+  "name": "Tennessee Volunteers",
+  "espn_location": "Tennessee",
+  "mascot": "Volunteers",
+  "color_hex": "#ff8200",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Knoxville",
+  "state": "TN"
+ },
+ {
+  "key": "tennessee-state",
+  "espn_school_id": "2634",
+  "short_name": "Tennessee State",
+  "name": "Tennessee State Tigers",
+  "espn_location": "Tennessee State",
+  "mascot": "Tigers",
+  "color_hex": "#171796",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Nashville",
+  "state": "TN"
+ },
+ {
+  "key": "tennessee-tech",
+  "espn_school_id": "2635",
+  "short_name": "Tennessee Tech",
+  "name": "Tennessee Tech Golden Eagles",
+  "espn_location": "Tennessee Tech",
+  "mascot": "Golden Eagles",
+  "color_hex": "#5a4099",
+  "alternate_color_hex": "#ffde00",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cookeville",
+  "state": "TN"
+ },
+ {
+  "key": "texas",
+  "espn_school_id": "251",
+  "short_name": "Texas",
+  "name": "Texas Longhorns",
+  "espn_location": "Texas",
+  "mascot": "Longhorns",
+  "color_hex": "#af5c37",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Austin",
+  "state": "TX"
+ },
+ {
+  "key": "texas-am",
+  "espn_school_id": "245",
+  "short_name": "Texas A&M",
+  "name": "Texas A&M Aggies",
+  "espn_location": "Texas A&M",
+  "mascot": "Aggies",
+  "color_hex": "#500000",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "College Station",
+  "state": "TX"
+ },
+ {
+  "key": "texas-am-corpus-christi",
+  "espn_school_id": "357",
+  "short_name": "Texas A&M-Corpus Christi",
+  "name": "Texas A&M-Corpus Christi Islanders",
+  "espn_location": "Texas A&M-Corpus Christi",
+  "mascot": "Islanders",
+  "color_hex": "#0067c5",
+  "alternate_color_hex": "#007f3e",
+  "sports": [
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Corpus Christi",
+  "state": "TX"
+ },
+ {
+  "key": "texas-southern",
+  "espn_school_id": "2640",
+  "short_name": "Texas Southern",
+  "name": "Texas Southern Tigers",
+  "espn_location": "Texas Southern",
+  "mascot": "Tigers",
+  "color_hex": "#860038",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Houston",
+  "state": "TX"
+ },
+ {
+  "key": "texas-state",
+  "espn_school_id": "326",
+  "short_name": "Texas State",
+  "name": "Texas State Bobcats",
+  "espn_location": "Texas State",
+  "mascot": "Bobcats",
+  "color_hex": "#501214",
+  "alternate_color_hex": "#6a5638",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "San Marcos",
+  "state": "TX"
+ },
+ {
+  "key": "texas-tech",
+  "espn_school_id": "2641",
+  "short_name": "Texas Tech",
+  "name": "Texas Tech Red Raiders",
+  "espn_location": "Texas Tech",
+  "mascot": "Red Raiders",
+  "color_hex": "#da291c",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lubbock",
+  "state": "TX"
+ },
+ {
+  "key": "the-citadel",
+  "espn_school_id": "2643",
+  "short_name": "The Citadel",
+  "name": "The Citadel Bulldogs",
+  "espn_location": "The Citadel",
+  "mascot": "Bulldogs",
+  "color_hex": "#7badd3",
+  "alternate_color_hex": "#002856",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaaws"
+  ],
+  "home_city": "Charleston",
+  "state": "SC"
+ },
+ {
+  "key": "toledo",
+  "espn_school_id": "2649",
+  "short_name": "Toledo",
+  "name": "Toledo Rockets",
+  "espn_location": "Toledo",
+  "mascot": "Rockets",
+  "color_hex": "#0b2240",
+  "alternate_color_hex": "#ffcd00",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Toledo",
+  "state": "OH"
+ },
+ {
+  "key": "towson",
+  "espn_school_id": "119",
+  "short_name": "Towson",
+  "name": "Towson Tigers",
+  "espn_location": "Towson",
+  "mascot": "Tigers",
+  "color_hex": "#ffc229",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Towson",
+  "state": "MD"
+ },
+ {
+  "key": "troy",
+  "espn_school_id": "2653",
+  "short_name": "Troy",
+  "name": "Troy Trojans",
+  "espn_location": "Troy",
+  "mascot": "Trojans",
+  "color_hex": "#862633",
+  "alternate_color_hex": "#b1b1b1",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Troy",
+  "state": "AL"
+ },
+ {
+  "key": "tulane",
+  "espn_school_id": "2655",
+  "short_name": "Tulane",
+  "name": "Tulane Green Wave",
+  "espn_location": "Tulane",
+  "mascot": "Green Wave",
+  "color_hex": "#006747",
+  "alternate_color_hex": "#418fde",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "New Orleans",
+  "state": "LA"
+ },
+ {
+  "key": "tulsa",
+  "espn_school_id": "202",
+  "short_name": "Tulsa",
+  "name": "Tulsa Golden Hurricane",
+  "espn_location": "Tulsa",
+  "mascot": "Golden Hurricane",
+  "color_hex": "#003595",
+  "alternate_color_hex": "#d0b787",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Tulsa",
+  "state": "OK"
+ },
+ {
+  "key": "uab",
+  "espn_school_id": "5",
+  "short_name": "UAB",
+  "name": "UAB Blazers",
+  "espn_location": "UAB",
+  "mascot": "Blazers",
+  "color_hex": "#1a5632",
+  "alternate_color_hex": "#fdb913",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Birmingham",
+  "state": "AL"
+ },
+ {
+  "key": "ualbany",
+  "espn_school_id": "399",
+  "short_name": "UAlbany",
+  "name": "UAlbany Great Danes",
+  "espn_location": "UAlbany",
+  "mascot": "Great Danes",
+  "color_hex": "#3d2777",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Albany",
+  "state": "NY"
+ },
+ {
+  "key": "uc-davis",
+  "espn_school_id": "302",
+  "short_name": "UC Davis",
+  "name": "UC Davis Aggies",
+  "espn_location": "UC Davis",
+  "mascot": "Aggies",
+  "color_hex": "#002855",
+  "alternate_color_hex": "#c3c4c6",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Davis",
+  "state": "CA"
+ },
+ {
+  "key": "uc-irvine",
+  "espn_school_id": "300",
+  "short_name": "UC Irvine",
+  "name": "UC Irvine Anteaters",
+  "espn_location": "UC Irvine",
+  "mascot": "Anteaters",
+  "color_hex": "#002b5c",
+  "alternate_color_hex": "#fec52e",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Irvine",
+  "state": "CA"
+ },
+ {
+  "key": "uc-riverside",
+  "espn_school_id": "27",
+  "short_name": "UC Riverside",
+  "name": "UC Riverside Highlanders",
+  "espn_location": "UC Riverside",
+  "mascot": "Highlanders",
+  "color_hex": "#14234f",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Riverside",
+  "state": "CA"
+ },
+ {
+  "key": "uc-san-diego",
+  "espn_school_id": "28",
+  "short_name": "UC San Diego",
+  "name": "UC San Diego Tritons",
+  "espn_location": "UC San Diego",
+  "mascot": "Tritons",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#ffcd00",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "San Diego",
+  "state": "CA"
+ },
+ {
+  "key": "uc-santa-barbara",
+  "espn_school_id": "2540",
+  "short_name": "UC Santa Barbara",
+  "name": "UC Santa Barbara Gauchos",
+  "espn_location": "UC Santa Barbara",
+  "mascot": "Gauchos",
+  "color_hex": "#1e1840",
+  "alternate_color_hex": "#febc11",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Santa Barbara",
+  "state": "CA"
+ },
+ {
+  "key": "ucf",
+  "espn_school_id": "2116",
+  "short_name": "UCF",
+  "name": "UCF Knights",
+  "espn_location": "UCF",
+  "mascot": "Knights",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#b4a169",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Orlando",
+  "state": "FL"
+ },
+ {
+  "key": "ucla",
+  "espn_school_id": "26",
+  "short_name": "UCLA",
+  "name": "UCLA Bruins",
+  "espn_location": "UCLA",
+  "mascot": "Bruins",
+  "color_hex": "#2774ae",
+  "alternate_color_hex": "#f2a900",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Pasadena",
+  "state": "CA"
+ },
+ {
+  "key": "uconn",
+  "espn_school_id": "41",
+  "short_name": "UConn",
+  "name": "UConn Huskies",
+  "espn_location": "UConn",
+  "mascot": "Huskies",
+  "color_hex": "#0c2340",
+  "alternate_color_hex": "#a2aaad",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "East Hartford",
+  "state": "CT"
+ },
+ {
+  "key": "uic",
+  "espn_school_id": "82",
+  "short_name": "UIC",
+  "name": "UIC Flames",
+  "espn_location": "UIC",
+  "mascot": "Flames",
+  "color_hex": "#001e62",
+  "alternate_color_hex": "#d50032",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Chicago",
+  "state": "IL"
+ },
+ {
+  "key": "ul-monroe",
+  "espn_school_id": "2433",
+  "short_name": "UL Monroe",
+  "name": "UL Monroe Warhawks",
+  "espn_location": "UL Monroe",
+  "mascot": "Warhawks",
+  "color_hex": "#840029",
+  "alternate_color_hex": "#fdb913",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Monroe",
+  "state": "LA"
+ },
+ {
+  "key": "umass-lowell",
+  "espn_school_id": "2349",
+  "short_name": "UMass Lowell",
+  "name": "UMass Lowell River Hawks",
+  "espn_location": "UMass Lowell",
+  "mascot": "River Hawks",
+  "color_hex": "#00529c",
+  "alternate_color_hex": "#cf1f2f",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lowell",
+  "state": "MA"
+ },
+ {
+  "key": "umbc",
+  "espn_school_id": "2378",
+  "short_name": "UMBC",
+  "name": "UMBC Retrievers",
+  "espn_location": "UMBC",
+  "mascot": "Retrievers",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#ad860a",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Baltimore",
+  "state": "MD"
+ },
+ {
+  "key": "unc-asheville",
+  "espn_school_id": "2427",
+  "short_name": "UNC Asheville",
+  "name": "UNC Asheville Bulldogs",
+  "espn_location": "UNC Asheville",
+  "mascot": "Bulldogs",
+  "color_hex": "#003da5",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Asheville",
+  "state": "NC"
+ },
+ {
+  "key": "unc-greensboro",
+  "espn_school_id": "2430",
+  "short_name": "UNC Greensboro",
+  "name": "UNC Greensboro Spartans",
+  "espn_location": "UNC Greensboro",
+  "mascot": "Spartans",
+  "color_hex": "#003559",
+  "alternate_color_hex": "#ffd90a",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Greensboro",
+  "state": "NC"
+ },
+ {
+  "key": "unc-wilmington",
+  "espn_school_id": "350",
+  "short_name": "UNC Wilmington",
+  "name": "UNC Wilmington Seahawks",
+  "espn_location": "UNC Wilmington",
+  "mascot": "Seahawks",
+  "color_hex": "#00665e",
+  "alternate_color_hex": "#ffda00",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Wilmington",
+  "state": "NC"
+ },
+ {
+  "key": "unlv",
+  "espn_school_id": "2439",
+  "short_name": "UNLV",
+  "name": "UNLV Rebels",
+  "espn_location": "UNLV",
+  "mascot": "Rebels",
+  "color_hex": "#cf0a2c",
+  "alternate_color_hex": "#cac8c8",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Las Vegas",
+  "state": "NV"
+ },
+ {
+  "key": "usc",
+  "espn_school_id": "30",
+  "short_name": "USC",
+  "name": "USC Trojans",
+  "espn_location": "USC",
+  "mascot": "Trojans",
+  "color_hex": "#9d2235",
+  "alternate_color_hex": "#ffc72c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Los Angeles",
+  "state": "CA"
+ },
+ {
+  "key": "ut-arlington",
+  "espn_school_id": "250",
+  "short_name": "UT Arlington",
+  "name": "UT Arlington Mavericks",
+  "espn_location": "UT Arlington",
+  "mascot": "Mavericks",
+  "color_hex": "#004b7c",
+  "alternate_color_hex": "#f58024",
+  "sports": [
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Arlington",
+  "state": "TX"
+ },
+ {
+  "key": "ut-martin",
+  "espn_school_id": "2630",
+  "short_name": "UT Martin",
+  "name": "UT Martin Skyhawks",
+  "espn_location": "UT Martin",
+  "mascot": "Skyhawks",
+  "color_hex": "#ff6700",
+  "alternate_color_hex": "#102a5c",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Martin",
+  "state": "TN"
+ },
+ {
+  "key": "ut-rio-grande-valley",
+  "espn_school_id": "292",
+  "short_name": "UT Rio Grande Valley",
+  "name": "UT Rio Grande Valley Vaqueros",
+  "espn_location": "UT Rio Grande Valley",
+  "mascot": "Vaqueros",
+  "color_hex": "#dc6000",
+  "alternate_color_hex": "#e1732d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Edinburg",
+  "state": "TX"
+ },
+ {
+  "key": "utah",
+  "espn_school_id": "254",
+  "short_name": "Utah",
+  "name": "Utah Utes",
+  "espn_location": "Utah",
+  "mascot": "Utes",
+  "color_hex": "#be0000",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Salt Lake City",
+  "state": "UT"
+ },
+ {
+  "key": "utah-state",
+  "espn_school_id": "328",
+  "short_name": "Utah State",
+  "name": "Utah State Aggies",
+  "espn_location": "Utah State",
+  "mascot": "Aggies",
+  "color_hex": "#0f2439",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Logan",
+  "state": "UT"
+ },
+ {
+  "key": "utah-tech",
+  "espn_school_id": "3101",
+  "short_name": "Utah Tech",
+  "name": "Utah Tech Trailblazers",
+  "espn_location": "Utah Tech",
+  "mascot": "Trailblazers",
+  "color_hex": "#000000",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Saint George",
+  "state": "UT"
+ },
+ {
+  "key": "utah-valley",
+  "espn_school_id": "3084",
+  "short_name": "Utah Valley",
+  "name": "Utah Valley Wolverines",
+  "espn_location": "Utah Valley",
+  "mascot": "Wolverines",
+  "color_hex": "#004812",
+  "alternate_color_hex": "#e1c736",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Orem",
+  "state": "UT"
+ },
+ {
+  "key": "utep",
+  "espn_school_id": "2638",
+  "short_name": "UTEP",
+  "name": "UTEP Miners",
+  "espn_location": "UTEP",
+  "mascot": "Miners",
+  "color_hex": "#ff8200",
+  "alternate_color_hex": "#041e42",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "El Paso",
+  "state": "TX"
+ },
+ {
+  "key": "utsa",
+  "espn_school_id": "2636",
+  "short_name": "UTSA",
+  "name": "UTSA Roadrunners",
+  "espn_location": "UTSA",
+  "mascot": "Roadrunners",
+  "color_hex": "#0c2340",
+  "alternate_color_hex": "#f15a22",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "San Antonio",
+  "state": "TX"
+ },
+ {
+  "key": "valparaiso",
+  "espn_school_id": "2674",
+  "short_name": "Valparaiso",
+  "name": "Valparaiso Beacons",
+  "espn_location": "Valparaiso",
+  "mascot": "Beacons",
+  "color_hex": "#794500",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Valparaiso",
+  "state": "IN"
+ },
+ {
+  "key": "vanderbilt",
+  "espn_school_id": "238",
+  "short_name": "Vanderbilt",
+  "name": "Vanderbilt Commodores",
+  "espn_location": "Vanderbilt",
+  "mascot": "Commodores",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#cfae70",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Nashville",
+  "state": "TN"
+ },
+ {
+  "key": "vcu",
+  "espn_school_id": "2670",
+  "short_name": "VCU",
+  "name": "VCU Rams",
+  "espn_location": "VCU",
+  "mascot": "Rams",
+  "color_hex": "#ffaf00",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Richmond",
+  "state": "VA"
+ },
+ {
+  "key": "vermont",
+  "espn_school_id": "261",
+  "short_name": "Vermont",
+  "name": "Vermont Catamounts",
+  "espn_location": "Vermont",
+  "mascot": "Catamounts",
+  "color_hex": "#154734",
+  "alternate_color_hex": "#ffc72c",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Burlington",
+  "state": "VT"
+ },
+ {
+  "key": "villanova",
+  "espn_school_id": "222",
+  "short_name": "Villanova",
+  "name": "Villanova Wildcats",
+  "espn_location": "Villanova",
+  "mascot": "Wildcats",
+  "color_hex": "#00205b",
+  "alternate_color_hex": "#13b5ea",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Philadelphia",
+  "state": "PA"
+ },
+ {
+  "key": "virginia",
+  "espn_school_id": "258",
+  "short_name": "Virginia",
+  "name": "Virginia Cavaliers",
+  "espn_location": "Virginia",
+  "mascot": "Cavaliers",
+  "color_hex": "#232d4b",
+  "alternate_color_hex": "#f84c1e",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Charlottesville",
+  "state": "VA"
+ },
+ {
+  "key": "virginia-tech",
+  "espn_school_id": "259",
+  "short_name": "Virginia Tech",
+  "name": "Virginia Tech Hokies",
+  "espn_location": "Virginia Tech",
+  "mascot": "Hokies",
+  "color_hex": "#6a2c3e",
+  "alternate_color_hex": "#cf4520",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Blacksburg",
+  "state": "VA"
+ },
+ {
+  "key": "vmi",
+  "espn_school_id": "2678",
+  "short_name": "VMI",
+  "name": "VMI Keydets",
+  "espn_location": "VMI",
+  "mascot": "Keydets",
+  "color_hex": "#ae122a",
+  "alternate_color_hex": "#000000",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Lexington",
+  "state": "VA"
+ },
+ {
+  "key": "wagner",
+  "espn_school_id": "2681",
+  "short_name": "Wagner",
+  "name": "Wagner Seahawks",
+  "espn_location": "Wagner",
+  "mascot": "Seahawks",
+  "color_hex": "#00483a",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Staten Island",
+  "state": "NY"
+ },
+ {
+  "key": "wake-forest",
+  "espn_school_id": "154",
+  "short_name": "Wake Forest",
+  "name": "Wake Forest Demon Deacons",
+  "espn_location": "Wake Forest",
+  "mascot": "Demon Deacons",
+  "color_hex": "#ceb888",
+  "alternate_color_hex": "#2c2a29",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Winston-Salem",
+  "state": "NC"
+ },
+ {
+  "key": "washington",
+  "espn_school_id": "264",
+  "short_name": "Washington",
+  "name": "Washington Huskies",
+  "espn_location": "Washington",
+  "mascot": "Huskies",
+  "color_hex": "#33006f",
+  "alternate_color_hex": "#e8d3a2",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Seattle",
+  "state": "WA"
+ },
+ {
+  "key": "washington-state",
+  "espn_school_id": "265",
+  "short_name": "Washington State",
+  "name": "Washington State Cougars",
+  "espn_location": "Washington State",
+  "mascot": "Cougars",
+  "color_hex": "#a60f2d",
+  "alternate_color_hex": "#4d4d4d",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Pullman",
+  "state": "WA"
+ },
+ {
+  "key": "weber-state",
+  "espn_school_id": "2692",
+  "short_name": "Weber State",
+  "name": "Weber State Wildcats",
+  "espn_location": "Weber State",
+  "mascot": "Wildcats",
+  "color_hex": "#18005a",
+  "alternate_color_hex": "#ebebeb",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Ogden",
+  "state": "UT"
+ },
+ {
+  "key": "west-florida",
+  "espn_school_id": "2697",
+  "short_name": "West Florida",
+  "name": "West Florida Argonauts",
+  "espn_location": "West Florida",
+  "mascot": "Argonauts",
+  "color_hex": "#087dc2",
+  "alternate_color_hex": "#03b186",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Pensacola",
+  "state": "FL"
+ },
+ {
+  "key": "west-georgia",
+  "espn_school_id": "2698",
+  "short_name": "West Georgia",
+  "name": "West Georgia Wolves",
+  "espn_location": "West Georgia",
+  "mascot": "Wolves",
+  "color_hex": "#0033a1",
+  "alternate_color_hex": "#db1a21",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Carrollton",
+  "state": "GA"
+ },
+ {
+  "key": "west-virginia",
+  "espn_school_id": "277",
+  "short_name": "West Virginia",
+  "name": "West Virginia Mountaineers",
+  "espn_location": "West Virginia",
+  "mascot": "Mountaineers",
+  "color_hex": "#eaaa00",
+  "alternate_color_hex": "#002855",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Morgantown",
+  "state": "WV"
+ },
+ {
+  "key": "western-carolina",
+  "espn_school_id": "2717",
+  "short_name": "Western Carolina",
+  "name": "Western Carolina Catamounts",
+  "espn_location": "Western Carolina",
+  "mascot": "Catamounts",
+  "color_hex": "#492f91",
+  "alternate_color_hex": "#bf9e70",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cullowhee",
+  "state": "NC"
+ },
+ {
+  "key": "western-illinois",
+  "espn_school_id": "2710",
+  "short_name": "Western Illinois",
+  "name": "Western Illinois Leathernecks",
+  "espn_location": "Western Illinois",
+  "mascot": "Leathernecks",
+  "color_hex": "#4e1e8a",
+  "alternate_color_hex": "#ffc90a",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Macomb",
+  "state": "IL"
+ },
+ {
+  "key": "western-kentucky",
+  "espn_school_id": "98",
+  "short_name": "Western Kentucky",
+  "name": "Western Kentucky Hilltoppers",
+  "espn_location": "Western Kentucky",
+  "mascot": "Hilltoppers",
+  "color_hex": "#e13a3e",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Bowling Green",
+  "state": "KY"
+ },
+ {
+  "key": "western-michigan",
+  "espn_school_id": "2711",
+  "short_name": "Western Michigan",
+  "name": "Western Michigan Broncos",
+  "espn_location": "Western Michigan",
+  "mascot": "Broncos",
+  "color_hex": "#532e1f",
+  "alternate_color_hex": "#f1c500",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Kalamazoo",
+  "state": "MI"
+ },
+ {
+  "key": "wichita-state",
+  "espn_school_id": "2724",
+  "short_name": "Wichita State",
+  "name": "Wichita State Shockers",
+  "espn_location": "Wichita State",
+  "mascot": "Shockers",
+  "color_hex": "#ffcd00",
+  "alternate_color_hex": "#27251f",
+  "sports": [
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Wichita",
+  "state": "KS"
+ },
+ {
+  "key": "william-mary",
+  "espn_school_id": "2729",
+  "short_name": "William & Mary",
+  "name": "William & Mary Tribe",
+  "espn_location": "William & Mary",
+  "mascot": "Tribe",
+  "color_hex": "#115740",
+  "alternate_color_hex": "#f0b323",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Williamsburg",
+  "state": "VA"
+ },
+ {
+  "key": "winston-salem-state",
+  "espn_school_id": "2736",
+  "short_name": "Winston-Salem State",
+  "name": "Winston-Salem State Rams",
+  "espn_location": "Winston-Salem State",
+  "mascot": "Rams",
+  "color_hex": "#bb0100",
+  "alternate_color_hex": null,
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb"
+  ],
+  "home_city": "Winston-Salem",
+  "state": "NC"
+ },
+ {
+  "key": "winthrop",
+  "espn_school_id": "2737",
+  "short_name": "Winthrop",
+  "name": "Winthrop Eagles",
+  "espn_location": "Winthrop",
+  "mascot": "Eagles",
+  "color_hex": "#9e0b0e",
+  "alternate_color_hex": "#fdb41e",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Rock Hill",
+  "state": "SC"
+ },
+ {
+  "key": "wisconsin",
+  "espn_school_id": "275",
+  "short_name": "Wisconsin",
+  "name": "Wisconsin Badgers",
+  "espn_location": "Wisconsin",
+  "mascot": "Badgers",
+  "color_hex": "#a00000",
+  "alternate_color_hex": "#ffffff",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Madison",
+  "state": "WI"
+ },
+ {
+  "key": "wofford",
+  "espn_school_id": "2747",
+  "short_name": "Wofford",
+  "name": "Wofford Terriers",
+  "espn_location": "Wofford",
+  "mascot": "Terriers",
+  "color_hex": "#533b22",
+  "alternate_color_hex": "#f0f0f0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Spartanburg",
+  "state": "SC"
+ },
+ {
+  "key": "wright-state",
+  "espn_school_id": "2750",
+  "short_name": "Wright State",
+  "name": "Wright State Raiders",
+  "espn_location": "Wright State",
+  "mascot": "Raiders",
+  "color_hex": "#cba052",
+  "alternate_color_hex": "#cba052",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Dayton",
+  "state": "OH"
+ },
+ {
+  "key": "wyoming",
+  "espn_school_id": "2751",
+  "short_name": "Wyoming",
+  "name": "Wyoming Cowboys",
+  "espn_location": "Wyoming",
+  "mascot": "Cowboys",
+  "color_hex": "#492f24",
+  "alternate_color_hex": "#ffc425",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Laramie",
+  "state": "WY"
+ },
+ {
+  "key": "xavier",
+  "espn_school_id": "2752",
+  "short_name": "Xavier",
+  "name": "Xavier Musketeers",
+  "espn_location": "Xavier",
+  "mascot": "Musketeers",
+  "color_hex": "#21304e",
+  "alternate_color_hex": "#a5a7a8",
+  "sports": [
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Cincinnati",
+  "state": "OH"
+ },
+ {
+  "key": "yale",
+  "espn_school_id": "43",
+  "short_name": "Yale",
+  "name": "Yale Bulldogs",
+  "espn_location": "Yale",
+  "mascot": "Bulldogs",
+  "color_hex": "#004a81",
+  "alternate_color_hex": "#286dc0",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaams",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "New Haven",
+  "state": "CT"
+ },
+ {
+  "key": "youngstown-state",
+  "espn_school_id": "2754",
+  "short_name": "Youngstown State",
+  "name": "Youngstown State Penguins",
+  "espn_location": "Youngstown State",
+  "mascot": "Penguins",
+  "color_hex": "#e51935",
+  "alternate_color_hex": "#690717",
+  "sports": [
+   "ncaaf",
+   "ncaamb",
+   "ncaawb",
+   "ncaaws"
+  ],
+  "home_city": "Youngstown",
+  "state": "OH"
+ }
+]

@@ -113,6 +113,12 @@ export interface VenueMaps {
    * New England's 2026 home matches to Paris on hosted (docs/verification.md, 2026-09-22).
    */
   byEspnSoccerVenueId: Map<string, string>;
+  /**
+   * ESPN football venue ids (`provider_ids.espn_football_venue_ids`), which college football
+   * carries. College basketball shares the NBA's ids (Chase Center is 6270 in both) and college
+   * soccer MLS's, so those use the two maps above (docs/verification.md, college venues).
+   */
+  byEspnFootballVenueId: Map<string, string>;
   /** Every venue name and alias, lower-cased, for feeds that name the building. */
   byAlias: Map<string, string>;
   byKey: Map<string, string>;
@@ -135,6 +141,7 @@ export async function loadVenueMaps(db: MinimalDb): Promise<VenueMaps> {
     byNflverseStadiumId: new Map(),
     byEspnVenueId: new Map(),
     byEspnSoccerVenueId: new Map(),
+    byEspnFootballVenueId: new Map(),
     byAlias: new Map(),
     byKey: new Map(),
   };
@@ -150,6 +157,9 @@ export async function loadVenueMaps(db: MinimalDb): Promise<VenueMaps> {
     const soccer = r.provider_ids['espn_soccer_venue_ids'];
     if (Array.isArray(soccer))
       for (const id of soccer) maps.byEspnSoccerVenueId.set(String(id), r.id);
+    const football = r.provider_ids['espn_football_venue_ids'];
+    if (Array.isArray(football))
+      for (const id of football) maps.byEspnFootballVenueId.set(String(id), r.id);
   }
   // An alias shared by two buildings (a renamed arena's old name reused elsewhere) keeps the
   // first; the name set above wins over an alias that collides with it.

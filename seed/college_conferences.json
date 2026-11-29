@@ -1,0 +1,601 @@
+[
+ {
+  "key": "america-east",
+  "name": "America East Conference",
+  "short_name": "Am. East",
+  "abbreviation": "aeast",
+  "provider_ids": {
+   "ncaamb": [
+    "1"
+   ],
+   "ncaawb": [
+    "1"
+   ]
+  }
+ },
+ {
+  "key": "american",
+  "name": "American Conference",
+  "short_name": "American",
+  "abbreviation": "American",
+  "provider_ids": {
+   "ncaamb": [
+    "62"
+   ],
+   "ncaawb": [
+    "62"
+   ],
+   "ncaaf": [
+    "151"
+   ]
+  }
+ },
+ {
+  "key": "asun-wac-challenge",
+  "name": "ASUN-WAC Challenge",
+  "short_name": "ASUN-WAC",
+  "abbreviation": "acw",
+  "provider_ids": {
+   "ncaaf": [
+    "175"
+   ]
+  }
+ },
+ {
+  "key": "atlantic-10",
+  "name": "Atlantic 10 Conference",
+  "short_name": "A10",
+  "abbreviation": "atl10",
+  "provider_ids": {
+   "ncaamb": [
+    "3"
+   ],
+   "ncaawb": [
+    "3"
+   ],
+   "ncaaf": [
+    "19"
+   ]
+  }
+ },
+ {
+  "key": "atlantic-coast",
+  "name": "Atlantic Coast Conference",
+  "short_name": "ACC",
+  "abbreviation": "acc",
+  "provider_ids": {
+   "ncaamb": [
+    "2"
+   ],
+   "ncaawb": [
+    "2"
+   ],
+   "ncaaf": [
+    "1"
+   ]
+  }
+ },
+ {
+  "key": "atlantic-sun",
+  "name": "Atlantic Sun Conference",
+  "short_name": "Atlantic Sun",
+  "abbreviation": "ASUN",
+  "provider_ids": {
+   "ncaamb": [
+    "46"
+   ],
+   "ncaawb": [
+    "46"
+   ],
+   "ncaaf": [
+    "176"
+   ]
+  }
+ },
+ {
+  "key": "big-12",
+  "name": "Big 12 Conference",
+  "short_name": "Big 12",
+  "abbreviation": "big12",
+  "provider_ids": {
+   "ncaamb": [
+    "8"
+   ],
+   "ncaawb": [
+    "8"
+   ],
+   "ncaaf": [
+    "4"
+   ]
+  }
+ },
+ {
+  "key": "big-east",
+  "name": "Big East Conference",
+  "short_name": "Big East",
+  "abbreviation": "bige",
+  "provider_ids": {
+   "ncaamb": [
+    "4"
+   ],
+   "ncaawb": [
+    "4"
+   ],
+   "ncaaf": [
+    "10"
+   ]
+  }
+ },
+ {
+  "key": "big-sky",
+  "name": "Big Sky Conference",
+  "short_name": "Big Sky",
+  "abbreviation": "bsky",
+  "provider_ids": {
+   "ncaamb": [
+    "5"
+   ],
+   "ncaawb": [
+    "5"
+   ],
+   "ncaaf": [
+    "20"
+   ]
+  }
+ },
+ {
+  "key": "big-south",
+  "name": "Big South Conference",
+  "short_name": "Big South",
+  "abbreviation": "bsou",
+  "provider_ids": {
+   "ncaamb": [
+    "6"
+   ],
+   "ncaawb": [
+    "6"
+   ],
+   "ncaaf": [
+    "40"
+   ]
+  }
+ },
+ {
+  "key": "big-ten",
+  "name": "Big Ten Conference",
+  "short_name": "Big Ten",
+  "abbreviation": "big10",
+  "provider_ids": {
+   "ncaamb": [
+    "7"
+   ],
+   "ncaawb": [
+    "7"
+   ],
+   "ncaaf": [
+    "5"
+   ]
+  }
+ },
+ {
+  "key": "big-west",
+  "name": "Big West Conference",
+  "short_name": "Big West",
+  "abbreviation": "bigw",
+  "provider_ids": {
+   "ncaamb": [
+    "9"
+   ],
+   "ncaawb": [
+    "9"
+   ]
+  }
+ },
+ {
+  "key": "coastal-athletic-association",
+  "name": "Coastal Athletic Association",
+  "short_name": "CAA",
+  "abbreviation": "col",
+  "provider_ids": {
+   "ncaamb": [
+    "10"
+   ],
+   "ncaawb": [
+    "10"
+   ],
+   "ncaaf": [
+    "48"
+   ]
+  }
+ },
+ {
+  "key": "conference-usa",
+  "name": "Conference USA",
+  "short_name": "CUSA",
+  "abbreviation": "usa",
+  "provider_ids": {
+   "ncaamb": [
+    "11"
+   ],
+   "ncaawb": [
+    "11"
+   ],
+   "ncaaf": [
+    "12"
+   ]
+  }
+ },
+ {
+  "key": "great-west",
+  "name": "Great West",
+  "short_name": "Great West",
+  "abbreviation": "grw",
+  "provider_ids": {
+   "ncaamb": [
+    "57"
+   ],
+   "ncaawb": [
+    "57"
+   ],
+   "ncaaf": [
+    "43"
+   ]
+  }
+ },
+ {
+  "key": "horizon",
+  "name": "Horizon League",
+  "short_name": "Horizon",
+  "abbreviation": "hor",
+  "provider_ids": {
+   "ncaamb": [
+    "45"
+   ],
+   "ncaawb": [
+    "45"
+   ]
+  }
+ },
+ {
+  "key": "ivy",
+  "name": "Ivy League",
+  "short_name": "Ivy",
+  "abbreviation": "ivy",
+  "provider_ids": {
+   "ncaamb": [
+    "12"
+   ],
+   "ncaawb": [
+    "12"
+   ],
+   "ncaaf": [
+    "22"
+   ]
+  }
+ },
+ {
+  "key": "metro-atlantic-athletic",
+  "name": "Metro Atlantic Athletic Conference",
+  "short_name": "MAAC",
+  "abbreviation": "Metro",
+  "provider_ids": {
+   "ncaamb": [
+    "13"
+   ],
+   "ncaawb": [
+    "13"
+   ],
+   "ncaaf": [
+    "23"
+   ]
+  }
+ },
+ {
+  "key": "mid-american",
+  "name": "Mid-American Conference",
+  "short_name": "MAC",
+  "abbreviation": "midam",
+  "provider_ids": {
+   "ncaamb": [
+    "14"
+   ],
+   "ncaawb": [
+    "14"
+   ],
+   "ncaaf": [
+    "15"
+   ]
+  }
+ },
+ {
+  "key": "mid-continent",
+  "name": "Mid Continent Conference",
+  "short_name": "Mid-Con",
+  "abbreviation": "midco",
+  "provider_ids": {
+   "ncaamb": [
+    "15"
+   ]
+  }
+ },
+ {
+  "key": "mid-eastern-athletic",
+  "name": "Mid-Eastern Athletic Conference",
+  "short_name": "MEAC",
+  "abbreviation": "meac",
+  "provider_ids": {
+   "ncaamb": [
+    "16"
+   ],
+   "ncaawb": [
+    "16"
+   ],
+   "ncaaf": [
+    "24"
+   ]
+  }
+ },
+ {
+  "key": "missouri-valley",
+  "name": "Missouri Valley Conference",
+  "short_name": "MVC",
+  "abbreviation": "mvc",
+  "provider_ids": {
+   "ncaamb": [
+    "18"
+   ],
+   "ncaawb": [
+    "18"
+   ]
+  }
+ },
+ {
+  "key": "missouri-valley-football",
+  "name": "Missouri Valley Football Conference",
+  "short_name": "MVFC",
+  "abbreviation": "mvfc",
+  "provider_ids": {
+   "ncaaf": [
+    "21"
+   ]
+  }
+ },
+ {
+  "key": "mountain-west",
+  "name": "Mountain West Conference",
+  "short_name": "Mountain West",
+  "abbreviation": "mwest",
+  "provider_ids": {
+   "ncaamb": [
+    "44"
+   ],
+   "ncaawb": [
+    "44"
+   ],
+   "ncaaf": [
+    "17"
+   ]
+  }
+ },
+ {
+  "key": "northeast",
+  "name": "Northeast Conference",
+  "short_name": "NEC",
+  "abbreviation": "neast",
+  "provider_ids": {
+   "ncaamb": [
+    "19"
+   ],
+   "ncaawb": [
+    "19"
+   ],
+   "ncaaf": [
+    "25"
+   ]
+  }
+ },
+ {
+  "key": "ohio-valley",
+  "name": "Ohio Valley Conference",
+  "short_name": "OVC",
+  "abbreviation": "ovc",
+  "provider_ids": {
+   "ncaamb": [
+    "20"
+   ],
+   "ncaawb": [
+    "20"
+   ],
+   "ncaaf": [
+    "26",
+    "179"
+   ]
+  }
+ },
+ {
+  "key": "pac-12",
+  "name": "Pac-12 Conference",
+  "short_name": "Pac-12",
+  "abbreviation": "pac12",
+  "provider_ids": {
+   "ncaamb": [
+    "21"
+   ],
+   "ncaawb": [
+    "21"
+   ],
+   "ncaaf": [
+    "9"
+   ]
+  }
+ },
+ {
+  "key": "patriot",
+  "name": "Patriot League",
+  "short_name": "Patriot",
+  "abbreviation": "pat",
+  "provider_ids": {
+   "ncaamb": [
+    "22"
+   ],
+   "ncaawb": [
+    "22"
+   ],
+   "ncaaf": [
+    "27"
+   ]
+  }
+ },
+ {
+  "key": "pioneer-football",
+  "name": "Pioneer Football League",
+  "short_name": "Pioneer",
+  "abbreviation": "pfl",
+  "provider_ids": {
+   "ncaaf": [
+    "28"
+   ]
+  }
+ },
+ {
+  "key": "southeastern",
+  "name": "Southeastern Conference",
+  "short_name": "SEC",
+  "abbreviation": "sec",
+  "provider_ids": {
+   "ncaamb": [
+    "23"
+   ],
+   "ncaawb": [
+    "23"
+   ],
+   "ncaaf": [
+    "8"
+   ]
+  }
+ },
+ {
+  "key": "southern",
+  "name": "Southern Conference",
+  "short_name": "SoCon",
+  "abbreviation": "south",
+  "provider_ids": {
+   "ncaamb": [
+    "24"
+   ],
+   "ncaawb": [
+    "24"
+   ],
+   "ncaaf": [
+    "29"
+   ]
+  }
+ },
+ {
+  "key": "southland",
+  "name": "Southland Conference",
+  "short_name": "Southland",
+  "abbreviation": "land",
+  "provider_ids": {
+   "ncaamb": [
+    "25"
+   ],
+   "ncaawb": [
+    "25"
+   ],
+   "ncaaf": [
+    "30"
+   ]
+  }
+ },
+ {
+  "key": "southwestern-athletic",
+  "name": "Southwestern Athletic Conference",
+  "short_name": "SWAC",
+  "abbreviation": "swac",
+  "provider_ids": {
+   "ncaamb": [
+    "26"
+   ],
+   "ncaawb": [
+    "26"
+   ],
+   "ncaaf": [
+    "31"
+   ]
+  }
+ },
+ {
+  "key": "summit",
+  "name": "Summit League",
+  "short_name": "Summit",
+  "abbreviation": "summ",
+  "provider_ids": {
+   "ncaamb": [
+    "49"
+   ],
+   "ncaawb": [
+    "47"
+   ]
+  }
+ },
+ {
+  "key": "sun-belt",
+  "name": "Sun Belt Conference",
+  "short_name": "Sun Belt",
+  "abbreviation": "belt",
+  "provider_ids": {
+   "ncaamb": [
+    "27"
+   ],
+   "ncaawb": [
+    "27"
+   ],
+   "ncaaf": [
+    "37"
+   ]
+  }
+ },
+ {
+  "key": "united-athletic",
+  "name": "United Athletic Conference",
+  "short_name": "UAC",
+  "abbreviation": "UAC",
+  "provider_ids": {
+   "ncaamb": [
+    "30"
+   ],
+   "ncaawb": [
+    "30"
+   ],
+   "ncaaf": [
+    "177"
+   ]
+  }
+ },
+ {
+  "key": "west-coast",
+  "name": "West Coast Conference",
+  "short_name": "WCC",
+  "abbreviation": "wcc",
+  "provider_ids": {
+   "ncaamb": [
+    "29"
+   ],
+   "ncaawb": [
+    "29"
+   ]
+  }
+ },
+ {
+  "key": "western-athletic",
+  "name": "Western Athletic Conference",
+  "short_name": "WAC",
+  "abbreviation": "wac",
+  "provider_ids": {
+   "ncaaf": [
+    "16"
+   ]
+  }
+ }
+]

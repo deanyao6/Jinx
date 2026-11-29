@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""College venues, step two of two (session F, step 5): place every venue the collector found.
+
+  npx tsx ingest/src/college/venues.ts            # step one: ingest/.cache/college-venues/collected.json
+  python3 seed/scripts/college_venues.py          # step two: geocode, zone, elevation -> seed/college_venues.json
+  python3 seed/scripts/college_venues.py --report # counts and misses, no network
+
+For each venue ESPN names (per namespace: football, basketball, soccer):
+
+1. A pro venue that already carries the same ESPN id (an NBA arena's `espn_venue_ids`, an MLS
+   stadium's `espn_soccer_venue_ids`) is the same building: the college ids join that row.
+2. Otherwise OpenStreetMap Nominatim, one request a second, User-Agent "Jinx-fan-passport/0.1"
+   (the MLS pipeline's, docs/verification.md), trying "name, city, state", then "name, state",
+   then the name with the zip. A hit is kept only within 30 km of ESPN's city (itself geocoded
+   once per city), else it is a miss.
+3. A placed venue within 300 m of a pro venue whose name shares a word is that venue (Ford
+   Field for a bowl, Lincoln Financial Field for Temple). A football and a soccer venue of the
+   same school within 300 m sharing a word are one row (soccer on the football field).
+4. Zone from timezonefinder, elevation from USGS (US) or Open-Elevation, like fill_*.py.
+
+Every network answer is cached under ingest/.cache/college-venues/, so a rerun is free and
+resumable. Geofence: football 500 m, basketball 250 m, soccer 300 m.
+"""
+import json, math, os, re, sys, time, urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from venues import merged_venues, slug  # noqa: E402
+from fill_elevations import usgs_feet, open_elevation_feet, USGS_COUNTRIES  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CACHE = os.path.join(ROOT, "ingest", ".cache", "college-venues")
+COLLECTED = os.path.join(CACHE, "collected.json")
+OUT = os.path.join(ROOT, "seed", "college_venues.json")
+UA = "Jinx-fan-passport/0.1"
+NS_KEY = {"football": "espn_football_venue_ids", "basketball": "espn_venue_ids", "soccer": "espn_soccer_venue_ids"}
+GEOFENCE = {"football": 500, "basketball": 250, "soccer": 300}
+STOP = {"the", "at", "of", "and", "stadium", "field", "arena", "center", "centre", "park", "complex", "gym",
+        "gymnasium", "coliseum", "hall", "fieldhouse", "pavilion", "dome", "memorial", "university", "college", "sports"}
+
+_last = [0.0]
+
+
+def cached(name, key, fetch):
+    path = os.path.join(CACHE, name + ".json")
+    data = json.load(open(path)) if os.path.exists(path) else {}
+    if key in data:
+        return data[key]
+    value = fetch()
+    data = json.load(open(path)) if os.path.exists(path) else {}
+    data[key] = value
+    os.makedirs(CACHE, exist_ok=True)
+    tmp = path + ".part"
+    with open(tmp, "w") as f:
+        json.dump(data, f)
+    os.replace(tmp, path)
+    return value
+
+
+def nominatim(q):
+    def fetch():
+        wait = 1.05 - (time.time() - _last[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last[0] = time.time()
+        url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
+            {"q": q, "format": "jsonv2", "limit": 3, "addressdetails": 1})
+        for attempt in range(4):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=30) as res:
+                    return json.loads(res.read().decode("utf8"))
+            except Exception as err:  # noqa: BLE001
+                last = str(err)
+                time.sleep(2 * (attempt + 1))
+        return {"error": last}
+    return cached("nominatim", q, fetch)
+
+
+def km(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def words(name):
+    return {w for w in re.findall(r"[a-z0-9]+", (name or "").lower()) if w not in STOP and len(w) > 1}
+
+
+def city_point(city, state, country):
+    if not city:
+        return None
+    hits = nominatim(", ".join(x for x in (city, state, country if country not in (None, "USA") else None) if x))
+    if isinstance(hits, dict) or not hits:
+        return None
+    return (float(hits[0]["lat"]), float(hits[0]["lon"]))
+
+
+def place(v):
+    """(lat, lng, source) or None."""
+    centre = city_point(v["city"], v["state"], v["country"])
+    queries = []
+    if v["city"]:
+        queries.append(f"{v['name']}, {v['city']}, {v['state'] or ''}".strip(", "))
+    if v["state"]:
+        queries.append(f"{v['name']}, {v['state']}")
+    if v["zip"]:
+        queries.append(f"{v['name']} {v['zip']}")
+    for q in queries:
+        hits = nominatim(q)
+        if isinstance(hits, dict):
+            continue
+        for h in hits:
+            p = (float(h["lat"]), float(h["lon"]))
+            if centre is None or km(p, centre) <= 30:
+                return (round(p[0], 6), round(p[1], 6), f"nominatim {time.strftime('%Y-%m-%d')}: {q}")
+    return None
+
+
+def tz_of(lat, lng):
+    from timezonefinder import TimezoneFinder
+    tz_of.tf = getattr(tz_of, "tf", None) or TimezoneFinder()
+    return tz_of.tf.timezone_at(lat=lat, lng=lng)
+
+
+def elevation(lat, lng, country):
+    def fetch():
+        try:
+            if country in USGS_COUNTRIES:
+                f = usgs_feet(lat, lng)
+                return [round(f), "usgs-epqs"] if f is not None else None
+            f = open_elevation_feet(lat, lng)
+            return [round(f), "open-elevation"] if f is not None else None
+        except Exception:  # noqa: BLE001
+            return None
+    return cached("elevation", f"{lat},{lng}", fetch)
+
+
+def main():
+    report_only = "--report" in sys.argv
+    collected = json.load(open(COLLECTED))
+    pros = merged_venues()
+    for v in json.load(open(os.path.join(ROOT, "seed", "mls_venues.json")))["venues"]:
+        if not v.get("merge_into") and v["key"] not in pros:
+            pros[v["key"]] = {**v, "aliases": set(v.get("aliases", [])) | {v["name"]},
+                              "provider_ids": {"espn_soccer_venue_ids": v["provider_ids"]["espn_venue_ids"]}}
+    by_pro_id = {}
+    for k, p in pros.items():
+        for ns, field in NS_KEY.items():
+            for i in p["provider_ids"].get(field, []) or []:
+                by_pro_id[(ns, str(i))] = k
+
+    rows, misses = {}, []
+    for n, v in enumerate(sorted(collected, key=lambda x: -x["games"])):
+        if n and n % 50 == 0:
+            print(f"  {n}/{len(collected)} venues, {len(misses)} misses so far", flush=True)
+        field = NS_KEY[v["namespace"]]
+        pro = by_pro_id.get((v["namespace"], v["espn_venue_id"]))
+        lat = lng = source = None
+        if pro:
+            p = pros[pro]
+            lat, lng, source = p.get("lat"), p.get("lng"), f"pro venue {pro}"
+        elif not report_only:
+            got = place(v)
+            if got:
+                lat, lng, source = got
+        if lat is None and not pro:
+            misses.append({k: v[k] for k in ("namespace", "espn_venue_id", "name", "city", "state", "games", "sports")})
+            continue
+        if not pro:
+            # The same building as a pro venue: within 300 m with a word in common.
+            for k, p in pros.items():
+                if p.get("lat") is None:
+                    continue
+                if km((lat, lng), (p["lat"], p["lng"])) <= 0.3 and words(v["name"]) & set().union(*(words(a) for a in p["aliases"])):
+                    pro = k
+                    break
+        target = None
+        if not pro:
+            for k, r in rows.items():
+                if r["merge_into"] or r["lat"] is None:
+                    continue
+                if km((lat, lng), (r["lat"], r["lng"])) <= 0.3 and words(v["name"]) & set().union(*(words(a) for a in r["aliases"])):
+                    target = k
+                    break
+        key = pro and f"pro:{pro}" or target
+        if not key:
+            base = "college-" + slug(v["name"])[:50]
+            key = base if base not in rows else f"{base}-{slug(v['state'] or v['espn_venue_id'])}"
+            if key in rows:
+                key = f"{base}-{v['espn_venue_id']}"
+        r = rows.get(key) or {
+            "key": pro or key, "merge_into": pro, "name": v["name"], "city": v["city"], "state": v["state"],
+            "country": v["country"] or "USA", "lat": lat, "lng": lng, "coords_source": source,
+            "geofence_m": GEOFENCE[v["namespace"]], "sports": [], "aliases": [], "games": 0,
+            "provider_ids": {}, "home_of": {},
+        }
+        r["provider_ids"].setdefault(field, [])
+        if v["espn_venue_id"] not in r["provider_ids"][field]:
+            r["provider_ids"][field].append(v["espn_venue_id"])
+        r["sports"] = sorted(set(r["sports"]) | set(v["sports"]))
+        r["aliases"] = sorted(set(r["aliases"]) | {v["name"]})
+        r["games"] += v["games"]
+        r["geofence_m"] = max(r["geofence_m"], GEOFENCE[v["namespace"]])
+        for sport, ids in v["home_of"].items():
+            r["home_of"][sport] = sorted(set(r["home_of"].get(sport, [])) | set(ids))
+        rows[key] = r
+
+    if not report_only:
+        for r in rows.values():
+            if r["merge_into"] or r["lat"] is None:
+                continue
+            r["tz"] = tz_of(r["lat"], r["lng"])
+            e = elevation(r["lat"], r["lng"], r["country"])
+            r["elevation_ft"], r["elevation_source"] = (e[0], e[1]) if e else (None, None)
+
+    out = sorted(rows.values(), key=lambda r: (r["merge_into"] is not None, r["key"]))
+    doc = {
+        "_comment": [
+            "Every venue a Division I college game used since 2016 (football, basketball, soccer).",
+            "Generated by seed/scripts/college_venues.py from ingest/src/college/venues.ts; coordinates from",
+            "OpenStreetMap Nominatim within 30 km of ESPN's city, zones from timezonefinder, elevations from USGS.",
+            "merge_into names the pro venue a row is (the college ESPN ids join it); misses are listed apart.",
+        ],
+        "venues": out,
+        "misses": sorted(misses, key=lambda m: -m["games"]),
+    }
+    if not report_only:
+        with open(OUT, "w") as f:
+            json.dump(doc, f, indent=1)
+            f.write("\n")
+    placed = [r for r in out if not r["merge_into"]]
+    print(f"{len(collected)} ESPN venues -> {len(out)} rows: {len(placed)} new, {len(out) - len(placed)} pro venues gained college ids; "
+          f"{len(misses)} misses ({sum(m['games'] for m in misses)} games)")
+
+
+if __name__ == "__main__":
+    main()
