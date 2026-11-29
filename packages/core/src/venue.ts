@@ -9,6 +9,11 @@ export const VENUE_NOUN: Readonly<Record<string, { one: string; many: string }>>
   nfl: { one: 'stadium', many: 'stadiums' },
   nba: { one: 'arena', many: 'arenas' },
   mls: { one: 'stadium', many: 'stadiums' },
+  ncaaf: { one: 'stadium', many: 'stadiums' },
+  ncaamb: { one: 'arena', many: 'arenas' },
+  ncaawb: { one: 'arena', many: 'arenas' },
+  ncaams: { one: 'stadium', many: 'stadiums' },
+  ncaaws: { one: 'stadium', many: 'stadiums' },
 };
 
 const GENERIC = { one: 'venue', many: 'venues' } as const;

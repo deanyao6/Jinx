@@ -334,7 +334,7 @@ const MLB_KINDS = new Set<string>([
 ]);
 
 /** The event half of the note, before any name. Empty when the description has to stand in. */
-const EVENT_BY_SPORT: Record<string, (input: ScoringNoteInput) => string> = {
+export const EVENT_BY_SPORT: Record<string, (input: ScoringNoteInput) => string> = {
   nfl: (input) =>
     input.kind != null && NFL_KINDS.has(input.kind)
       ? nflEvent(input.kind as NflScoringKind, input.description)

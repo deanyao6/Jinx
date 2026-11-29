@@ -5,7 +5,7 @@
  * A famous row carries its own title; a personal badge carries a kind and a player, and its
  * title is built here from `personalBadgeTitle` in @jinx/core so the words live in one place.
  */
-import { personalBadgeExplanation, personalBadgeTitle } from '@jinx/core';
+import { SPORT_SHORT_LABEL, personalBadgeExplanation, personalBadgeTitle } from '@jinx/core';
 
 /** What a famous-game row needs to be drawn, from either RPC. */
 export type FamousItem = {
@@ -32,7 +32,7 @@ export type FamousListItem = FamousItem & {
 };
 
 /** League names, keyed by sport so a new league is a row. */
-const LEAGUE_LABEL: Record<string, string> = { mlb: 'MLB', nfl: 'NFL', nba: 'NBA', mls: 'MLS' };
+const LEAGUE_LABEL: Readonly<Record<string, string>> = SPORT_SHORT_LABEL;
 
 export function leagueLabel(sportId: string): string {
   return LEAGUE_LABEL[sportId] ?? sportId.toUpperCase();

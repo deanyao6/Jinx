@@ -1,3 +1,4 @@
+import { SPORTS } from './types.js';
 /** Bounded sports search interpretation. Catalog candidates come from the database. */
 export type SearchFilters = {
   sport?: string;
@@ -79,7 +80,7 @@ export function parseSearch(query: string, selected: SearchFilters = {}): Parsed
   const result: ParsedSearch = { query, words: [], phrases: [], filters };
   const fail = (error: string) => ({ ...result, error });
   if (query.length > 160) return fail('Use a shorter search (up to 160 characters).');
-  if (filters.sport && !['mlb', 'nfl', 'nba', 'mls'].includes(filters.sport))
+  if (filters.sport && !(SPORTS as readonly string[]).includes(filters.sport))
     return fail('Choose a supported league.');
   if (
     filters.season != null &&

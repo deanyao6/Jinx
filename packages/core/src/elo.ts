@@ -11,6 +11,7 @@
  *   Neutral-site games use home_adv = 0.
  */
 import type { Sport } from './types.js';
+import { pending } from './sports.js';
 
 export interface EloParams {
   k: number;
@@ -21,11 +22,24 @@ export interface EloParams {
   movMultiplier: boolean;
 }
 
-// MLS has its own three-outcome model below (THREE_WAY_PARAMS); the binary one never fits a draw.
-export const ELO_PARAMS: Record<Exclude<Sport, 'mls'>, EloParams> = {
+/** Sports with draws take the three-outcome model (THREE_WAY_PARAMS); the binary one never fits a draw. */
+export type ThreeWaySport = 'mls' | 'ncaams' | 'ncaaws';
+export type BinaryEloSport = Exclude<Sport, ThreeWaySport>;
+
+// The college rows are pending until sessions A and B backtest them (docs/elo-backtest.md).
+const PENDING_ELO = (owner: string): EloParams =>
+  pending(
+    { k: 20, homeAdv: 50, seasonRegression: 1 / 3, base: 1500, movMultiplier: true },
+    `filled by session ${owner}`,
+  );
+
+export const ELO_PARAMS: Record<BinaryEloSport, EloParams> = {
   mlb: { k: 4, homeAdv: 24, seasonRegression: 1 / 3, base: 1500, movMultiplier: false },
   nfl: { k: 20, homeAdv: 48, seasonRegression: 1 / 3, base: 1505, movMultiplier: true },
   nba: { k: 8, homeAdv: 50, seasonRegression: 1 / 3, base: 1500, movMultiplier: true },
+  ncaaf: PENDING_ELO('A'),
+  ncaamb: PENDING_ELO('B'),
+  ncaawb: PENDING_ELO('B'),
 };
 
 export interface EloGameInput {
@@ -157,10 +171,22 @@ export interface ThreeWayParams extends EloParams {
   draw: number;
 }
 
-export const THREE_WAY_PARAMS: Record<'mls', ThreeWayParams> = {
+export function isThreeWaySport(sport: string): sport is ThreeWaySport {
+  return Object.prototype.hasOwnProperty.call(THREE_WAY_PARAMS, sport);
+}
+
+export const THREE_WAY_PARAMS: Record<ThreeWaySport, ThreeWayParams> = {
   // Fitted 2026-09-22 on 2016-2025 (docs/elo-backtest.md): three-way log loss 1.0358 over 3,911
   // matches from 2018 against 1.0518 for the base rates; the grid's floor was flat around it.
   mls: { k: 30, homeAdv: 100, seasonRegression: 1 / 3, base: 1500, movMultiplier: true, draw: 0.8 },
+  ncaams: pending(
+    { k: 30, homeAdv: 100, seasonRegression: 1 / 3, base: 1500, movMultiplier: true, draw: 0.8 },
+    'filled by session C',
+  ),
+  ncaaws: pending(
+    { k: 30, homeAdv: 100, seasonRegression: 1 / 3, base: 1500, movMultiplier: true, draw: 0.8 },
+    'filled by session C',
+  ),
 };
 
 export interface ThreeWayProbabilities {

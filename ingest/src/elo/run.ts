@@ -10,6 +10,8 @@
  */
 import {
   ELO_PARAMS,
+  isThreeWaySport,
+  type BinaryEloSport,
   THREE_WAY_PARAMS,
   runElo,
   runEloThreeWay,
@@ -55,13 +57,13 @@ export async function computeElo(sport: Sport, opts: { write: boolean }): Promis
     awayScore: r.status === 'final' ? r.away_score : null,
     isNeutralSite: r.is_neutral_site,
   }));
-  // MLS: the three-outcome model (draws), scored three ways; the others: the binary one.
-  const params = sport === 'mls' ? THREE_WAY_PARAMS.mls : ELO_PARAMS[sport];
-  const run =
-    sport === 'mls'
-      ? runEloThreeWay(games, THREE_WAY_PARAMS.mls, { scoreFromSeason: 2018 })
-      : runElo(games, ELO_PARAMS[sport]);
-  const drawNote = sport === 'mls' ? `, draw=${THREE_WAY_PARAMS.mls.draw}` : '';
+  // Sports with draws (THREE_WAY_PARAMS keys): the three-outcome model, scored three ways; the others: the binary one.
+  const threeWay = isThreeWaySport(sport) ? THREE_WAY_PARAMS[sport] : null;
+  const params = threeWay ?? ELO_PARAMS[sport as BinaryEloSport];
+  const run = threeWay
+    ? runEloThreeWay(games, threeWay, sport === 'mls' ? { scoreFromSeason: 2018 } : {})
+    : runElo(games, params);
+  const drawNote = threeWay ? `, draw=${threeWay.draw}` : '';
   console.log(
     `${sport}: ${games.length} games, ${run.scoredGames} scored; log loss ${run.logLoss?.toFixed(4) ?? 'n/a'} (K=${params.k}, home_adv=${params.homeAdv}, regression=${params.seasonRegression.toFixed(3)}${drawNote})`,
   );
@@ -89,7 +91,7 @@ export async function computeElo(sport: Sport, opts: { write: boolean }): Promis
     // MLS carries the draw too; the away probability is what is left.
     draw_prob:
       'drawProb' in r && typeof r.drawProb === 'number' ? Number(r.drawProb.toFixed(5)) : null,
-    method: sport === 'mls' ? 'elo_draw_v1' : 'elo_v1',
+    method: isThreeWaySport(sport) ? 'elo_draw_v1' : 'elo_v1',
     computed_at: new Date().toISOString(),
   }));
   // Games not yet started: refresh. Games already started: insert only if missing (frozen).

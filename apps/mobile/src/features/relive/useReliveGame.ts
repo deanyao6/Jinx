@@ -46,7 +46,7 @@ export type ReliveGameData = {
  * so the middle one follows the sport rather than being hardcoded; the outer two are the
  * start and end of any game.
  */
-const CHART_LABELS: Readonly<Record<string, ReliveFixture['chartLabels']>> = {
+export const CHART_LABELS: Readonly<Record<string, ReliveFixture['chartLabels']>> = {
   mlb: { left: 'First pitch', middle: '7th inning', right: 'Final' },
   nfl: { left: 'Kickoff', middle: 'Halftime', right: 'Final' },
   nba: { left: 'Tip-off', middle: 'Halftime', right: 'Final' },

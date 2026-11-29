@@ -1,10 +1,11 @@
+import { SPORTS } from './types.js';
 import { describe, expect, it } from 'vitest';
 
 import { GOOD_GAME_RULES, NICHE_GOOD_GAMES, isGoodGame, lineCaption } from './goodGame.js';
 
 describe('a good game, per sport (Dean, 2026-09-22)', () => {
   it('has a rule for every sport', () => {
-    expect(Object.keys(GOOD_GAME_RULES).sort()).toEqual(['mlb', 'mls', 'nba', 'nfl']);
+    expect(Object.keys(GOOD_GAME_RULES).sort()).toEqual([...SPORTS].sort());
     expect(NICHE_GOOD_GAMES).toBe(10);
     expect(isGoodGame('mlb', null)).toBe(false);
   });

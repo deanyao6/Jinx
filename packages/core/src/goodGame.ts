@@ -9,6 +9,7 @@
  * game (Dean, 2026-09-17): the NFL line counts touchdowns reached, not points kicked.
  */
 import type { Sport } from './types.js';
+import { pending } from './sports.js';
 
 /** A box-score line, the handful of numbers the rule reads. Absent numbers are zero. */
 export type BoxLine = {
@@ -52,6 +53,11 @@ export type GoodGameRule = {
 
 const n = (v: number | undefined): number => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 
+// Until the owning session writes the rule, nobody has a good game in that sport.
+function pendingRule(owner: string): GoodGameRule {
+  return pending({ summary: '', isGood: () => false }, `filled by session ${owner}`);
+}
+
 export const GOOD_GAME_RULES: Readonly<Record<Sport, GoodGameRule>> = {
   mlb: {
     summary:
@@ -87,6 +93,11 @@ export const GOOD_GAME_RULES: Readonly<Record<Sport, GoodGameRule>> = {
     isGood: (l) =>
       n(l.goals) >= 1 || n(l.assists) >= 1 || (l.gk === true && l.clean_sheet === true),
   },
+  ncaaf: pendingRule('A'),
+  ncaamb: pendingRule('B'),
+  ncaawb: pendingRule('B'),
+  ncaams: pendingRule('C'),
+  ncaaws: pendingRule('C'),
 };
 
 /** How many good games a fan must have seen from a non-superstar for the player to earn a row. */

@@ -91,7 +91,7 @@ export function officialHighlightsUrl(game: HighlightsGame): string {
   return MLB_VIDEO_HUB;
 }
 
-const SITE_LABEL: Record<string, string> = {
+export const SITE_LABEL: Record<string, string> = {
   mlb: 'Opens on MLB.com',
   nfl: 'Opens on NFL.com',
   nba: 'Opens on NBA.com',

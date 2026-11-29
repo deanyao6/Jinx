@@ -1,3 +1,4 @@
+import { SPORT_SHORT_LABEL } from '@jinx/core';
 import type { Post, PostGame } from './types';
 
 /**
@@ -55,7 +56,7 @@ export function gameDate(
   }
 }
 
-const SPORT_LABEL: Record<string, string> = { mlb: 'MLB', nfl: 'NFL', nba: 'NBA', mls: 'MLS' };
+const SPORT_LABEL: Readonly<Record<string, string>> = SPORT_SHORT_LABEL;
 
 function payloadString(post: Post, key: string): string | null {
   const v = post.payload[key];

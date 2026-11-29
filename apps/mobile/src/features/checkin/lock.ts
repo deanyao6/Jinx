@@ -9,7 +9,7 @@ export type Sport = 'mlb' | 'nfl' | 'nba' | string;
  * packages/core/src/pledge.ts: how many minutes after the start the estimate sits, whether
  * a first score locks it, and whether there is live state to read.
  */
-const LOCK_RULES: Readonly<
+export const LOCK_RULES: Readonly<
   Record<string, { estimateMinutes: number; firstScoreLocks: boolean; live: boolean }>
 > = {
   mlb: { estimateMinutes: 30, firstScoreLocks: true, live: true },
@@ -134,14 +134,14 @@ export function formatCountdown(targetIso: string, nowMs: number): string {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
-const LOCK_RULE_COPY: Readonly<Record<string, string>> = {
+export const LOCK_RULE_COPY: Readonly<Record<string, string>> = {
   mlb: 'Locks at the end of the 1st or the first run',
   nfl: 'Locks at the first score or 10:00 left in Q1 (estimated)',
   nba: 'Locks at the end of the 1st quarter',
   mls: 'Locks at the first goal or halftime',
 };
 
-const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
+export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
   mlb: 'or the moment anyone scores a run',
   nfl: 'or the moment anyone scores',
   nba: 'about 30 minutes after tip-off',

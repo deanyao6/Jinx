@@ -4,7 +4,38 @@ import type { BoxLine } from './goodGame.js';
  * Everything here is plain data; no provider-specific shapes leak past the adapters.
  */
 
-export type Sport = 'mlb' | 'nfl' | 'nba' | 'mls';
+export type Sport = 'mlb' | 'nfl' | 'nba' | 'mls' | CollegeSport;
+
+/**
+ * College sports (docs/prompts/college/README.md D3): football (FBS and FCS), men's and women's
+ * Division I basketball, men's and women's Division I soccer. A school owns one team per sport.
+ */
+export type CollegeSport = 'ncaaf' | 'ncaamb' | 'ncaawb' | 'ncaams' | 'ncaaws';
+
+/** Every sport, in display order. The registry test (`sportRegistry.test.ts`) walks this list. */
+export const SPORTS: readonly Sport[] = [
+  'mlb',
+  'nfl',
+  'nba',
+  'mls',
+  'ncaaf',
+  'ncaamb',
+  'ncaawb',
+  'ncaams',
+  'ncaaws',
+];
+
+export const COLLEGE_SPORTS: readonly CollegeSport[] = [
+  'ncaaf',
+  'ncaamb',
+  'ncaawb',
+  'ncaams',
+  'ncaaws',
+];
+
+export function isCollegeSport(sport: string): sport is CollegeSport {
+  return (COLLEGE_SPORTS as readonly string[]).includes(sport);
+}
 
 export type GameStatus = 'scheduled' | 'live' | 'final' | 'postponed' | 'suspended' | 'cancelled';
 

@@ -5,6 +5,7 @@
  */
 import { mlsTrueLock } from './providers/mls/detail.js';
 import type { CanonicalGameDetail, LiveState, MlbPlay, NbaPlay, NflPlay, Sport } from './types.js';
+import { pending } from './sports.js';
 
 export const PLEDGE_GRACE_MS = 60_000;
 
@@ -77,6 +78,27 @@ export const LOCK_RULES: Record<
   // The first goal or halftime locks; kick-offs run about 13 minutes late, so the estimate is a
   // quarter of an hour. Live state comes from the phone (features/live/feeds.ts).
   mls: { estimateMinutes: 15, firstScoreLocks: true, live: true },
+  // Pending: each owning session writes the real rule and its pledge.test.ts cases.
+  ncaaf: pending(
+    { estimateMinutes: 12, firstScoreLocks: true, live: false },
+    'filled by session A',
+  ),
+  ncaamb: pending(
+    { estimateMinutes: 30, firstScoreLocks: false, live: false },
+    'filled by session B',
+  ),
+  ncaawb: pending(
+    { estimateMinutes: 30, firstScoreLocks: false, live: false },
+    'filled by session B',
+  ),
+  ncaams: pending(
+    { estimateMinutes: 45, firstScoreLocks: true, live: false },
+    'filled by session C',
+  ),
+  ncaaws: pending(
+    { estimateMinutes: 45, firstScoreLocks: true, live: false },
+    'filled by session C',
+  ),
 };
 
 /**

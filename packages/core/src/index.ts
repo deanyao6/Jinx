@@ -1,5 +1,6 @@
 // @jinx/core: pure domain rules. No I/O, no framework imports.
 export * from './types.js';
+export * from './sports.js';
 export * from './elo.js';
 export * from './goodGame.js';
 export * from './rows.js';
