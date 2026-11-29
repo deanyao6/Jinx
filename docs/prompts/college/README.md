@@ -86,6 +86,10 @@ depend on, each to be re-verified with a fixture before code depends on it:
 Each has a recommendation. A session takes the recommendation unless Dean has answered
 otherwise here. Record any answer in this section before the sessions start.
 
+**Dean answered on 2026-11-29: yes to D1 (FBS and FCS), D2 (women's basketball), D4 (schools
+as rows) and D6 (the phone reads ESPN's college scoreboards).** These are decided; do not
+reopen them. D3, D5 and D7 to D10 were not answered, so their recommendations stand.
+
 | # | Question | Recommended |
 |---|---|---|
 | D1 | Divisions in football | **FBS and FCS.** FCS is the whole of the Ivy League, the HBCU classics, North Dakota State; same source, same parser, `groups=81` |
@@ -141,7 +145,7 @@ client, the picker. Starting A and B before F merges is how the social v2 seams 
 | F | `college` | `~/Desktop/Jinx-college` | `20261130000100`+ | `100`+ | 8090 | "Jinx college" |
 | A | `college-football` (from `college`) | `~/Desktop/Jinx-cfb` | `20261201010000`+ | `110`+ | 8091 | "Jinx cfb" |
 | B | `college-basketball` (from `college`) | `~/Desktop/Jinx-cbb` | `20261201020000`+ | `120`+ | 8092 | "Jinx cbb" |
-| I | `college` | the main checkout, read-only except merges | none of its own | none | none | none |
+| I | `college` | `~/Desktop/Jinx-college`, F's worktree after F ends (git lets a branch be checked out in only one worktree) | none of its own | none | none | none |
 | C | `college-soccer` | `~/Desktop/Jinx-csoc` | `20270601000100`+ | `130`+ | 8093 | "Jinx csoc" |
 
 The highest migration on `main` today is `20260924030300` and the highest test `090`. The
@@ -226,7 +230,7 @@ In order, each proven by reading hosted, never by a job saying it succeeded:
 3. When F's gate is green and `college` holds it, three sessions at once:
    - `Read docs/prompts/college/README.md, then build 01_football.md as session A.`
    - `Read docs/prompts/college/README.md, then build 02_basketball.md as session B.`
-   - In the main checkout: `Read docs/prompts/college/README.md, then run 04_integrator.md as
+   - In `~/Desktop/Jinx-college`: `Read docs/prompts/college/README.md, then run 04_integrator.md as
      session I, watching sessions A and B.` Sessions on this machine can message each other,
      so A and B report to I, and I routes findings back.
 4. I merges and reports. Dean approves `main` and the hosted rollout (section 7).

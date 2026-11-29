@@ -1,7 +1,8 @@
 # Session I: the integrator
 
-You run alongside sessions A (football) and B (basketball), in the main checkout
-`~/Desktop/Jinx`, on branch `college`. You write almost no feature code. Your job is the one
+You run alongside sessions A (football) and B (basketball), in `~/Desktop/Jinx-college`
+(session F's worktree, which already has `college` checked out; git allows a branch in only
+one worktree), on branch `college`. You write almost no feature code. Your job is the one
 that saved social v2: **every serious defect that night was invisible to the session that
 caused it**, and was found by someone checking from outside. Read `README.md` in this folder,
 and the memory note `project-social-v2-parallel-sessions`, before anything else.
