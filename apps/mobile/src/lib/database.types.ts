@@ -3042,14 +3042,17 @@ export type Database = {
         Row: {
           id: string
           name: string
+          short_label: string
         }
         Insert: {
           id: string
           name: string
+          short_label: string
         }
         Update: {
           id?: string
           name?: string
+          short_label?: string
         }
         Relationships: []
       }
@@ -4785,6 +4788,22 @@ export type Database = {
           is_private: boolean
         }[]
       }
+      school_directory: {
+        Args: never
+        Returns: {
+          conference_key: string
+          conference_name: string
+          home_city: string
+          key: string
+          name: string
+          school_id: string
+          short_name: string
+          sports: string[]
+          state: string
+          team_ids: string[]
+          theme_team_id: string
+        }[]
+      }
       search_schools: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
@@ -4800,6 +4819,8 @@ export type Database = {
           sports: string[]
           state: string
           tier: number
+          team_ids: string[]
+          theme_team_id: string
         }[]
       }
       search_teams: {

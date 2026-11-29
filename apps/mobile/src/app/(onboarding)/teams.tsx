@@ -8,6 +8,8 @@ import { Loading } from '@/components/Loading';
 import { Notice, errorMessage } from '@/components/Notice';
 import { Screen } from '@/components/Screen';
 import { StepIntro } from '@/features/onboarding/ui/StepIntro';
+import { SchoolPicker } from '@/features/schools/SchoolPicker';
+import { SectionHeader } from '@/components/SectionHeader';
 import { TeamTiles } from '@/features/onboarding/ui/TeamTiles';
 import { useFavoriteTeams, useSetFavoriteTeams } from '@/features/profile/queries';
 import type { Team } from '@/features/teams/queries';
@@ -77,6 +79,9 @@ function TeamsPage({
         />
         {error ? <Notice tone="error">{error}</Notice> : null}
         <TeamTiles selected={selected} onChange={onChange} />
+        {/* College is picked by school, not team: about 365 schools do not fit the tiles above. */}
+        <SectionHeader title="College" />
+        <SchoolPicker selected={selected} onChange={onChange} />
       </Screen>
       {/* Sixty teams is a long scroll, so the one action stays in reach under it. */}
       <View

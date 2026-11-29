@@ -1,0 +1,54 @@
+-- The school picker's reads (migration 20261130000300): the directory groups schools by their
+-- latest conference and carries their teams; search returns the same team columns. Own "f102"
+-- fixtures, so it passes on CI's empty database and on the loaded local one.
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(10);
+
+insert into public.conferences (id, key, name, short_name) values
+  ('f1020000-0000-4000-8000-0000000000c1', 'f102-old', 'F102 Old Conference', 'F102 Old'),
+  ('f1020000-0000-4000-8000-0000000000c2', 'f102-new', 'F102 New Conference', 'F102 New');
+insert into public.schools (id, key, short_name, name, espn_location, espn_school_id) values
+  ('f1020000-0000-4000-8000-0000000000a1', 'f102-mover', 'Fmoverx', 'Fmoverx Owls', 'Fmoverx', 'f102-1'),
+  ('f1020000-0000-4000-8000-0000000000a2', 'f102-hoops', 'Fhoopsx', 'Fhoopsx Hawks', 'Fhoopsx', 'f102-2');
+insert into public.teams (id, sport_id, name, city, abbreviation, provider, provider_team_id, franchise_id, school_id) values
+  ('f1020000-0000-4000-8000-0000000000b1', 'ncaamb', 'Fmoverx Owls', 'X', 'FMV', 'espn_ncaamb', 'f102-1', 'f102-mb-1', 'f1020000-0000-4000-8000-0000000000a1'),
+  ('f1020000-0000-4000-8000-0000000000b2', 'ncaaf',  'Fmoverx Owls', 'X', 'FMV', 'espn_ncaaf',  'f102-1', 'f102-f-1',  'f1020000-0000-4000-8000-0000000000a1'),
+  ('f1020000-0000-4000-8000-0000000000b3', 'ncaawb', 'Fhoopsx Hawks', 'X', 'FHP', 'espn_ncaawb', 'f102-2', 'f102-wb-2', 'f1020000-0000-4000-8000-0000000000a2');
+-- The mover changed conference in 2024; the directory shows where it is now.
+insert into public.team_seasons (team_id, season, conference_id, division_level) values
+  ('f1020000-0000-4000-8000-0000000000b2', 2023, 'f1020000-0000-4000-8000-0000000000c1', 'fcs'),
+  ('f1020000-0000-4000-8000-0000000000b2', 2024, 'f1020000-0000-4000-8000-0000000000c2', 'fbs'),
+  ('f1020000-0000-4000-8000-0000000000b1', 2024, 'f1020000-0000-4000-8000-0000000000c1', 'd1');
+
+insert into auth.users (id, email) values ('f1020000-0000-4000-8000-0000000000e1', 'f102-fan@test');
+set local role authenticated;
+set local request.jwt.claims to '{"sub":"f1020000-0000-4000-8000-0000000000e1","role":"authenticated"}';
+
+select is((select conference_key from public.school_directory() where key = 'f102-mover'), 'f102-new',
+  'a school sits in its latest football conference');
+select is((select sports from public.school_directory() where key = 'f102-mover'), array['ncaaf','ncaamb'],
+  'with every sport it plays');
+select is((select theme_team_id from public.school_directory() where key = 'f102-mover'), 'f1020000-0000-4000-8000-0000000000b2'::uuid,
+  'and its football team as the palette to wear');
+select is((select theme_team_id from public.school_directory() where key = 'f102-hoops'), 'f1020000-0000-4000-8000-0000000000b3'::uuid,
+  'a school without football wears its basketball team');
+select ok((select conference_key is null from public.school_directory() where key = 'f102-hoops'),
+  'a school with no season row has no conference, and is still listed');
+select is((select team_ids from public.search_schools('fmoverx') where key = 'f102-mover'),
+  array['f1020000-0000-4000-8000-0000000000b2','f1020000-0000-4000-8000-0000000000b1']::uuid[],
+  'search returns the school''s teams');
+select is((select tier from public.search_schools('fmov') where key = 'f102-mover'), 1, 'a prefix is tier 1');
+
+select is((select array_agg(short_label order by id) from public.sports where id like 'ncaa%'),
+  array['CFB','MBB','MSOC','WBB','WSOC'], 'college short labels carry no association mark');
+select is((select array_agg(short_label order by id) from public.sports where id in ('mlb','mls','nba','nfl')),
+  array['MLB','MLS','NBA','NFL'], 'the pros read as before');
+
+reset role;
+select ok(not has_function_privilege('anon', 'public.school_directory()', 'execute')
+  and not has_function_privilege('anon', 'public.search_schools(text, integer)', 'execute'),
+  'the directory and search are for signed-in fans');
+
+select * from finish();
+rollback;

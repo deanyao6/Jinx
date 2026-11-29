@@ -51,6 +51,15 @@ export default function LeagueRoute() {
           }
         />
       ))}
+      {players ? null : (
+        <PickRow
+          badge="CFB"
+          title="College"
+          meta="Pick a school, get its teams"
+          chevron
+          onPress={() => router.push('/settings/favorites/schools')}
+        />
+      )}
     </SettingsFrame>
   );
 }

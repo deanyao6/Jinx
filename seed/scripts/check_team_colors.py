@@ -3,7 +3,7 @@
 
 Checks, in order:
   1. every hex matches the team_colors CHECK constraint (^#[0-9a-f]{6}$, case-insensitive);
-  2. every MLB and NFL team in the seed files has exactly one palette, and no palette is orphaned;
+  2. every MLB, NFL, NBA and MLS team and every college school has exactly one palette, none orphaned;
   3. every row marked source 'reference' still matches design/reference.html verbatim;
   4. WCAG 2.1 contrast of --t against its screen background:
        primary_light_hex on --scr light (#FFFFFF)
@@ -104,6 +104,13 @@ def expand(hex_color):
 def main():
     data = load("team_colors.json")
     rows = data["teams"] + load("mls_colors.json")["teams"]
+    # College: one palette per school (seed/college_colors.json, scripts/design/college-palettes.mjs),
+    # keyed here as ("school", school_key) so coverage is checked against seed/college_schools.json.
+    college = [
+        dict(r, provider="school", provider_team_id=r["school_key"], abbr=r["school_key"][:4])
+        for r in load("college_colors.json")["schools"]
+    ]
+    rows = rows + college
     problems = []
     warnings = []
 
@@ -118,7 +125,7 @@ def main():
             value = row.get(field)
             if not value or not HEX.match(value):
                 problems.append(f"{row['abbr']}: {field} = {value!r} violates ^#[0-9a-f]{{6}}$")
-        if row["source"] not in ("reference", "hand_tuned"):
+        if row["source"] not in ("reference", "hand_tuned", "espn_tuned"):
             problems.append(f"{row['abbr']}: source = {row['source']!r}")
 
     # 2. coverage against the team seeds
@@ -132,6 +139,7 @@ def main():
         {("nba", t["provider_team_id"]): f"{t['city']} {t['name']}" for t in load("nba_teams.json")["teams"] if t["active"]}
     )
     expected.update({("espn_mls", t["provider_team_id"]): t["name"] for t in load("mls_teams.json")["teams"]})
+    expected.update({("school", s["key"]): s["short_name"] for s in load("college_schools.json")})
     for key, name in sorted(expected.items()):
         if key not in seen:
             problems.append(f"no palette for {name} ({key[0]}/{key[1]})")
@@ -189,9 +197,9 @@ def main():
 
     worst_light = min(results, key=lambda r: r[1])
     worst_dark = min(results, key=lambda r: r[2])
-    tuned = [r for r in results if r[0]["source"] == "hand_tuned"]
+    tuned = [r for r in results if r[0]["source"] in ("hand_tuned", "espn_tuned")]
     print()
-    print(f"{len(rows)} palettes ({len(rows) - len(tuned)} reference, {len(tuned)} hand-tuned)")
+    print(f"{len(rows)} palettes ({len(rows) - len(tuned)} reference, {len(tuned)} tuned)")
     print(f"worst light --t: {worst_light[0]['abbr']} {worst_light[1]:.2f}:1")
     print(f"worst dark  --t: {worst_dark[0]['abbr']} {worst_dark[2]:.2f}:1")
     if tuned:

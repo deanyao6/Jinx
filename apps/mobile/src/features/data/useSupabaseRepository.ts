@@ -43,7 +43,7 @@ const NO_STATS: StatsPayload = {
  */
 export function useSupabaseRepository(): { repository: Repository; status: RepositoryStatus } {
   const stats = useMyStats();
-  const teams = useTeams(false);
+  const teams = useTeams(false, 'all');
   const shapes = useVenueShapes();
   const attendances = useMyAttendances();
   const companions = useCompanionRecords();

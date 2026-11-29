@@ -1,5 +1,7 @@
 /** Date and matchup formatting shared by list rows and detail screens. */
 
+import { SPORT_SHORT_LABEL } from '@jinx/core';
+
 const DATE_SHORT: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' };
 const DATE_LONG: Intl.DateTimeFormatOptions = {
   weekday: 'short',
@@ -80,8 +82,9 @@ export function statusLabel(status: string): string {
 }
 
 /** "MLB", "NFL", "NBA": every league is its id upper-cased. */
+/** "MLB", "NFL", "CFB", "WBB": core's short labels, never an association's mark. */
 export function sportLabel(sportId: string): string {
-  return sportId.toUpperCase();
+  return (SPORT_SHORT_LABEL as Record<string, string>)[sportId] ?? sportId.toUpperCase();
 }
 
 export function doubleheaderLabel(n: number | null | undefined): string | null {

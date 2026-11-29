@@ -70,7 +70,7 @@ export function pickStatusText(opts: {
 function Live({ gameId, ctx }: { gameId: string; ctx: GameContext }) {
   const router = useRouter();
   const pledge = useMakePledge();
-  const teams = useTeams(false);
+  const teams = useTeams(false, 'all');
   const storylines = useStorylines(gameId, { poll: true });
   const records = useSeasonRecords(gameId, ctx.home.team_id, ctx.away.team_id);
   const [now, setNow] = useState(() => Date.now());

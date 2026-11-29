@@ -44,10 +44,12 @@ export function useTeamPalettes() {
     queryKey: teamPaletteKeys.all,
     enabled: signedIn,
     queryFn: async (): Promise<Map<string, TeamTokens>> => {
-      const { data, error } = await supabase.from('team_colors').select(TEAM_COLOR_COLUMNS);
-      if (error) throw error;
+      // Paged: with college teams the table is past PostgREST's 1,000-row cap (STATE.md trap 4).
+      const rows = await allPages<TeamColorsRow>((from, to) =>
+        supabase.from('team_colors').select(TEAM_COLOR_COLUMNS).order('team_id').range(from, to),
+      );
       const map = new Map<string, TeamTokens>();
-      for (const row of data as TeamColorsRow[]) map.set(row.team_id, toTeamTokens(row));
+      for (const row of rows) map.set(row.team_id, toTeamTokens(row));
       return map;
     },
     staleTime: 24 * 60 * 60_000,
@@ -55,29 +57,55 @@ export function useTeamPalettes() {
   });
 }
 
+/**
+ * Every page of a PostgREST read, 1,000 rows at a time. The college catalog (about 1,700
+ * teams and palettes) is past the cap, and a capped read drops rows silently (trap 4).
+ */
+export async function allPages<T>(
+  page: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>,
+  size = 1000,
+): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; ; from += size) {
+    const { data, error } = await page(from, from + size - 1);
+    if (error) throw error;
+    const rows = (data ?? []) as T[];
+    out.push(...rows);
+    if (rows.length < size) return out;
+  }
+}
+
+/** 'pro': the four leagues, what every team picker lists. 'all': college teams too, for lookups. */
+export type TeamScope = 'pro' | 'all';
+
 export const teamKeys = {
   all: ['teams'] as const,
   // Invalidate persisted pre-MLS catalogs when this release first opens.
-  list: (activeOnly: boolean) => ['teams', 'list', activeOnly, 'mls-v1'] as const,
+  list: (activeOnly: boolean, scope: TeamScope = 'pro') =>
+    ['teams', 'list', activeOnly, 'mls-v1', scope] as const,
   search: (query: string, sport: string | null) => ['teams', 'search', query, sport] as const,
 };
 
-export function useTeams(activeOnly = false) {
+/**
+ * Teams. The pickers keep the pros' layout exactly (scope 'pro', no school): college teams are
+ * picked by school (features/schools). Lookups by id ask for 'all', paged past the row cap.
+ */
+export function useTeams(activeOnly = false, scope: TeamScope = 'pro') {
   return useQuery({
-    queryKey: teamKeys.list(activeOnly),
-    queryFn: async (): Promise<Team[]> => {
-      let q = supabase.from('teams').select(TEAM_COLUMNS).order('sport_id').order('name');
-      if (activeOnly) q = q.eq('active', true);
-      const { data, error } = await q;
-      if (error) throw error;
-      return data;
-    },
+    queryKey: teamKeys.list(activeOnly, scope),
+    queryFn: async (): Promise<Team[]> =>
+      allPages<Team>((from, to) => {
+        let q = supabase.from('teams').select(TEAM_COLUMNS).order('sport_id').order('name');
+        if (activeOnly) q = q.eq('active', true);
+        if (scope === 'pro') q = q.is('school_id', null);
+        return q.order('id').range(from, to);
+      }),
     staleTime: 24 * 60 * 60_000,
   });
 }
 
 export function useTeamsById() {
-  const teams = useTeams(false);
+  const teams = useTeams(false, 'all');
   const map = new Map<string, Team>();
   for (const t of teams.data ?? []) map.set(t.id, t);
   return { ...teams, byId: map };

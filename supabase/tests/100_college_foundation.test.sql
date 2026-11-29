@@ -5,14 +5,18 @@
 -- database and on the loaded local one, where real schools exist.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(27);
+select plan(28);
 
 -- Sports
 select is((select count(*) from public.sports where id in ('ncaaf','ncaamb','ncaawb','ncaams','ncaaws')), 5::bigint,
   'the five college sports exist');
 select is((select name from public.sports where id = 'ncaawb'), 'Women''s college basketball', 'sport labels carry no association marks');
-select throws_ok($$insert into public.sports (id, name) values ('ncaah', 'Hockey')$$, '23514', null,
+select throws_ok($$insert into public.sports (id, name, short_label) values ('ncaah', 'Hockey', 'HKY')$$, '23514', null,
   'a sport outside the list is refused');
+
+-- Session I's finding: rooting, pledges and records join on franchise_id, so a franchise is one sport.
+select is((select count(*) from (select franchise_id from public.teams group by 1 having count(distinct sport_id) > 1) x), 0::bigint,
+  'no franchise_id is shared by teams of different sports');
 
 -- Venue nouns
 select is(public.venue_noun('ncaamb'), 'arena', 'college basketball plays in an arena');
