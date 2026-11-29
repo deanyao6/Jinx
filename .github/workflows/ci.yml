@@ -44,7 +44,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Pinned: "latest" costs a GitHub API call, and shared runners hit its rate limit
+          # (2026-11-29, twice in a row). 2.117.0 is what local runs; bump by hand.
+          version: 2.117.0
       - run: supabase db start
       - run: supabase db reset --local
       - run: supabase test db --local
