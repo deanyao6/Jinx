@@ -3,7 +3,7 @@
 -- fixtures, so it passes on CI's empty database and on the loaded local one.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(10);
+select plan(11);
 
 insert into public.conferences (id, key, name, short_name) values
   ('f1020000-0000-4000-8000-0000000000c1', 'f102-old', 'F102 Old Conference', 'F102 Old'),
@@ -44,6 +44,8 @@ select is((select array_agg(short_label order by id) from public.sports where id
   array['CFB','MBB','MSOC','WBB','WSOC'], 'college short labels carry no association mark');
 select is((select array_agg(short_label order by id) from public.sports where id in ('mlb','mls','nba','nfl')),
   array['MLB','MLS','NBA','NFL'], 'the pros read as before');
+
+select is((select count(*) from public.sports where short_label is null), 0::bigint, 'every sport has a short label');
 
 reset role;
 select ok(not has_function_privilege('anon', 'public.school_directory()', 'execute')

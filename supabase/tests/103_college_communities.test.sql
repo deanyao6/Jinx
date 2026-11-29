@@ -10,8 +10,8 @@ insert into public.venues (id, key, name, state) values
   ('f1030000-0000-4000-8000-0000000000d2', 'f103-fbs-field', 'F103 Memorial Stadium', 'IL'),
   ('f1030000-0000-4000-8000-0000000000d3', 'f103-fcs-field', 'F103 Small Field', 'MT'),
   ('f1030000-0000-4000-8000-0000000000d4', 'f103-gym', 'F103 Gym', 'MT');
-insert into public.teams (id, sport_id, name, city, abbreviation, provider, provider_team_id, franchise_id, home_venue_id) values
-  ('f1030000-0000-4000-8000-0000000000e9', 'nfl', 'F103 Pros', 'X', 'F13', 'test', 'f103-pro', 'f103-pro', 'f1030000-0000-4000-8000-0000000000d1');
+insert into public.teams (id, sport_id, name, city, abbreviation, provider, provider_team_id, franchise_id, nickname, home_venue_id) values
+  ('f1030000-0000-4000-8000-0000000000e9', 'nfl', 'F103 Pros', 'X', 'F13', 'test', 'f103-pro', 'f103-pro', 'F103 Pros', 'f1030000-0000-4000-8000-0000000000d1');
 insert into public.conferences (id, key, name, short_name) values
   ('f1030000-0000-4000-8000-0000000000c1', 'f103-conf', 'F103 Conference', 'F103');
 insert into public.schools (id, key, short_name, name, espn_location, espn_school_id) values

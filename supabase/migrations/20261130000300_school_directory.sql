@@ -81,8 +81,9 @@ update public.sports set short_label = v.l from (values
   ('mlb','MLB'),('nfl','NFL'),('nba','NBA'),('mls','MLS'),
   ('ncaaf','CFB'),('ncaamb','MBB'),('ncaawb','WBB'),('ncaams','MSOC'),('ncaaws','WSOC')) v(id, l)
 where sports.id = v.id;
-alter table public.sports alter column short_label set not null;
-alter table public.sports add constraint sports_short_label_check check (short_label !~* 'ncaa|naia' and char_length(short_label) <= 5);
+-- Nullable on purpose: an insert that predates the column (pgTAP 040) stays valid, and search
+-- falls back to upper(sport_id). Every real sport has one (pgTAP 102).
+alter table public.sports add constraint sports_short_label_check check (short_label is null or (short_label !~* 'ncaa|naia' and char_length(short_label) <= 5));
 
 create or replace function public.search_entities_v2(p_phrases text[], p_sport text DEFAULT NULL::text)
  RETURNS jsonb

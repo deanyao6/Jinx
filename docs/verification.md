@@ -1212,3 +1212,73 @@ else: no key events, no commentary, no box score. An in-progress soccer status i
 - `espn_womens_college_basketball_schedules`, `cfb_groups`, `mbb_groups`, `wbb_groups`
   (`*_group_seasons.csv`: conference identity per season, not membership).
 - **No soccer tag.**
+
+### College reference data: schools, teams, conferences by season (session F, step 4) — VERIFIED 2026-11-29
+
+`ingest/src/college/reference.ts --write` crawled ESPN's core API for conference membership in
+every season kept (football 2002 to 2026; basketball 2004-05 to 2026-27, ESPN's 2005 to 2027),
+about 4,400 requests at one a second, cached under `ingest/.cache/espn-college/`. Result: **374
+schools, 1,586 teams** (football 282, men's and women's basketball 372 each, women's soccer 347,
+men's soccer 213), **38 conferences**, **21,812 team seasons**. Division I in 2026-27: 365 men's
+and 363 women's basketball teams; football 2026: 138 FBS and 128 FCS.
+
+What the crawl found, each now handled in code with a test or a refusal:
+
+- **ESPN files exhibition all-star teams as a conference**: group 51 "All-star Bowls" sits under
+  FBS in 2014 and 2015 ("SOUTH All-Stars", "American", "National"). Dropped by name
+  (`isNotAConference`).
+- **A school can have two ESPN ids**: West Florida's football team is `110242`, its basketball
+  and soccer teams point at `2697`. `SCHOOL_ID_ALIASES` maps it; any other two ids with one name
+  stop the build ("Two schools share the key").
+- **Conference ids and short names differ by sport** (the ACC is group 1 in football and 2 in
+  basketball; "A 10" and "A10"; "Southern" and "SoCon"), but full names agree once "Conference"
+  or "League" is dropped, so a conference's key is its full name. ESPN labels basketball's
+  group 13 "Metro Conference"; its members (Iona, Siena, Marist) are the MAAC, fixed by name.
+- **ESPN applies today's names backwards**: basketball's WAC history reads "United Athletic
+  Conference" (the 2026 rebrand), the 2021 CAA reads "Coastal Athletic Association".
+- **ESPN's core API files the WAC under FCS for 2002 to 2012**, when it was an FBS conference.
+  `crosscheck.ts` found it against sportsdataverse; football's division per season now comes from
+  `cfb_schedules` (CFBD's `home_division`) wherever it has one: 103 rows changed.
+- Programs that left Division I come from the core API's record of their last season (Hartford
+  2023, St. Francis Brooklyn 2023, Savannah State 2019, and in football Hofstra and Northeastern
+  2009 and the MAAC football schools of 2004 to 2007).
+
+**Cross-check against sportsdataverse** (`npx tsx ingest/src/college/crosscheck.ts`, 2002 to
+2025): each team's ESPN conference group id per season from the basketball schedules'
+`home_conference_id`/`away_conference_id`, and football's division and conference from
+`cfb_schedules` (CFBD names, mapped by vote). **Basketball agrees 100% in every season, men's and
+women's. Football agrees on 5,869 of 5,888 team seasons; overall 20,646 of 20,665 (99.91%).** All 19
+left are football conferences in a transition year where the two sources file a team
+differently, never a division: the 2004 Great West founders (Cal Poly, Southern Utah, Northern
+Colorado) and 2008's Presbyterian and Bryant that ESPN lists independent; the five 2021 WAC
+football members ESPN files under its "ASUN-WAC Challenge" group; Robert Morris and Stephen F.
+Austin in 2023; Utah State 2002 and Florida A&M 2004, which CFBD lists independent. ESPN's
+conference is kept for all of them. FCS-to-FBS moves read back right: James Madison
+2022, Sam Houston and Jacksonville State 2023, Kennesaw State 2024, Delaware and Missouri State
+2025; Texas to the SEC and USC to the Big Ten in 2024.
+
+**Names.** `teams.nickname` and `schools.short_name` are ESPN's `location` ("Ohio State", "Ole
+Miss", "UConn", "Miami", "Miami (OH)"), with two overrides: Pennsylvania is "Penn", and
+football's "George Mason University" is "George Mason". `seed/college_aliases.json` is hand-kept;
+OSU and MSU sit on every school they name, so search asks which.
+
+**Venue ids.** College basketball and the NBA share ESPN's basketball venue ids (Chase Center
+`6270`, Prudential Center `1826`, Benchmark International Arena `1396` in both the 2025
+tournament fixtures and `seed/nba_venues.json`), so college arenas resolve through
+`espn_venue_ids`; college soccer shares MLS's `espn_soccer_venue_ids`; football ids are new, under
+`espn_football_venue_ids` (`VenueMaps.byEspnFootballVenueId`, `COLLEGE_VENUE_MAP` in the writer).
+
+### College palettes (session F, step 6) — GENERATED 2026-11-29
+
+`scripts/design/college-palettes.mjs`: one palette per school from ESPN's `color` and
+`alternateColor`, every team of the school wears it. Accents walk CIE lightness with the
+colour's a* and b* held until they clear 4.5:1 on #FFFFFF and #0E1115 (`seed:colors:check`
+passes: 499 palettes, the worst tuned accent exactly 4.50:1). Two earlier tunings were tried and
+dropped: HSL lightness at full saturation turned Texas A&M's #500000 into #f90808, and mixing
+toward white turned it grey (#9f7373); now #bd645a. **For Dean's eye**: 19 schools whose primary is
+white or black took the alternate as the fill (App State, Vanderbilt, UMBC, UC San Diego and 15
+more, printed by the script), and 49 whose light accent moved more than a CIE distance of 12
+from ESPN, nearly all golds and yellows that cannot read on white without darkening (Arizona
+State, Missouri, West Virginia, Tennessee's orange); `node scripts/design/college-palettes.mjs`
+prints both lists. Men's soccer's placeholder colours are never used: soccer teams take their
+school's palette.
