@@ -1,0 +1,28 @@
+name: College sources probe
+
+# Read-only: proves a GitHub runner reaches ESPN's site and core APIs and the
+# sportsdataverse release downloads before any college job is scheduled on them.
+on:
+  workflow_dispatch:
+  push:
+    branches: [college]
+    paths:
+      - ingest/src/college/probe.ts
+      - .github/workflows/college-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Probe ESPN and sportsdataverse
+        run: node --import tsx ingest/src/college/probe.ts
