@@ -572,7 +572,9 @@ function endOfFirstReliable(plays: readonly NbaPlay[]): boolean {
  * play-by-play always closes with (docs/verification.md, 2026-09-22); otherwise the last play
  * stamped at all, and null for the stats.nba.com path, which carries no wall clock.
  */
-export function nbaGameEndTime(plays: readonly Pick<NbaPlay, 'actionType' | 'subType' | 'timeActual'>[]): string | null {
+export function nbaGameEndTime(
+  plays: readonly Pick<NbaPlay, 'actionType' | 'subType' | 'timeActual'>[],
+): string | null {
   return (
     plays.find((a) => a.actionType === 'game' && a.subType === 'end')?.timeActual ??
     [...plays].reverse().find((a) => a.timeActual)?.timeActual ??

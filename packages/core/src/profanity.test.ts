@@ -46,7 +46,9 @@ describe('comments: a soft warning on whole words', () => {
 
 describe('the SQL twin uses the same lists', () => {
   const sql = readFileSync(
-    fileURLToPath(new URL('../../../supabase/migrations/20260924010500_moderation.sql', import.meta.url)),
+    fileURLToPath(
+      new URL('../../../supabase/migrations/20260924010500_moderation.sql', import.meta.url),
+    ),
     'utf8',
   );
   const arrayAfter = (marker: string): string[] => {
@@ -62,6 +64,8 @@ describe('the SQL twin uses the same lists', () => {
   });
 
   it('words that must stand alone in a name', () => {
-    expect(arrayAfter('-- profane words needing a boundary')).toEqual([...PROFANE_WORDS_NEEDING_BOUNDARY]);
+    expect(arrayAfter('-- profane words needing a boundary')).toEqual([
+      ...PROFANE_WORDS_NEEDING_BOUNDARY,
+    ]);
   });
 });

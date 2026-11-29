@@ -63,7 +63,9 @@ export function FeedList({
           empty
         )
       }
-      ListFooterComponent={feed.isFetchingNextPage ? <ActivityIndicator style={{ marginVertical: 16 }} /> : <View />}
+      ListFooterComponent={
+        feed.isFetchingNextPage ? <ActivityIndicator style={{ marginVertical: 16 }} /> : <View />
+      }
       renderItem={({ item }) => (
         <PostCard
           post={item}
@@ -80,7 +82,10 @@ export function FeedList({
         if (feed.hasNextPage && !feed.isFetchingNextPage) void feed.fetchNextPage();
       }}
       refreshControl={
-        <RefreshControl refreshing={feed.isRefetching && !feed.isFetchingNextPage} onRefresh={() => void feed.refetch()} />
+        <RefreshControl
+          refreshing={feed.isRefetching && !feed.isFetchingNextPage}
+          onRefresh={() => void feed.refetch()}
+        />
       }
     />
   );

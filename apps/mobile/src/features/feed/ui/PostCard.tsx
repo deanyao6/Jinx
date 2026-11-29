@@ -27,7 +27,8 @@ export function authorSide(post: Post): string | null {
   const g = post.game;
   if (!g || !g.winner_team_id) return null;
   if (post.result === 'win') return g.winner_team_id;
-  if (post.result === 'loss') return g.winner_team_id === g.home_team_id ? g.away_team_id : g.home_team_id;
+  if (post.result === 'loss')
+    return g.winner_team_id === g.home_team_id ? g.away_team_id : g.home_team_id;
   return null;
 }
 
@@ -55,7 +56,16 @@ export function PostCard(props: Props) {
   );
 }
 
-function Body({ post, meId, onOpen, onOpenAuthor, onKudos, onComments, onMore, full = false }: Props) {
+function Body({
+  post,
+  meId,
+  onOpen,
+  onOpenAuthor,
+  onKudos,
+  onComments,
+  onMore,
+  full = false,
+}: Props) {
   const theme = useTheme();
   const name = authorName(post);
   const letter = resultLetter(post.result);
@@ -71,7 +81,13 @@ function Body({ post, meId, onOpen, onOpenAuthor, onKudos, onComments, onMore, f
           accessibilityRole="button"
           accessibilityLabel={`${name}, @${post.author.handle}`}
           onPress={onOpenAuthor}
-          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1, opacity: pressed ? 0.6 : 1 })}
+          style={({ pressed }) => ({
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 10,
+            flex: 1,
+            opacity: pressed ? 0.6 : 1,
+          })}
         >
           <PersonAvatar
             userId={post.author.id}
@@ -148,7 +164,9 @@ function Body({ post, meId, onOpen, onOpenAuthor, onKudos, onComments, onMore, f
         ) : null}
       </Pressable>
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: theme.spacing.sm }}>
+      <View
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: theme.spacing.sm }}
+      >
         {mine ? (
           <Text variant="caption" color="muted" style={{ paddingVertical: 8, paddingRight: 8 }}>
             {post.kudosCount === 1 ? '1 kudos' : `${post.kudosCount} kudos`}
@@ -157,7 +175,11 @@ function Body({ post, meId, onOpen, onOpenAuthor, onKudos, onComments, onMore, f
           <Action
             icon="i-spark"
             label={post.kudosCount > 0 ? String(post.kudosCount) : 'Kudos'}
-            a11y={post.myKudos ? `Kudos given, ${post.kudosCount}. Tap to take it back` : `Give kudos, ${post.kudosCount}`}
+            a11y={
+              post.myKudos
+                ? `Kudos given, ${post.kudosCount}. Tap to take it back`
+                : `Give kudos, ${post.kudosCount}`
+            }
             on={post.myKudos}
             onPress={onKudos}
           />
@@ -191,7 +213,12 @@ function Media({ post, full }: { post: Post; full: boolean }) {
     const r = post.reactions[0];
     return (
       <View style={{ marginTop: theme.spacing.sm, aspectRatio: 4 / 3 }}>
-        <PostImage bucket="reaction-photos" path={r.back_path} style={{ flex: 1 }} accessibilityLabel="The play" />
+        <PostImage
+          bucket="reaction-photos"
+          path={r.back_path}
+          style={{ flex: 1 }}
+          accessibilityLabel="The play"
+        />
         <PostImage
           bucket="reaction-photos"
           path={r.front_path}
@@ -201,7 +228,8 @@ function Media({ post, full }: { post: Post; full: boolean }) {
       </View>
     );
   }
-  if (post.kind !== 'game' || (post.photos.length === 0 && post.reactions.length === 0)) return null;
+  if (post.kind !== 'game' || (post.photos.length === 0 && post.reactions.length === 0))
+    return null;
   const tiles = [
     ...post.photos.map((p) => ({ bucket: 'post-photos' as const, path: p })),
     ...post.reactions.map((r) => ({ bucket: 'reaction-photos' as const, path: r.back_path })),
@@ -212,7 +240,12 @@ function Media({ post, full }: { post: Post; full: boolean }) {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: theme.spacing.sm }}>
       {shown.map((t, i) => (
         <View key={`${t.path}-${i}`} style={{ width: full ? '48.5%' : '32%', aspectRatio: 1 }}>
-          <PostImage bucket={t.bucket} path={t.path} style={{ flex: 1 }} accessibilityLabel={`Photo ${i + 1}`} />
+          <PostImage
+            bucket={t.bucket}
+            path={t.path}
+            style={{ flex: 1 }}
+            accessibilityLabel={`Photo ${i + 1}`}
+          />
           {extra > 0 && i === shown.length - 1 ? (
             <View
               style={{
@@ -278,7 +311,8 @@ function Action({
 
 function ResultBadge({ letter }: { letter: 'W' | 'L' | 'T' }) {
   const theme = useTheme();
-  const fill = letter === 'W' ? theme.colors.green : letter === 'L' ? theme.colors.red : theme.colors.muted;
+  const fill =
+    letter === 'W' ? theme.colors.green : letter === 'L' ? theme.colors.red : theme.colors.muted;
   return (
     <View
       accessibilityLabel={letter === 'W' ? 'Win' : letter === 'L' ? 'Loss' : 'Tie'}

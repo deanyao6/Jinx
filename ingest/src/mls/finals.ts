@@ -46,17 +46,24 @@ async function selectGames(db: Db, filter: (q: DbBuilder) => DbBuilder): Promise
   return out;
 }
 
-export async function wantedGames(db: Db, recentDays: number, events: string[]): Promise<GameRow[]> {
+export async function wantedGames(
+  db: Db,
+  recentDays: number,
+  events: string[],
+): Promise<GameRow[]> {
   const byId = new Map<string, GameRow>();
   if (events.length > 0) {
-    for (const g of await selectGames(db, (q) => q.in('provider_game_id', events))) byId.set(g.id, g);
+    for (const g of await selectGames(db, (q) => q.in('provider_game_id', events)))
+      byId.set(g.id, g);
     return [...byId.values()];
   }
   // Attended (any status: a "going" flips to attended at the final): through the attendances
   // relation so PostgREST filters server-side and the 1000-row cap never hides a game.
   const { data, error } = await db
     .from('attendances')
-    .select('game_id, games!inner(id, provider_game_id, scheduled_start, final_at, provider, status)')
+    .select(
+      'game_id, games!inner(id, provider_game_id, scheduled_start, final_at, provider, status)',
+    )
     .eq('games.provider', 'espn_mls')
     .eq('games.status', 'final')
     .limit(1000);
@@ -64,7 +71,8 @@ export async function wantedGames(db: Db, recentDays: number, events: string[]):
   for (const row of (data ?? []) as { games: GameRow }[]) byId.set(row.games.id, row.games);
   if (recentDays > 0) {
     const since = new Date(Date.now() - recentDays * 86_400_000).toISOString();
-    for (const g of await selectGames(db, (q) => q.gte('scheduled_start', since))) byId.set(g.id, g);
+    for (const g of await selectGames(db, (q) => q.gte('scheduled_start', since)))
+      byId.set(g.id, g);
   }
   return [...byId.values()];
 }

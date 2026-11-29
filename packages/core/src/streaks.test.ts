@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { computeSeasonStreak, isStreakAtRisk, streakFloorLabel, streakPatchLabel } from './streaks.js';
+import {
+  computeSeasonStreak,
+  isStreakAtRisk,
+  streakFloorLabel,
+  streakPatchLabel,
+} from './streaks.js';
 
 const seasons = (games: number[], from = 2021) =>
   games.map((g, i) => ({ season: from + i, games: g }));

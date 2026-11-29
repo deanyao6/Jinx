@@ -17,7 +17,9 @@ import { useTheme } from '@/theme/ThemeProvider';
  * anyone. Accept puts the game on this fan's passport; "Not me" removes the tag without telling
  * the tagger who said no.
  */
-export function tagQuestion(tag: Pick<PendingTag, 'taggerName' | 'awayName' | 'homeName' | 'scheduledStart'>): string {
+export function tagQuestion(
+  tag: Pick<PendingTag, 'taggerName' | 'awayName' | 'homeName' | 'scheduledStart'>,
+): string {
   const date = gameDate({ scheduled_start: tag.scheduledStart, venue_tz: null });
   return `${tag.taggerName} says you were at ${tag.awayName} at ${tag.homeName}, ${date}. Add it?`;
 }
@@ -48,7 +50,13 @@ function TagCard({ tag }: { tag: PendingTag }) {
   return (
     <Card tone="accent">
       <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-        <PersonAvatar userId={tag.taggerId} name={tag.taggerName} handle={tag.taggerHandle} path={tag.taggerAvatarPath} size={36} />
+        <PersonAvatar
+          userId={tag.taggerId}
+          name={tag.taggerName}
+          handle={tag.taggerHandle}
+          path={tag.taggerAvatarPath}
+          size={36}
+        />
         <Text variant="body" style={{ flex: 1 }}>
           {tagQuestion(tag)}
         </Text>
@@ -59,7 +67,12 @@ function TagCard({ tag }: { tag: PendingTag }) {
         </Text>
       ) : null}
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm, marginTop: theme.spacing.md }}>
-        <Button title="Add it" small loading={answer.isPending && answer.variables?.accept} onPress={() => reply(true)} />
+        <Button
+          title="Add it"
+          small
+          loading={answer.isPending && answer.variables?.accept}
+          onPress={() => reply(true)}
+        />
         <Button
           title="Not me"
           small

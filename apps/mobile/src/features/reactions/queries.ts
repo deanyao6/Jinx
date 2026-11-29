@@ -18,7 +18,9 @@ export const REACTION_BUCKET = 'reaction-photos';
 const SIGNED_URL_SECONDS = 60 * 60;
 
 export type ReactionPrompt = Tables<'reaction_prompts'>;
-export type PromptDelivery = Tables<'reaction_prompt_deliveries'> & { prompt: ReactionPrompt | null };
+export type PromptDelivery = Tables<'reaction_prompt_deliveries'> & {
+  prompt: ReactionPrompt | null;
+};
 export type GameReactionRow = Rpc<'game_reactions'>[number];
 export type GameReaction = GameReactionRow & { backUrl: string | null; frontUrl: string | null };
 export type ReactionVisibility = 'followers' | 'public' | 'private';
@@ -27,19 +29,28 @@ export const reactionKeys = {
   all: ['reactions'] as const,
   game: (userId: string | null, gameId: string) => ['reactions', 'game', userId, gameId] as const,
   prompts: (gameId: string) => ['reactions', 'prompts', gameId] as const,
-  deliveries: (userId: string | null, gameId: string) => ['reactions', 'deliveries', userId, gameId] as const,
-  alsoHere: (userId: string | null, gameId: string) => ['reactions', 'also-here', userId, gameId] as const,
+  deliveries: (userId: string | null, gameId: string) =>
+    ['reactions', 'deliveries', userId, gameId] as const,
+  alsoHere: (userId: string | null, gameId: string) =>
+    ['reactions', 'also-here', userId, gameId] as const,
   session: (userId: string | null) => ['reactions', 'session', userId] as const,
 };
 
-export function reactionPhotoPath(userId: string, gameId: string, id: string, which: 'back' | 'front'): string {
+export function reactionPhotoPath(
+  userId: string,
+  gameId: string,
+  id: string,
+  which: 'back' | 'front',
+): string {
   return `${userId}/${gameId}/${id}-${which}.jpg`;
 }
 
 async function sign(paths: string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   if (paths.length === 0) return out;
-  const { data, error } = await supabase.storage.from(REACTION_BUCKET).createSignedUrls(paths, SIGNED_URL_SECONDS);
+  const { data, error } = await supabase.storage
+    .from(REACTION_BUCKET)
+    .createSignedUrls(paths, SIGNED_URL_SECONDS);
   if (error) throw error;
   for (const row of data ?? []) if (row.path && row.signedUrl) out.set(row.path, row.signedUrl);
   return out;
@@ -54,11 +65,18 @@ export function useGameReactions(gameId: string | undefined, enabled = true) {
     staleTime: 10 * 60_000,
     gcTime: 30 * 60_000,
     queryFn: async (): Promise<GameReaction[]> => {
-      const { data, error } = await supabase.rpc('game_reactions', { p_game_id: gameId as string, p_limit: 60 });
+      const { data, error } = await supabase.rpc('game_reactions', {
+        p_game_id: gameId as string,
+        p_limit: 60,
+      });
       if (error) throw error;
       const rows = data ?? [];
       const urls = await sign(rows.flatMap((r) => [r.back_path, r.front_path]));
-      return rows.map((r) => ({ ...r, backUrl: urls.get(r.back_path) ?? null, frontUrl: urls.get(r.front_path) ?? null }));
+      return rows.map((r) => ({
+        ...r,
+        backUrl: urls.get(r.back_path) ?? null,
+        frontUrl: urls.get(r.front_path) ?? null,
+      }));
     },
   });
 }
@@ -71,7 +89,11 @@ export function useGamePrompts(gameId: string | undefined, enabled = true) {
     staleTime: 20_000,
     refetchInterval: enabled ? 30_000 : false,
     queryFn: async (): Promise<ReactionPrompt[]> => {
-      const { data, error } = await supabase.from('reaction_prompts').select('*').eq('game_id', gameId as string).order('fired_at');
+      const { data, error } = await supabase
+        .from('reaction_prompts')
+        .select('*')
+        .eq('game_id', gameId as string)
+        .order('fired_at');
       if (error) throw error;
       return data;
     },
@@ -79,7 +101,10 @@ export function useGamePrompts(gameId: string | undefined, enabled = true) {
 }
 
 export function slotsOf(prompts: readonly Pick<ReactionPrompt, 'kind' | 'fired_at'>[] | undefined) {
-  const summary: PromptSummary[] = (prompts ?? []).map((p) => ({ kind: p.kind as 'checkin' | 'event', firedAt: p.fired_at }));
+  const summary: PromptSummary[] = (prompts ?? []).map((p) => ({
+    kind: p.kind as 'checkin' | 'event',
+    firedAt: p.fired_at,
+  }));
   return promptSlots(summary);
 }
 
@@ -123,7 +148,8 @@ export function useMarkPromptOpened() {
         .is('opened_at', null);
       if (error) throw error;
     },
-    onSettled: (_r, _e, input) => queryClient.invalidateQueries({ queryKey: reactionKeys.deliveries(userId, input.gameId) }),
+    onSettled: (_r, _e, input) =>
+      queryClient.invalidateQueries({ queryKey: reactionKeys.deliveries(userId, input.gameId) }),
   });
 }
 
@@ -145,13 +171,18 @@ export type CaptureInput = {
  * kind `reaction` the reaction is attached to. Lateness is the server's (the trigger reads the
  * prompt's clock), which is also what makes a queued offline capture honestly "late by 4 min".
  */
-export async function postReaction(userId: string, input: CaptureInput): Promise<{ id: string; postId: string | null }> {
+export async function postReaction(
+  userId: string,
+  input: CaptureInput,
+): Promise<{ id: string; postId: string | null }> {
   const id = Crypto.randomUUID();
   const backPath = reactionPhotoPath(userId, input.gameId, id, 'back');
   const frontPath = reactionPhotoPath(userId, input.gameId, id, 'front');
   const upload = async (path: string, uri: string) => {
     const bytes = await new File(uri).arrayBuffer();
-    const { error } = await supabase.storage.from(REACTION_BUCKET).upload(path, bytes, { contentType: 'image/jpeg', upsert: false });
+    const { error } = await supabase.storage
+      .from(REACTION_BUCKET)
+      .upload(path, bytes, { contentType: 'image/jpeg', upsert: false });
     if (error) throw error;
   };
   await upload(backPath, input.backUri);
@@ -182,11 +213,19 @@ export async function postReaction(userId: string, input: CaptureInput): Promise
   let postId: string | null = null;
   if (input.visibility !== 'private') {
     postId = Crypto.randomUUID();
-    const { error: postError } = await supabase
-      .from('posts')
-      .insert({ id: postId, author_id: userId, kind: 'reaction', reaction_id: id, game_id: input.gameId, visibility: input.visibility });
+    const { error: postError } = await supabase.from('posts').insert({
+      id: postId,
+      author_id: userId,
+      kind: 'reaction',
+      reaction_id: id,
+      game_id: input.gameId,
+      visibility: input.visibility,
+    });
     if (!postError) {
-      const { error: linkError } = await supabase.from('reactions').update({ post_id: postId }).eq('id', id);
+      const { error: linkError } = await supabase
+        .from('reactions')
+        .update({ post_id: postId })
+        .eq('id', id);
       if (linkError) throw linkError;
     } else {
       // A reaction that was meant to be posted and could not be is not kept half-done.
@@ -219,13 +258,18 @@ export function useDeleteReaction() {
   const queryClient = useQueryClient();
   const userId = useAuthStore((s) => s.userId);
   return useMutation({
-    mutationFn: async (r: Pick<GameReaction, 'id' | 'back_path' | 'front_path'> & { gameId: string }) => {
-      const { error: objectError } = await supabase.storage.from(REACTION_BUCKET).remove([r.back_path, r.front_path]);
+    mutationFn: async (
+      r: Pick<GameReaction, 'id' | 'back_path' | 'front_path'> & { gameId: string },
+    ) => {
+      const { error: objectError } = await supabase.storage
+        .from(REACTION_BUCKET)
+        .remove([r.back_path, r.front_path]);
       if (objectError) throw objectError;
       const { error } = await supabase.from('reactions').delete().eq('id', r.id);
       if (error) throw error;
     },
-    onSettled: (_r, _e, r) => queryClient.invalidateQueries({ queryKey: reactionKeys.game(userId, r.gameId) }),
+    onSettled: (_r, _e, r) =>
+      queryClient.invalidateQueries({ queryKey: reactionKeys.game(userId, r.gameId) }),
   });
 }
 
@@ -234,10 +278,14 @@ export function useSetReactionVisibility() {
   const userId = useAuthStore((s) => s.userId);
   return useMutation({
     mutationFn: async (input: { id: string; gameId: string; visibility: ReactionVisibility }) => {
-      const { error } = await supabase.from('reactions').update({ visibility: input.visibility }).eq('id', input.id);
+      const { error } = await supabase
+        .from('reactions')
+        .update({ visibility: input.visibility })
+        .eq('id', input.id);
       if (error) throw error;
     },
-    onSettled: (_r, _e, input) => queryClient.invalidateQueries({ queryKey: reactionKeys.game(userId, input.gameId) }),
+    onSettled: (_r, _e, input) =>
+      queryClient.invalidateQueries({ queryKey: reactionKeys.game(userId, input.gameId) }),
   });
 }
 
@@ -290,7 +338,10 @@ export function useMuteCheckinPrompts() {
   const apply = useApplyContext();
   return useMutation({
     mutationFn: async (input: { gameId: string; muted: boolean }) => {
-      const { data, error } = await supabase.rpc('mute_checkin_prompts', { p_game_id: input.gameId, p_muted: input.muted });
+      const { data, error } = await supabase.rpc('mute_checkin_prompts', {
+        p_game_id: input.gameId,
+        p_muted: input.muted,
+      });
       if (error) throw error;
       return data as unknown as { ok: boolean } & Partial<GameContext>;
     },
@@ -316,7 +367,9 @@ export type LiveMomentReport = {
 };
 
 /** What a checked-in phone tells the server about the NBA, MLS or NFL feed it read. */
-export async function reportLiveMoment(r: LiveMomentReport): Promise<{ ok: boolean; reason?: string; prompt_id?: string }> {
+export async function reportLiveMoment(
+  r: LiveMomentReport,
+): Promise<{ ok: boolean; reason?: string; prompt_id?: string }> {
   const { data, error } = await supabase.rpc('report_live_moment', {
     p_game_id: r.gameId,
     p_kind: r.kind,

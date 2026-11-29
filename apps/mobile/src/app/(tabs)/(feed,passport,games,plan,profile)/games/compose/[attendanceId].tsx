@@ -73,10 +73,17 @@ function Composer({
   const post = seed.post;
   const isDraft = !!post && post.published_at === null;
   const [caption, setCaption] = useState(post?.caption ?? '');
-  const [visibility, setVisibility] = useState<Visibility>((post?.visibility as Visibility | undefined) ?? defaultVisibility);
+  const [visibility, setVisibility] = useState<Visibility>(
+    (post?.visibility as Visibility | undefined) ?? defaultVisibility,
+  );
   const [photos, setPhotos] = useState<PickedMedia[]>([]);
   const [attached, setAttached] = useState<Set<string>>(
-    () => new Set(seed.reactions.filter((r) => !post || r.post_id === post.id || r.post_id === null).map((r) => r.id)),
+    () =>
+      new Set(
+        seed.reactions
+          .filter((r) => !post || r.post_id === post.id || r.post_id === null)
+          .map((r) => r.id),
+      ),
   );
   const [skipped, setSkipped] = useState(0);
   const room = MAX_POST_PHOTOS - seed.photoPaths.length - photos.length;
@@ -108,7 +115,9 @@ function Composer({
     );
 
   const companions = (attendance.data?.companions ?? [])
-    .map((c) => (c.person ? `${c.person.display_name}${c.status === 'pending' ? ' (asked)' : ''}` : null))
+    .map((c) =>
+      c.person ? `${c.person.display_name}${c.status === 'pending' ? ' (asked)' : ''}` : null,
+    )
     .filter(Boolean)
     .join(', ');
 
@@ -148,7 +157,13 @@ function Composer({
           ))}
         </View>
       ) : (
-        <Button title="Add photos" variant="secondary" small onPress={() => void addPhotos()} style={{ alignSelf: 'flex-start' }} />
+        <Button
+          title="Add photos"
+          variant="secondary"
+          small
+          onPress={() => void addPhotos()}
+          style={{ alignSelf: 'flex-start' }}
+        />
       )}
       {skipped > 0 ? (
         <Text variant="caption" color="muted">
@@ -184,22 +199,37 @@ function Composer({
       <SectionHeader title="Who sees it" />
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
         {VISIBILITIES.map((v) => (
-          <Chip key={v} label={VISIBILITY_LABEL[v]} selected={visibility === v} onPress={() => setVisibility(v)} />
+          <Chip
+            key={v}
+            label={VISIBILITY_LABEL[v]}
+            selected={visibility === v}
+            onPress={() => setVisibility(v)}
+          />
         ))}
       </View>
 
-      <SectionHeader title="With" action="Edit" onAction={() => router.push(`/games/log/${seed.gameId}` as Href)} />
+      <SectionHeader
+        title="With"
+        action="Edit"
+        onAction={() => router.push(`/games/log/${seed.gameId}` as Href)}
+      />
       <Text variant="sub" color="muted">
         {companions || 'Nobody tagged. Friends with an account are asked before it shows for them.'}
       </Text>
 
       {save.error ? (
-        <Notice tone="error">{friendlySocialError(save.error) ?? 'That did not save. Try again.'}</Notice>
+        <Notice tone="error">
+          {friendlySocialError(save.error) ?? 'That did not save. Try again.'}
+        </Notice>
       ) : null}
       <View style={{ gap: theme.spacing.sm, marginTop: theme.spacing.md }}>
         {isDraft ? (
           <>
-            <Button title="Post now" loading={save.isPending && save.variables?.publishNow} onPress={() => submit(true)} />
+            <Button
+              title="Post now"
+              loading={save.isPending && save.variables?.publishNow}
+              onPress={() => submit(true)}
+            />
             <Button
               title="Save, post on time"
               variant="secondary"
@@ -208,7 +238,11 @@ function Composer({
             />
           </>
         ) : (
-          <Button title={post ? 'Save' : 'Post'} loading={save.isPending} onPress={() => submit(false)} />
+          <Button
+            title={post ? 'Save' : 'Post'}
+            loading={save.isPending}
+            onPress={() => submit(false)}
+          />
         )}
       </View>
     </FormScreen>

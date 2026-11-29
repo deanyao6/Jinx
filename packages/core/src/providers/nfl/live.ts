@@ -12,7 +12,8 @@
  */
 import type { LiveState } from '../../types.js';
 
-export const ESPN_NFL_SCOREBOARD_URL = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard';
+export const ESPN_NFL_SCOREBOARD_URL =
+  'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard';
 
 /** nflverse abbreviation to ESPN's, where they differ. */
 export const ESPN_NFL_ABBREVIATIONS: Readonly<Record<string, string>> = { LA: 'LAR', WAS: 'WSH' };
@@ -55,7 +56,9 @@ export interface EspnNflScoreboard {
 }
 
 /** `2026_03_ATL_GB` to its parts, or null for anything else. */
-export function parseNflverseGameId(id: string): { season: number; week: number; away: string; home: string } | null {
+export function parseNflverseGameId(
+  id: string,
+): { season: number; week: number; away: string; home: string } | null {
   const m = /^(\d{4})_(\d{2})_([A-Z]{2,3})_([A-Z]{2,3})$/.exec(id);
   return m ? { season: Number(m[1]), week: Number(m[2]), away: m[3]!, home: m[4]! } : null;
 }
@@ -65,7 +68,10 @@ export function espnNflAbbreviation(nflverse: string): string {
 }
 
 /** The event on the board for an nflverse game: the same home and away clubs. */
-export function findEspnNflEvent(doc: EspnNflScoreboard, nflverseGameId: string): EspnNflEvent | null {
+export function findEspnNflEvent(
+  doc: EspnNflScoreboard,
+  nflverseGameId: string,
+): EspnNflEvent | null {
   const parts = parseNflverseGameId(nflverseGameId);
   if (!parts) return null;
   const home = espnNflAbbreviation(parts.home);
@@ -96,13 +102,24 @@ function score(v: string | number | undefined): number {
  * One event as the app's live row: the quarter in `inning` (5 and up is overtime), `live`,
  * `halftime` or `end` (of a period) in `inningState`, the display clock while play is on.
  */
-export function parseEspnNflLiveState(event: EspnNflEvent, fetchedAt: string): { live: LiveState; extras: NflLiveExtras } | null {
+export function parseEspnNflLiveState(
+  event: EspnNflEvent,
+  fetchedAt: string,
+): { live: LiveState; extras: NflLiveExtras } | null {
   const c = event.competitions[0];
   if (!c?.status?.type) return null;
   const name = c.status.type.name ?? '';
   const state = c.status.type.state ?? '';
   const status: LiveState['status'] =
-    state === 'post' || c.status.type.completed ? 'final' : state === 'in' ? 'live' : /POSTPONED/.test(name) ? 'postponed' : /CANCELED/.test(name) ? 'cancelled' : 'scheduled';
+    state === 'post' || c.status.type.completed
+      ? 'final'
+      : state === 'in'
+        ? 'live'
+        : /POSTPONED/.test(name)
+          ? 'postponed'
+          : /CANCELED/.test(name)
+            ? 'cancelled'
+            : 'scheduled';
   const halftime = /HALFTIME/.test(name);
   const endPeriod = /END_PERIOD/.test(name);
   let inningState: LiveState['inningState'] = null;
@@ -115,7 +132,7 @@ export function parseEspnNflLiveState(event: EspnNflEvent, fetchedAt: string): {
   return {
     live: {
       status,
-      inning: status === 'scheduled' ? null : (c.status.period || null),
+      inning: status === 'scheduled' ? null : c.status.period || null,
       inningState,
       clock: status === 'live' && !halftime ? (c.status.displayClock ?? null) : null,
       homeScore: score(home?.score),

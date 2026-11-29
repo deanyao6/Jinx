@@ -30,7 +30,13 @@ export function liveStatusLabel(sport: string, live: LiveState | null | undefine
   if (state === 'halftime') return 'Halftime';
   if (sport === 'mlb') {
     const half =
-      state === 'top' ? 'Top' : state === 'bottom' ? 'Bottom' : state === 'middle' ? 'Middle' : 'End';
+      state === 'top'
+        ? 'Top'
+        : state === 'bottom'
+          ? 'Bottom'
+          : state === 'middle'
+            ? 'Middle'
+            : 'End';
     return `${half} ${ordinal(period)}`;
   }
   if (sport === 'mls') {

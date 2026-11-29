@@ -20,7 +20,11 @@ import { TabBarView } from '@/features/passport/reference/parts';
 type BarProps = {
   state: { index: number; key: string; routes: { key: string; name: string }[] };
   navigation: {
-    emit: (e: { type: 'tabPress' | 'tabLongPress'; target: string; canPreventDefault?: boolean }) => {
+    emit: (e: {
+      type: 'tabPress' | 'tabLongPress';
+      target: string;
+      canPreventDefault?: boolean;
+    }) => {
       defaultPrevented?: boolean;
     };
     dispatch: (action: ReturnType<typeof CommonActions.navigate> & { target?: string }) => void;
@@ -39,7 +43,11 @@ function GlobalTabBar({ state, navigation }: BarProps) {
       onPress={(tab) => {
         const route = routeOf(tab);
         if (!route) return;
-        const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+        const event = navigation.emit({
+          type: 'tabPress',
+          target: route.key,
+          canPreventDefault: true,
+        });
         if (tab !== active && !event.defaultPrevented) {
           navigation.dispatch({ ...CommonActions.navigate(route.name), target: state.key });
         }

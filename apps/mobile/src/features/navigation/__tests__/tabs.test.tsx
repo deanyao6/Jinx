@@ -82,7 +82,13 @@ describe('which tab owns a path', () => {
   });
 
   it('leaves routes outside the tabs alone', () => {
-    for (const path of ['/wrapped/mlb/2025', '/share/game', '/invite/abc', '/react/g1', '/welcome']) {
+    for (const path of [
+      '/wrapped/mlb/2025',
+      '/share/game',
+      '/invite/abc',
+      '/react/g1',
+      '/welcome',
+    ]) {
       expect(ownerTab(path)).toBeNull();
       expect(ownedHref(path)).toBe(path);
     }

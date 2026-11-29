@@ -10,11 +10,15 @@ jest.mock('expo-contacts', () => ({}));
 jest.mock('expo-crypto', () => ({}));
 jest.mock('@/lib/supabase', () => ({ supabase: {} }));
 
-
 const sha256Hex = async (s: string) => createHash('sha256').update(s).digest('hex');
 
 const addressBook = [
-  { id: 'c-maya', name: 'Maya Chen', emails: ['Maya.Chen@example.com'], phones: ['(215) 555-0134'] },
+  {
+    id: 'c-maya',
+    name: 'Maya Chen',
+    emails: ['Maya.Chen@example.com'],
+    phones: ['(215) 555-0134'],
+  },
   { id: 'c-dad', name: 'Dad', emails: [], phones: ['+1 610 555 0199'] },
   { id: 'c-none', name: 'No Details', emails: [], phones: [] },
 ];
@@ -53,7 +57,11 @@ describe('contacts matching', () => {
             },
           ]
         : [];
-    const result = await matchContacts(addressBook, { salt: async () => 'server-salt', sha256Hex, call });
+    const result = await matchContacts(addressBook, {
+      salt: async () => 'server-salt',
+      sha256Hex,
+      call,
+    });
     expect(result.matches).toEqual([
       expect.objectContaining({ userId: 'u-maya', contactName: 'Maya Chen', followStatus: null }),
     ]);

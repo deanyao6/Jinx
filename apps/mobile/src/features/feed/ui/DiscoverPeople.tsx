@@ -37,7 +37,11 @@ export function DiscoverPeople() {
           </Card>
         </>
       ) : null}
-      <SectionHeader title="Communities" action="See all" onAction={() => router.push('/communities')} />
+      <SectionHeader
+        title="Communities"
+        action="See all"
+        onAction={() => router.push('/communities')}
+      />
       <Card>
         <Text variant="sub" color="muted">
           Team, stadium and school communities, each with its own leaderboard.
@@ -63,11 +67,16 @@ function PersonLine({ person }: { person: DiscoverPerson }) {
   const name = person.displayName || person.handle;
   const line =
     person.section === 'creator'
-      ? [person.followers ? `${person.followers.toLocaleString('en-US')} followers` : null, person.note]
+      ? [
+          person.followers ? `${person.followers.toLocaleString('en-US')} followers` : null,
+          person.note,
+        ]
           .filter(Boolean)
           .join(' · ')
       : [
-          person.sharedGames === 1 ? '1 game in common' : `${person.sharedGames ?? 0} games in common`,
+          person.sharedGames === 1
+            ? '1 game in common'
+            : `${person.sharedGames ?? 0} games in common`,
           person.lastGame ? `last ${person.lastGame.label}` : null,
         ]
           .filter(Boolean)
@@ -80,9 +89,21 @@ function PersonLine({ person }: { person: DiscoverPerson }) {
         onPress={() => {
           if (!env.demo) router.push(`/u/${person.handle}` as Href);
         }}
-        style={({ pressed }) => ({ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: pressed ? 0.6 : 1 })}
+        style={({ pressed }) => ({
+          flex: 1,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 12,
+          opacity: pressed ? 0.6 : 1,
+        })}
       >
-        <PersonAvatar userId={person.userId} name={person.displayName} handle={person.handle} path={person.avatarPath} size={40} />
+        <PersonAvatar
+          userId={person.userId}
+          name={person.displayName}
+          handle={person.handle}
+          path={person.avatarPath}
+          size={40}
+        />
         <View style={{ flex: 1 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <Text variant="bodyStrong" numberOfLines={1} style={{ flexShrink: 1 }}>

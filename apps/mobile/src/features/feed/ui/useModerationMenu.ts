@@ -25,34 +25,36 @@ export function useModerationMenu() {
   const muted = useMutedIds();
 
   const say = (e: unknown) =>
-    Alert.alert('That did not work', friendlySocialError(e) ?? 'Check your connection and try again.');
+    Alert.alert(
+      'That did not work',
+      friendlySocialError(e) ?? 'Check your connection and try again.',
+    );
 
   const askReason = useCallback(
     (target: MenuTarget) => {
-      Alert.alert(
-        'Report this',
-        'What is wrong with it? We review every report.',
-        [
-          ...REPORT_REASONS.map((reason) => ({
-            text: reason,
-            onPress: () =>
-              report.mutate(
-                { targetType: target.type, targetId: target.id, reason },
-                {
-                  onSuccess: () => Alert.alert('Thanks for telling us', 'We will take a look.'),
-                  onError: say,
-                },
-              ),
-          })),
-          { text: 'Cancel', style: 'cancel' as const },
-        ],
-      );
+      Alert.alert('Report this', 'What is wrong with it? We review every report.', [
+        ...REPORT_REASONS.map((reason) => ({
+          text: reason,
+          onPress: () =>
+            report.mutate(
+              { targetType: target.type, targetId: target.id, reason },
+              {
+                onSuccess: () => Alert.alert('Thanks for telling us', 'We will take a look.'),
+                onError: say,
+              },
+            ),
+        })),
+        { text: 'Cancel', style: 'cancel' as const },
+      ]);
     },
     [report],
   );
 
   return useCallback(
-    (target: MenuTarget, extra?: { title: string; destructive?: boolean; onPress: () => void }[]) => {
+    (
+      target: MenuTarget,
+      extra?: { title: string; destructive?: boolean; onPress: () => void }[],
+    ) => {
       const isMuted = muted.data?.has(target.userId) ?? false;
       Alert.alert(target.name, undefined, [
         ...(extra ?? []).map((e) => ({
@@ -63,7 +65,8 @@ export function useModerationMenu() {
         { text: 'Report', onPress: () => askReason(target) },
         {
           text: isMuted ? `Unmute ${target.name}` : `Mute ${target.name}`,
-          onPress: () => setMuted.mutate({ userId: target.userId, muted: !isMuted }, { onError: say }),
+          onPress: () =>
+            setMuted.mutate({ userId: target.userId, muted: !isMuted }, { onError: say }),
         },
         {
           text: `Block ${target.name}`,

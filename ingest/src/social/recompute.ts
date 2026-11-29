@@ -6,7 +6,13 @@
  *
  *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npx tsx ingest/src/social/recompute.ts <user_id> [...]
  */
-import { BADGE_CATALOG, computeSeasonStreak, evaluateGoal, type GoalGame, type SeasonCount } from '@jinx/core';
+import {
+  BADGE_CATALOG,
+  computeSeasonStreak,
+  evaluateGoal,
+  type GoalGame,
+  type SeasonCount,
+} from '@jinx/core';
 
 import { createDb } from '../db.js';
 
@@ -22,7 +28,11 @@ interface SeasonStatusRow {
   ended: boolean;
 }
 
-async function recomputeOne(db: ReturnType<typeof createDb>, userId: string, status: Map<string, SeasonStatusRow>) {
+async function recomputeOne(
+  db: ReturnType<typeof createDb>,
+  userId: string,
+  status: Map<string, SeasonStatusRow>,
+) {
   const { data: gamesData, error: gErr } = await db.rpc('goal_games', { p_user: userId });
   if (gErr) throw new Error(gErr.message);
   const games = (gamesData ?? []) as GoalGame[];
@@ -32,7 +42,9 @@ async function recomputeOne(db: ReturnType<typeof createDb>, userId: string, sta
     .select('badge_key')
     .eq('user_id', userId);
   if (earnedErr) throw new Error(earnedErr.message);
-  const earned = new Set((earnedRows as unknown as { badge_key: string }[]).map((r) => r.badge_key));
+  const earned = new Set(
+    (earnedRows as unknown as { badge_key: string }[]).map((r) => r.badge_key),
+  );
 
   let badgesAwarded = 0;
   for (const badge of BADGE_CATALOG) {
@@ -46,16 +58,28 @@ async function recomputeOne(db: ReturnType<typeof createDb>, userId: string, sta
     if (!inserted || (inserted as unknown[]).length === 0) continue;
     badgesAwarded++;
     const { error: feedErr } = await db.from('feed_events').insert([
-      { actor_user_id: userId, type: 'badge_earned', payload: { badge_key: badge.key, name: badge.name, tier: badge.tier } },
+      {
+        actor_user_id: userId,
+        type: 'badge_earned',
+        payload: { badge_key: badge.key, name: badge.name, tier: badge.tier },
+      },
     ]);
     if (feedErr) throw new Error(feedErr.message);
     const { error: notifErr } = await db.from('notifications').insert([
-      { user_id: userId, kind: 'badge_earned', title: 'Badge earned', body: badge.name, data: { badge_key: badge.key } },
+      {
+        user_id: userId,
+        kind: 'badge_earned',
+        title: 'Badge earned',
+        body: badge.name,
+        data: { badge_key: badge.key },
+      },
     ]);
     if (notifErr) throw new Error(notifErr.message);
   }
 
-  const { data: countRows, error: countErr } = await db.rpc('season_game_counts', { p_user: userId });
+  const { data: countRows, error: countErr } = await db.rpc('season_game_counts', {
+    p_user: userId,
+  });
   if (countErr) throw new Error(countErr.message);
   const byTeam = new Map<string, { sportId: string; counts: SeasonCount[] }>();
   for (const row of (countRows ?? []) as unknown as SeasonCountRow[]) {

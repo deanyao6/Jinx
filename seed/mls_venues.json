@@ -10,16 +10,10 @@
       "lat": 38.63132,
       "lng": -90.21031,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Energizer Park"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Energizer Park"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "10421"
-        ]
+        "espn_venue_ids": ["10421"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -32,16 +26,10 @@
       "lat": 39.11118,
       "lng": -84.52223,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "TQL Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["TQL Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "8674"
-        ]
+        "espn_venue_ids": ["8674"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -54,16 +42,10 @@
       "lat": 38.86826,
       "lng": -77.01261,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Audi Field"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Audi Field"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "7604"
-        ]
+        "espn_venue_ids": ["7604"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -76,16 +58,10 @@
       "lat": 28.5411,
       "lng": -81.38914,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Inter&Co Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Inter&Co Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "6971"
-        ]
+        "espn_venue_ids": ["6971"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -98,16 +74,10 @@
       "lat": 49.27669,
       "lng": -123.11201,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "BC Place"
-      ],
+      "sports": ["mls"],
+      "aliases": ["BC Place"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4370"
-        ]
+        "espn_venue_ids": ["4370"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -120,16 +90,10 @@
       "lat": 30.3877,
       "lng": -97.7195,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Q2 Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Q2 Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "8673"
-        ]
+        "espn_venue_ids": ["8673"]
       },
       "coords_source": "wikipedia 2026-09-22"
     },
@@ -142,16 +106,10 @@
       "lat": 33.15422,
       "lng": -96.83537,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Toyota Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Toyota Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "7474"
-        ]
+        "espn_venue_ids": ["7474"]
       },
       "tz": "America/Chicago",
       "source": "https://www.fcdallas.com/stadium/contact",
@@ -166,16 +124,10 @@
       "lat": 29.75203,
       "lng": -95.35234,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Shell Energy Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Shell Energy Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4791"
-        ]
+        "espn_venue_ids": ["4791"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -188,16 +140,10 @@
       "lat": 36.13003,
       "lng": -86.76594,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "GEODIS Park"
-      ],
+      "sports": ["mls"],
+      "aliases": ["GEODIS Park"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "8993"
-        ]
+        "espn_venue_ids": ["8993"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -210,16 +156,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Los Angeles Memorial Coliseum"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Los Angeles Memorial Coliseum"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "1722"
-        ]
+        "espn_venue_ids": ["1722"]
       }
     },
     {
@@ -231,16 +171,10 @@
       "lat": 45.52153,
       "lng": -122.69182,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Providence Park"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Providence Park"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4383"
-        ]
+        "espn_venue_ids": ["4383"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -253,16 +187,10 @@
       "lat": 32.78424,
       "lng": -117.12239,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Snapdragon Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Snapdragon Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "9195"
-        ]
+        "espn_venue_ids": ["9195"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -275,16 +203,10 @@
       "lat": 37.35131,
       "lng": -121.92467,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "PayPal Park"
-      ],
+      "sports": ["mls"],
+      "aliases": ["PayPal Park"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "6072"
-        ]
+        "espn_venue_ids": ["6072"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -297,16 +219,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Dignity Health Sports Park"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Dignity Health Sports Park"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "1423"
-        ]
+        "espn_venue_ids": ["1423"]
       }
     },
     {
@@ -318,16 +234,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Lumen Field"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Lumen Field"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4485"
-        ]
+        "espn_venue_ids": ["4485"]
       }
     },
     {
@@ -339,16 +249,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Soldier Field"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Soldier Field"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "1452"
-        ]
+        "espn_venue_ids": ["1452"]
       }
     },
     {
@@ -360,16 +264,10 @@
       "lat": 40.73689,
       "lng": -74.15026,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Red Bull Arena"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Red Bull Arena"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "9606"
-        ]
+        "espn_venue_ids": ["9606"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -382,16 +280,10 @@
       "lat": 39.80595,
       "lng": -104.89192,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Dick's Sporting Goods Park"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Dick's Sporting Goods Park"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "2731"
-        ]
+        "espn_venue_ids": ["2731"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -404,16 +296,10 @@
       "lat": 44.95314,
       "lng": -93.16469,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Allianz Field"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Allianz Field"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "6538"
-        ]
+        "espn_venue_ids": ["6538"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -426,16 +312,10 @@
       "lat": 40.58296,
       "lng": -111.89329,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "America First Field"
-      ],
+      "sports": ["mls"],
+      "aliases": ["America First Field"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "3714"
-        ]
+        "espn_venue_ids": ["3714"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -448,16 +328,10 @@
       "lat": 39.12164,
       "lng": -94.82335,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Sporting Park"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Sporting Park"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "6587"
-        ]
+        "espn_venue_ids": ["6587"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -470,16 +344,10 @@
       "lat": 39.83291,
       "lng": -75.37847,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Subaru Park"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Subaru Park"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4061"
-        ]
+        "espn_venue_ids": ["4061"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -492,16 +360,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Yankee Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Yankee Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4896"
-        ]
+        "espn_venue_ids": ["4896"]
       }
     },
     {
@@ -513,16 +375,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "M&T Bank Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["M&T Bank Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "3873"
-        ]
+        "espn_venue_ids": ["3873"]
       }
     },
     {
@@ -534,16 +390,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Mercedes-Benz Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Mercedes-Benz Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "7485"
-        ]
+        "espn_venue_ids": ["7485"]
       }
     },
     {
@@ -555,16 +405,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Bank of America Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Bank of America Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4418"
-        ]
+        "espn_venue_ids": ["4418"]
       }
     },
     {
@@ -576,16 +420,10 @@
       "lat": 39.96836,
       "lng": -83.01666,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "ScottsMiracle-Gro Field"
-      ],
+      "sports": ["mls"],
+      "aliases": ["ScottsMiracle-Gro Field"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "8689"
-        ]
+        "espn_venue_ids": ["8689"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -598,16 +436,10 @@
       "lat": 34.01277,
       "lng": -118.28334,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "BMO Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["BMO Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "7605"
-        ]
+        "espn_venue_ids": ["7605"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -620,16 +452,10 @@
       "lat": 43.63334,
       "lng": -79.41856,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "BMO Field"
-      ],
+      "sports": ["mls"],
+      "aliases": ["BMO Field"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "10143"
-        ]
+        "espn_venue_ids": ["10143"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -642,16 +468,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Gillette Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Gillette Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "10660"
-        ]
+        "espn_venue_ids": ["10660"]
       }
     },
     {
@@ -663,16 +483,10 @@
       "lat": 25.79245,
       "lng": -80.26029,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Nu Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Nu Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "10661"
-        ]
+        "espn_venue_ids": ["10661"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -685,16 +499,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Citi Field"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Citi Field"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "5146"
-        ]
+        "espn_venue_ids": ["5146"]
       }
     },
     {
@@ -706,16 +514,10 @@
       "lat": 45.56309,
       "lng": -73.55264,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Stade Saputo"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Stade Saputo"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "3278"
-        ]
+        "espn_venue_ids": ["3278"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -728,16 +530,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Empower Field at Mile High"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Empower Field at Mile High"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "1419"
-        ]
+        "espn_venue_ids": ["1419"]
       }
     },
     {
@@ -749,16 +545,10 @@
       "lat": 37.43453,
       "lng": -122.16199,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Stanford Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Stanford Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "3869"
-        ]
+        "espn_venue_ids": ["3869"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -771,16 +561,10 @@
       "lat": null,
       "lng": null,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Levi's Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Levi's Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "5960"
-        ]
+        "espn_venue_ids": ["5960"]
       }
     },
     {
@@ -792,16 +576,10 @@
       "lat": 41.76481,
       "lng": -87.80619,
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "SeatGeek Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["SeatGeek Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "2266"
-        ]
+        "espn_venue_ids": ["2266"]
       },
       "coords_source": "nominatim 2026-09-22"
     },
@@ -815,16 +593,10 @@
       "lng": -82.99114,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Historic Crew Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Historic Crew Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "1417"
-        ]
+        "espn_venue_ids": ["1417"]
       }
     },
     {
@@ -837,16 +609,10 @@
       "lng": -76.9719,
       "coords_source": "wikipedia 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "RFK Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["RFK Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "1418"
-        ]
+        "espn_venue_ids": ["1418"]
       }
     },
     {
@@ -859,16 +625,10 @@
       "lng": -77.31185,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Maryland SoccerPlex"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Maryland SoccerPlex"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "1451"
-        ]
+        "espn_venue_ids": ["1451"]
       }
     },
     {
@@ -881,16 +641,10 @@
       "lng": -72.61884,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Pratt & Whitney Stadium at Rentschler Field"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Pratt & Whitney Stadium at Rentschler Field"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "1764"
-        ]
+        "espn_venue_ids": ["1764"]
       }
     },
     {
@@ -903,16 +657,10 @@
       "lng": -81.40275,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Camping World Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Camping World Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "2242"
-        ]
+        "espn_venue_ids": ["2242"]
       }
     },
     {
@@ -925,16 +673,10 @@
       "lng": -86.77131,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Nissan Stadium, Nashville"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Nissan Stadium, Nashville"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "3262"
-        ]
+        "espn_venue_ids": ["3262"]
       }
     },
     {
@@ -947,16 +689,10 @@
       "lng": -118.16767,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Rose Bowl"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Rose Bowl"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4087"
-        ]
+        "espn_venue_ids": ["4087"]
       }
     },
     {
@@ -969,16 +705,10 @@
       "lng": -73.55165,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Stade Olympique (Montreal)"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Stade Olympique (Montreal)"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4373"
-        ]
+        "espn_venue_ids": ["4373"]
       }
     },
     {
@@ -991,16 +721,10 @@
       "lng": -94.82335,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Children's Mercy Park"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Children's Mercy Park"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4385"
-        ]
+        "espn_venue_ids": ["4385"]
       }
     },
     {
@@ -1013,16 +737,10 @@
       "lng": -74.15026,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Sports Illustrated Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Sports Illustrated Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "4653"
-        ]
+        "espn_venue_ids": ["4653"]
       }
     },
     {
@@ -1035,16 +753,10 @@
       "lng": -84.51623,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Nippert Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Nippert Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "6738"
-        ]
+        "espn_venue_ids": ["6738"]
       }
     },
     {
@@ -1057,16 +769,10 @@
       "lng": -84.39296,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Bobby Dodd Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Bobby Dodd Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "6970"
-        ]
+        "espn_venue_ids": ["6970"]
       }
     },
     {
@@ -1079,16 +785,10 @@
       "lng": -76.50708,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Navy-Marine Corps Memorial Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Navy-Marine Corps Memorial Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "7658"
-        ]
+        "espn_venue_ids": ["7658"]
       }
     },
     {
@@ -1101,16 +801,10 @@
       "lng": -80.16068,
       "coords_source": "nominatim 2026-09-22",
       "geofence_m": 400,
-      "sports": [
-        "mls"
-      ],
-      "aliases": [
-        "Chase Stadium"
-      ],
+      "sports": ["mls"],
+      "aliases": ["Chase Stadium"],
       "provider_ids": {
-        "espn_venue_ids": [
-          "8330"
-        ]
+        "espn_venue_ids": ["8330"]
       }
     }
   ],

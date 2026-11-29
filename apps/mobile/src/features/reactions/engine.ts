@@ -88,17 +88,36 @@ export function engineStep(
   // Events since the last poll.
   const candidates: EventCandidate[] = [];
   if (ctx.sport === 'nba' && state.previous) {
-    const r = nbaCandidates(state.previous, snapshot, { homeName: ctx.homeName, awayName: ctx.awayName, homePrior: ctx.homePrior, periodLabel, run: state.run });
+    const r = nbaCandidates(state.previous, snapshot, {
+      homeName: ctx.homeName,
+      awayName: ctx.awayName,
+      homePrior: ctx.homePrior,
+      periodLabel,
+      run: state.run,
+    });
     next.run = r.run;
     if (r.candidate) candidates.push(r.candidate);
   } else if (ctx.sport === 'nfl' && state.previous) {
-    const c = nflScoreCandidate(state.previous, snapshot, { homeName: ctx.homeName, awayName: ctx.awayName, homePrior: ctx.homePrior, lastPlay: extras.lastPlay ?? null, periodLabel });
+    const c = nflScoreCandidate(state.previous, snapshot, {
+      homeName: ctx.homeName,
+      awayName: ctx.awayName,
+      homePrior: ctx.homePrior,
+      lastPlay: extras.lastPlay ?? null,
+      periodLabel,
+    });
     if (c) candidates.push(c);
   } else if (ctx.sport === 'mls') {
     const plays = extras.plays ?? [];
     // The first poll only counts what is already there: nothing is a fresh moment on arrival.
     if (state.previous) {
-      candidates.push(...mlsCandidates(plays, { homeName: ctx.homeName, awayName: ctx.awayName, homePrior: ctx.homePrior, seen: state.mlsSeen }));
+      candidates.push(
+        ...mlsCandidates(plays, {
+          homeName: ctx.homeName,
+          awayName: ctx.awayName,
+          homePrior: ctx.homePrior,
+          seen: state.mlsSeen,
+        }),
+      );
     }
     next.mlsSeen = plays.length;
   }

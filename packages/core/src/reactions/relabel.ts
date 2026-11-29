@@ -47,10 +47,20 @@ export function playLabel(p: RelabelPlay): string {
   const who = p.td_player_name ? `${p.td_player_name}'s` : null;
   if (p.touchdown === 1) {
     if (p.return_touchdown === 1) {
-      const how = p.interception === 1 ? 'pick-six' : p.fumble === 1 ? 'fumble return touchdown' : 'return touchdown';
+      const how =
+        p.interception === 1
+          ? 'pick-six'
+          : p.fumble === 1
+            ? 'fumble return touchdown'
+            : 'return touchdown';
       return [who, yards, how].filter(Boolean).join(' ');
     }
-    const how = p.play_type === 'pass' ? 'touchdown catch' : p.play_type === 'run' ? 'touchdown run' : 'touchdown';
+    const how =
+      p.play_type === 'pass'
+        ? 'touchdown catch'
+        : p.play_type === 'run'
+          ? 'touchdown run'
+          : 'touchdown';
     return [who, yards, how].filter(Boolean).join(' ');
   }
   if (p.safety === 1) return 'Safety';

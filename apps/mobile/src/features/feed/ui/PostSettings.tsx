@@ -8,7 +8,11 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { Text } from '@/components/Text';
 import { ToggleRow } from '@/features/account/ui/ToggleRow';
 import { VISIBILITY_LABEL } from '@/features/feed/copy';
-import { usePostSettings, useUpdatePostSettings, type SystemPostKind } from '@/features/feed/queries';
+import {
+  usePostSettings,
+  useUpdatePostSettings,
+  type SystemPostKind,
+} from '@/features/feed/queries';
 import type { Visibility } from '@/features/feed/types';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -29,7 +33,10 @@ export function PostSettings() {
   const settings = usePostSettings();
   const update = useUpdatePostSettings();
   const s = settings.data;
-  if (!s) return settings.isError ? <ErrorNotice error={settings.error} onRetry={settings.refetch} /> : null;
+  if (!s)
+    return settings.isError ? (
+      <ErrorNotice error={settings.error} onRetry={settings.refetch} />
+    ) : null;
   const kindOn = (k: SystemPostKind) => !s.mutedKinds.includes(k);
   const setKind = (k: SystemPostKind, on: boolean) =>
     update.mutate({ mutedKinds: on ? s.mutedKinds.filter((m) => m !== k) : [...s.mutedKinds, k] });
@@ -49,7 +56,12 @@ export function PostSettings() {
           <Text variant="bodyStrong">Who sees new posts</Text>
           <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
             {(['followers', 'public', 'private'] as Visibility[]).map((v) => (
-              <Chip key={v} label={VISIBILITY_LABEL[v]} selected={s.visibility === v} onPress={() => update.mutate({ visibility: v })} />
+              <Chip
+                key={v}
+                label={VISIBILITY_LABEL[v]}
+                selected={s.visibility === v}
+                onPress={() => update.mutate({ visibility: v })}
+              />
             ))}
           </View>
         </View>
@@ -57,7 +69,13 @@ export function PostSettings() {
       <SectionHeader title="Automatic posts" />
       <Card>
         {SYSTEM_KINDS.map((k) => (
-          <ToggleRow key={k.key} title={k.title} body={k.body} value={kindOn(k.key)} onValueChange={(v) => setKind(k.key, v)} />
+          <ToggleRow
+            key={k.key}
+            title={k.title}
+            body={k.body}
+            value={kindOn(k.key)}
+            onValueChange={(v) => setKind(k.key, v)}
+          />
         ))}
       </Card>
       <SectionHeader title="Contacts" />

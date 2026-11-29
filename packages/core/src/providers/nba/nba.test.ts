@@ -256,7 +256,10 @@ describe('game log + ESPN', () => {
 
 describe('game end time', () => {
   const doc = load<{
-    games: Record<string, { lastActions: { actionType: string; subType: string | null; timeActual: string | null }[] }>;
+    games: Record<
+      string,
+      { lastActions: { actionType: string; subType: string | null; timeActual: string | null }[] }
+    >;
   }>('cdn_playbyplay_game_end_0042500405_0022400001_0022500001_2026-09-22.json');
   it('is the Game End action wall clock: 2026 Finals G5, the 2024-25 opener, a double-overtime opener', () => {
     expect(nbaGameEndTime(doc.games['0042500405']!.lastActions)).toBe('2026-06-14T03:29:26.5Z');

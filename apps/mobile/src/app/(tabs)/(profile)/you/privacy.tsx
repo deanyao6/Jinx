@@ -14,7 +14,8 @@ import { PostSettings } from '@/features/feed/ui/PostSettings';
 import { useProfile, useUpdateProfile, type ProfilePatch } from '@/features/profile/queries';
 import { useTheme } from '@/theme/ThemeProvider';
 
-type Key = 'is_private' | 'share_seats' | 'show_on_overlap' | 'checkin_visible' | 'reaction_prompts';
+type Key =
+  'is_private' | 'share_seats' | 'show_on_overlap' | 'checkin_visible' | 'reaction_prompts';
 
 const SETTINGS: { key: Key; title: string; body: string }[] = [
   {
@@ -45,7 +46,16 @@ const SETTINGS: { key: Key; title: string; body: string }[] = [
 ];
 
 /** The profile's value for a switch. Check-in visibility is a word on the row, not a boolean. */
-function valueOf(p: { is_private: boolean; share_seats: boolean; show_on_overlap: boolean; checkin_visibility: string; reaction_prompts: boolean }, key: Key): boolean {
+function valueOf(
+  p: {
+    is_private: boolean;
+    share_seats: boolean;
+    show_on_overlap: boolean;
+    checkin_visibility: string;
+    reaction_prompts: boolean;
+  },
+  key: Key,
+): boolean {
   if (key === 'checkin_visible') return p.checkin_visibility !== 'off';
   return !!p[key];
 }
@@ -58,7 +68,10 @@ export default function PrivacyScreen() {
   const p = profile.data;
 
   const onToggle = (key: Key, value: boolean) => {
-    const patch: ProfilePatch = key === 'checkin_visible' ? { checkin_visibility: value ? 'mutuals' : 'off' } : { [key]: value };
+    const patch: ProfilePatch =
+      key === 'checkin_visible'
+        ? { checkin_visibility: value ? 'mutuals' : 'off' }
+        : { [key]: value };
     update.mutate(patch);
   };
 

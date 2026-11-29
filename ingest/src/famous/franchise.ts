@@ -135,7 +135,10 @@ export async function loadNbaPlayers(): Promise<NbaPlayerInfo[]> {
 }
 
 /** NBA: the commonallplayers rows with this name whose career overlaps [from, to]. */
-export function nbaCandidates(players: Iterable<NbaPlayerInfo>, e: FranchiseEntry): NbaPlayerInfo[] {
+export function nbaCandidates(
+  players: Iterable<NbaPlayerInfo>,
+  e: FranchiseEntry,
+): NbaPlayerInfo[] {
   const want = normName(e.name);
   const to = e.to ?? 9999;
   return [...players].filter(
@@ -155,7 +158,10 @@ export interface EspnAthlete {
 }
 
 interface EspnSearch {
-  results?: { type?: string; contents?: { uid?: string; displayName?: string; subtitle?: string; description?: string }[] }[];
+  results?: {
+    type?: string;
+    contents?: { uid?: string; displayName?: string; subtitle?: string; description?: string }[];
+  }[];
 }
 
 /** The soccer athletes (uid s:600~a:<id>) ESPN's search returns for a name. */
@@ -167,7 +173,12 @@ export function espnSoccerAthletes(res: EspnSearch, name: string): EspnAthlete[]
     for (const c of r.contents ?? []) {
       const m = /^s:600~a:(\d+)$/.exec(c.uid ?? '');
       if (!m || normName(c.displayName ?? '') !== want) continue;
-      out.push({ id: m[1]!, name: c.displayName ?? name, club: c.subtitle ?? null, competition: c.description ?? null });
+      out.push({
+        id: m[1]!,
+        name: c.displayName ?? name,
+        club: c.subtitle ?? null,
+        competition: c.description ?? null,
+      });
     }
   }
   return out;
@@ -181,7 +192,12 @@ async function mlsCandidates(e: FranchiseEntry): Promise<EspnAthlete[]> {
   return espnSoccerAthletes((await res.json()) as EspnSearch, e.name);
 }
 
-const PROVIDER: Record<string, string> = { mlb: 'mlb', nfl: 'nflverse', nba: 'nba', mls: 'espn_mls' };
+const PROVIDER: Record<string, string> = {
+  mlb: 'mlb',
+  nfl: 'nflverse',
+  nba: 'nba',
+  mls: 'espn_mls',
+};
 
 export async function resolveFranchise(db: MinimalDb, file: FranchiseFile) {
   const entries = [...file.transcendent.map((e) => ({ ...e, team: null })), ...file.teams];

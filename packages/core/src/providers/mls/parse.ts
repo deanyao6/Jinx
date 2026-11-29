@@ -1,4 +1,10 @@
-import type { CanonicalGame, CanonicalTeam, GameStatus, LiveState, RosterEntry } from '../../types.js';
+import type {
+  CanonicalGame,
+  CanonicalTeam,
+  GameStatus,
+  LiveState,
+  RosterEntry,
+} from '../../types.js';
 
 export const MLS_PROVIDER = 'espn_mls';
 

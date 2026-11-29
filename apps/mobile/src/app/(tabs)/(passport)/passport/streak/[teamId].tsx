@@ -52,7 +52,9 @@ function StreakDetailBody({ teamId }: { teamId: string }) {
   }
 
   const s = streak.data;
-  const seasons = (counts.data ?? []).filter((c) => c.season >= s.start_season && c.season <= s.end_season);
+  const seasons = (counts.data ?? []).filter(
+    (c) => c.season >= s.start_season && c.season <= s.end_season,
+  );
 
   return (
     <Screen>
@@ -101,7 +103,9 @@ function StreakDetailBody({ teamId }: { teamId: string }) {
             <Text variant="bodyStrong">{row.season}</Text>
             <Text variant="caption" color="muted" style={{ marginTop: 1 }}>
               {row.games} game{row.games === 1 ? '' : 's'}
-              {row.season === s.end_season && s.is_active && !seasons.some((c) => c.season > s.end_season)
+              {row.season === s.end_season &&
+              s.is_active &&
+              !seasons.some((c) => c.season > s.end_season)
                 ? ', in progress'
                 : ''}
             </Text>

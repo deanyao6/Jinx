@@ -225,7 +225,8 @@ async function runSeasonDetail(
     const scheduled = new Set(seasonRows.map((r) => r.game_id));
     const pbpWithoutSchedule = [...pbp.keys()].filter((id) => !scheduled.has(id));
     const finals = seasonRows.filter(
-      (r) => r.home_score != null && r.away_score != null && (wanted === null || wanted.has(r.game_id)),
+      (r) =>
+        r.home_score != null && r.away_score != null && (wanted === null || wanted.has(r.game_id)),
     );
 
     const totals = { games: 0, appearances: 0, timeline: 0, moments: 0, reliable: 0, noPbp: 0 };
@@ -258,7 +259,8 @@ async function runSeasonDetail(
 
     // With detail on demand a season is never "complete": a fan can log another of its games
     // tomorrow. Only a --force rebuild of every final can say so.
-    const complete = wanted === null && finals.length === seasonRows.length && seasonRows.length > 0;
+    const complete =
+      wanted === null && finals.length === seasonRows.length && seasonRows.length > 0;
     const detail = {
       ...totals,
       scheduled: seasonRows.length,

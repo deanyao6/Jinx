@@ -65,17 +65,31 @@ export function PostStateBody({ state, autoPost }: { state: MyPostState; autoPos
         </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm }}>
           <Button title="Edit" small onPress={compose} />
-          <Button title="Post now" small variant="secondary" loading={publish.isPending} onPress={() => publish.mutate(postId)} />
+          <Button
+            title="Post now"
+            small
+            variant="secondary"
+            loading={publish.isPending}
+            onPress={() => publish.mutate(postId)}
+          />
           <Button
             title="Don't post"
             small
             variant="ghost"
             loading={remove.isPending}
             onPress={() =>
-              Alert.alert('Skip posting this game?', 'It stays on your passport. You can still post it later.', [
-                { text: 'Cancel', style: 'cancel' },
-                { text: "Don't post", style: 'destructive', onPress: () => remove.mutate(postId) },
-              ])
+              Alert.alert(
+                'Skip posting this game?',
+                'It stays on your passport. You can still post it later.',
+                [
+                  { text: 'Cancel', style: 'cancel' },
+                  {
+                    text: "Don't post",
+                    style: 'destructive',
+                    onPress: () => remove.mutate(postId),
+                  },
+                ],
+              )
             }
           />
         </View>
@@ -89,7 +103,12 @@ export function PostStateBody({ state, autoPost }: { state: MyPostState; autoPos
         <Text variant="body" style={{ flex: 1 }}>
           Posted to your feed.
         </Text>
-        <Button title="Open" small variant="secondary" onPress={() => router.push(`/post/${postId}` as Href)} />
+        <Button
+          title="Open"
+          small
+          variant="secondary"
+          onPress={() => router.push(`/post/${postId}` as Href)}
+        />
         <Button title="Edit" small variant="ghost" onPress={compose} />
       </View>
     );
@@ -110,8 +129,13 @@ export function PostStateBody({ state, autoPost }: { state: MyPostState; autoPos
 export function bannerItems(states: readonly MyPostState[], now: Date): MyPostState[] {
   const weekAgo = now.getTime() - 7 * 24 * 3600_000;
   return states
-    .filter((s) => s.state === 'draft' || (s.state === 'unposted' && new Date(s.endedAt).getTime() > weekAgo))
-    .sort((a, b) => (a.state === b.state ? b.endedAt.localeCompare(a.endedAt) : a.state === 'draft' ? -1 : 1))
+    .filter(
+      (s) =>
+        s.state === 'draft' || (s.state === 'unposted' && new Date(s.endedAt).getTime() > weekAgo),
+    )
+    .sort((a, b) =>
+      a.state === b.state ? b.endedAt.localeCompare(a.endedAt) : a.state === 'draft' ? -1 : 1,
+    )
     .slice(0, 3);
 }
 

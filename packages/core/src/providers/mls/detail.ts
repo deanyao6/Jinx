@@ -136,7 +136,10 @@ const GOAL_TYPES = new Set([
 const GOAL_TEXT = /^Goal!\s*(.+?) (\d+), (.+?) (\d+)\.\s*(.*)$/;
 const SCORER = /^(.+?) \((.+?)\)/;
 
-function stat(row: { stats?: { name: string; value?: number }[] } | undefined, name: string): number {
+function stat(
+  row: { stats?: { name: string; value?: number }[] } | undefined,
+  name: string,
+): number {
   return row?.stats?.find((s) => s.name === name)?.value ?? 0;
 }
 
@@ -198,7 +201,12 @@ export function parseMlsSummaryDetail(
         gk,
         clean_sheet: gk && stat(r, 'goalsConceded') === 0,
       };
-      appearances.push({ providerPlayerId: String(r.athlete.id), fullName: name, providerTeamId: teamId, line });
+      appearances.push({
+        providerPlayerId: String(r.athlete.id),
+        fullName: name,
+        providerTeamId: teamId,
+        line,
+      });
     }
   }
   for (const t of timeline) {
@@ -216,7 +224,8 @@ export function parseMlsSummaryDetail(
         ? Math.round((Date.parse(finalAt) - Date.parse(plays[0].wallclock)) / 60_000)
         : null,
     attendance: summary.gameInfo?.attendance ?? null,
-    inningsOrPeriods: comp?.status?.period ?? (plays.length ? Math.max(...plays.map((p) => p.period)) : null),
+    inningsOrPeriods:
+      comp?.status?.period ?? (plays.length ? Math.max(...plays.map((p) => p.period)) : null),
     appearances,
     timeline,
     timestampsReliable: plays.length > 0 && stamps === plays.length && finalAt != null,
@@ -246,36 +255,76 @@ export function detectMlsMoments(detail: CanonicalGameDetail): GameEvent[] {
   if (detail.plays.sport !== 'mls') return [];
   const out: GameEvent[] = [];
   const items = detail.plays.items;
-  const goals = new Map<string, { n: number; side: Side; id: string | null; last: string | null }>();
+  const goals = new Map<
+    string,
+    { n: number; side: Side; id: string | null; last: string | null }
+  >();
   for (const t of detail.timeline) {
     if (!t.scorerName || t.kind === 'own_goal') continue;
-    const g = goals.get(t.scorerName) ?? { n: 0, side: t.scoringSide, id: t.scorerProviderId ?? null, last: null };
+    const g = goals.get(t.scorerName) ?? {
+      n: 0,
+      side: t.scoringSide,
+      id: t.scorerProviderId ?? null,
+      last: null,
+    };
     g.n += 1;
     g.last = t.occurredAt;
     goals.set(t.scorerName, g);
   }
   for (const [name, g] of goals) {
     if (g.n >= 3)
-      out.push({ type: 'hat_trick', side: g.side, providerPlayerId: g.id, playerName: name, occurredAt: g.last, detail: { goals: g.n } });
+      out.push({
+        type: 'hat_trick',
+        side: g.side,
+        providerPlayerId: g.id,
+        playerName: name,
+        occurredAt: g.last,
+        detail: { goals: g.n },
+      });
   }
   for (const p of items) {
     if (p.type === 'Red Card') {
       // "Second yellow card to Federico Bernardeschi (Toronto FC)." is a red card too.
       const who = SCORER.exec(p.text.replace(/^Second yellow card to /i, ''));
-      out.push({ type: 'red_card', side: null, providerPlayerId: null, playerName: who?.[1] ?? null, occurredAt: p.wallclock, detail: { minute: p.minute } });
+      out.push({
+        type: 'red_card',
+        side: null,
+        providerPlayerId: null,
+        playerName: who?.[1] ?? null,
+        occurredAt: p.wallclock,
+        detail: { minute: p.minute },
+      });
     }
   }
   if (items.some((p) => p.type === 'Start Shootout')) {
-    out.push({ type: 'shootout', side: null, providerPlayerId: null, playerName: null, occurredAt: items.find((p) => p.type === 'Start Shootout')?.wallclock ?? null, detail: {} });
+    out.push({
+      type: 'shootout',
+      side: null,
+      providerPlayerId: null,
+      playerName: null,
+      occurredAt: items.find((p) => p.type === 'Start Shootout')?.wallclock ?? null,
+      detail: {},
+    });
   }
   // A two-goal comeback: a side trailed by two and won on goals.
-  if (detail.homeScore != null && detail.awayScore != null && detail.homeScore !== detail.awayScore) {
+  if (
+    detail.homeScore != null &&
+    detail.awayScore != null &&
+    detail.homeScore !== detail.awayScore
+  ) {
     const winner: Side = detail.homeScore > detail.awayScore ? 'home' : 'away';
     const trailedByTwo = detail.timeline.some((t) =>
       winner === 'home' ? t.awayScore - t.homeScore >= 2 : t.homeScore - t.awayScore >= 2,
     );
     if (trailedByTwo)
-      out.push({ type: 'comeback_2', side: winner, providerPlayerId: null, playerName: null, occurredAt: detail.finalAt, detail: {} });
+      out.push({
+        type: 'comeback_2',
+        side: winner,
+        providerPlayerId: null,
+        playerName: null,
+        occurredAt: detail.finalAt,
+        detail: {},
+      });
   }
   return out;
 }
@@ -383,13 +432,23 @@ export function buildMlsStory(
     return Math.max(0, total - Math.min(p.minute, total));
   };
   point(0, null, pre.home);
-  steps.push({ seq: 0, wpSeq: 0, awayScore: 0, homeScore: 0, label: 'Pregame', text: `${names.awayName} at ${names.homeName}. ${Math.round(pre.home * 100)}% home win, ${Math.round(pre.draw * 100)}% draw.` });
+  steps.push({
+    seq: 0,
+    wpSeq: 0,
+    awayScore: 0,
+    homeScore: 0,
+    label: 'Pregame',
+    text: `${names.awayName} at ${names.homeName}. ${Math.round(pre.home * 100)}% home win, ${Math.round(pre.draw * 100)}% draw.`,
+  });
   let seq = 0;
   for (const p of items) {
-    const decided = p.type === 'End Match' || p.type === 'End Regular Time' && !items.some((x) => x.type === 'Start Extra Time');
+    const decided =
+      p.type === 'End Match' ||
+      (p.type === 'End Regular Time' && !items.some((x) => x.type === 'Start Extra Time'));
     let wp: number;
     if (p.type === 'Start Shootout') wp = 0.5;
-    else if (decided) wp = shootout ? (shootout.home > shootout.away ? 1 : 0) : p.homeScore > p.awayScore ? 1 : 0;
+    else if (decided)
+      wp = shootout ? (shootout.home > shootout.away ? 1 : 0) : p.homeScore > p.awayScore ? 1 : 0;
     else wp = mlsInMatchHomeWp(p.homeScore, p.awayScore, minutesLeft(p), pre);
     seq += 1;
     point(seq, p, wp);
@@ -398,17 +457,32 @@ export function buildMlsStory(
     let text: string;
     if (isGoal) text = p.text.replace(/^Goal!\s*/, '');
     else if (p.type === 'Kickoff') text = 'Kick-off.';
-    else if (p.type === 'End Match' && shootout) text = `${names.homeName} ${p.homeScore}, ${names.awayName} ${p.awayScore}; ${shootout.home > shootout.away ? names.homeName : names.awayName} win ${Math.max(shootout.home, shootout.away)}-${Math.min(shootout.home, shootout.away)} on penalties.`;
-    else if (p.type === 'End Match' || p.type === 'End Regular Time') text = `Full time: ${names.homeName} ${p.homeScore}, ${names.awayName} ${p.awayScore}.`;
-    else if (p.type === 'Halftime') text = `Halftime: ${names.homeName} ${p.homeScore}, ${names.awayName} ${p.awayScore}.`;
+    else if (p.type === 'End Match' && shootout)
+      text = `${names.homeName} ${p.homeScore}, ${names.awayName} ${p.awayScore}; ${shootout.home > shootout.away ? names.homeName : names.awayName} win ${Math.max(shootout.home, shootout.away)}-${Math.min(shootout.home, shootout.away)} on penalties.`;
+    else if (p.type === 'End Match' || p.type === 'End Regular Time')
+      text = `Full time: ${names.homeName} ${p.homeScore}, ${names.awayName} ${p.awayScore}.`;
+    else if (p.type === 'Halftime')
+      text = `Halftime: ${names.homeName} ${p.homeScore}, ${names.awayName} ${p.awayScore}.`;
     else if (p.type === 'Start Shootout') text = 'Level after extra time: the shootout decides it.';
     else if (p.text) text = p.text;
     else continue;
-    const step: StoryStep = { seq: steps.length, wpSeq: seq, awayScore: p.awayScore, homeScore: p.homeScore, label, text };
+    const step: StoryStep = {
+      seq: steps.length,
+      wpSeq: seq,
+      awayScore: p.awayScore,
+      homeScore: p.homeScore,
+      label,
+      text,
+    };
     if (isGoal) {
       step.kind = (p.kind ?? 'goal') as MlsScoringKind;
       step.scorerName = p.scorerName;
-      const t = detail.timeline.find((x) => x.homeScore === p.homeScore && x.awayScore === p.awayScore && x.scorerName === p.scorerName);
+      const t = detail.timeline.find(
+        (x) =>
+          x.homeScore === p.homeScore &&
+          x.awayScore === p.awayScore &&
+          x.scorerName === p.scorerName,
+      );
       step.scorerProviderId = t?.scorerProviderId ?? null;
     }
     steps.push(step);

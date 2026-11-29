@@ -43,7 +43,9 @@ export default function FourFavoritesRoute() {
         body="Pick up to four games from your passport. They sit at the top of your profile, the first thing anyone sees."
       />
       {favorites.isPending ? <Loading /> : null}
-      {favorites.isError ? <ErrorNotice error={favorites.error} onRetry={favorites.refetch} /> : null}
+      {favorites.isError ? (
+        <ErrorNotice error={favorites.error} onRetry={favorites.refetch} />
+      ) : null}
 
       {slots.map((ordinal) => {
         const fav = byOrdinal.get(ordinal);
@@ -121,7 +123,13 @@ function FavoriteSlot({
   );
 }
 
-function GamePicker({ onClose, onPick }: { onClose: () => void; onPick: (gameId: string) => void }) {
+function GamePicker({
+  onClose,
+  onPick,
+}: {
+  onClose: () => void;
+  onPick: (gameId: string) => void;
+}) {
   const theme = useTheme();
   const games = useMyAttendedGames();
   const [query, setQuery] = useState('');
@@ -147,12 +155,7 @@ function GamePicker({ onClose, onPick }: { onClose: () => void; onPick: (gameId:
       <Text variant="h2" style={{ marginBottom: theme.spacing.sm }}>
         Pick a game
       </Text>
-      <TextField
-        placeholder="Search your games"
-        value={query}
-        onChangeText={setQuery}
-        autoFocus
-      />
+      <TextField placeholder="Search your games" value={query} onChangeText={setQuery} autoFocus />
       {games.isPending ? <Loading /> : null}
       {filtered.map((g) => (
         <Pressable

@@ -22,7 +22,9 @@ export function useSignedUrl(bucket: PhotoBucket, path: string) {
   return useQuery({
     queryKey: ['signed-url', bucket, path],
     queryFn: async (): Promise<string | null> => {
-      const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, SIGNED_SECONDS);
+      const { data, error } = await supabase.storage
+        .from(bucket)
+        .createSignedUrl(path, SIGNED_SECONDS);
       if (error) return null;
       return data.signedUrl;
     },
@@ -57,12 +59,19 @@ export function PostImage({
       accessible={!!accessibilityLabel}
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
-      style={[{ overflow: 'hidden', backgroundColor: theme.colors.tint, borderRadius: theme.radius.md }, style]}
+      style={[
+        { overflow: 'hidden', backgroundColor: theme.colors.tint, borderRadius: theme.radius.md },
+        style,
+      ]}
     >
       {path.startsWith('demo:') ? (
         demoScene(path)
       ) : url.data ? (
-        <Image source={{ uri: url.data }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+        <Image
+          source={{ uri: url.data }}
+          style={{ width: '100%', height: '100%' }}
+          resizeMode="cover"
+        />
       ) : null}
     </View>
   );

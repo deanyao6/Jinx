@@ -27,8 +27,26 @@ export function StitchedPhoto({
   const height = Math.round(size * 1.25);
   const inset = Math.round(size * 0.3);
   return (
-    <View style={[{ width: size, height, borderRadius: theme.radius.lg, overflow: 'hidden', backgroundColor: theme.colors.card }, style]}>
-      {backUrl ? <Image source={{ uri: backUrl }} style={{ width: size, height }} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+    <View
+      style={[
+        {
+          width: size,
+          height,
+          borderRadius: theme.radius.lg,
+          overflow: 'hidden',
+          backgroundColor: theme.colors.card,
+        },
+        style,
+      ]}
+    >
+      {backUrl ? (
+        <Image
+          source={{ uri: backUrl }}
+          style={{ width: size, height }}
+          resizeMode="cover"
+          accessibilityIgnoresInvertColors
+        />
+      ) : null}
       <View
         style={{
           position: 'absolute',
@@ -43,20 +61,40 @@ export function StitchedPhoto({
           borderColor: theme.colors.screen,
         }}
       >
-        {frontUrl ? <Image source={{ uri: frontUrl }} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+        {frontUrl ? (
+          <Image
+            source={{ uri: frontUrl }}
+            style={{ width: '100%', height: '100%' }}
+            resizeMode="cover"
+            accessibilityIgnoresInvertColors
+          />
+        ) : null}
       </View>
     </View>
   );
 }
 
 /** "Maya · Bottom 8th · late by 4 min" under a stitched photo. */
-export function reactionCaption(r: Pick<GameReaction, 'display_name' | 'handle' | 'period_label' | 'late_seconds' | 'mine' | 'label'>): string {
+export function reactionCaption(
+  r: Pick<
+    GameReaction,
+    'display_name' | 'handle' | 'period_label' | 'late_seconds' | 'mine' | 'label'
+  >,
+): string {
   const who = r.mine ? 'You' : r.display_name?.trim() || `@${r.handle}`;
   const parts = [who, r.period_label, lateLabel(r.late_seconds)].filter((x): x is string => !!x);
   return parts.join(' · ');
 }
 
-export function ReactionCard({ reaction, size, onPress }: { reaction: GameReaction; size: number; onPress?: () => void }) {
+export function ReactionCard({
+  reaction,
+  size,
+  onPress,
+}: {
+  reaction: GameReaction;
+  size: number;
+  onPress?: () => void;
+}) {
   const theme = useTheme();
   const body = (
     <View style={{ width: size }}>
@@ -73,7 +111,11 @@ export function ReactionCard({ reaction, size, onPress }: { reaction: GameReacti
   );
   if (!onPress) return body;
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`Reaction, ${reactionCaption(reaction)}`} onPress={onPress}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Reaction, ${reactionCaption(reaction)}`}
+      onPress={onPress}
+    >
       {body}
     </Pressable>
   );

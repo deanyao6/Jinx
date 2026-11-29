@@ -121,7 +121,10 @@ export function matchesFilter(g: GoalGame, f: GoalFilter | undefined): boolean {
   if (f.doubleheader && !g.isDoubleheader) return false;
   if (f.opening_day && !g.isOpeningDay) return false;
   if (f.new_state && !g.isNewState) return false;
-  if (f.temperature_max !== undefined && (g.temperatureF === null || g.temperatureF > f.temperature_max))
+  if (
+    f.temperature_max !== undefined &&
+    (g.temperatureF === null || g.temperatureF > f.temperature_max)
+  )
     return false;
   if (
     f.min_distance_miles !== undefined &&

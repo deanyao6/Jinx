@@ -34,7 +34,10 @@ export function SessionRuntime() {
     const t = setInterval(() => setNow(Date.now()), 10_000);
     return () => clearInterval(t);
   }, [gameId]);
-  const banner = useMemo(() => bannerDelivery(deliveries.data, now, dismissed), [deliveries.data, now, dismissed]);
+  const banner = useMemo(
+    () => bannerDelivery(deliveries.data, now, dismissed),
+    [deliveries.data, now, dismissed],
+  );
 
   // Queued captures go out when the app comes back, and once on mount.
   useEffect(() => {
@@ -66,5 +69,10 @@ export function SessionRuntime() {
   }, [enabled, going]);
 
   if (!banner) return null;
-  return <PromptBanner delivery={banner} onDismiss={() => setDismissed((d) => new Set(d).add(banner.prompt_id))} />;
+  return (
+    <PromptBanner
+      delivery={banner}
+      onDismiss={() => setDismissed((d) => new Set(d).add(banner.prompt_id))}
+    />
+  );
 }

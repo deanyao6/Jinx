@@ -39,18 +39,32 @@ export function ReactionStrip({ gameId, title = 'Reactions' }: { gameId: string;
   if (list.length === 0) return null;
   return (
     <Card label={title}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ gap: 10 }}
+      >
         {list.map((r) => (
           <ReactionCard key={r.id} reaction={r} size={120} onPress={() => setOpen(r)} />
         ))}
       </ScrollView>
-      {open ? <ReactionViewer reaction={open} gameId={gameId} onClose={() => setOpen(null)} /> : null}
+      {open ? (
+        <ReactionViewer reaction={open} gameId={gameId} onClose={() => setOpen(null)} />
+      ) : null}
     </Card>
   );
 }
 
 /** A reaction, full size. Mine: who sees it, delete. Someone else's: report, block. */
-export function ReactionViewer({ reaction, gameId, onClose }: { reaction: GameReaction; gameId: string; onClose: () => void }) {
+export function ReactionViewer({
+  reaction,
+  gameId,
+  onClose,
+}: {
+  reaction: GameReaction;
+  gameId: string;
+  onClose: () => void;
+}) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -58,7 +72,9 @@ export function ReactionViewer({ reaction, gameId, onClose }: { reaction: GameRe
   const remove = useDeleteReaction();
   const report = useReport();
   const block = useBlock();
-  const [chosen, setChosen] = React.useState<ReactionVisibility>((reaction.visibility as ReactionVisibility) ?? 'followers');
+  const [chosen, setChosen] = React.useState<ReactionVisibility>(
+    (reaction.visibility as ReactionVisibility) ?? 'followers',
+  );
   const [notice, setNotice] = React.useState<string | null>(null);
   const Close = ICONS['i-chev-l'];
   const { width } = useWindowDimensions();
@@ -75,18 +91,27 @@ export function ReactionViewer({ reaction, gameId, onClose }: { reaction: GameRe
     }
   };
   const onDelete = () =>
-    Alert.alert('Delete this reaction?', 'Its post, its photos and its place in Relive go with it.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Delete',
-        style: 'destructive',
-        onPress: () =>
-          remove
-            .mutateAsync({ id: reaction.id, back_path: reaction.back_path, front_path: reaction.front_path, gameId })
-            .then(onClose)
-            .catch(() => setNotice('That did not delete. Try again.')),
-      },
-    ]);
+    Alert.alert(
+      'Delete this reaction?',
+      'Its post, its photos and its place in Relive go with it.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () =>
+            remove
+              .mutateAsync({
+                id: reaction.id,
+                back_path: reaction.back_path,
+                front_path: reaction.front_path,
+                gameId,
+              })
+              .then(onClose)
+              .catch(() => setNotice('That did not delete. Try again.')),
+        },
+      ],
+    );
   const onReport = () =>
     Alert.alert('Report this', 'What is wrong with it?', [
       ...REPORT_REASONS.map((reason) => ({
@@ -115,9 +140,22 @@ export function ReactionViewer({ reaction, gameId, onClose }: { reaction: GameRe
 
   return (
     <Modal visible animationType="fade" onRequestClose={onClose} presentationStyle="fullScreen">
-      <View style={{ flex: 1, backgroundColor: theme.colors.screen, paddingTop: insets.top + 8, paddingHorizontal: 16, paddingBottom: insets.bottom + 16 }}>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: theme.colors.screen,
+          paddingTop: insets.top + 8,
+          paddingHorizontal: 16,
+          paddingBottom: insets.bottom + 16,
+        }}
+      >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} hitSlop={8}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Close"
+            onPress={onClose}
+            hitSlop={8}
+          >
             <Close size={22} color={theme.colors.ink} />
           </Pressable>
           <Text variant="bodyStrong" style={{ flex: 1 }} numberOfLines={1}>
@@ -125,29 +163,69 @@ export function ReactionViewer({ reaction, gameId, onClose }: { reaction: GameRe
           </Text>
         </View>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <StitchedPhoto backUrl={reaction.backUrl} frontUrl={reaction.frontUrl} size={size} style={{ alignSelf: 'center' }} />
+          <StitchedPhoto
+            backUrl={reaction.backUrl}
+            frontUrl={reaction.frontUrl}
+            size={size}
+            style={{ alignSelf: 'center' }}
+          />
           {reaction.label ? (
             <Text variant="sub" color="muted" style={{ marginTop: 10 }}>
               {reaction.label}
             </Text>
           ) : null}
-          {notice ? <Notice tone="info" style={{ marginTop: 10 }}>{notice}</Notice> : null}
+          {notice ? (
+            <Notice tone="info" style={{ marginTop: 10 }}>
+              {notice}
+            </Notice>
+          ) : null}
           {reaction.mine ? (
             <View style={{ marginTop: 16, gap: 12 }}>
               <Text variant="kicker" color="muted">
                 Who sees it
               </Text>
-              <Segmented options={VISIBILITY} value={chosen} onChange={(v) => void onVisibility(v)} />
+              <Segmented
+                options={VISIBILITY}
+                value={chosen}
+                onChange={(v) => void onVisibility(v)}
+              />
               <Text variant="caption" color="muted">
                 Only me keeps it in your own Relive and out of every feed.
               </Text>
-              <Button title="Delete reaction" variant="danger" small onPress={onDelete} loading={remove.isPending} style={{ alignSelf: 'flex-start' }} />
+              <Button
+                title="Delete reaction"
+                variant="danger"
+                small
+                onPress={onDelete}
+                loading={remove.isPending}
+                style={{ alignSelf: 'flex-start' }}
+              />
             </View>
           ) : (
             <View style={{ marginTop: 16, flexDirection: 'row', gap: 10, flexWrap: 'wrap' }}>
-              <Button title="View profile" variant="secondary" small onPress={() => { onClose(); router.push(`/u/${reaction.handle}`); }} />
-              <Button title="Report" variant="ghost" small onPress={onReport} loading={report.isPending} />
-              <Button title="Block" variant="ghost" small onPress={onBlock} loading={block.isPending} />
+              <Button
+                title="View profile"
+                variant="secondary"
+                small
+                onPress={() => {
+                  onClose();
+                  router.push(`/u/${reaction.handle}`);
+                }}
+              />
+              <Button
+                title="Report"
+                variant="ghost"
+                small
+                onPress={onReport}
+                loading={report.isPending}
+              />
+              <Button
+                title="Block"
+                variant="ghost"
+                small
+                onPress={onBlock}
+                loading={block.isPending}
+              />
             </View>
           )}
         </ScrollView>

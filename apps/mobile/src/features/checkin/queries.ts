@@ -135,7 +135,9 @@ export function useLiveState(
         const live = await feed.fetchLive(game);
         if (live && (live.status === 'live' || live.status === 'final')) {
           queryClient.setQueryData<GameDetail>(gameKeys.detail(gameId as string), (g) =>
-            g && g.status !== live.status && g.status !== 'final' ? { ...g, status: live.status } : g,
+            g && g.status !== live.status && g.status !== 'final'
+              ? { ...g, status: live.status }
+              : g,
           );
         }
         return live;
@@ -345,4 +347,3 @@ export function useNearbyDayGames(favIds: string[], loggedIds: string[]) {
     staleTime: 5 * 60_000,
   });
 }
-

@@ -62,8 +62,12 @@ describe('a good game, per sport (Dean, 2026-09-22)', () => {
   it('captions read like a box score', () => {
     expect(lineCaption('mlb', { ab: 4, h: 2, hr: 2, rbi: 3 })).toBe('2 HR, 3 RBI');
     expect(lineCaption('mlb', { ab: 5, h: 3 })).toBe('3 for 5');
-    expect(lineCaption('mlb', { pitched: true, ip_outs: 21, er: 1, k: 10 })).toBe('7.0 IP, 10 K, 1 ER');
-    expect(lineCaption('mlb', { pitched: true, ip_outs: 4, er: 0, k: 2, sv: 1 })).toBe('1.1 IP, 2 K, 0 ER, save');
+    expect(lineCaption('mlb', { pitched: true, ip_outs: 21, er: 1, k: 10 })).toBe(
+      '7.0 IP, 10 K, 1 ER',
+    );
+    expect(lineCaption('mlb', { pitched: true, ip_outs: 4, er: 0, k: 2, sv: 1 })).toBe(
+      '1.1 IP, 2 K, 0 ER, save',
+    );
     expect(lineCaption('nfl', { td: 2, rec_yds: 131 })).toBe('2 TD, 131 rec yds');
     expect(lineCaption('nfl', { sacks: 1, int: 1 })).toBe('1 sack, 1 INT');
     expect(lineCaption('nba', { pts: 31, reb: 12, ast: 10 })).toBe('31 pts, 12 reb, 10 ast');

@@ -47,10 +47,14 @@ export default function CommentsRoute() {
         onError: (e) => setError(friendlySocialError(e) ?? 'That did not post. Try again.'),
       });
     if (hasProfanity(text)) {
-      Alert.alert('Post this?', 'It might come across badly. You can edit it, or post it as it is.', [
-        { text: 'Edit', style: 'cancel' },
-        { text: 'Post anyway', onPress: go },
-      ]);
+      Alert.alert(
+        'Post this?',
+        'It might come across badly. You can edit it, or post it as it is.',
+        [
+          { text: 'Edit', style: 'cancel' },
+          { text: 'Post anyway', onPress: go },
+        ],
+      );
       return;
     }
     go();
@@ -79,7 +83,11 @@ export default function CommentsRoute() {
           comments.isError ? (
             <ErrorNotice error={comments.error} onRetry={comments.refetch} />
           ) : (
-            <EmptyState icon="i-users" title="No comments yet" body="Say something nice. Or something true." />
+            <EmptyState
+              icon="i-users"
+              title="No comments yet"
+              body="Say something nice. Or something true."
+            />
           )
         }
         renderItem={({ item }) => <CommentLine postId={postId} comment={item} />}
@@ -101,10 +109,18 @@ export default function CommentsRoute() {
           multiline
           maxLength={COMMENT_MAX}
           error={error}
-          hint={draft.length > COMMENT_MAX - 50 ? `${COMMENT_MAX - draft.length} characters left` : null}
+          hint={
+            draft.length > COMMENT_MAX - 50 ? `${COMMENT_MAX - draft.length} characters left` : null
+          }
           editable={!env.demo}
         />
-        <Button title="Post comment" small loading={add.isPending} disabled={!draft.trim()} onPress={send} />
+        <Button
+          title="Post comment"
+          small
+          loading={add.isPending}
+          disabled={!draft.trim()}
+          onPress={send}
+        />
       </View>
     </KeyboardAvoidingView>
   );

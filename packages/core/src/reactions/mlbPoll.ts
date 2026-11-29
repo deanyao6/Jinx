@@ -55,7 +55,14 @@ const ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
 
 function mlbLabel(snapshot: LiveSnapshot): string {
   const n = snapshot.period ?? 0;
-  const half = snapshot.periodState === 'top' ? 'Top' : snapshot.periodState === 'bottom' ? 'Bottom' : snapshot.periodState === 'middle' ? 'Middle' : 'End';
+  const half =
+    snapshot.periodState === 'top'
+      ? 'Top'
+      : snapshot.periodState === 'bottom'
+        ? 'Bottom'
+        : snapshot.periodState === 'middle'
+          ? 'Middle'
+          : 'End';
   return `${half} ${ORD[n] ?? `${n}th`}`;
 }
 
@@ -109,7 +116,12 @@ export function mlbPollStep(state: MlbPollState, input: MlbPollInput): MlbPollOu
   const decision = scheduledPromptDecision('mlb', snapshot);
   const scheduled =
     decision.due && !state.scheduledReported
-      ? { periodLabel: mlbLabel(snapshot), homeScore: snapshot.homeScore, awayScore: snapshot.awayScore, reason: decision.reason }
+      ? {
+          periodLabel: mlbLabel(snapshot),
+          homeScore: snapshot.homeScore,
+          awayScore: snapshot.awayScore,
+          reason: decision.reason,
+        }
       : null;
   return {
     events,

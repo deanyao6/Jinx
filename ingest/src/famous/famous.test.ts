@@ -224,10 +224,14 @@ describe('seed/nba_awards.json and seed/mls_awards.json (next-wave D.1)', () => 
   });
 
   it('reject a row with the wrong kind of id', () => {
-    expect(validateAwards(NBA_AWARDS, [{ season: 2025, honor: 'mvp', name: 'X', person_id: '00-0034857' }])).toEqual([
-      'row 1: person_id looks like 203999 (stats.nba.com PERSON_ID)',
-    ]);
-    expect(validateAwards(MLS_AWARDS, [{ season: 2025, honor: 'all_star', name: 'X', espn_id: '1' }])).toEqual([
+    expect(
+      validateAwards(NBA_AWARDS, [
+        { season: 2025, honor: 'mvp', name: 'X', person_id: '00-0034857' },
+      ]),
+    ).toEqual(['row 1: person_id looks like 203999 (stats.nba.com PERSON_ID)']);
+    expect(
+      validateAwards(MLS_AWARDS, [{ season: 2025, honor: 'all_star', name: 'X', espn_id: '1' }]),
+    ).toEqual([
       'row 1: honor must be one of mvp, mvp_finalist, best_xi, golden_boot, roy, cup_mvp',
     ]);
   });
@@ -240,8 +244,16 @@ describe('NBA and MLS franchise resolvers', () => {
       { personId: '1', name: 'Lebron James', fromYear: 1980, toYear: 1985 },
       { personId: '203999', name: 'Nikola Jokić', fromYear: 2015, toYear: 2026 },
     ];
-    expect(nbaCandidates(players, { sport: 'nba', name: 'LeBron James', from: 2003, to: null }).map((p) => p.personId)).toEqual(['2544']);
-    expect(nbaCandidates(players, { sport: 'nba', name: 'Nikola Jokic', from: 2015, to: null }).map((p) => p.personId)).toEqual(['203999']);
+    expect(
+      nbaCandidates(players, { sport: 'nba', name: 'LeBron James', from: 2003, to: null }).map(
+        (p) => p.personId,
+      ),
+    ).toEqual(['2544']);
+    expect(
+      nbaCandidates(players, { sport: 'nba', name: 'Nikola Jokic', from: 2015, to: null }).map(
+        (p) => p.personId,
+      ),
+    ).toEqual(['203999']);
   });
 
   it("keeps only the soccer athletes with that name from ESPN's search (Diego Valeri, not Diego Valerio)", () => {
@@ -255,13 +267,13 @@ describe('NBA and MLS franchise resolvers', () => {
   });
 
   it('seed/franchise_players.json carries an id for every MLS name ESPN knows twice', () => {
-    const file = load<{ transcendent: { sport: string; name: string; id?: string }[]; teams: { sport: string; name: string; id?: string }[] }>(
-      path.join(ROOT, 'seed', 'franchise_players.json'),
-    );
+    const file = load<{
+      transcendent: { sport: string; name: string; id?: string }[];
+      teams: { sport: string; name: string; id?: string }[];
+    }>(path.join(ROOT, 'seed', 'franchise_players.json'));
     const mls = [...file.transcendent, ...file.teams].filter((e) => e.sport === 'mls');
     expect(mls.length).toBeGreaterThan(100);
     for (const name of ['Carlos Vela', 'Luciano Acosta', 'Riqui Puig', 'Valentín Castellanos'])
       expect(mls.filter((e) => e.name === name).every((e) => /^\d+$/.test(e.id ?? ''))).toBe(true);
   });
 });
-

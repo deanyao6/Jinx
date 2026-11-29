@@ -61,7 +61,14 @@ export default function LeaderboardRoute() {
   }
 
   const c = community.data;
-  const body = <LeaderboardBody communityId={c.id} kind={c.kind} sportId={c.sport_id} initialStat={initialStat} />;
+  const body = (
+    <LeaderboardBody
+      communityId={c.id}
+      kind={c.kind}
+      sportId={c.sport_id}
+      initialStat={initialStat}
+    />
+  );
   return c.team_id ? <TeamTheme team={c.team_id}>{body}</TeamTheme> : body;
 }
 
@@ -81,7 +88,9 @@ function LeaderboardBody({
   const status = useSeasonStatus();
   const stats = useMemo(() => statsForCommunity(kind, sportId as Sport | null), [kind, sportId]);
   const [statKey, setStatKey] = useState(
-    initialStat && stats.some((s) => s.key === initialStat) ? initialStat : (stats[0]?.key ?? 'games'),
+    initialStat && stats.some((s) => s.key === initialStat)
+      ? initialStat
+      : (stats[0]?.key ?? 'games'),
   );
   const [period, setPeriod] = useState<LeaderboardPeriod>('season');
   const [friendsOnly, setFriendsOnly] = useState(false);
@@ -100,8 +109,7 @@ function LeaderboardBody({
   const rows = board.data ?? [];
   const last = rows[rows.length - 1];
   const secondLast = rows[rows.length - 2];
-  const viewerPinned =
-    !!last && last.is_viewer && (!secondLast || last.rank > secondLast.rank + 1);
+  const viewerPinned = !!last && last.is_viewer && (!secondLast || last.rank > secondLast.rank + 1);
   const page = viewerPinned ? rows.slice(0, -1) : rows;
   const viewer = viewerPinned ? last : undefined;
 
@@ -111,18 +119,27 @@ function LeaderboardBody({
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: theme.spacing.sm }}>
         {stats.map((s) => (
-          <Chip key={s.key} label={s.label} selected={s.key === statKey} onPress={() => setStatKey(s.key)} />
+          <Chip
+            key={s.key}
+            label={s.label}
+            selected={s.key === statKey}
+            onPress={() => setStatKey(s.key)}
+          />
         ))}
       </View>
 
       <Segmented options={PERIODS} value={period} onChange={setPeriod} />
       <View style={{ marginTop: -theme.spacing.sm, marginBottom: theme.spacing.sm }}>
-        <Chip label="Friends only" selected={friendsOnly} onPress={() => setFriendsOnly((v) => !v)} />
+        <Chip
+          label="Friends only"
+          selected={friendsOnly}
+          onPress={() => setFriendsOnly((v) => !v)}
+        />
       </View>
 
       <Notice>
-        Only verified attendance ranks: a check-in or a matched ticket. Unverified games still
-        count on your own passport.
+        Only verified attendance ranks: a check-in or a matched ticket. Unverified games still count
+        on your own passport.
       </Notice>
 
       {board.isPending ? <Loading /> : null}

@@ -75,17 +75,15 @@ async function getJson<T>(url: string, headers?: Record<string, string>): Promis
 }
 
 /** A core `LiveState` as the app's row: the column names of `game_live_state`. */
-export function toRow(
-  live: {
-    status: string;
-    inning: number | null;
-    inningState: string | null;
-    clock?: string | null;
-    homeScore: number;
-    awayScore: number;
-    fetchedAt: string;
-  },
-): LiveState {
+export function toRow(live: {
+  status: string;
+  inning: number | null;
+  inningState: string | null;
+  clock?: string | null;
+  homeScore: number;
+  awayScore: number;
+  fetchedAt: string;
+}): LiveState {
   return {
     status: live.status,
     inning: live.inning,
@@ -115,7 +113,8 @@ export const nbaLiveFeed: LiveFeed = {
   },
 };
 
-type MlsSummaryDoc = Parameters<typeof parseMlsLiveState>[0] & Parameters<typeof parseMlsKeyEvents>[0];
+type MlsSummaryDoc = Parameters<typeof parseMlsLiveState>[0] &
+  Parameters<typeof parseMlsKeyEvents>[0];
 
 /** ESPN's match summary: status, clock and score for one match, and its key events as plays. */
 export const mlsLiveFeed: LiveFeed = {

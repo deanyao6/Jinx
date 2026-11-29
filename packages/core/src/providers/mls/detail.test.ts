@@ -26,7 +26,12 @@ const fixture = JSON.parse(
       keyEvents: MlsSummaryDetail['keyEvents'];
       rosters: { homeAway: 'home' | 'away'; team: string; first: unknown; subbed: unknown }[];
       header_status: { type: { name: string; state: string; completed: boolean }; period?: number };
-      shootoutHeader: { homeAway: 'home' | 'away'; score: string; shootoutScore: number; winner: boolean }[];
+      shootoutHeader: {
+        homeAway: 'home' | 'away';
+        score: string;
+        shootoutScore: number;
+        winner: boolean;
+      }[];
     }
   >;
 };
@@ -81,9 +86,21 @@ describe('MLS detail from the summary: the 2022 MLS Cup (3-3, LAFC 3-0 on penalt
     // LAFC 1-0 (Acosta), 1-1 (Gazdag), 2-1 (Murillo), 2-2 (Elliott), 2-3 in extra time
     // (Elliott), 3-3 (Bale), read as away-home; checked against the match report.
     expect(detail.timeline.map((t) => `${t.awayScore}-${t.homeScore}`)).toEqual([
-      '0-1', '1-1', '1-2', '2-2', '3-2', '3-3',
+      '0-1',
+      '1-1',
+      '1-2',
+      '2-2',
+      '3-2',
+      '3-3',
     ]);
-    expect(detail.timeline.map((t) => t.scoringSide)).toEqual(['home', 'away', 'home', 'away', 'away', 'home']);
+    expect(detail.timeline.map((t) => t.scoringSide)).toEqual([
+      'home',
+      'away',
+      'home',
+      'away',
+      'away',
+      'home',
+    ]);
     const last = detail.timeline[5]!;
     expect(last.scorerName).toBe('Gareth Bale');
     expect(last.kind).toBe('header');
@@ -107,7 +124,9 @@ describe('MLS detail from the summary: the 2022 MLS Cup (3-3, LAFC 3-0 on penalt
     const keeper = detail.appearances.find((a) => a.fullName === 'Maxime Crépeau')!;
     expect(keeper.providerTeamId).toBe('18966');
     expect(keeper.line).toMatchObject({ gk: true, clean_sheet: false });
-    const sub = detail.appearances.find((a) => a.providerTeamId === '18966' && a.fullName !== 'Maxime Crépeau')!;
+    const sub = detail.appearances.find(
+      (a) => a.providerTeamId === '18966' && a.fullName !== 'Maxime Crépeau',
+    )!;
     expect(sub.line).toMatchObject({ goals: 1, assists: 0, gk: false });
   });
 
@@ -121,9 +140,13 @@ describe('MLS detail from the summary: the 2022 MLS Cup (3-3, LAFC 3-0 on penalt
   });
 
   it('finds the moments: a red card and a shootout, no hat trick', () => {
-    const types = detectMlsMoments(detail).map((e) => e.type).sort();
+    const types = detectMlsMoments(detail)
+      .map((e) => e.type)
+      .sort();
     expect(types).toEqual(['red_card', 'shootout']);
-    expect(detectMlsMoments(detail).find((e) => e.type === 'red_card')!.playerName).toBe('Maxime Crépeau');
+    expect(detectMlsMoments(detail).find((e) => e.type === 'red_card')!.playerName).toBe(
+      'Maxime Crépeau',
+    );
   });
 
   it('names the player sent off on a second yellow (692761, Bernardeschi)', () => {
@@ -133,10 +156,15 @@ describe('MLS detail from the summary: the 2022 MLS Cup (3-3, LAFC 3-0 on penalt
       ...detail,
       plays: {
         sport: 'mls' as const,
-        items: [...detail.plays.items, { ...red, seq: 999, text: 'Second yellow card to Federico Bernardeschi (Toronto FC).' }],
+        items: [
+          ...detail.plays.items,
+          { ...red, seq: 999, text: 'Second yellow card to Federico Bernardeschi (Toronto FC).' },
+        ],
       },
     };
-    const names = detectMlsMoments(twice).filter((e) => e.type === 'red_card').map((e) => e.playerName);
+    const names = detectMlsMoments(twice)
+      .filter((e) => e.type === 'red_card')
+      .map((e) => e.playerName);
     expect(names).toEqual(['Maxime Crépeau', 'Federico Bernardeschi']);
   });
 
@@ -153,9 +181,13 @@ describe('MLS detail from the summary: the 2022 MLS Cup (3-3, LAFC 3-0 on penalt
     expect(steps.some((s) => s.label === 'Penalties')).toBe(true);
     expect(steps.filter((s) => s.kind).length).toBe(6);
     expect(steps.at(-1)!.text).toContain('LAFC win 3-0 on penalties');
-    expect(points.length).toBe(steps.length + (steps.length < points.length ? points.length - steps.length : 0));
+    expect(points.length).toBe(
+      steps.length + (steps.length < points.length ? points.length - steps.length : 0),
+    );
     expect(points[0]!.homeWp).toBe(0.45);
-    expect(points.find((p) => p.seq === steps.find((s) => s.label === 'Penalties')!.wpSeq)!.homeWp).toBe(0.5);
+    expect(
+      points.find((p) => p.seq === steps.find((s) => s.label === 'Penalties')!.wpSeq)!.homeWp,
+    ).toBe(0.5);
     expect(points.at(-1)!.homeWp).toBe(1);
     const seqs = new Set(points.map((p) => p.seq));
     expect(steps.every((s) => seqs.has(s.wpSeq))).toBe(true);
@@ -196,8 +228,18 @@ describe('a league match without a shootout (761829, 2-2)', () => {
   };
   it('ends level with the line at zero (the home side did not win) and names Messi and Dreyer', () => {
     const detail = parseMlsSummaryDetail(summaryOf('761829'), league);
-    expect(detail.timeline.map((t) => t.scorerName)).toEqual(['Anders Dreyer', 'Lionel Messi', 'Luis Suárez', 'Anders Dreyer']);
-    const { points } = buildMlsStory(detail, { homeName: 'Inter Miami', awayName: 'San Diego' }, null, null);
+    expect(detail.timeline.map((t) => t.scorerName)).toEqual([
+      'Anders Dreyer',
+      'Lionel Messi',
+      'Luis Suárez',
+      'Anders Dreyer',
+    ]);
+    const { points } = buildMlsStory(
+      detail,
+      { homeName: 'Inter Miami', awayName: 'San Diego' },
+      null,
+      null,
+    );
     expect(points.at(-1)!.homeWp).toBe(0);
     expect(detectMlsMoments(detail)).toEqual([]);
   });

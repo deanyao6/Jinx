@@ -84,7 +84,8 @@ export const GOOD_GAME_RULES: Readonly<Record<Sport, GoodGameRule>> = {
   },
   mls: {
     summary: 'a goal, an assist, or a clean sheet for a goalkeeper',
-    isGood: (l) => n(l.goals) >= 1 || n(l.assists) >= 1 || (l.gk === true && l.clean_sheet === true),
+    isGood: (l) =>
+      n(l.goals) >= 1 || n(l.assists) >= 1 || (l.gk === true && l.clean_sheet === true),
   },
 };
 
@@ -126,7 +127,8 @@ export function lineCaption(sport: Sport, line: BoxLine | null | undefined): str
     if (n(line.blk) >= 5) parts.push(`${line.blk} blk`);
   } else if (sport === 'mls') {
     if (l(line.goals)) parts.push(`${line.goals} ${n(line.goals) === 1 ? 'goal' : 'goals'}`);
-    if (l(line.assists)) parts.push(`${line.assists} ${n(line.assists) === 1 ? 'assist' : 'assists'}`);
+    if (l(line.assists))
+      parts.push(`${line.assists} ${n(line.assists) === 1 ? 'assist' : 'assists'}`);
     if (line.gk && line.clean_sheet) parts.push('clean sheet');
   }
   return parts.length > 0 ? parts.join(', ') : null;

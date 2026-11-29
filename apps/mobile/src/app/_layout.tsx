@@ -159,7 +159,8 @@ function RootNavigator() {
   // theme picker in settings), so a light-mode walk can be shot under two themes by script.
   const userId = profile.data?.id;
   useEffect(() => {
-    if (__DEV__ && themeTeam && userId) useThemeTeamStore.getState().setThemeTeam(userId, themeTeam);
+    if (__DEV__ && themeTeam && userId)
+      useThemeTeamStore.getState().setThemeTeam(userId, themeTeam);
   }, [themeTeam, userId]);
 
   useEffect(() => {

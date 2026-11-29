@@ -11,7 +11,13 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { Text } from '@/components/Text';
 import { useAuthStore } from '@/features/auth/store';
 import { friendlySocialError } from '@/features/feed/errors';
-import { matchContacts, markContactsPrompted, phoneDeps, readContacts, type ContactsResult } from '@/features/feed/contacts';
+import {
+  matchContacts,
+  markContactsPrompted,
+  phoneDeps,
+  readContacts,
+  type ContactsResult,
+} from '@/features/feed/contacts';
 import { shareAppLink } from '@/features/people/invite';
 import { useFollow } from '@/features/social/queries';
 import { FollowButton } from '@/features/social/ui/FollowButton';
@@ -22,7 +28,13 @@ import { useTheme } from '@/theme/ThemeProvider';
  * the system permission prompt; then matches with "Follow all" and a follow per row; then the
  * rest of the address book as invite rows. Skippable, and offered again under Friends.
  */
-export function ContactsImport({ onDone, doneTitle = 'Continue' }: { onDone?: () => void; doneTitle?: string }) {
+export function ContactsImport({
+  onDone,
+  doneTitle = 'Continue',
+}: {
+  onDone?: () => void;
+  doneTitle?: string;
+}) {
   const theme = useTheme();
   const userId = useAuthStore((s) => s.userId);
   const [denied, setDenied] = useState(false);
@@ -62,7 +74,9 @@ export function ContactsImport({ onDone, doneTitle = 'Continue' }: { onDone?: ()
           </Notice>
         ) : null}
         {run.error ? (
-          <Notice tone="error">{friendlySocialError(run.error) ?? 'That did not work. Try again in a moment.'}</Notice>
+          <Notice tone="error">
+            {friendlySocialError(run.error) ?? 'That did not work. Try again in a moment.'}
+          </Notice>
         ) : null}
         {denied ? (
           <Button title="Open Settings" onPress={() => void Linking.openSettings()} />
@@ -77,7 +91,15 @@ export function ContactsImport({ onDone, doneTitle = 'Continue' }: { onDone?: ()
   return <Results result={run.data} onDone={onDone} doneTitle={doneTitle} />;
 }
 
-function Results({ result, onDone, doneTitle }: { result: ContactsResult; onDone?: () => void; doneTitle: string }) {
+function Results({
+  result,
+  onDone,
+  doneTitle,
+}: {
+  result: ContactsResult;
+  onDone?: () => void;
+  doneTitle: string;
+}) {
   const theme = useTheme();
   const follow = useFollow();
   const [followed, setFollowed] = useState<Set<string>>(new Set());
@@ -90,7 +112,10 @@ function Results({ result, onDone, doneTitle }: { result: ContactsResult; onDone
         await follow.mutateAsync({ userId: m.userId });
         done.add(m.userId);
       } catch (e) {
-        Alert.alert('Stopped for now', friendlySocialError(e) ?? 'Some follows did not go through. Try again.');
+        Alert.alert(
+          'Stopped for now',
+          friendlySocialError(e) ?? 'Some follows did not go through. Try again.',
+        );
         break;
       }
     }
@@ -100,13 +125,23 @@ function Results({ result, onDone, doneTitle }: { result: ContactsResult; onDone
   return (
     <View style={{ gap: theme.spacing.sm }}>
       <SectionHeader
-        title={result.matches.length === 1 ? '1 friend on Jinx' : `${result.matches.length} friends on Jinx`}
+        title={
+          result.matches.length === 1
+            ? '1 friend on Jinx'
+            : `${result.matches.length} friends on Jinx`
+        }
       />
       {result.matches.length ? (
         <Card style={{ gap: 14 }}>
           {result.matches.map((m) => (
             <View key={m.userId} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <PersonAvatar userId={m.userId} name={m.displayName} handle={m.handle} path={m.avatarPath} size={40} />
+              <PersonAvatar
+                userId={m.userId}
+                name={m.displayName}
+                handle={m.handle}
+                path={m.avatarPath}
+                size={40}
+              />
               <View style={{ flex: 1 }}>
                 <Text variant="bodyStrong" numberOfLines={1}>
                   {m.contactName}
@@ -118,14 +153,20 @@ function Results({ result, onDone, doneTitle }: { result: ContactsResult; onDone
               <FollowButton
                 userId={m.userId}
                 name={m.displayName || m.handle}
-                status={followed.has(m.userId) ? (m.isPrivate ? 'requested' : 'active') : m.followStatus}
+                status={
+                  followed.has(m.userId) ? (m.isPrivate ? 'requested' : 'active') : m.followStatus
+                }
                 isPrivate={m.isPrivate}
                 small
               />
             </View>
           ))}
           {toFollow.length > 1 ? (
-            <Button title={`Follow all ${toFollow.length}`} loading={follow.isPending} onPress={() => void followAll()} />
+            <Button
+              title={`Follow all ${toFollow.length}`}
+              loading={follow.isPending}
+              onPress={() => void followAll()}
+            />
           ) : null}
         </Card>
       ) : (
@@ -146,7 +187,12 @@ function Results({ result, onDone, doneTitle }: { result: ContactsResult; onDone
                 <Text variant="body" numberOfLines={1} style={{ flex: 1 }}>
                   {c.name}
                 </Text>
-                <Button title="Invite" variant="secondary" small onPress={() => void shareAppLink()} />
+                <Button
+                  title="Invite"
+                  variant="secondary"
+                  small
+                  onPress={() => void shareAppLink()}
+                />
               </View>
             ))}
           </Card>

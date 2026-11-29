@@ -173,8 +173,8 @@ function CommunityBody({
           {feed.data && feed.data.length === 0 ? (
             <Card>
               <Text color="muted">
-                No public posts from members yet. Posts from people you do not follow show up
-                here, never in Following.
+                No public posts from members yet. Posts from people you do not follow show up here,
+                never in Following.
               </Text>
             </Card>
           ) : null}
@@ -229,16 +229,16 @@ function LeaderboardPreview({
   // (that resolution lives in the full leaderboard screen), and all-time is always valid.
   const board = useCommunityLeaderboard(communityId, 'all', 0, statKey, false);
   const viewer = board.data?.find((r) => r.is_viewer);
-  const label = statKey
-    .replace(/^(mlb|nfl|nba|mls)_/, '')
-    .replace(/_/g, ' ');
+  const label = statKey.replace(/^(mlb|nfl|nba|mls)_/, '').replace(/_/g, ' ');
   return (
     <Card style={{ marginBottom: 10 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <View style={{ flex: 1 }}>
           <Text variant="bodyStrong">{label.charAt(0).toUpperCase() + label.slice(1)}</Text>
           <Text variant="caption" color="muted" style={{ marginTop: 2 }}>
-            {viewer ? `You: ${viewer.value}, ${viewer.rank}${ordinalSuffix(viewer.rank)}` : 'Not ranked yet'}
+            {viewer
+              ? `You: ${viewer.value}, ${viewer.rank}${ordinalSuffix(viewer.rank)}`
+              : 'Not ranked yet'}
           </Text>
         </View>
         <Button title="View" small variant="secondary" onPress={onPress} />

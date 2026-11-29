@@ -23,7 +23,15 @@ export const NBA_AWARDS: AwardsFile = {
   idKey: 'person_id',
   idPattern: /^\d{1,8}$/,
   idHint: '203999 (stats.nba.com PERSON_ID)',
-  honors: new Set(['mvp', 'mvp_top5', 'all_nba_1st', 'all_nba_2nd', 'all_nba_3rd', 'roy', 'finals_mvp']),
+  honors: new Set([
+    'mvp',
+    'mvp_top5',
+    'all_nba_1st',
+    'all_nba_2nd',
+    'all_nba_3rd',
+    'roy',
+    'finals_mvp',
+  ]),
 };
 
 const isEntrypoint = process.argv[1] != null && /[\\/]nba[\\/]honors\.ts$/.test(process.argv[1]);

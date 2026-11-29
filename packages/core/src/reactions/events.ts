@@ -105,9 +105,17 @@ export function mlbEventCandidate(play: MlbLivePlay, ctx: MlbPlayContext): Event
   const isHomeRun = type === 'home_run';
   const inside = /inside-the-park/i.test(desc);
   const walkOff =
-    !!ctx.gameOver && batting === 'home' && play.about.inning >= 9 && leadAfter > 0 && leadBefore <= 0;
+    !!ctx.gameOver &&
+    batting === 'home' &&
+    play.about.inning >= 9 &&
+    leadAfter > 0 &&
+    leadBefore <= 0;
 
-  const finish = (rule: string, audience: PromptAudience, milestone: boolean): EventCandidate | null => {
+  const finish = (
+    rule: string,
+    audience: PromptAudience,
+    milestone: boolean,
+  ): EventCandidate | null => {
     const sig = milestone ? MILESTONE_SIGNIFICANCE : significance;
     if (!clearsGate(sig, milestone)) return null;
     return {
@@ -146,7 +154,11 @@ export function mlbEventCandidate(play: MlbLivePlay, ctx: MlbPlayContext): Event
   }
   // A 5+ run inning, once, on the play that brings the fifth run home.
   const runsOnPlay = batting === 'home' ? homeAfter - ctx.homeBefore : awayAfter - ctx.awayBefore;
-  if (runsOnPlay > 0 && ctx.halfInningRunsBefore < 5 && ctx.halfInningRunsBefore + runsOnPlay >= 5) {
+  if (
+    runsOnPlay > 0 &&
+    ctx.halfInningRunsBefore < 5 &&
+    ctx.halfInningRunsBefore + runsOnPlay >= 5
+  ) {
     return finish('five_run_inning', batting, false);
   }
   // No-hitter through 8: the last out of the 8th with a side still hitless.
@@ -163,7 +175,6 @@ export function mlbEventCandidate(play: MlbLivePlay, ctx: MlbPlayContext): Event
 // ---------------------------------------------------------------------------
 // NFL: free and coarse. ESPN's scoreboard shows score changes; the play arrives overnight.
 // ---------------------------------------------------------------------------
-
 
 /**
  * A rough home win probability from margin and time, the NBA model's shape with football's
@@ -195,7 +206,8 @@ export interface NflCoarseContext {
   periodLabel: string;
 }
 
-const RETURN_SCORE = /interception return|fumble return|kickoff return|punt return|blocked (punt|field goal)|safety/i;
+const RETURN_SCORE =
+  /interception return|fumble return|kickoff return|punt return|blocked (punt|field goal)|safety/i;
 
 /**
  * Between two polls of the NFL scoreboard: a score that swings the margin (go-ahead or tying),
@@ -231,7 +243,13 @@ export function nflScoreCandidate(
 
   const team = side === 'home' ? ctx.homeName : ctx.awayName;
   const what =
-    points >= 6 ? 'Touchdown' : points === 3 ? 'Field goal' : points === 2 && returnScore ? 'Safety' : 'Score';
+    points >= 6
+      ? 'Touchdown'
+      : points === 3
+        ? 'Field goal'
+        : points === 2 && returnScore
+          ? 'Safety'
+          : 'Score';
   const rule = returnScore ? 'return_score' : after > 0 ? 'go_ahead_score' : 'tying_score';
   return {
     key: `nfl:score:${next.period ?? 0}:${next.homeScore}-${next.awayScore}`,
@@ -288,11 +306,21 @@ export function nbaCandidates(
   else if (dHome > 0 || dAway > 0) {
     const side: Side = dHome > 0 ? 'home' : 'away';
     const points = side === 'home' ? dHome : dAway;
-    run = run && run.side === side ? { ...run, points: run.points + points } : { side, points, prompted: false };
+    run =
+      run && run.side === side
+        ? { ...run, points: run.points + points }
+        : { side, points, prompted: false };
   }
   if (dHome <= 0 && dAway <= 0) return { candidate: null, run };
 
-  const side: Side = dHome > 0 && dAway <= 0 ? 'home' : dAway > 0 && dHome <= 0 ? 'away' : dHome >= dAway ? 'home' : 'away';
+  const side: Side =
+    dHome > 0 && dAway <= 0
+      ? 'home'
+      : dAway > 0 && dHome <= 0
+        ? 'away'
+        : dHome >= dAway
+          ? 'home'
+          : 'away';
   const lead = (h: number, a: number) => (side === 'home' ? h - a : a - h);
   const before = lead(prev.homeScore, prev.awayScore);
   const after = lead(next.homeScore, next.awayScore);
@@ -325,7 +353,8 @@ export function nbaCandidates(
   }
   // A buzzer-beater: the previous poll had seconds left in the period and this one is past it.
   const periodEnded =
-    (next.period ?? 0) > (prev.period ?? 0) || (next.periodState === 'end' && prev.periodState !== 'end');
+    (next.period ?? 0) > (prev.period ?? 0) ||
+    (next.periodState === 'end' && prev.periodState !== 'end');
   if (periodEnded && prev.clockSeconds != null && prev.clockSeconds <= 5) {
     return { candidate: make('buzzer_beater', `Buzzer-beater, ${team}`, true), run };
   }
@@ -380,7 +409,13 @@ export function mlsCandidates(plays: readonly MlsPlay[], ctx: MlsContext): Event
     const side: Side | null = p.scoringSide ?? sideOfText(p.text, ctx);
     const team = side ? (side === 'home' ? ctx.homeName : ctx.awayName) : null;
     const minutesLeft = Math.max(0, 90 - p.minute);
-    const push = (rule: string, label: string, audience: PromptAudience, milestone: boolean, sig: number) => {
+    const push = (
+      rule: string,
+      label: string,
+      audience: PromptAudience,
+      milestone: boolean,
+      sig: number,
+    ) => {
       if (!clearsGate(sig, milestone)) return;
       out.push({
         key: `mls:event:${p.seq}`,
@@ -399,22 +434,31 @@ export function mlsCandidates(plays: readonly MlsPlay[], ctx: MlsContext): Event
       const wpBefore = mlsInMatchHomeWp(before.home, before.away, minutesLeft, prior);
       const wpAfter = mlsInMatchHomeWp(home, away, minutesLeft, prior);
       const sig = swingPoints(wpBefore, wpAfter) ?? 0;
-      const count = p.scorerName ? goalsBy.get(p.scorerName) ?? 0 : 0;
-      if (count === 3) push('hat_trick', `Hat trick, ${p.scorerName}`, side, true, MILESTONE_SIGNIFICANCE);
-      else if (p.minute >= 85 || p.period >= 3) push('late_goal', `Goal, ${team}`, side, false, sig);
+      const count = p.scorerName ? (goalsBy.get(p.scorerName) ?? 0) : 0;
+      if (count === 3)
+        push('hat_trick', `Hat trick, ${p.scorerName}`, side, true, MILESTONE_SIGNIFICANCE);
+      else if (p.minute >= 85 || p.period >= 3)
+        push('late_goal', `Goal, ${team}`, side, false, sig);
       else if (/Penalty/i.test(p.type)) push('penalty', `Penalty, ${team}`, side, false, sig);
       return;
     }
     if (/Red Card/i.test(p.type)) {
       const benefits = side ? other(side) : null;
-      push('red_card', side ? `Red card, ${team}` : 'Red card', benefits ?? 'all', true, MILESTONE_SIGNIFICANCE);
+      push(
+        'red_card',
+        side ? `Red card, ${team}` : 'Red card',
+        benefits ?? 'all',
+        true,
+        MILESTONE_SIGNIFICANCE,
+      );
       return;
     }
     if (/Penalty/i.test(p.type) && side) {
       push('penalty', `Penalty, ${team}`, side, true, MILESTONE_SIGNIFICANCE);
       return;
     }
-    if (/Start Shootout/i.test(p.type)) push('shootout', 'Penalty shootout', 'all', true, MILESTONE_SIGNIFICANCE);
+    if (/Start Shootout/i.test(p.type))
+      push('shootout', 'Penalty shootout', 'all', true, MILESTONE_SIGNIFICANCE);
   });
   return out;
 }

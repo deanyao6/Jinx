@@ -189,9 +189,16 @@ describe('estimateLock for the sports the phone reads itself (2026-09-22)', () =
     const now = Date.parse('2026-10-21T23:41:00Z');
     expect(estimateLock('nba', start, row({ home_score: 2 }), now).reason).toBe('live_fallback');
     expect(estimateLock('nba', start, row({ home_score: 2 }), now).locked).toBe(false);
-    const end = estimateLock('nba', start, row({ inning: 1, inning_state: 'end', home_score: 28, away_score: 25 }), now);
+    const end = estimateLock(
+      'nba',
+      start,
+      row({ inning: 1, inning_state: 'end', home_score: 28, away_score: 25 }),
+      now,
+    );
     expect(end).toEqual({ at: '2026-10-21T23:40:00Z', locked: true, reason: 'end_of_first' });
-    expect(estimateLock('nba', start, row({ inning: 2, inning_state: 'halftime' }), now).locked).toBe(true);
+    expect(
+      estimateLock('nba', start, row({ inning: 2, inning_state: 'halftime' }), now).locked,
+    ).toBe(true);
   });
   it('MLS without a row: kick-off + 15 minutes, estimated; a first goal or halftime locks', () => {
     const now = Date.parse('2026-10-21T23:41:00Z');
@@ -205,8 +212,12 @@ describe('estimateLock for the sports the phone reads itself (2026-09-22)', () =
       locked: true,
       reason: 'first_score',
     });
-    expect(estimateLock('mls', start, row({ inning: 1, inning_state: 'halftime' }), now).locked).toBe(false);
-    expect(estimateLock('mls', start, row({ inning: 2, inning_state: 'live' }), now).reason).toBe('end_of_first');
+    expect(
+      estimateLock('mls', start, row({ inning: 1, inning_state: 'halftime' }), now).locked,
+    ).toBe(false);
+    expect(estimateLock('mls', start, row({ inning: 2, inning_state: 'live' }), now).reason).toBe(
+      'end_of_first',
+    );
     expect(lockRuleCopy('mls')).toBe('Locks at the first goal or halftime');
   });
 });

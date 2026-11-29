@@ -279,7 +279,11 @@ export function useBadges(userId?: string) {
       if (earnedErr) throw earnedErr;
       const earnedMap = new Map(earned.map((e) => [e.badge_key, e.earned_at]));
       return (badges as unknown as Omit<Badge, 'earned_at'>[])
-        .map((b) => ({ ...b, tier: b.tier as Badge['tier'], earned_at: earnedMap.get(b.key) ?? null }))
+        .map((b) => ({
+          ...b,
+          tier: b.tier as Badge['tier'],
+          earned_at: earnedMap.get(b.key) ?? null,
+        }))
         .sort((a, b) => {
           if (!!a.earned_at !== !!b.earned_at) return a.earned_at ? -1 : 1;
           return a.name.localeCompare(b.name);
@@ -313,7 +317,9 @@ export function useStreaks(userId?: string) {
     queryFn: async (): Promise<SeasonStreakRow[]> => {
       const { data, error } = await supabase
         .from('season_streaks')
-        .select('team_id, sport_id, start_season, end_season, seasons, min_games, is_active, team:teams(nickname)')
+        .select(
+          'team_id, sport_id, start_season, end_season, seasons, min_games, is_active, team:teams(nickname)',
+        )
         .eq('user_id', targetId as string)
         .order('seasons', { ascending: false });
       if (error) throw error;
@@ -450,12 +456,15 @@ export function useSetFavoriteGame() {
   return useMutation({
     mutationFn: async (input: { ordinal: number; gameId: string; note?: string | null }) => {
       if (!userId) throw new Error('Not signed in');
-      const { error } = await supabase
-        .from('favorite_games')
-        .upsert(
-          { user_id: userId, ordinal: input.ordinal, game_id: input.gameId, note: input.note ?? null },
-          { onConflict: 'user_id,ordinal' },
-        );
+      const { error } = await supabase.from('favorite_games').upsert(
+        {
+          user_id: userId,
+          ordinal: input.ordinal,
+          game_id: input.gameId,
+          note: input.note ?? null,
+        },
+        { onConflict: 'user_id,ordinal' },
+      );
       if (error) throw error;
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: socialDataKeys.favorites(userId) }),

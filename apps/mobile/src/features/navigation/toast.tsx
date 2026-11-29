@@ -54,7 +54,13 @@ export function Toast() {
           paddingVertical: 10,
         }}
       >
-        <Text style={{ color: theme.colors.screen, fontFamily: fontFamily({ weight: 700 }), fontSize: 14 }}>
+        <Text
+          style={{
+            color: theme.colors.screen,
+            fontFamily: fontFamily({ weight: 700 }),
+            fontSize: 14,
+          }}
+        >
           {message}
         </Text>
       </View>

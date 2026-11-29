@@ -45,7 +45,12 @@ function fakeAdmin(objects: Record<string, Set<string>>) {
 }
 
 Deno.test('every bucket that holds user files is cleaned on account deletion', () => {
-  assertEquals([...USER_BUCKETS].sort(), ['attendance-photos', 'avatars', 'post-photos', 'ticket-imports']);
+  assertEquals([...USER_BUCKETS].sort(), [
+    'attendance-photos',
+    'avatars',
+    'post-photos',
+    'ticket-imports',
+  ]);
 });
 
 Deno.test('a profile photo goes with the account, and nobody else is touched', async () => {
@@ -61,12 +66,20 @@ Deno.test('a profile photo goes with the account, and nobody else is touched', a
     counts[bucket] = await removeUserObjects(admin, bucket, 'user-a');
   }
 
-  assertEquals(counts, { 'ticket-imports': 0, 'attendance-photos': 2, avatars: 1, 'post-photos': 1 });
+  assertEquals(counts, {
+    'ticket-imports': 0,
+    'attendance-photos': 2,
+    avatars: 1,
+    'post-photos': 1,
+  });
   assertEquals(removed.avatars, ['user-a/avatar-1700000000000.jpg']);
   assert(
     objects.avatars.has('user-b/avatar-1700000000001.jpg'),
     "another user's avatar is left alone",
   );
   assertEquals(objects['attendance-photos'].size, 0);
-  assert(objects['post-photos'].has('user-b/post-2/0.jpg'), "another user's post photo is left alone");
+  assert(
+    objects['post-photos'].has('user-b/post-2/0.jpg'),
+    "another user's post photo is left alone",
+  );
 });

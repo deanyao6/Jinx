@@ -327,13 +327,19 @@ describe('when a match ended', () => {
     );
     expect(mlsScoreboardFinalAt('nonsense', {})).toBeNull();
   });
-  it('takes the last key event wall clock from the summary when it is the match\'s own', () => {
-    expect(mlsSummaryFinalAt(summary('espn_summary_761829_MIA_SD_wallclock_2026-09-22.json'), '2026-09-20T23:00Z')).toBe(
-      '2026-09-21T01:15:29.000Z',
-    );
-    expect(mlsSummaryFinalAt(summary('espn_summary_761828_POR_ATL_wallclock_2026-09-22.json'), '2026-09-20T02:30Z')).toBe(
-      '2026-09-20T04:38:47.000Z',
-    );
+  it("takes the last key event wall clock from the summary when it is the match's own", () => {
+    expect(
+      mlsSummaryFinalAt(
+        summary('espn_summary_761829_MIA_SD_wallclock_2026-09-22.json'),
+        '2026-09-20T23:00Z',
+      ),
+    ).toBe('2026-09-21T01:15:29.000Z');
+    expect(
+      mlsSummaryFinalAt(
+        summary('espn_summary_761828_POR_ATL_wallclock_2026-09-22.json'),
+        '2026-09-20T02:30Z',
+      ),
+    ).toBe('2026-09-20T04:38:47.000Z');
   });
   it('refuses a re-processing timestamp on an old match', () => {
     // 440952 (2016-03-06) carries 2021-11-17 as its last wall clock.
@@ -347,7 +353,13 @@ describe('when a match ended', () => {
 });
 
 describe('live state from the summary header (the app reads it from the phone)', () => {
-  const header = (name: string, state: string, completed: boolean, period: number, clock: string) => ({
+  const header = (
+    name: string,
+    state: string,
+    completed: boolean,
+    period: number,
+    clock: string,
+  ) => ({
     header: {
       competitions: [
         {
@@ -362,23 +374,46 @@ describe('live state from the summary header (the app reads it from the phone)',
   });
   it('maps the halves to periods, halftime to the break, full time to the end', () => {
     expect(parseMlsLiveState(header('STATUS_FIRST_HALF', 'in', false, 1, "23'"), 't')).toEqual({
-      status: 'live', inning: 1, inningState: 'live', clock: "23'", homeScore: 2, awayScore: 1, fetchedAt: 't',
+      status: 'live',
+      inning: 1,
+      inningState: 'live',
+      clock: "23'",
+      homeScore: 2,
+      awayScore: 1,
+      fetchedAt: 't',
     });
-    expect(parseMlsLiveState(header('STATUS_HALFTIME', 'in', false, 1, "45'+2'"), 't')).toMatchObject({
-      status: 'live', inning: 1, inningState: 'halftime', clock: null,
+    expect(
+      parseMlsLiveState(header('STATUS_HALFTIME', 'in', false, 1, "45'+2'"), 't'),
+    ).toMatchObject({
+      status: 'live',
+      inning: 1,
+      inningState: 'halftime',
+      clock: null,
     });
-    expect(parseMlsLiveState(header('STATUS_FULL_TIME', 'post', true, 2, "90'+4'"), 't')).toMatchObject({
-      status: 'final', inning: 2, inningState: 'end', clock: null,
+    expect(
+      parseMlsLiveState(header('STATUS_FULL_TIME', 'post', true, 2, "90'+4'"), 't'),
+    ).toMatchObject({
+      status: 'final',
+      inning: 2,
+      inningState: 'end',
+      clock: null,
     });
-    expect(parseMlsLiveState(header('STATUS_SCHEDULED', 'pre', false, 0, "0'"), 't')).toMatchObject({
-      status: 'scheduled', inning: null, inningState: null,
-    });
+    expect(parseMlsLiveState(header('STATUS_SCHEDULED', 'pre', false, 0, "0'"), 't')).toMatchObject(
+      {
+        status: 'scheduled',
+        inning: null,
+        inningState: null,
+      },
+    );
     expect(parseMlsLiveState({}, 't')).toBeNull();
   });
   it('reads the real 761829 summary as a 2-2 final', () => {
     const doc = JSON.parse(
       readFileSync(
-        new URL('../../../../../ingest/fixtures/mls/espn_summary_761829_MIA_SD_wallclock_2026-09-22.json', import.meta.url),
+        new URL(
+          '../../../../../ingest/fixtures/mls/espn_summary_761829_MIA_SD_wallclock_2026-09-22.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     );
@@ -392,10 +427,13 @@ describe('live state from the summary header (the app reads it from the phone)',
 });
 
 describe('rosters from ESPN (favourite players, E.3)', () => {
-  it('reads Inter Miami\'s roster fixture: id, name, position, jersey, every row active', () => {
+  it("reads Inter Miami's roster fixture: id, name, position, jersey, every row active", () => {
     const doc = JSON.parse(
       readFileSync(
-        new URL('../../../../../ingest/fixtures/mls/espn_roster_20232_trimmed_2026-09-22.json', import.meta.url),
+        new URL(
+          '../../../../../ingest/fixtures/mls/espn_roster_20232_trimmed_2026-09-22.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     );
@@ -408,6 +446,10 @@ describe('rosters from ESPN (favourite players, E.3)', () => {
       jersey: '97',
       status: 'A',
     });
-    expect(parseMlsRoster({ athletes: [{ id: 1, displayName: 'A' }, { id: 1, displayName: 'A' }, { id: 2 }] })).toHaveLength(1);
+    expect(
+      parseMlsRoster({
+        athletes: [{ id: 1, displayName: 'A' }, { id: 1, displayName: 'A' }, { id: 2 }],
+      }),
+    ).toHaveLength(1);
   });
 });

@@ -84,7 +84,11 @@ if (sport === 'mls') {
     else rate.draw++;
   }
   const constant =
-    -(rate.home * Math.log(rate.home / n) + rate.draw * Math.log(rate.draw / n) + rate.away * Math.log(rate.away / n)) / n;
+    -(
+      rate.home * Math.log(rate.home / n) +
+      rate.draw * Math.log(rate.draw / n) +
+      rate.away * Math.log(rate.away / n)
+    ) / n;
   console.log(
     `constant model: home ${(rate.home / n).toFixed(3)}, draw ${(rate.draw / n).toFixed(3)}, away ${(rate.away / n).toFixed(3)} over ${n}: ${constant.toFixed(4)}`,
   );
@@ -104,9 +108,19 @@ if (sport === 'mls') {
             });
           }
   results.sort((a, b) => a.loss - b.loss);
-  console.log(results.slice(0, 25).map((r) => r.line).join('\n'));
+  console.log(
+    results
+      .slice(0, 25)
+      .map((r) => r.line)
+      .join('\n'),
+  );
   console.log('...');
-  console.log(results.slice(-3).map((r) => r.line).join('\n'));
+  console.log(
+    results
+      .slice(-3)
+      .map((r) => r.line)
+      .join('\n'),
+  );
   process.exit(0);
 }
 for (const k of [6, 8, 10, 12, 14, 16, 20, 24, 28])

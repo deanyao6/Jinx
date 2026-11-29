@@ -29,12 +29,17 @@ export function reminderCopy(g: ReminderGame): { title: string; body: string } {
   const matchup = g.away && g.home ? `${g.away} at ${g.home}` : 'Your game';
   return {
     title: `${matchup} starts in 30 minutes`,
-    body: g.venue ? `At ${g.venue}? Check in when you are inside.` : 'Check in when you are inside the stadium.',
+    body: g.venue
+      ? `At ${g.venue}? Check in when you are inside.`
+      : 'Check in when you are inside the stadium.',
   };
 }
 
 /** Reconciles the scheduled reminders with the games that want one. Never throws. */
-export async function syncCheckInReminders(games: readonly ReminderGame[], nowMs = Date.now()): Promise<void> {
+export async function syncCheckInReminders(
+  games: readonly ReminderGame[],
+  nowMs = Date.now(),
+): Promise<void> {
   try {
     const wanted = remindersWanted(games, nowMs);
     const wantedIds = new Set(wanted.map((g) => `${CHECKIN_REMINDER_KEY}:${g.id}`));

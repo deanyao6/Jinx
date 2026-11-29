@@ -31,7 +31,9 @@ export default function BadgesRoute() {
   return (
     <Screen>
       <PageIntro
-        kicker={badges.data ? `${earnedCount} of ${badges.data.length}` : 'Earned for the games you go to'}
+        kicker={
+          badges.data ? `${earnedCount} of ${badges.data.length}` : 'Earned for the games you go to'
+        }
         title="Badges"
         body="The public, collectible version of superlatives. Locked ones show what it takes; secret ones show only after you earn them."
       />
@@ -49,7 +51,11 @@ export default function BadgesRoute() {
             opacity: b.earned_at ? 1 : 0.55,
           }}
         >
-          <IconTile icon="i-verified" gold={!!b.earned_at && b.tier !== 'standard'} solid={!!b.earned_at} />
+          <IconTile
+            icon="i-verified"
+            gold={!!b.earned_at && b.tier !== 'standard'}
+            solid={!!b.earned_at}
+          />
           <View style={{ flex: 1 }}>
             <Text variant="bodyStrong">{b.name}</Text>
             <Text variant="caption" color="muted" style={{ marginTop: 1 }}>

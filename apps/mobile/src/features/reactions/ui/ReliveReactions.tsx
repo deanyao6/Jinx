@@ -26,7 +26,17 @@ export function reactionsAtStep(
   });
 }
 
-export function ReliveReactions({ gameId, prevWp, wp, isLast }: { gameId: string; prevWp: number | null; wp: number; isLast: boolean }) {
+export function ReliveReactions({
+  gameId,
+  prevWp,
+  wp,
+  isLast,
+}: {
+  gameId: string;
+  prevWp: number | null;
+  wp: number;
+  isLast: boolean;
+}) {
   const { base } = useReferenceTheme();
   const reactions = useGameReactions(gameId);
   const [open, setOpen] = React.useState<GameReaction | null>(null);
@@ -35,14 +45,22 @@ export function ReliveReactions({ gameId, prevWp, wp, isLast }: { gameId: string
   return (
     <View style={{ marginTop: 10 }} testID="relive-reactions">
       <Text variant="kicker" style={{ color: base.muted, marginBottom: 6 }}>
-        {here.length === 1 ? 'A reaction at this moment' : `${here.length} reactions at this moment`}
+        {here.length === 1
+          ? 'A reaction at this moment'
+          : `${here.length} reactions at this moment`}
       </Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ gap: 10 }}
+      >
         {here.map((r) => (
           <ReactionCard key={r.id} reaction={r} size={104} onPress={() => setOpen(r)} />
         ))}
       </ScrollView>
-      {open ? <ReactionViewer reaction={open} gameId={gameId} onClose={() => setOpen(null)} /> : null}
+      {open ? (
+        <ReactionViewer reaction={open} gameId={gameId} onClose={() => setOpen(null)} />
+      ) : null}
     </View>
   );
 }

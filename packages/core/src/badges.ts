@@ -269,7 +269,8 @@ export const BADGE_CATALOG: readonly BadgeDef[] = [
   {
     key: 'golden_stamps',
     name: 'Something to tell',
-    description: 'A rare moment, live: a no-hitter, a cycle, a walk-off, an overtime win, a buzzer-beater.',
+    description:
+      'A rare moment, live: a no-hitter, a cycle, a walk-off, an overtime win, a buzzer-beater.',
     criteria: {
       type: 'any_of',
       items: [
@@ -308,7 +309,7 @@ export const BADGE_CATALOG: readonly BadgeDef[] = [
   {
     key: 'rally_cap',
     name: 'Rally cap',
-    description: "Behind late, checked in, and your side came back.",
+    description: 'Behind late, checked in, and your side came back.',
     criteria: {
       type: 'any_of',
       items: [

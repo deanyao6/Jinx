@@ -29,7 +29,8 @@ export function ordinal(n: number): string {
 export function scoreLine(g: PostGame): string {
   const home = g.home_name ?? g.home_abbr ?? 'Home';
   const away = g.away_name ?? g.away_abbr ?? 'Away';
-  if (g.status !== 'final' || g.home_score === null || g.away_score === null) return `${away} at ${home}`;
+  if (g.status !== 'final' || g.home_score === null || g.away_score === null)
+    return `${away} at ${home}`;
   const awayWon = g.winner_team_id === g.away_team_id;
   return awayWon
     ? `${away} ${g.away_score}, ${home} ${g.home_score}`
@@ -37,7 +38,10 @@ export function scoreLine(g: PostGame): string {
 }
 
 /** "Sep 20", in the venue's own time zone so a late West Coast game keeps its date. */
-export function gameDate(g: Pick<PostGame, 'scheduled_start' | 'venue_tz'>, now = new Date()): string {
+export function gameDate(
+  g: Pick<PostGame, 'scheduled_start' | 'venue_tz'>,
+  now = new Date(),
+): string {
   const d = new Date(g.scheduled_start);
   if (Number.isNaN(d.getTime())) return '';
   const opts: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' };
@@ -131,7 +135,8 @@ export function postMeta(post: Post): string | null {
   const w = withLine(post.companions.map((c) => c.name));
   if (w) parts.push(w);
   if (post.kind === 'game') {
-    if (post.photos.length) parts.push(post.photos.length === 1 ? '1 photo' : `${post.photos.length} photos`);
+    if (post.photos.length)
+      parts.push(post.photos.length === 1 ? '1 photo' : `${post.photos.length} photos`);
     if (post.reactions.length) {
       parts.push(post.reactions.length === 1 ? '1 reaction' : `${post.reactions.length} reactions`);
     }

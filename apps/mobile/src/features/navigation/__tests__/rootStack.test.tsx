@@ -34,8 +34,17 @@ const group = () => <Stack screenOptions={{ headerShown: false }} />;
 const S = '(tabs)/(feed,passport,games,plan,profile)';
 const routes = {
   _layout: Layout,
-  '(tabs)/_layout': () => <Tabs initialRouteName="(passport)" screenOptions={{ headerShown: false }} tabBar={() => null} />,
-  [`${S}/_layout`]: { default: group, unstable_settings: { passport: { initialRouteName: 'index' } } },
+  '(tabs)/_layout': () => (
+    <Tabs
+      initialRouteName="(passport)"
+      screenOptions={{ headerShown: false }}
+      tabBar={() => null}
+    />
+  ),
+  [`${S}/_layout`]: {
+    default: group,
+    unstable_settings: { passport: { initialRouteName: 'index' } },
+  },
   '(tabs)/(passport)/index': page('passport'),
   '(tabs)/(profile)/profile': page('profile'),
   '(tabs)/(profile)/settings/index': page('settings'),
@@ -86,7 +95,13 @@ describe('RootStack', () => {
     await expectRoutes(app, ['(tabs)']);
 
     // The other routes that live outside the tabs.
-    for (const href of ['/guide/abc', '/relive/abc', '/games/abc', '/settings/favorites', '/wrapped/mlb/2025']) {
+    for (const href of [
+      '/guide/abc',
+      '/relive/abc',
+      '/games/abc',
+      '/settings/favorites',
+      '/wrapped/mlb/2025',
+    ]) {
       await act(async () => router.push(href as Href));
       await expectPathname(app, href);
       await setSession(false, false);

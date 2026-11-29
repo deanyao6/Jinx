@@ -84,7 +84,12 @@ export function GamesScreen({
 }) {
   return (
     <ReferenceThemeProvider team="none">
-      <Body initialSegment={initialSegment} controlled={segment} onSegment={onSegment} banner={banner} />
+      <Body
+        initialSegment={initialSegment}
+        controlled={segment}
+        onSegment={onSegment}
+        banner={banner}
+      />
     </ReferenceThemeProvider>
   );
 }

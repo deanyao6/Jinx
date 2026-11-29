@@ -13,7 +13,11 @@ import type { PromptDelivery } from '../queries';
 export const BANNER_MS = 150_000;
 
 /** The delivery to show now: the newest one still inside its window that was not opened. */
-export function bannerDelivery(deliveries: readonly PromptDelivery[] | undefined, nowMs: number, dismissed: ReadonlySet<string>): PromptDelivery | null {
+export function bannerDelivery(
+  deliveries: readonly PromptDelivery[] | undefined,
+  nowMs: number,
+  dismissed: ReadonlySet<string>,
+): PromptDelivery | null {
   let best: PromptDelivery | null = null;
   for (const d of deliveries ?? []) {
     if (d.opened_at || d.reacted_at || dismissed.has(d.prompt_id)) continue;
@@ -28,14 +32,23 @@ export function bannerDelivery(deliveries: readonly PromptDelivery[] | undefined
  * The in-app half of a prompt (03, section 4, step 1): one line over whatever screen is up,
  * "Quick, react to Barkley's 90-yard touchdown run. Tap to react." Tapping opens the camera.
  */
-export function PromptBanner({ delivery, onDismiss }: { delivery: PromptDelivery; onDismiss: () => void }) {
+export function PromptBanner({
+  delivery,
+  onDismiss,
+}: {
+  delivery: PromptDelivery;
+  onDismiss: () => void;
+}) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const Camera = ICONS['i-camera'];
   const a = theme.accent;
   return (
-    <View pointerEvents="box-none" style={{ position: 'absolute', left: 12, right: 12, top: insets.top + 6 }}>
+    <View
+      pointerEvents="box-none"
+      style={{ position: 'absolute', left: 12, right: 12, top: insets.top + 6 }}
+    >
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${delivery.copy} Tap to react.`}
@@ -68,7 +81,12 @@ export function PromptBanner({ delivery, onDismiss }: { delivery: PromptDelivery
             Tap to react
           </Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Not now" onPress={onDismiss} hitSlop={10}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Not now"
+          onPress={onDismiss}
+          hitSlop={10}
+        >
           <Text variant="caption" style={{ color: a.onFill, opacity: 0.85 }}>
             Not now
           </Text>

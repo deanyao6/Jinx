@@ -46,7 +46,11 @@ export default function FeedRoute() {
           <Search color={theme.colors.ink} />
         </Pressable>
       </View>
-      <Segmented options={SEGMENTS} value={current} onChange={(next) => router.setParams({ tab: next })} />
+      <Segmented
+        options={SEGMENTS}
+        value={current}
+        onChange={(next) => router.setParams({ tab: next })}
+      />
       <View style={{ height: theme.spacing.md }} />
       {current === 'following' ? <PendingTags /> : <DiscoverPeople />}
     </View>
@@ -61,8 +65,16 @@ export default function FeedRoute() {
           body="Follow people you go to games with and their games show up here, with kudos and comments."
         />
         <Button title="Find people" onPress={() => router.push('/friends/find')} />
-        <Button title="Import contacts" variant="secondary" onPress={() => router.push('/friends/contacts')} />
-        <Button title="Join a community" variant="secondary" onPress={() => router.push('/communities')} />
+        <Button
+          title="Import contacts"
+          variant="secondary"
+          onPress={() => router.push('/friends/contacts')}
+        />
+        <Button
+          title="Join a community"
+          variant="secondary"
+          onPress={() => router.push('/communities')}
+        />
       </View>
     ) : (
       <EmptyState

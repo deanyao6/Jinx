@@ -36,7 +36,9 @@ async function targets(db: Db): Promise<PromptRow[]> {
   const onlyGame = arg('game');
   let query = db
     .from('reaction_prompts')
-    .select('id, game_id, home_score, away_score, game:games!inner(provider_game_id, season, status)')
+    .select(
+      'id, game_id, home_score, away_score, game:games!inner(provider_game_id, season, status)',
+    )
     .is('label_final', null)
     .eq('games.provider', 'nflverse')
     .eq('games.status', 'final')
@@ -78,7 +80,12 @@ async function loadSeason(season: number): Promise<Map<string, RelabelPlay[]>> {
   return byGame;
 }
 
-export async function relabelAll(db: Db, prompts: PromptRow[], plays: Map<string, RelabelPlay[]>, now = new Date()): Promise<number> {
+export async function relabelAll(
+  db: Db,
+  prompts: PromptRow[],
+  plays: Map<string, RelabelPlay[]>,
+  now = new Date(),
+): Promise<number> {
   let done = 0;
   const games = new Set<string>();
   for (const p of prompts) {
@@ -86,20 +93,33 @@ export async function relabelAll(db: Db, prompts: PromptRow[], plays: Map<string
     if (!rows || p.home_score == null || p.away_score == null) continue;
     const r = relabelPrompt({ homeScore: p.home_score, awayScore: p.away_score }, rows);
     if (!r) {
-      console.log(`  ${p.game?.provider_game_id}: no scoring play reads ${p.away_score}-${p.home_score}; left as it was`);
+      console.log(
+        `  ${p.game?.provider_game_id}: no scoring play reads ${p.away_score}-${p.home_score}; left as it was`,
+      );
       continue;
     }
     const { error } = await db
       .from('reaction_prompts')
-      .update({ label_final: r.labelFinal, significance: r.significance, wp_seq: r.wpSeq, period_label: r.periodLabel, relabeled_at: now.toISOString() })
+      .update({
+        label_final: r.labelFinal,
+        significance: r.significance,
+        wp_seq: r.wpSeq,
+        period_label: r.periodLabel,
+        relabeled_at: now.toISOString(),
+      })
       .eq('id', p.id);
     if (error) throw new Error(error.message);
     // The reactions taken on it sit on the same point.
-    const { error: rxError } = await db.from('reactions').update({ wp_seq: r.wpSeq, period_label: r.periodLabel }).eq('prompt_id', p.id);
+    const { error: rxError } = await db
+      .from('reactions')
+      .update({ wp_seq: r.wpSeq, period_label: r.periodLabel })
+      .eq('prompt_id', p.id);
     if (rxError) throw new Error(rxError.message);
     games.add(p.game_id);
     done += 1;
-    console.log(`  ${p.game?.provider_game_id}: "${r.labelFinal}" (${r.significance} points, point ${r.wpSeq})`);
+    console.log(
+      `  ${p.game?.provider_game_id}: "${r.labelFinal}" (${r.significance} points, point ${r.wpSeq})`,
+    );
   }
   // Self-triggered reactions and anything else unpinned: the last point at or before the capture.
   for (const gameId of games) {
@@ -116,7 +136,9 @@ async function main() {
     console.log('no NFL prompts are waiting for their play');
     return;
   }
-  const seasons = [...new Set(prompts.map((p) => p.game?.season).filter((s): s is number => s != null))].sort();
+  const seasons = [
+    ...new Set(prompts.map((p) => p.game?.season).filter((s): s is number => s != null)),
+  ].sort();
   let total = 0;
   for (const season of seasons) {
     const mine = prompts.filter((p) => p.game?.season === season);

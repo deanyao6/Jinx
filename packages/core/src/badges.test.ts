@@ -50,7 +50,11 @@ const FIXTURES: Record<string, { earns: GoalGame[]; fallsShort: GoalGame[] }> = 
     fallsShort: [g({ isOpeningDay: true }), g({ isOpeningDay: true })],
   },
   three_time_zones: {
-    earns: [g({ timezone: 'America/New_York' }), g({ timezone: 'America/Chicago' }), g({ timezone: 'America/Los_Angeles' })],
+    earns: [
+      g({ timezone: 'America/New_York' }),
+      g({ timezone: 'America/Chicago' }),
+      g({ timezone: 'America/Los_Angeles' }),
+    ],
     fallsShort: [g({ timezone: 'America/New_York' }), g({ timezone: 'America/New_York' })],
   },
   arctic_game: { earns: [g({ temperatureF: 12 })], fallsShort: [g({ temperatureF: 40 })] },
@@ -63,7 +67,9 @@ const FIXTURES: Record<string, { earns: GoalGame[]; fallsShort: GoalGame[] }> = 
   },
   no_hitter_witnessed: { earns: [g({ events: ['no_hitter'] })], fallsShort: [g()] },
   extra_innings_road: {
-    earns: [g({ events: ['extra_innings'], homeTeamId: 'nym', awayTeamId: 'phi', rootingTeamId: 'phi' })],
+    earns: [
+      g({ events: ['extra_innings'], homeTeamId: 'nym', awayTeamId: 'phi', rootingTeamId: 'phi' }),
+    ],
     fallsShort: [g({ events: ['extra_innings'] })],
   },
   doubleheader: { earns: [g({ isDoubleheader: true })], fallsShort: [g()] },
@@ -80,7 +86,9 @@ const FIXTURES: Record<string, { earns: GoalGame[]; fallsShort: GoalGame[] }> = 
         distanceFromHomeMiles: 1200,
       }),
     ],
-    fallsShort: [g({ homeTeamId: 'nym', awayTeamId: 'phi', rootingTeamId: 'phi', distanceFromHomeMiles: 90 })],
+    fallsShort: [
+      g({ homeTeamId: 'nym', awayTeamId: 'phi', rootingTeamId: 'phi', distanceFromHomeMiles: 90 }),
+    ],
   },
   grand_slam_witnessed: { earns: [g({ events: ['grand_slam'] })], fallsShort: [g()] },
   cycle_witnessed: { earns: [g({ events: ['cycle'] })], fallsShort: [g()] },
@@ -158,9 +166,12 @@ const FIXTURES: Record<string, { earns: GoalGame[]; fallsShort: GoalGame[] }> = 
 };
 
 describe('badges: every launch badge is validated JSON', () => {
-  it.each(BADGE_CATALOG.map((b) => [b.key, b] as const))('%s has a valid GoalDefinition', (_key, badge) => {
-    expect(validateGoalDefinition(badge.criteria)).toBe(true);
-  });
+  it.each(BADGE_CATALOG.map((b) => [b.key, b] as const))(
+    '%s has a valid GoalDefinition',
+    (_key, badge) => {
+      expect(validateGoalDefinition(badge.criteria)).toBe(true);
+    },
+  );
 });
 
 describe('badges: fixtures', () => {
@@ -169,11 +180,14 @@ describe('badges: fixtures', () => {
     expect(missing).toEqual([]);
   });
 
-  it.each(BADGE_CATALOG.map((b) => [b.key, b] as const))('%s is earned by its fixture', (key, badge) => {
-    const { earns, fallsShort } = FIXTURES[key]!;
-    expect(evaluateGoal(badge.criteria, earns).completed).toBe(true);
-    if (fallsShort.length > 0 || earns.length > 0) {
-      expect(evaluateGoal(badge.criteria, fallsShort).completed).toBe(false);
-    }
-  });
+  it.each(BADGE_CATALOG.map((b) => [b.key, b] as const))(
+    '%s is earned by its fixture',
+    (key, badge) => {
+      const { earns, fallsShort } = FIXTURES[key]!;
+      expect(evaluateGoal(badge.criteria, earns).completed).toBe(true);
+      if (fallsShort.length > 0 || earns.length > 0) {
+        expect(evaluateGoal(badge.criteria, fallsShort).completed).toBe(false);
+      }
+    },
+  );
 });

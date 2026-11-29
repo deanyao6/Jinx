@@ -79,7 +79,15 @@ export const PROFANE_WORDS = [
 ] as const;
 
 /** Short words that are common inside ordinary names; in a name they must stand alone. */
-export const PROFANE_WORDS_NEEDING_BOUNDARY = ['ass', 'cum', 'homo', 'anal', 'anus', 'fag', 'coon'] as const;
+export const PROFANE_WORDS_NEEDING_BOUNDARY = [
+  'ass',
+  'cum',
+  'homo',
+  'anal',
+  'anus',
+  'fag',
+  'coon',
+] as const;
 
 const LEET: Record<string, string> = {
   '0': 'o',
@@ -107,7 +115,9 @@ export function normalizeForProfanity(input: string): string {
 
 /** Same normalization but keeps word boundaries as single spaces. */
 function spaced(input: string): string {
-  return unswap(input).replace(/[^a-z]+/g, ' ').trim();
+  return unswap(input)
+    .replace(/[^a-z]+/g, ' ')
+    .trim();
 }
 
 const BOUNDARY = new Set<string>(PROFANE_WORDS_NEEDING_BOUNDARY);
@@ -127,7 +137,21 @@ export function containsProfanity(input: string): boolean {
   return false;
 }
 
-const ENDINGS = ['', 's', 'es', 'ed', 'er', 'ers', 'ing', 'head', 'heads', 'hole', 'holes', 'ty', 'ter'];
+const ENDINGS = [
+  '',
+  's',
+  'es',
+  'ed',
+  'er',
+  'ers',
+  'ing',
+  'head',
+  'heads',
+  'hole',
+  'holes',
+  'ty',
+  'ter',
+];
 
 /** Comments: whether to show the soft warning. Whole words, plain endings. */
 export function hasProfanity(text: string): boolean {

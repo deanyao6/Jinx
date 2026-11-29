@@ -52,7 +52,10 @@ function arg(name: string): string | null {
 }
 
 async function targets(db: Db): Promise<GameRow[]> {
-  const events = arg('events')?.split(',').map((s) => s.trim()).filter(Boolean);
+  const events = arg('events')
+    ?.split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
   if (events?.length) {
     return selectAll<GameRow>(db, 'games', COLUMNS, (q) =>
       q.eq('provider', 'espn_mls').in('provider_game_id', events),
@@ -83,7 +86,10 @@ async function targets(db: Db): Promise<GameRow[]> {
 }
 
 /** The schedule half of the detail, from the match's own scoreboard event (kept by the provider's cache). */
-async function scheduleRow(provider: ReturnType<typeof mlsProvider>, g: GameRow): Promise<CanonicalGame> {
+async function scheduleRow(
+  provider: ReturnType<typeof mlsProvider>,
+  g: GameRow,
+): Promise<CanonicalGame> {
   const start = new Date(g.scheduled_start);
   const month = await provider.month(start.getUTCFullYear(), start.getUTCMonth() + 1);
   let event = (month.events ?? []).find((e: MlsEvent) => e.id === g.provider_game_id);

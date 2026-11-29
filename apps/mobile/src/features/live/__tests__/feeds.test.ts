@@ -19,7 +19,15 @@ const EMPTY_BOARD = { scoreboard: { gameDate: '2026-09-22', leagueId: '00', game
 const SUMMARY_761829_HEADER = {
   date: '2026-09-20T23:00Z',
   status: {
-    type: { id: '28', name: 'STATUS_FULL_TIME', state: 'post', completed: true, description: 'Full Time', detail: 'FT', shortDetail: 'FT' },
+    type: {
+      id: '28',
+      name: 'STATUS_FULL_TIME',
+      state: 'post',
+      completed: true,
+      description: 'Full Time',
+      detail: 'FT',
+      shortDetail: 'FT',
+    },
   },
   competitors: [
     { id: '20232', abbreviation: 'MIA', homeAway: 'home', score: '2' },
@@ -27,7 +35,9 @@ const SUMMARY_761829_HEADER = {
   ],
 };
 
-function mockFetch(handler: (url: string, init?: RequestInit) => { status: number; body: unknown }) {
+function mockFetch(
+  handler: (url: string, init?: RequestInit) => { status: number; body: unknown },
+) {
   const calls: { url: string; headers: Record<string, string> }[] = [];
   globalThis.fetch = jest.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
@@ -94,7 +104,10 @@ describe('the feeds the app reads itself', () => {
   it('NBA: a game not on today’s board is null, so the countdown keeps its estimate', async () => {
     mockFetch(() => ({ status: 200, body: EMPTY_BOARD }));
     await expect(
-      nbaLiveFeed.fetchLive({ provider_game_id: '0022500001', scheduled_start: '2025-10-21T23:30:00Z' }),
+      nbaLiveFeed.fetchLive({
+        provider_game_id: '0022500001',
+        scheduled_start: '2025-10-21T23:30:00Z',
+      }),
     ).resolves.toBeNull();
   });
 
@@ -145,7 +158,14 @@ describe('the feeds the app reads itself', () => {
   });
 
   it('MLS: a match in its second half carries the clock; halftime is the break; a goal shows', async () => {
-    const header = (name: string, state: string, period: number, clock: string, home: string, away: string) => ({
+    const header = (
+      name: string,
+      state: string,
+      period: number,
+      clock: string,
+      home: string,
+      away: string,
+    ) => ({
       header: {
         competitions: [
           {
@@ -158,9 +178,19 @@ describe('the feeds the app reads itself', () => {
         ],
       },
     });
-    mockFetch(() => ({ status: 200, body: header('STATUS_SECOND_HALF', 'in', 2, "67'", '1', '0') }));
+    mockFetch(() => ({
+      status: 200,
+      body: header('STATUS_SECOND_HALF', 'in', 2, "67'", '1', '0'),
+    }));
     let row = await mlsLiveFeed.fetchLive({ provider_game_id: 'e', scheduled_start: '' });
-    expect(row).toMatchObject({ status: 'live', inning: 2, inning_state: 'live', clock: "67'", home_score: 1, away_score: 0 });
+    expect(row).toMatchObject({
+      status: 'live',
+      inning: 2,
+      inning_state: 'live',
+      clock: "67'",
+      home_score: 1,
+      away_score: 0,
+    });
     expect(liveStatusLabel('mls', row)).toBe("67'");
     mockFetch(() => ({ status: 200, body: header('STATUS_HALFTIME', 'in', 1, "45'", '0', '0') }));
     row = await mlsLiveFeed.fetchLive({ provider_game_id: 'e', scheduled_start: '' });
@@ -182,7 +212,14 @@ describe('the feeds the app reads itself', () => {
 
   it('toRow keeps the MLB path’s column names', () => {
     expect(
-      toRow({ status: 'live', inning: 7, inningState: 'middle', homeScore: 3, awayScore: 2, fetchedAt: 't' }),
+      toRow({
+        status: 'live',
+        inning: 7,
+        inningState: 'middle',
+        homeScore: 3,
+        awayScore: 2,
+        fetchedAt: 't',
+      }),
     ).toEqual({
       status: 'live',
       inning: 7,
@@ -210,7 +247,14 @@ describe('when a page polls', () => {
   });
   it('MLB status lines read as the linescore', () => {
     const live = (inning: number, state: string) => ({
-      status: 'live', inning, inning_state: state, home_score: 0, away_score: 0, locked: false, lock_reason: null, fetched_at: 't',
+      status: 'live',
+      inning,
+      inning_state: state,
+      home_score: 0,
+      away_score: 0,
+      locked: false,
+      lock_reason: null,
+      fetched_at: 't',
     });
     expect(liveStatusLabel('mlb', live(7, 'middle'))).toBe('Middle 7th');
     expect(liveStatusLabel('mlb', live(11, 'top'))).toBe('Top 11th');
@@ -232,8 +276,18 @@ const NFL_EVENT = (status: Record<string, unknown>, situation?: unknown) => ({
       id: '401872947',
       status,
       competitors: [
-        { id: '14', homeAway: 'home', score: '28', team: { id: '14', abbreviation: 'LAR', displayName: 'Los Angeles Rams' } },
-        { id: '19', homeAway: 'away', score: '6', team: { id: '19', abbreviation: 'NYG', displayName: 'New York Giants' } },
+        {
+          id: '14',
+          homeAway: 'home',
+          score: '28',
+          team: { id: '14', abbreviation: 'LAR', displayName: 'Los Angeles Rams' },
+        },
+        {
+          id: '19',
+          homeAway: 'away',
+          score: '6',
+          team: { id: '19', abbreviation: 'NYG', displayName: 'New York Giants' },
+        },
       ],
       ...(situation ? { situation } : {}),
     },
@@ -249,11 +303,27 @@ describe('the NFL feed: ESPN’s scoreboard for the game’s day', () => {
     );
     const calls = mockFetch(() => ({
       status: 200,
-      body: { events: [NFL_EVENT({ period: 4, displayClock: '0:00', type: { name: 'STATUS_FINAL', state: 'post', completed: true } })] },
+      body: {
+        events: [
+          NFL_EVENT({
+            period: 4,
+            displayClock: '0:00',
+            type: { name: 'STATUS_FINAL', state: 'post', completed: true },
+          }),
+        ],
+      },
     }));
     const row = await nflLiveFeed.fetchLive(game, '2026-09-22T04:00:00Z');
     expect(calls[0]?.url).toContain('dates=20260921');
-    expect(row).toMatchObject({ status: 'final', inning: 4, inning_state: 'end', clock: null, home_score: 28, away_score: 6, locked: false });
+    expect(row).toMatchObject({
+      status: 'final',
+      inning: 4,
+      inning_state: 'end',
+      clock: null,
+      home_score: 28,
+      away_score: 6,
+      locked: false,
+    });
     expect(row?.extras).toEqual({ homeWp: null, lastPlay: null });
   });
 
@@ -263,15 +333,36 @@ describe('the NFL feed: ESPN’s scoreboard for the game’s day', () => {
       body: {
         events: [
           NFL_EVENT(
-            { period: 4, displayClock: '1:52', type: { name: 'STATUS_IN_PROGRESS', state: 'in', completed: false } },
-            { lastPlay: { text: 'C.DeJean 38 yd interception return', type: { text: 'Interception Return Touchdown' }, probability: { homeWinPercentage: 0.81 } } },
+            {
+              period: 4,
+              displayClock: '1:52',
+              type: { name: 'STATUS_IN_PROGRESS', state: 'in', completed: false },
+            },
+            {
+              lastPlay: {
+                text: 'C.DeJean 38 yd interception return',
+                type: { text: 'Interception Return Touchdown' },
+                probability: { homeWinPercentage: 0.81 },
+              },
+            },
           ),
         ],
       },
     }));
     const row = await nflLiveFeed.fetchLive(game, 'now');
-    expect(row).toMatchObject({ status: 'live', inning: 4, inning_state: 'two_minute_warning', clock: '1:52' });
-    expect(row?.extras).toEqual({ homeWp: 0.81, lastPlay: { text: 'C.DeJean 38 yd interception return', type: 'Interception Return Touchdown' } });
+    expect(row).toMatchObject({
+      status: 'live',
+      inning: 4,
+      inning_state: 'two_minute_warning',
+      clock: '1:52',
+    });
+    expect(row?.extras).toEqual({
+      homeWp: 0.81,
+      lastPlay: {
+        text: 'C.DeJean 38 yd interception return',
+        type: 'Interception Return Touchdown',
+      },
+    });
     expect(liveStatusLabel('nfl', row)).toBe('Q4 1:52');
   });
 

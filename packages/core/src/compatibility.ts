@@ -90,9 +90,13 @@ export function compatibilitySentence(driver: CompatibilityDriver, count: number
     case 'teams':
       return count === 1 ? 'You share a favorite team.' : `You share ${count} favorite teams.`;
     case 'venues':
-      return count === 1 ? 'You have 1 stadium in common.' : `You have ${count} stadiums in common.`;
+      return count === 1
+        ? 'You have 1 stadium in common.'
+        : `You have ${count} stadiums in common.`;
     case 'games':
-      return count === 1 ? 'You were at 1 game together.' : `You were at ${count} of the same games.`;
+      return count === 1
+        ? 'You were at 1 game together.'
+        : `You were at ${count} of the same games.`;
     case 'picks':
       return 'You pick sides the same way at neutral games.';
     case 'none':

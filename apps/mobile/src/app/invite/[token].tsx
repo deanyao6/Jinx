@@ -227,11 +227,7 @@ function Accepted({ owner, taggedGames }: { owner: string; taggedGames: number }
               }
               style={{ flex: 1 }}
             />
-            <Button
-              title="Not now"
-              variant="ghost"
-              onPress={() => router.replace('/profile')}
-            />
+            <Button title="Not now" variant="ghost" onPress={() => router.replace('/profile')} />
           </View>
         </Card>
       )}

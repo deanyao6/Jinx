@@ -85,7 +85,12 @@ export function settingsRows(opts: { forwarding: boolean }): SettingsRow[] {
  * placeholders until prompts 2 to 4 build them.
  */
 export const circleRows: SettingsRow[] = [
-  { title: 'Friends', meta: 'With, following, rivals', href: '/profile?panel=friends', icon: 'i-users' },
+  {
+    title: 'Friends',
+    meta: 'With, following, rivals',
+    href: '/profile?panel=friends',
+    icon: 'i-users',
+  },
   { title: 'Communities', meta: 'Team and stadium fans', href: '/communities', icon: 'i-flag' },
   { title: 'Badges', meta: 'What you have earned', href: '/passport/badges', icon: 'i-verified' },
   {

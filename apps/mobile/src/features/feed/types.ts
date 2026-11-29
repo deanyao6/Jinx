@@ -83,7 +83,10 @@ function isRecord(v: unknown): v is Record<string, unknown> {
   return !!v && typeof v === 'object' && !Array.isArray(v);
 }
 
-function arrayOf<T>(v: Json | null | undefined, pick: (item: Record<string, unknown>) => T | null): T[] {
+function arrayOf<T>(
+  v: Json | null | undefined,
+  pick: (item: Record<string, unknown>) => T | null,
+): T[] {
   if (!Array.isArray(v)) return [];
   const out: T[] = [];
   for (const item of v) {
@@ -141,7 +144,8 @@ export function toPost(row: Row): Post | null {
             famous_title: str(g['famous_title']),
           }
         : null,
-    result: row.result === 'win' || row.result === 'loss' || row.result === 'tie' ? row.result : null,
+    result:
+      row.result === 'win' || row.result === 'loss' || row.result === 'tie' ? row.result : null,
     kudosCount: row.kudos_count ?? 0,
     myKudos: row.my_kudos === true,
     commentCount: row.comment_count ?? 0,

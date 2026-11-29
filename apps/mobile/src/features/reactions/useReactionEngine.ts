@@ -17,7 +17,11 @@ export function useReactionEngine(gameId: string | null | undefined, enabled: bo
   const ctx = useGameContext(gameId ?? undefined);
   const sport = ctx.data?.sport_id ?? null;
   const phoneSport = !!sport && PHONE_SPORTS.has(sport);
-  const live = useLiveState(gameId ?? undefined, sport, enabled && phoneSport && hasLiveFeed(sport) && ctx.data?.status !== 'final');
+  const live = useLiveState(
+    gameId ?? undefined,
+    sport,
+    enabled && phoneSport && hasLiveFeed(sport) && ctx.data?.status !== 'final',
+  );
   const state = useRef<EngineState>(initialEngineState());
   const lastFetched = useRef<string | null>(null);
 

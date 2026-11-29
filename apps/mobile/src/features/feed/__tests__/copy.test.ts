@@ -49,16 +49,21 @@ describe('headlines, one per kind', () => {
 
   it('puts the winner first once final, and says "at" before', () => {
     expect(scoreLine(game)).toBe('Phillies 7, Dodgers 2');
-    expect(scoreLine({ ...game, winner_team_id: 'h', home_score: 9 })).toBe('Dodgers 9, Phillies 7');
+    expect(scoreLine({ ...game, winner_team_id: 'h', home_score: 9 })).toBe(
+      'Dodgers 9, Phillies 7',
+    );
     expect(scoreLine({ ...game, status: 'scheduled' })).toBe('Phillies at Dodgers');
   });
 
   it('dates a late West Coast game in its own time zone', () => {
     // 02:10 UTC on the 21st is 7:10 pm on the 20th in Los Angeles.
     expect(gameDate(game, new Date('2026-09-22T00:00:00Z'))).toBe('Sep 20');
-    expect(gameDate({ ...game, scheduled_start: '2024-05-01T20:00:00Z' }, new Date('2026-09-22T00:00:00Z'))).toBe(
-      'May 1, 2024',
-    );
+    expect(
+      gameDate(
+        { ...game, scheduled_start: '2024-05-01T20:00:00Z' },
+        new Date('2026-09-22T00:00:00Z'),
+      ),
+    ).toBe('May 1, 2024');
   });
 
   it('kickers and meta lines', () => {
@@ -94,7 +99,10 @@ describe('kudos and paging', () => {
       id: `p${i}`,
       publishedAt: `2026-09-2${i % 3}T00:00:00Z`,
     }));
-    expect(nextCursor(page)).toEqual({ at: page[FEED_PAGE - 1]!.publishedAt, id: `p${FEED_PAGE - 1}` });
+    expect(nextCursor(page)).toEqual({
+      at: page[FEED_PAGE - 1]!.publishedAt,
+      id: `p${FEED_PAGE - 1}`,
+    });
     expect(nextCursor(page.slice(0, 3))).toBeUndefined();
   });
 });
@@ -103,7 +111,9 @@ describe('friendly errors', () => {
   it('turns a rate limit into a sentence, per action', () => {
     const e = { code: 'JX429', message: 'rate_limited: comment' };
     expect(isRateLimited(e)).toBe(true);
-    expect(friendlySocialError(e)).toBe('Slow down a little. You can comment again in a few minutes.');
+    expect(friendlySocialError(e)).toBe(
+      'Slow down a little. You can comment again in a few minutes.',
+    );
     expect(friendlySocialError({ code: 'JX429', message: 'rate_limited: kudos' })).toMatch(/kudos/);
   });
 

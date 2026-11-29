@@ -12,7 +12,13 @@ describe('inOpenSession', () => {
     expect(
       inOpenSession({
         checked_in_at: started,
-        checkin: { started_at: started, ended_at: null, end_reason: null, open: true, visibility: 'mutuals' },
+        checkin: {
+          started_at: started,
+          ended_at: null,
+          end_reason: null,
+          open: true,
+          visibility: 'mutuals',
+        },
       }),
     ).toBe(true);
   });
@@ -21,7 +27,13 @@ describe('inOpenSession', () => {
     expect(
       inOpenSession({
         checked_in_at: started,
-        checkin: { started_at: started, ended_at: '2026-09-24T22:00:00Z', end_reason: 'left', open: false, visibility: 'mutuals' },
+        checkin: {
+          started_at: started,
+          ended_at: '2026-09-24T22:00:00Z',
+          end_reason: 'left',
+          open: false,
+          visibility: 'mutuals',
+        },
       }),
     ).toBe(false);
   });

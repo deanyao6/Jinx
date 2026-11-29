@@ -26,7 +26,10 @@ export function usePostActions() {
     },
     [router],
   );
-  const comments = useCallback((post: Post) => router.push(`/post/${post.id}/comments` as Href), [router]);
+  const comments = useCallback(
+    (post: Post) => router.push(`/post/${post.id}/comments` as Href),
+    [router],
+  );
   const toggleKudos = useCallback(
     (post: Post) =>
       kudos.mutate(post, {
@@ -41,7 +44,8 @@ export function usePostActions() {
   const more = useCallback(
     (post: Post, onDeleted?: () => void) => {
       if (post.author.id === meId) {
-        const buttons: { text: string; style?: 'destructive' | 'cancel'; onPress?: () => void }[] = [];
+        const buttons: { text: string; style?: 'destructive' | 'cancel'; onPress?: () => void }[] =
+          [];
         if (post.kind === 'game') {
           buttons.push({
             text: 'Edit post',
@@ -56,20 +60,29 @@ export function usePostActions() {
           text: 'Delete post',
           style: 'destructive',
           onPress: () =>
-            Alert.alert('Delete this post?', 'Kudos and comments go with it. Your game stays on your passport.', [
-              { text: 'Cancel', style: 'cancel' },
-              {
-                text: 'Delete',
-                style: 'destructive',
-                onPress: () => remove.mutate(post.id, { onSuccess: onDeleted }),
-              },
-            ]),
+            Alert.alert(
+              'Delete this post?',
+              'Kudos and comments go with it. Your game stays on your passport.',
+              [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                  text: 'Delete',
+                  style: 'destructive',
+                  onPress: () => remove.mutate(post.id, { onSuccess: onDeleted }),
+                },
+              ],
+            ),
         });
         buttons.push({ text: 'Cancel', style: 'cancel' });
         Alert.alert('Your post', undefined, buttons);
         return;
       }
-      menu({ type: post.kind === 'reaction' ? 'reaction' : 'post', id: post.kind === 'reaction' ? (post.reactions[0]?.id ?? post.id) : post.id, userId: post.author.id, name: authorName(post) });
+      menu({
+        type: post.kind === 'reaction' ? 'reaction' : 'post',
+        id: post.kind === 'reaction' ? (post.reactions[0]?.id ?? post.id) : post.id,
+        userId: post.author.id,
+        name: authorName(post),
+      });
     },
     [meId, menu, remove, router],
   );

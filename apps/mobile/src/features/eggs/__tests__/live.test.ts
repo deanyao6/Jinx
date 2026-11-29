@@ -126,7 +126,9 @@ describe('isStretchTime', () => {
     expect(isStretchTime({ sport: 'mlb', live: null })).toBe(false);
     const warning = live({ period: 4, periodState: 'two_minute_warning' });
     expect(isStretchTime({ sport: 'nfl', live: warning })).toBe(true);
-    expect(isStretchTime({ sport: 'nfl', live: live({ period: 3, periodState: 'two_minute_warning' }) })).toBe(false);
+    expect(
+      isStretchTime({ sport: 'nfl', live: live({ period: 3, periodState: 'two_minute_warning' }) }),
+    ).toBe(false);
     expect(isStretchTime({ sport: 'nhl', live: warning })).toBe(false);
   });
 

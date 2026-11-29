@@ -26,17 +26,22 @@ export const FEED_PAGE = 20;
 
 export const feedKeys = {
   all: ['feed'] as const,
-  segment: (userId: string | null, segment: FeedSegment) => ['feed', 'segment', userId, segment] as const,
+  segment: (userId: string | null, segment: FeedSegment) =>
+    ['feed', 'segment', userId, segment] as const,
   post: (userId: string | null, postId: string) => ['feed', 'post', userId, postId] as const,
-  profile: (userId: string | null, authorId: string) => ['feed', 'profile', userId, authorId] as const,
-  comments: (userId: string | null, postId: string) => ['feed', 'comments', userId, postId] as const,
+  profile: (userId: string | null, authorId: string) =>
+    ['feed', 'profile', userId, authorId] as const,
+  comments: (userId: string | null, postId: string) =>
+    ['feed', 'comments', userId, postId] as const,
   discover: (userId: string | null) => ['feed', 'discover-people', userId] as const,
   myPosts: (userId: string | null) => ['feed', 'my-post-states', userId] as const,
   settings: (userId: string | null) => ['feed', 'settings', userId] as const,
   mutes: (userId: string | null) => ['feed', 'mutes', userId] as const,
   pendingTags: (userId: string | null) => ['feed', 'pending-tags', userId] as const,
-  compatibility: (userId: string | null, other: string) => ['feed', 'compatibility', userId, other] as const,
-  recordWith: (userId: string | null, other: string) => ['feed', 'record-with', userId, other] as const,
+  compatibility: (userId: string | null, other: string) =>
+    ['feed', 'compatibility', userId, other] as const,
+  recordWith: (userId: string | null, other: string) =>
+    ['feed', 'record-with', userId, other] as const,
 };
 
 export type FeedCursor = { at: string; id: string } | null;
@@ -242,12 +247,19 @@ type FeedData = InfiniteData<Post[], FeedCursor>;
 /** Applies `patch` to one post in every feed page, profile list and post page in the cache. */
 export function patchPostEverywhere(qc: QueryClient, postId: string, patch: (p: Post) => Post) {
   qc.setQueriesData<FeedData>({ queryKey: ['feed', 'segment'] }, (data) =>
-    data ? { ...data, pages: data.pages.map((page) => page.map((p) => (p.id === postId ? patch(p) : p))) } : data,
+    data
+      ? {
+          ...data,
+          pages: data.pages.map((page) => page.map((p) => (p.id === postId ? patch(p) : p))),
+        }
+      : data,
   );
   qc.setQueriesData<Post[]>({ queryKey: ['feed', 'profile'] }, (list) =>
     list ? list.map((p) => (p.id === postId ? patch(p) : p)) : list,
   );
-  qc.setQueriesData<Post | null>({ queryKey: ['feed', 'post'] }, (p) => (p && p.id === postId ? patch(p) : p));
+  qc.setQueriesData<Post | null>({ queryKey: ['feed', 'post'] }, (p) =>
+    p && p.id === postId ? patch(p) : p,
+  );
 }
 
 /** The kudos a tap would leave: on becomes off and back, and the count follows. */
@@ -265,10 +277,16 @@ export function useToggleKudos() {
       if (env.demo) return;
       if (!userId) throw new Error('Not signed in');
       if (post.myKudos) {
-        const { error } = await supabase.from('kudos').delete().eq('post_id', post.id).eq('user_id', userId);
+        const { error } = await supabase
+          .from('kudos')
+          .delete()
+          .eq('post_id', post.id)
+          .eq('user_id', userId);
         if (error) throw error;
       } else {
-        const { error } = await supabase.from('kudos').insert({ post_id: post.id, user_id: userId });
+        const { error } = await supabase
+          .from('kudos')
+          .insert({ post_id: post.id, user_id: userId });
         if (error) throw error;
       }
     },
@@ -296,7 +314,9 @@ export function useAddComment(postId: string) {
       if (!userId) throw new Error('Not signed in');
       const text = body.trim();
       if (!text) throw new Error('Write something first');
-      const { error } = await supabase.from('comments').insert({ post_id: postId, author_id: userId, body: text });
+      const { error } = await supabase
+        .from('comments')
+        .insert({ post_id: postId, author_id: userId, body: text });
       if (error) throw error;
     },
     onSuccess: () => {
@@ -315,7 +335,10 @@ export function useDeleteComment(postId: string) {
       if (error) throw error;
     },
     onSuccess: () => {
-      patchPostEverywhere(qc, postId, (p) => ({ ...p, commentCount: Math.max(0, p.commentCount - 1) }));
+      patchPostEverywhere(qc, postId, (p) => ({
+        ...p,
+        commentCount: Math.max(0, p.commentCount - 1),
+      }));
     },
     onSettled: () => qc.invalidateQueries({ queryKey: feedKeys.comments(userId, postId) }),
   });
@@ -453,7 +476,9 @@ export function useSaveGamePost() {
             .from('post-photos')
             .upload(path, bytes, { contentType: type.contentType, upsert: false });
           if (up.error) throw up.error;
-          const row = await supabase.from('post_photos').insert({ post_id: postId, storage_path: path, ordinal });
+          const row = await supabase
+            .from('post_photos')
+            .insert({ post_id: postId, storage_path: path, ordinal });
           if (row.error) throw row.error;
           ordinal += 1;
         }
@@ -464,10 +489,17 @@ export function useSaveGamePost() {
         .from('reactions')
         .update({ post_id: null })
         .eq('post_id', postId)
-        .not('id', 'in', `(${input.reactionIds.join(',') || '00000000-0000-0000-0000-000000000000'})`);
+        .not(
+          'id',
+          'in',
+          `(${input.reactionIds.join(',') || '00000000-0000-0000-0000-000000000000'})`,
+        );
       if (detach.error) throw detach.error;
       if (input.reactionIds.length) {
-        const attach = await supabase.from('reactions').update({ post_id: postId }).in('id', input.reactionIds);
+        const attach = await supabase
+          .from('reactions')
+          .update({ post_id: postId })
+          .in('id', input.reactionIds);
         if (attach.error) throw attach.error;
       }
 
@@ -488,7 +520,11 @@ export function useComposerSeed(attendanceId: string | undefined) {
     queryKey: ['feed', 'composer', userId, attendanceId],
     queryFn: async () => {
       const [att, post, reactions] = await Promise.all([
-        supabase.from('attendances').select('id, game_id').eq('id', attendanceId as string).single(),
+        supabase
+          .from('attendances')
+          .select('id, game_id')
+          .eq('id', attendanceId as string)
+          .single(),
         supabase
           .from('posts')
           .select('id, caption, visibility, published_at, publish_at')
@@ -505,7 +541,11 @@ export function useComposerSeed(attendanceId: string | undefined) {
       if (post.error) throw post.error;
       if (reactions.error) throw reactions.error;
       const photos = post.data
-        ? await supabase.from('post_photos').select('storage_path').eq('post_id', post.data.id).order('ordinal')
+        ? await supabase
+            .from('post_photos')
+            .select('storage_path')
+            .eq('post_id', post.data.id)
+            .order('ordinal')
         : { data: [], error: null };
       if (photos.error) throw photos.error;
       return {
@@ -567,8 +607,12 @@ export function useUpdatePostSettings() {
       if (patch.autoPost !== undefined) row.auto_post = patch.autoPost;
       if (patch.visibility !== undefined) row.post_visibility = patch.visibility;
       if (patch.mutedKinds !== undefined) row.muted_post_kinds = patch.mutedKinds;
-      if (patch.discoverableByContacts !== undefined) row.discoverable_by_contacts = patch.discoverableByContacts;
-      const { error } = await supabase.from('profiles').update(row).eq('id', userId as string);
+      if (patch.discoverableByContacts !== undefined)
+        row.discoverable_by_contacts = patch.discoverableByContacts;
+      const { error } = await supabase
+        .from('profiles')
+        .update(row)
+        .eq('id', userId as string);
       if (error) throw error;
     },
     onMutate: async (patch) => {
@@ -693,7 +737,9 @@ export function useCompatibility(otherId: string | undefined, enabled: boolean) 
   return useQuery({
     queryKey: feedKeys.compatibility(userId, otherId ?? ''),
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('compatibility_with', { p_other: otherId as string });
+      const { data, error } = await supabase.rpc('compatibility_with', {
+        p_other: otherId as string,
+      });
       if (error) throw error;
       return data[0] ?? null;
     },
@@ -707,7 +753,9 @@ export function useRecordWith(otherId: string | undefined) {
   return useQuery({
     queryKey: feedKeys.recordWith(userId, otherId ?? ''),
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('record_with_user', { p_other: otherId as string });
+      const { data, error } = await supabase.rpc('record_with_user', {
+        p_other: otherId as string,
+      });
       if (error) throw error;
       return data[0] ?? null;
     },

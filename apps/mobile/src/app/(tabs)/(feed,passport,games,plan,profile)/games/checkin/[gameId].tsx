@@ -92,8 +92,7 @@ function CheckInBody({ gameId, ctx }: { gameId: string; ctx: GameContext }) {
     ctx.sport_id,
     hasLiveFeed(ctx.sport_id) && isUnderWay(ctx.status, ctx.scheduled_start, now),
   );
-  const finalAt =
-    ctx.final_at ?? (live.data?.status === 'final' ? live.data.fetched_at : null);
+  const finalAt = ctx.final_at ?? (live.data?.status === 'final' ? live.data.fetched_at : null);
   const inWindow = isWithinCheckInWindow(now, ctx.scheduled_start, finalAt);
   const venueKnown = ctx.venue.lat != null && ctx.venue.lng != null && ctx.venue.geofence_m != null;
 

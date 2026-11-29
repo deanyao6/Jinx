@@ -143,9 +143,36 @@ describe('three-way Elo for MLS (draws)', () => {
 
   it('runs chronologically: a draw moves the favourite down, a home win moves it up, and every game gets three numbers', () => {
     const games: EloGameInput[] = [
-      { id: 'a', season: 2025, scheduledStart: '2025-03-01T00:00:00Z', homeTeamId: 'H', awayTeamId: 'A', homeScore: 1, awayScore: 1, isNeutralSite: false },
-      { id: 'b', season: 2025, scheduledStart: '2025-03-08T00:00:00Z', homeTeamId: 'H', awayTeamId: 'A', homeScore: 3, awayScore: 0, isNeutralSite: false },
-      { id: 'c', season: 2025, scheduledStart: '2025-03-15T00:00:00Z', homeTeamId: 'A', awayTeamId: 'H', homeScore: null, awayScore: null, isNeutralSite: true },
+      {
+        id: 'a',
+        season: 2025,
+        scheduledStart: '2025-03-01T00:00:00Z',
+        homeTeamId: 'H',
+        awayTeamId: 'A',
+        homeScore: 1,
+        awayScore: 1,
+        isNeutralSite: false,
+      },
+      {
+        id: 'b',
+        season: 2025,
+        scheduledStart: '2025-03-08T00:00:00Z',
+        homeTeamId: 'H',
+        awayTeamId: 'A',
+        homeScore: 3,
+        awayScore: 0,
+        isNeutralSite: false,
+      },
+      {
+        id: 'c',
+        season: 2025,
+        scheduledStart: '2025-03-15T00:00:00Z',
+        homeTeamId: 'A',
+        awayTeamId: 'H',
+        homeScore: null,
+        awayScore: null,
+        isNeutralSite: true,
+      },
     ];
     const run = runEloThreeWay(games, THREE_WAY_PARAMS.mls, { minPriorGames: 0 });
     expect(run.results).toHaveLength(3);

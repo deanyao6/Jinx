@@ -35,7 +35,9 @@ export function CommentLine({ postId, comment }: { postId: string; comment: Comm
     }
     menu(
       { type: 'comment', id: comment.id, userId: comment.authorId, name },
-      comment.canDelete ? [{ title: 'Delete comment', destructive: true, onPress: confirmDelete }] : undefined,
+      comment.canDelete
+        ? [{ title: 'Delete comment', destructive: true, onPress: confirmDelete }]
+        : undefined,
     );
   };
 
@@ -48,7 +50,13 @@ export function CommentLine({ postId, comment }: { postId: string; comment: Comm
           if (!env.demo) router.push(`/u/${comment.handle}` as Href);
         }}
       >
-        <PersonAvatar userId={comment.authorId} name={comment.displayName} handle={comment.handle} path={comment.avatarPath} size={32} />
+        <PersonAvatar
+          userId={comment.authorId}
+          name={comment.displayName}
+          handle={comment.handle}
+          path={comment.avatarPath}
+          size={32}
+        />
       </Pressable>
       <View style={{ flex: 1 }}>
         <Text variant="caption" color="muted">

@@ -68,7 +68,11 @@ export default function PostRoute() {
           <Button
             title={p.kind === 'reaction' ? 'Relive the game' : 'Open the game'}
             variant="secondary"
-            onPress={() => router.push((p.kind === 'reaction' ? `/relive/${game.id}` : `/games/${game.id}`) as Href)}
+            onPress={() =>
+              router.push(
+                (p.kind === 'reaction' ? `/relive/${game.id}` : `/games/${game.id}`) as Href,
+              )
+            }
           />
         </View>
       ) : null}

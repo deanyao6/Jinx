@@ -108,7 +108,6 @@ async function main(): Promise<void> {
     console.log(`${season}: ${added} first touchdowns`);
   }
 
-
   // provider game id -> games.id, for the games we hold.
   const gameIds = new Map<string, string>();
   for (const part of chunk([...new Set(firsts.values())], 300)) {

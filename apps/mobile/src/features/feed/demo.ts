@@ -51,11 +51,41 @@ const linc = game({
 });
 
 const people = {
-  maya: { id: 'demo-maya', handle: 'mayachen', displayName: 'Maya Chen', avatarPath: null, isCreator: false },
-  philly: { id: 'demo-philly', handle: 'phillyphaithful', displayName: 'Philly Phaithful', avatarPath: null, isCreator: true },
-  jordan: { id: 'demo-jordan', handle: 'jordanb', displayName: 'Jordan Blake', avatarPath: null, isCreator: false },
-  dad: { id: 'demo-dad', handle: 'bigdave', displayName: 'Dave Yao', avatarPath: null, isCreator: false },
-  sam: { id: 'demo-sam', handle: 'samruiz', displayName: 'Sam Ruiz', avatarPath: null, isCreator: false },
+  maya: {
+    id: 'demo-maya',
+    handle: 'mayachen',
+    displayName: 'Maya Chen',
+    avatarPath: null,
+    isCreator: false,
+  },
+  philly: {
+    id: 'demo-philly',
+    handle: 'phillyphaithful',
+    displayName: 'Philly Phaithful',
+    avatarPath: null,
+    isCreator: true,
+  },
+  jordan: {
+    id: 'demo-jordan',
+    handle: 'jordanb',
+    displayName: 'Jordan Blake',
+    avatarPath: null,
+    isCreator: false,
+  },
+  dad: {
+    id: 'demo-dad',
+    handle: 'bigdave',
+    displayName: 'Dave Yao',
+    avatarPath: null,
+    isCreator: false,
+  },
+  sam: {
+    id: 'demo-sam',
+    handle: 'samruiz',
+    displayName: 'Sam Ruiz',
+    avatarPath: null,
+    isCreator: false,
+  },
 };
 
 const base = {
@@ -189,9 +219,24 @@ export const DEMO_POSTS: readonly Post[] = [
 ];
 
 export const DEMO_COMMENTS = [
-  { id: 'demo-c1', author: people.dad, body: 'Great seats. Told you the 300 level was fine.', mine: false },
-  { id: 'demo-c2', author: people.jordan, body: 'You jinxed the Mets and I respect it.', mine: false },
-  { id: 'demo-c3', author: people.sam, body: 'Was there too, section 320. Did not see you.', mine: false },
+  {
+    id: 'demo-c1',
+    author: people.dad,
+    body: 'Great seats. Told you the 300 level was fine.',
+    mine: false,
+  },
+  {
+    id: 'demo-c2',
+    author: people.jordan,
+    body: 'You jinxed the Mets and I respect it.',
+    mine: false,
+  },
+  {
+    id: 'demo-c3',
+    author: people.sam,
+    body: 'Was there too, section 320. Did not see you.',
+    mine: false,
+  },
 ];
 
 export const DEMO_DISCOVER = {

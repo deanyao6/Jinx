@@ -379,7 +379,9 @@ async function checkMls(db: ReturnType<typeof createDb>, id: string): Promise<vo
     away: { name: string; provider_team_id: string };
   } | null;
   if (!g) return fail(id, 'not in games');
-  console.log(`${id} ${g.away.name} ${g.away_score}, ${g.home.name} ${g.home_score} (${g.decision_method})`);
+  console.log(
+    `${id} ${g.away.name} ${g.away_score}, ${g.home.name} ${g.home_score} (${g.decision_method})`,
+  );
 
   // The independent source: the month's scoreboard, details[] of this event.
   const provider = mlsProvider();
@@ -431,7 +433,12 @@ async function checkMls(db: ReturnType<typeof createDb>, id: string): Promise<vo
       .select('seq, away_score, home_score, scorer_name')
       .eq('game_id', g.id)
       .order('seq')
-  ).data ?? []) as { seq: number; away_score: number; home_score: number; scorer_name: string | null }[];
+  ).data ?? []) as {
+    seq: number;
+    away_score: number;
+    home_score: number;
+    scorer_name: string | null;
+  }[];
   const wp = ((
     await db.from('game_wp_timeline').select('seq, home_wp').eq('game_id', g.id).order('seq')
   ).data ?? []) as { seq: number; home_wp: number }[];
@@ -445,10 +452,16 @@ async function checkMls(db: ReturnType<typeof createDb>, id: string): Promise<vo
     fail(id, `goals differ\n    story      ${story.join(' ')}\n    scoreboard ${truth.join(' ')}`);
   const timeline = rows.map((r) => `${r.away_score}-${r.home_score}`);
   if (timeline.join(' ') !== truth.join(' '))
-    fail(id, `timeline differs\n    timeline   ${timeline.join(' ')}\n    scoreboard ${truth.join(' ')}`);
+    fail(
+      id,
+      `timeline differs\n    timeline   ${timeline.join(' ')}\n    scoreboard ${truth.join(' ')}`,
+    );
   const named = rows.map((r) => r.scorer_name ?? '?');
   if (named.join('|') !== scorers.join('|'))
-    fail(id, `scorers differ\n    timeline   ${named.join(', ')}\n    scoreboard ${scorers.join(', ')}`);
+    fail(
+      id,
+      `scorers differ\n    timeline   ${named.join(', ')}\n    scoreboard ${scorers.join(', ')}`,
+    );
   if ((story.at(-1) ?? '0-0') !== `${g.away_score}-${g.home_score}`)
     fail(id, `last goal step ${story.at(-1)} is not the final`);
   const seqs = new Set(wp.map((p) => p.seq));
@@ -458,14 +471,17 @@ async function checkMls(db: ReturnType<typeof createDb>, id: string): Promise<vo
   if (end !== (homeWon ? 1 : 0))
     fail(id, `the line ends at ${end} but the home side ${homeWon ? 'won' : 'did not win'}`);
   const cardSteps = steps.filter((s) => /red card|second yellow/i.test(s.text)).length;
-  if (cardSteps !== redCards) fail(id, `${redCards} red card(s) on the scoreboard, ${cardSteps} in the story`);
-  if (redCards > 0 && !events.some((e) => e.type === 'red_card')) fail(id, 'a red card, and no red_card moment');
+  if (cardSteps !== redCards)
+    fail(id, `${redCards} red card(s) on the scoreboard, ${cardSteps} in the story`);
+  if (redCards > 0 && !events.some((e) => e.type === 'red_card'))
+    fail(id, 'a red card, and no red_card moment');
   if (MLS_SHOOTOUT.has(id)) {
     if (!steps.some((s) => s.label === 'Penalties')) fail(id, 'a shootout, and no Penalties step');
     if (!events.some((e) => e.type === 'shootout')) fail(id, 'a shootout, and no shootout moment');
     const last = steps.at(-1)!.text;
     const line = `${g.home_shootout_score}-${g.away_shootout_score}`;
-    if (!last.includes(line)) fail(id, `the last step does not carry the shootout score ${line}: ${last}`);
+    if (!last.includes(line))
+      fail(id, `the last step does not carry the shootout score ${line}: ${last}`);
   }
   console.log(
     `  ${wp.length} points, ${steps.length} steps, ${truth.length} goals matched by score and scorer, ${events.map((e) => e.type).join(', ') || 'no moments'}`,

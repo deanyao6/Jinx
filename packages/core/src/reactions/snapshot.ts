@@ -27,7 +27,11 @@ export function parseClock(sport: string, clock: string | null | undefined): num
   return s ? Math.floor(Number(s[1])) : null;
 }
 
-export function toSnapshot(sport: string, row: LiveRow, homeWp: number | null = null): LiveSnapshot {
+export function toSnapshot(
+  sport: string,
+  row: LiveRow,
+  homeWp: number | null = null,
+): LiveSnapshot {
   return {
     status: row.status,
     period: row.inning,

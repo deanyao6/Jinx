@@ -80,9 +80,12 @@ Deno.serve(async (req) => {
           .maybeSingle();
         const state: MlbPollState = {
           lastAtBat: (stateRow as { last_at_bat?: number } | null)?.last_at_bat ?? -1,
-          scheduledReported: (stateRow as { scheduled_reported?: boolean } | null)?.scheduled_reported ?? false,
+          scheduledReported:
+            (stateRow as { scheduled_reported?: boolean } | null)?.scheduled_reported ?? false,
         };
-        const entries = await client.getJson<MlbLivePlay[]>(`v1/game/${g.provider_game_id}/winProbability`);
+        const entries = await client.getJson<MlbLivePlay[]>(
+          `v1/game/${g.provider_game_id}/winProbability`,
+        );
         const out = mlbPollStep(state, {
           status: live.status,
           linescore: feed.liveData.linescore ?? null,
@@ -125,10 +128,22 @@ Deno.serve(async (req) => {
             p_benefit_side: null,
             p_in_scheduled_window: true,
           });
-          prompts.push({ game: g.provider_game_id, kind: 'checkin', label: out.scheduled.periodLabel, result: res });
+          prompts.push({
+            game: g.provider_game_id,
+            kind: 'checkin',
+            label: out.scheduled.periodLabel,
+            result: res,
+          });
         }
         await db.from('reaction_poll_state').upsert(
-          [{ game_id: g.game_id, last_at_bat: out.next.lastAtBat, scheduled_reported: out.next.scheduledReported, updated_at: now }],
+          [
+            {
+              game_id: g.game_id,
+              last_at_bat: out.next.lastAtBat,
+              scheduled_reported: out.next.scheduledReported,
+              updated_at: now,
+            },
+          ],
           { onConflict: 'game_id' },
         );
       } catch (err) {

@@ -16,7 +16,13 @@ import { hasLiveFeed } from '@/features/eggs/live';
 import { liveStatusLabel } from '@/features/live/format';
 import { useTheme } from '@/theme/ThemeProvider';
 
-import { useMarkPromptOpened, useMyDelivery, usePostReaction, type CaptureInput, type ReactionVisibility } from '../queries';
+import {
+  useMarkPromptOpened,
+  useMyDelivery,
+  usePostReaction,
+  type CaptureInput,
+  type ReactionVisibility,
+} from '../queries';
 import { enqueueCapture } from '../queue';
 import { StitchedPhoto } from '../ui/ReactionCard';
 
@@ -34,7 +40,15 @@ const COUNTDOWN_SECONDS = 3;
  * Self-triggered when opened without a prompt. Offline, the capture is queued and posted when
  * the app is back, late by however long that took.
  */
-export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: string; promptId: string | null; auto?: 'post' | 'private' | 'preview' | null }) {
+export function CaptureScreen({
+  gameId,
+  promptId,
+  auto = null,
+}: {
+  gameId: string;
+  promptId: string | null;
+  auto?: 'post' | 'private' | 'preview' | null;
+}) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -46,7 +60,11 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
   const delivery = useMyDelivery(gameId, promptId ?? undefined);
   const markOpened = useMarkPromptOpened();
   const post = usePostReaction();
-  const live = useLiveState(gameId, ctx.data?.sport_id, hasLiveFeed(ctx.data?.sport_id) && ctx.data?.status !== 'final');
+  const live = useLiveState(
+    gameId,
+    ctx.data?.sport_id,
+    hasLiveFeed(ctx.data?.sport_id) && ctx.data?.status !== 'final',
+  );
 
   const [step, setStep] = useState<Step>('back');
   const [count, setCount] = useState(COUNTDOWN_SECONDS);
@@ -67,7 +85,8 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
     const t = setInterval(tick, 10_000);
     return () => clearInterval(t);
   }, []);
-  const seconds = firedAt && now ? Math.max(0, Math.round((now - Date.parse(firedAt)) / 1000)) : null;
+  const seconds =
+    firedAt && now ? Math.max(0, Math.round((now - Date.parse(firedAt)) / 1000)) : null;
   const late = lateLabel(seconds);
 
   // Opening the camera answers the prompt, so two ignored in a row is measured honestly.
@@ -181,7 +200,13 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
     setStep('posting');
     try {
       await post.mutateAsync(input);
-      setOutcome(visibility === 'private' ? 'Saved privately. It still attaches to Relive.' : late ? `Posted, ${late}.` : 'Posted.');
+      setOutcome(
+        visibility === 'private'
+          ? 'Saved privately. It still attaches to Relive.'
+          : late
+            ? `Posted, ${late}.`
+            : 'Posted.',
+      );
       setStep('done');
     } catch (e) {
       const code = (e as { code?: string })?.code;
@@ -234,7 +259,14 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
   return (
     <View style={{ flex: 1, backgroundColor: '#0A0D12' }}>
       {step === 'preview' || step === 'posting' || step === 'done' ? (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: insets.top }}>
+        <View
+          style={{
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingTop: insets.top,
+          }}
+        >
           <StitchedPhoto backUrl={back} frontUrl={front} size={300} />
           {late ? (
             <Text variant="caption" style={{ color: '#FFFFFF', opacity: 0.8, marginTop: 8 }}>
@@ -242,7 +274,11 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
             </Text>
           ) : null}
           {outcome ? (
-            <Text variant="bodyStrong" align="center" style={{ color: '#FFFFFF', marginTop: 16, paddingHorizontal: 24 }}>
+            <Text
+              variant="bodyStrong"
+              align="center"
+              style={{ color: '#FFFFFF', marginTop: 16, paddingHorizontal: 24 }}
+            >
               {outcome}
             </Text>
           ) : null}
@@ -250,7 +286,13 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
       ) : (
         <View style={{ flex: 1 }}>
           {permission?.granted ? (
-            <CameraView ref={camera} style={{ flex: 1 }} facing={facing} mute onCameraReady={() => setCameraReady(true)} />
+            <CameraView
+              ref={camera}
+              style={{ flex: 1 }}
+              facing={facing}
+              mute
+              onCameraReady={() => setCameraReady(true)}
+            />
           ) : (
             <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
               <Text variant="sub" align="center" style={{ color: '#FFFFFF', opacity: 0.8 }}>
@@ -265,11 +307,37 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
             ref={placeholder}
             collapsable={false}
             pointerEvents="none"
-            style={{ position: 'absolute', left: -1000, top: 0, width: 900, height: 1200, backgroundColor: facing === 'front' ? '#C98B6B' : '#2E7D4F' }}
+            style={{
+              position: 'absolute',
+              left: -1000,
+              top: 0,
+              width: 900,
+              height: 1200,
+              backgroundColor: facing === 'front' ? '#C98B6B' : '#2E7D4F',
+            }}
           >
-            <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 520, backgroundColor: facing === 'front' ? '#3A2A20' : '#16233F' }} />
+            <View
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                top: 0,
+                height: 520,
+                backgroundColor: facing === 'front' ? '#3A2A20' : '#16233F',
+              }}
+            />
           </View>
-          <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, top: insets.top + 12, alignItems: 'center', paddingHorizontal: 24 }}>
+          <View
+            pointerEvents="box-none"
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              top: insets.top + 12,
+              alignItems: 'center',
+              paddingHorizontal: 24,
+            }}
+          >
             <Text
               variant={step === 'countdown' ? 'display' : 'h2'}
               align="center"
@@ -278,11 +346,19 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
             >
               {heading}
             </Text>
-            <Text variant="sub" align="center" style={{ color: '#FFFFFF', opacity: 0.85, marginTop: 6 }}>
+            <Text
+              variant="sub"
+              align="center"
+              style={{ color: '#FFFFFF', opacity: 0.85, marginTop: 6 }}
+            >
               {tip}
             </Text>
             {late ? (
-              <Text variant="caption" align="center" style={{ color: '#FFFFFF', opacity: 0.8, marginTop: 4 }}>
+              <Text
+                variant="caption"
+                align="center"
+                style={{ color: '#FFFFFF', opacity: 0.8, marginTop: 4 }}
+              >
                 {late}
               </Text>
             ) : null}
@@ -290,7 +366,15 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
         </View>
       )}
 
-      <View style={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: insets.bottom + 14, backgroundColor: '#0A0D12', gap: 10 }}>
+      <View
+        style={{
+          paddingHorizontal: 16,
+          paddingTop: 14,
+          paddingBottom: insets.bottom + 14,
+          backgroundColor: '#0A0D12',
+          gap: 10,
+        }}
+      >
         {problem ? <Notice tone="error">{problem}</Notice> : null}
         {!sessionOpen && ctx.data ? (
           <Notice tone="info">Reactions are for a game you are checked in at.</Notice>
@@ -319,15 +403,29 @@ export function CaptureScreen({ gameId, promptId, auto = null }: { gameId: strin
         {step === 'preview' ? (
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <Button title="Retake" variant="secondary" onPress={retake} style={{ flex: 1 }} />
-            <Button title="Post reaction" onPress={() => void submit('followers')} style={{ flex: 1.4 }} />
-            <Button title="Only me" variant="secondary" onPress={() => void submit('private')} style={{ flex: 1 }} />
+            <Button
+              title="Post reaction"
+              onPress={() => void submit('followers')}
+              style={{ flex: 1.4 }}
+            />
+            <Button
+              title="Only me"
+              variant="secondary"
+              onPress={() => void submit('private')}
+              style={{ flex: 1 }}
+            />
           </View>
         ) : null}
         {step === 'posting' ? <Button title="Posting" loading onPress={() => {}} /> : null}
         {step === 'done' ? (
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <Button title="Done" onPress={close} style={{ flex: 1 }} />
-            <Button title="See the game" variant="secondary" onPress={() => router.replace(`/games/${gameId}`)} style={{ flex: 1 }} />
+            <Button
+              title="See the game"
+              variant="secondary"
+              onPress={() => router.replace(`/games/${gameId}`)}
+              style={{ flex: 1 }}
+            />
           </View>
         ) : null}
       </View>

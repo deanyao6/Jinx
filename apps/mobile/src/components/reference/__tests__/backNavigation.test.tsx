@@ -83,7 +83,9 @@ describe('group layouts install a back control', () => {
     const options = mockScreenOptions[0];
     return (
       typeof options === 'function'
-        ? (options as (a: { route: { name: string } }) => Record<string, unknown>)({ route: { name } })
+        ? (options as (a: { route: { name: string } }) => Record<string, unknown>)({
+            route: { name },
+          })
         : options
     ) as Record<string, unknown> | undefined;
   };

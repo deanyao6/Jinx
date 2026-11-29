@@ -79,17 +79,22 @@ export function gameSlot(input: {
   }
   const slots = promptSlots(prompts);
   if (kind === 'checkin') {
-    return slots.scheduledFired ? { ok: false, reason: 'scheduled_fired' } : { ok: true, merge: false };
+    return slots.scheduledFired
+      ? { ok: false, reason: 'scheduled_fired' }
+      : { ok: true, merge: false };
   }
   if (inScheduledWindow && !slots.scheduledFired) return { ok: true, merge: true };
-  return slots.eventsUsed >= MAX_EVENT_PROMPTS ? { ok: false, reason: 'event_cap' } : { ok: true, merge: false };
+  return slots.eventsUsed >= MAX_EVENT_PROMPTS
+    ? { ok: false, reason: 'event_cap' }
+    : { ok: true, merge: false };
 }
 
 export type RecipientDecision =
   | { ok: true }
   | {
       ok: false;
-      reason: 'too_soon' | 'silenced' | 'no_side' | 'wrong_side' | 'muted' | 'off' | 'session_ended';
+      reason:
+        'too_soon' | 'silenced' | 'no_side' | 'wrong_side' | 'muted' | 'off' | 'session_ended';
     };
 
 /**
@@ -132,7 +137,10 @@ export function recipientDecision(input: {
 export const CROWD_MIN_FANS = 3;
 export const CROWD_WINDOW_MS = 90_000;
 
-export function crowdSignal(selfTriggers: readonly { userId: string; at: string }[], now: string): boolean {
+export function crowdSignal(
+  selfTriggers: readonly { userId: string; at: string }[],
+  now: string,
+): boolean {
   const nowMs = Date.parse(now);
   const fans = new Set(
     selfTriggers.filter((t) => nowMs - Date.parse(t.at) <= CROWD_WINDOW_MS).map((t) => t.userId),

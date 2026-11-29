@@ -209,7 +209,11 @@ export default function GameDetailScreen() {
   const rootedName = teamName(a?.rooting_team_id ?? null);
   // A friend with an account who has not said yes yet is "asked"; a name you typed is just a name.
   const companions = (a?.companions ?? [])
-    .map((x) => (x.person?.display_name ? `${x.person.display_name}${x.status === 'pending' ? ' (asked)' : ''}` : null))
+    .map((x) =>
+      x.person?.display_name
+        ? `${x.person.display_name}${x.status === 'pending' ? ' (asked)' : ''}`
+        : null,
+    )
     .filter(Boolean) as string[];
   const seatParts = a?.seat
     ? [

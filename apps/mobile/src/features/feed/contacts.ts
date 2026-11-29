@@ -69,8 +69,12 @@ export async function matchContacts(
         displayName: row.display_name,
         avatarPath: row.avatar_path,
         isPrivate: row.is_private,
-        followStatus: row.follow_status === 'active' || row.follow_status === 'requested' ? row.follow_status : null,
-        contactName: (contactId && byContact.get(contactId)?.name) || row.display_name || row.handle,
+        followStatus:
+          row.follow_status === 'active' || row.follow_status === 'requested'
+            ? row.follow_status
+            : null,
+        contactName:
+          (contactId && byContact.get(contactId)?.name) || row.display_name || row.handle,
       });
     }
   }
@@ -89,7 +93,8 @@ export const phoneDeps = {
     if (!data) throw new Error('No salt');
     return data;
   },
-  sha256Hex: (input: string) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, input),
+  sha256Hex: (input: string) =>
+    Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, input),
   call: (async (hashes: string[]) => {
     const { data, error } = await supabase.rpc('match_contacts', { p_hashes: hashes });
     if (error) throw error;
@@ -119,5 +124,8 @@ export async function readContacts(): Promise<ReadOutcome> {
 
 /** Marks the contacts step as answered, so onboarding offers it once. */
 export async function markContactsPrompted(userId: string): Promise<void> {
-  await supabase.from('profiles').update({ contacts_prompted_at: new Date().toISOString() }).eq('id', userId);
+  await supabase
+    .from('profiles')
+    .update({ contacts_prompted_at: new Date().toISOString() })
+    .eq('id', userId);
 }

@@ -8,7 +8,13 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { StatTile } from '@/components/StatTile';
 import { Text } from '@/components/Text';
 import { useAuthStore } from '@/features/auth/store';
-import { useCompatibility, useMutedIds, useProfilePosts, useRecordWith, useSetMuted } from '@/features/feed/queries';
+import {
+  useCompatibility,
+  useMutedIds,
+  useProfilePosts,
+  useRecordWith,
+  useSetMuted,
+} from '@/features/feed/queries';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Pill, PostCard } from './PostCard';
@@ -34,7 +40,14 @@ export function CreatorLine({ userId }: { userId: string }) {
   });
   if (!info.data?.is_creator) return null;
   return (
-    <View style={{ alignItems: 'center', gap: 6, marginTop: -theme.spacing.sm, marginBottom: theme.spacing.lg }}>
+    <View
+      style={{
+        alignItems: 'center',
+        gap: 6,
+        marginTop: -theme.spacing.sm,
+        marginBottom: theme.spacing.lg,
+      }}
+    >
       <Pill label="Superfan" tone="gold" />
       {info.data.creator_note ? (
         <Text variant="sub" color="muted" align="center">
@@ -65,7 +78,11 @@ export function Together({ userId, isMutual }: { userId: string; isMutual: boole
       <View style={{ flexDirection: 'row', gap: 10 }}>
         {c ? <StatTile label="Compatibility" value={`${c.score}`} accent /> : null}
         {recordLabel ? (
-          <StatTile label="With you" value={recordLabel} note={games === 1 ? '1 game together' : `${games} games together`} />
+          <StatTile
+            label="With you"
+            value={recordLabel}
+            note={games === 1 ? '1 game together' : `${games} games together`}
+          />
         ) : null}
       </View>
       {c ? (

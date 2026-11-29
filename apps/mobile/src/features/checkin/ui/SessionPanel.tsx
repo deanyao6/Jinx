@@ -26,7 +26,9 @@ import {
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** "Session ends 30 minutes after the final" and its siblings, for the line under the score. */
-export function sessionEndCopy(ctx: Pick<GameContext, 'checkin' | 'final_at' | 'scheduled_start'>): string {
+export function sessionEndCopy(
+  ctx: Pick<GameContext, 'checkin' | 'final_at' | 'scheduled_start'>,
+): string {
   const c = ctx.checkin;
   if (c && !c.open) {
     switch (c.end_reason) {
@@ -48,7 +50,15 @@ export function sessionEndCopy(ctx: Pick<GameContext, 'checkin' | 'final_at' | '
  * the live line, reactions used of three with React now, Also here, "not tonight", and "I have
  * left". After the session ends, the post-game offer.
  */
-export function SessionPanel({ gameId, ctx, live }: { gameId: string; ctx: GameContext; live: LiveState | null | undefined }) {
+export function SessionPanel({
+  gameId,
+  ctx,
+  live,
+}: {
+  gameId: string;
+  ctx: GameContext;
+  live: LiveState | null | undefined;
+}) {
   const theme = useTheme();
   const router = useRouter();
   const open = inOpenSession(ctx);
@@ -64,15 +74,26 @@ export function SessionPanel({ gameId, ctx, live }: { gameId: string; ctx: GameC
   const muted = ctx.checkin?.prompts_muted ?? false;
 
   const onLeave = () =>
-    Alert.alert('Left the game?', 'Prompts stop and the session ends. Your attendance stays logged.', [
-      { text: 'Still here', style: 'cancel' },
-      { text: 'I have left', style: 'destructive', onPress: () => end.mutate(gameId) },
-    ]);
+    Alert.alert(
+      'Left the game?',
+      'Prompts stop and the session ends. Your attendance stays logged.',
+      [
+        { text: 'Still here', style: 'cancel' },
+        { text: 'I have left', style: 'destructive', onPress: () => end.mutate(gameId) },
+      ],
+    );
 
   if (!open) {
     return (
       <Card tone="accent">
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: theme.spacing.md }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 12,
+            marginBottom: theme.spacing.md,
+          }}
+        >
           <IconTile icon="i-passport" solid />
           <View style={{ flex: 1 }}>
             <Text variant="bodyStrong">{sessionEndCopy(ctx)}</Text>
@@ -82,8 +103,17 @@ export function SessionPanel({ gameId, ctx, live }: { gameId: string; ctx: GameC
           </View>
         </View>
         <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
-          <Button title="Write it up" onPress={() => router.push(`/games/log/${gameId}`)} style={{ flex: 1 }} />
-          <Button title="Relive it" variant="secondary" onPress={() => router.push(`/relive/${gameId}`)} style={{ flex: 1 }} />
+          <Button
+            title="Write it up"
+            onPress={() => router.push(`/games/log/${gameId}`)}
+            style={{ flex: 1 }}
+          />
+          <Button
+            title="Relive it"
+            variant="secondary"
+            onPress={() => router.push(`/relive/${gameId}`)}
+            style={{ flex: 1 }}
+          />
         </View>
       </Card>
     );
@@ -93,7 +123,9 @@ export function SessionPanel({ gameId, ctx, live }: { gameId: string; ctx: GameC
     <>
       <Card>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: theme.colors.red }} />
+          <View
+            style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: theme.colors.red }}
+          />
           <Text variant="kicker" color="red">
             {status ? `Checked in · ${status}` : 'Checked in'}
           </Text>
@@ -120,7 +152,14 @@ export function SessionPanel({ gameId, ctx, live }: { gameId: string; ctx: GameC
             </Text>
           </View>
         </View>
-        <View style={{ flexDirection: 'row', gap: theme.spacing.sm, marginTop: theme.spacing.md, alignItems: 'center' }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            gap: theme.spacing.sm,
+            marginTop: theme.spacing.md,
+            alignItems: 'center',
+          }}
+        >
           <Button
             title="React now"
             small
@@ -129,7 +168,9 @@ export function SessionPanel({ gameId, ctx, live }: { gameId: string; ctx: GameC
             style={{ alignSelf: 'flex-start' }}
           />
           <Text variant="caption" color="muted" style={{ flex: 1 }}>
-            {selfUsed >= 5 ? 'Five of your own this game, the most there is.' : `${5 - selfUsed} of your own left, on top of the prompts.`}
+            {selfUsed >= 5
+              ? 'Five of your own this game, the most there is.'
+              : `${5 - selfUsed} of your own left, on top of the prompts.`}
           </Text>
         </View>
         <ToggleRow
@@ -148,12 +189,24 @@ export function SessionPanel({ gameId, ctx, live }: { gameId: string; ctx: GameC
             key={p.user_id}
             title={p.display_name?.trim() || `@${p.handle}`}
             subtitle={p.section ? `Mutual friend, section ${p.section}` : 'Mutual friend'}
-            right={<PersonAvatar userId={p.user_id} name={p.display_name} handle={p.handle} path={p.avatar_path} size={32} />}
+            right={
+              <PersonAvatar
+                userId={p.user_id}
+                name={p.display_name}
+                handle={p.handle}
+                path={p.avatar_path}
+                size={32}
+              />
+            }
             chevron
             onPress={() => router.push(`/u/${p.handle}`)}
           />
         ))}
-        <Text variant="caption" color="muted" style={{ marginTop: (alsoHere.data?.length ?? 0) > 0 ? theme.spacing.sm : 0 }}>
+        <Text
+          variant="caption"
+          color="muted"
+          style={{ marginTop: (alsoHere.data?.length ?? 0) > 0 ? theme.spacing.sm : 0 }}
+        >
           {(alsoHere.data?.length ?? 0) > 0
             ? 'Visible to mutual friends only. Switch it off in Privacy.'
             : ctx.checkin?.visibility === 'off'
@@ -163,7 +216,12 @@ export function SessionPanel({ gameId, ctx, live }: { gameId: string; ctx: GameC
       </Card>
 
       {end.error ? <Notice tone="error">{errorMessage(end.error)}</Notice> : null}
-      <Button title="I have left the game" variant="secondary" onPress={onLeave} loading={end.isPending} />
+      <Button
+        title="I have left the game"
+        variant="secondary"
+        onPress={onLeave}
+        loading={end.isPending}
+      />
     </>
   );
 }
