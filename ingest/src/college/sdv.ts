@@ -11,7 +11,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { collectCsv, readCsv, str, type RawRecord } from '../nfl/csv.js';
+import type { readCsv} from '../nfl/csv.js';
+import { collectCsv, str, type RawRecord } from '../nfl/csv.js';
 import { fetchAsset, openAsset, type AssetRef } from '../nfl/assets.js';
 
 export const SDV_BASE = 'https://github.com/sportsdataverse/sportsdataverse-data/releases/download';
@@ -182,8 +183,8 @@ export async function readSdv<K extends SdvTagName>(
   const ref = SDV_TAGS[tag].asset(season);
   const { path: file } = await fetchAsset(ref, {
     cacheDir: path.join(SDV_CACHE, ref.tag),
-    log: opts.log,
-    force: opts.force,
+    ...(opts.log ? { log: opts.log } : {}),
+    ...(opts.force ? { force: true } : {}),
   });
   return parseSdv(tag, season, openAsset(file));
 }
