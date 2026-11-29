@@ -91,6 +91,21 @@ from the phone (`features/live/feeds.ts`). Sessions: `docs/CHECKIN.md`. Every ru
   records (`31 – 17`, `24–15`) are correct and stay. `apps/mobile/src/features/games/__tests__/copy.test.ts`
   scans `apps/mobile/src` and `packages/core/src` and fails on one, so the rule holds by itself.
 
+## Docker stays off (Dean's rule, 2026-11-29)
+
+**Do not start Docker or local Supabase unless it is absolutely necessary, and as few times as
+possible.** The Docker VM takes about 4.6 GB on an 18 GB machine that is already deep in swap,
+and several sessions run here at once.
+
+- Do the work without it: unit tests (`npm test`), `npm run typecheck`, `npm run lint` and
+  reading the migrations need no database.
+- The intended use is **once, at the end of a big build, to check the work** (`npm run db:test`,
+  `npm run db:types`, the simulator against local). Batch everything that needs the database
+  into that one run instead of starting it per change.
+- If Docker is not running, do not launch it for a small check. Say what was left unverified.
+- If it is already running, use it; do not restart it. When your check is done and no other
+  session is using it, `npx supabase stop` (data is kept in the volumes).
+
 ## Ground rules (from the spec)
 - The app is **Jinx**. Bundle ID `com.deanyao.jinx`, URL scheme `jinx://`, workspace scope `@jinx/*`.
 - Hobby project: $0 data sources, Supabase free tier, minimal moving parts.
