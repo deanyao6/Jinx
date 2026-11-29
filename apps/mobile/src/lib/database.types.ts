@@ -514,6 +514,7 @@ export type Database = {
       }
       communities: {
         Row: {
+          conference_id: string | null
           created_at: string
           description: string | null
           id: string
@@ -523,11 +524,13 @@ export type Database = {
           member_count: number
           name: string
           owner_id: string | null
+          school_id: string | null
           slug: string
           team_id: string | null
           venue_id: string | null
         }
         Insert: {
+          conference_id?: string | null
           created_at?: string
           description?: string | null
           id?: string
@@ -537,11 +540,13 @@ export type Database = {
           member_count?: number
           name: string
           owner_id?: string | null
+          school_id?: string | null
           slug: string
           team_id?: string | null
           venue_id?: string | null
         }
         Update: {
+          conference_id?: string | null
           created_at?: string
           description?: string | null
           id?: string
@@ -551,16 +556,31 @@ export type Database = {
           member_count?: number
           name?: string
           owner_id?: string | null
+          school_id?: string | null
           slug?: string
           team_id?: string | null
           venue_id?: string | null
         }
         Relationships: [
           {
+            foreignKeyName: "communities_conference_id_fkey"
+            columns: ["conference_id"]
+            isOneToOne: false
+            referencedRelation: "conferences"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "communities_owner_id_fkey"
             columns: ["owner_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "communities_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
             referencedColumns: ["id"]
           },
           {
@@ -729,6 +749,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      conferences: {
+        Row: {
+          abbreviation: string | null
+          created_at: string
+          id: string
+          key: string
+          name: string
+          provider_ids: Json
+          short_name: string
+        }
+        Insert: {
+          abbreviation?: string | null
+          created_at?: string
+          id?: string
+          key: string
+          name: string
+          provider_ids?: Json
+          short_name: string
+        }
+        Update: {
+          abbreviation?: string | null
+          created_at?: string
+          id?: string
+          key?: string
+          name?: string
+          provider_ids?: Json
+          short_name?: string
+        }
+        Relationships: []
       }
       contact_identifiers: {
         Row: {
@@ -2856,6 +2906,80 @@ export type Database = {
           },
         ]
       }
+      school_aliases: {
+        Row: {
+          alias: string
+          school_id: string
+          search_name: string
+        }
+        Insert: {
+          alias: string
+          school_id: string
+          search_name?: string
+        }
+        Update: {
+          alias?: string
+          school_id?: string
+          search_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_aliases_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      schools: {
+        Row: {
+          alternate_color_hex: string | null
+          color_hex: string | null
+          created_at: string
+          espn_location: string
+          espn_school_id: string
+          home_city: string | null
+          id: string
+          key: string
+          mascot: string | null
+          name: string
+          search_name: string
+          short_name: string
+          state: string | null
+        }
+        Insert: {
+          alternate_color_hex?: string | null
+          color_hex?: string | null
+          created_at?: string
+          espn_location: string
+          espn_school_id: string
+          home_city?: string | null
+          id?: string
+          key: string
+          mascot?: string | null
+          name: string
+          search_name?: string
+          short_name: string
+          state?: string | null
+        }
+        Update: {
+          alternate_color_hex?: string | null
+          color_hex?: string | null
+          created_at?: string
+          espn_location?: string
+          espn_school_id?: string
+          home_city?: string | null
+          id?: string
+          key?: string
+          mascot?: string | null
+          name?: string
+          search_name?: string
+          short_name?: string
+          state?: string | null
+        }
+        Relationships: []
+      }
       season_streaks: {
         Row: {
           end_season: number
@@ -3115,6 +3239,45 @@ export type Database = {
           },
         ]
       }
+      team_seasons: {
+        Row: {
+          conference_division: string | null
+          conference_id: string | null
+          division_level: string
+          season: number
+          team_id: string
+        }
+        Insert: {
+          conference_division?: string | null
+          conference_id?: string | null
+          division_level: string
+          season: number
+          team_id: string
+        }
+        Update: {
+          conference_division?: string | null
+          conference_id?: string | null
+          division_level?: string
+          season?: number
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_seasons_conference_id_fkey"
+            columns: ["conference_id"]
+            isOneToOne: false
+            referencedRelation: "conferences"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_seasons_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teams: {
         Row: {
           abbreviation: string
@@ -3129,6 +3292,7 @@ export type Database = {
           primary_color_hex: string | null
           provider: string
           provider_team_id: string
+          school_id: string | null
           sport_id: string
         }
         Insert: {
@@ -3144,6 +3308,7 @@ export type Database = {
           primary_color_hex?: string | null
           provider: string
           provider_team_id: string
+          school_id?: string | null
           sport_id: string
         }
         Update: {
@@ -3159,6 +3324,7 @@ export type Database = {
           primary_color_hex?: string | null
           provider?: string
           provider_team_id?: string
+          school_id?: string | null
           sport_id?: string
         }
         Relationships: [
@@ -3167,6 +3333,13 @@ export type Database = {
             columns: ["home_venue_id"]
             isOneToOne: false
             referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teams_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
             referencedColumns: ["id"]
           },
           {
@@ -4033,6 +4206,10 @@ export type Database = {
         }
         Returns: Json
       }
+      follow_school: {
+        Args: { p_school: string; p_sports: string[] }
+        Returns: string[]
+      }
       follows_active: {
         Args: { p_followee: string; p_follower: string }
         Returns: boolean
@@ -4606,6 +4783,23 @@ export type Database = {
           handle: string
           id: string
           is_private: boolean
+        }[]
+      }
+      search_schools: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: {
+          conference_key: string
+          conference_name: string
+          home_city: string
+          key: string
+          match_alias: string
+          name: string
+          quality: number
+          school_id: string
+          short_name: string
+          sports: string[]
+          state: string
+          tier: number
         }[]
       }
       search_teams: {
