@@ -1109,3 +1109,106 @@ with the statement's snapshot and so cannot see the row being inserted. Without 
 same insert succeeds. The client mints the post id itself and inserts with no `.select()`
 (`features/reactions/queries.ts`); anything using supabase-js `.insert().select()` on `posts`
 hits this.
+
+## College data sources (session F, step 1) — VERIFIED 2026-11-29
+
+Probed from this laptop with Node `fetch` (ESPN gzips; our clients are `fetch`) and from a
+GitHub runner with `ingest/src/college/probe.ts` (`college-probe.yml`, run 46319808775,
+2026-11-29 22:48 UTC: every check 200 and non-empty, 46 ms to 270 ms). One response per
+endpoint is under `ingest/fixtures/college/espn/` with logos, links and media stripped (we never
+store a logo). The College Cup snapshots are under `ingest/fixtures/college/soccer/`.
+
+**Hosts.** All keyless, all reached from the laptop and from a runner:
+
+| Host | Used for |
+|---|---|
+| `site.api.espn.com/apis/site/v2/sports/{path}` | scoreboard by date, summary, teams |
+| `sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}` | conferences and their members per season, team per season, venues |
+| `github.com/sportsdataverse/sportsdataverse-data/releases/download/{tag}/{file}` | bulk history (302 to `objects.githubusercontent.com`, followed by `fetch`) |
+
+**Paths.** `football/college-football`, `basketball/mens-college-basketball`,
+`basketball/womens-college-basketball`, `soccer/usa.ncaa.m.1`, `soccer/usa.ncaa.w.1`. In the
+core API the league is the last segment (`football/leagues/college-football`).
+
+**`groups`, per sport and season.** FBS is `80`, FCS `81`, Division I basketball `50`, for both
+genders. The same values answer for every season probed (football 2002, 2010, 2016, 2020, 2023,
+2026; basketball 2005, 2016, 2026), so they have not changed since 2002. Without `groups` the
+basketball board is a featured subset (2026-11-21: 4 men's games against 57 with `groups=50`;
+2005-01-15: 18 against 143, women 6 against 99) and the football board defaults to FBS (the
+no-groups count equals the `80` count on every date probed). A game between an FBS and an FCS
+team appears under both `80` and `81` (2016-10-01: 11 such games), so a reader that asks for
+both must dedupe by event id. **Soccer takes no `groups`**: `groups=50` answers zero events,
+none answers the whole board (46 women's games on 2026-10-31). **Soccer date ranges answer
+400** (`dates=20261001-20261031`), so soccer is read one day at a time. Always `limit=500`.
+
+**Season years differ by sport.** ESPN's `season.year` is the **start** year for football (a
+2025-01-01 CFP quarterfinal is `2024`, type 3) and soccer, and the **end** year for basketball
+(a 2025-11-15 game is `2026`; the 2025 Final Four is `2025`). Our `games.season` is the start
+year for all of them (README section 3 trap), so the basketball reader subtracts one. The same
+holds for sportsdataverse's basketball files: `mbb_schedule_2024.csv` is the 2023-24 season.
+
+**How a team's division is marked in a season.** The core API's
+`seasons/{y}/teams/{id}` names its `groups`, which is the conference **or a division of it**
+(James Madison 2022: "Sun Belt - East", whose parent is the Sun Belt, whose parent is `80`).
+Walk `parent` until the group is `80`, `81` or `50`. JMU is under `81` (CAA) in 2021 and `80`
+(Sun Belt) from 2022, which is the FCS-to-FBS move the brief names. Conference counts under
+each parent, 2002 / 2005 / 2016 / 2024 / 2026: FBS 11 every year, FCS 16 / 17 / 14 / 14 / 14,
+men's D-I 32 / 32 / 32 / 33 / 31, women's 30 / 31 / 32 / 33 / 31. Names are today's, applied
+retroactively (2021's CAA reads "Coastal Athletic Association").
+
+**Postseason naming.** Football postseason is `season.type = 3`; the round and bowl are in
+`competitions[0].notes[0].headline`, sponsor and all: "College Football Playoff Quarterfinal at
+the Rose Bowl Presented by Prudential", "... at the Chick-fil-A Peach Bowl", "FCS Championship -
+Semifinals". Basketball tournament games are type 3 with `competitions[0].type.abbreviation =
+"TRNMNT"`: "Men's Basketball Championship - West Region - Elite 8", "NCAA Women's Championship -
+National Championship". **The College Cup carries no notes and `neutralSite: false` or
+`null`**: 2026-11-29's men's games (Grand Canyon at Cornell, South Carolina at North Carolina,
+at campus fields) have `notes: []`. ESPN's own round is not given anywhere in the soccer
+scoreboard or summary; session C needs its hand-kept bracket. By date the men's third round
+was 2026-11-28 (3) and 11-29 (5), the quarterfinals 2026-12-04/05 (4, "TBD"); the women's
+16 games on 11-27, 8 on 11-30, 4 on 12-05. **The brief called 2026-11-29 the quarterfinals;
+by ESPN's schedule they are the men's third round (last 16)**, and the women's games of that
+round are on 2026-11-30, which the snapshot loop also captures.
+
+**Neutral sites and venues.** `competitions[0].neutralSite` is true for bowls, CFP and
+tournament games. Venues carry `id`, `fullName`, `address.city`, `.state`, `.zipCode`, but
+**no coordinates and no capacity** (scoreboard, summary `gameInfo.venue`, and core
+`venues/{id}`: Ohio Stadium 3861 is name, address, grass, indoor and images only). Some 2002
+football games have no venue at all (Miami at Florida, 2002-09-07, event 222500057).
+
+**Teams and school identity.**
+- Lists are not Division I only: football 763 teams, men's basketball 365, women's 363, men's
+  soccer 273, women's 420.
+- **Football and basketball number a school the same.** Ohio State is `194` in all three
+  lists; of the 264 ids in both the football and men's basketball lists, 263 have the same
+  `location` (the one difference is George Mason, "George Mason University" in football). The
+  women's list uses only ids that the men's list also has.
+- **Soccer numbers a school differently** (Ohio State men's soccer `5607`, women's `20331`), but
+  its default logo URL points at the school's id (`teamlogos/ncaa/500/194.png`). Joining on that
+  number puts 212 of 273 men's and 346 of 420 women's teams on a football or basketball school,
+  with one `location` mismatch ("College of Charleston" against "Charleston"); the misses are
+  non-D-I schools (Adrian, Bob Jones, Central Baptist). We read the number out of the URL and
+  never store the URL.
+- ESPN's `nickname` here equals `shortDisplayName` ("Miami OH", "Penn", "UConn"), and `name` is
+  the mascot ("RedHawks"). `location` is the school ("Miami (OH)", "Pennsylvania", "UConn",
+  "Ohio State"). The two Miamis are `2390` (Miami, the Hurricanes) and `193` (Miami (OH)).
+- Men's soccer colours are placeholders (`000000` and similar); women's are real.
+
+**Summaries.** Football (`401677183`): boxscore, drives, scoringPlays, winprobability, gameInfo,
+header. Basketball (`401746076`, `401746075`): boxscore, plays, winprobability, gameInfo.
+Soccer (`401932612`, in progress): format, gameInfo, rosters, header, lastFiveGames and nothing
+else: no key events, no commentary, no box score. An in-progress soccer status is
+`STATUS_FIRST_HALF`, period 1, `displayClock` "32'".
+
+**sportsdataverse-data**, release assets checked 2026-11-29 (392 tags, MIT):
+- `cfb_schedules/cfb_schedules_{2001..}.csv.gz` (CFBD-derived): `game_id` (the ESPN event id),
+  `season`, `season_type`, `start_date`, `neutral_site`, `venue_id`, `venue`, `home_id`,
+  `home_division` (`fbs`, `fcs`, ...), `home_conference` (a name, "SEC", "Conference USA"),
+  scores, `notes`, `playoff_round_name`, `playoff_bowl_name`, `home_rank`, `away_rank`.
+- `espn_mens_college_basketball_schedules/mbb_schedule_{2002..}.csv` (no `.csv.gz`; parquet
+  also): ESPN's scoreboard flattened, including `home_conference_id` (an ESPN group id),
+  `venue_id`, `venue_address_city`/`_state`, `neutral_site`, `notes_headline`. End-year file
+  names. 43,759 rows in 2024 (all divisions on ESPN's board, not only D-I).
+- `espn_womens_college_basketball_schedules`, `cfb_groups`, `mbb_groups`, `wbb_groups`
+  (`*_group_seasons.csv`: conference identity per season, not membership).
+- **No soccer tag.**
