@@ -2,7 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # The college sessions' branches (docs/prompts/college/README.md rule 7: CI must be green on
+    # each branch before the integrator merges it, judged by `gh run list --branch <branch>`).
+    branches: [main, college, 'college-*']
   pull_request:
 
 concurrency:
