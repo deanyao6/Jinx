@@ -42,6 +42,12 @@ pledges beyond adding the registry slots.
    `site.api.espn.com`, `sports.core.api.espn.com` and `github.com/.../releases/download` with
    a one-off `workflow_dispatch` probe like `ingest/src/mls/probe.ts`. **The franchise step
    died for seven weeks on a host the runners could not reach; know before building on one.**
+   **Do this first: the College Cup quarterfinals on 2026-11-29.** Snapshot ESPN's men's and
+   women's soccer scoreboards, and each match's `summary`, before, during and after those
+   games, every 15 minutes while any is in progress, into
+   `ingest/fixtures/college/soccer/2026-11-29/`. Nobody has seen an in-progress college
+   response yet, session C builds its live parser on these, and they cannot be fetched after
+   tonight.
 2. **Schema.** The sport rows; `schools`; `teams.school_id`; `conferences`; `team_seasons`; any
    index the picker needs (`pg_trgm` already exists for search v2). Read
    `20260918100000_nba.sql` and `20260919000100_mls.sql` for how a sport was added, including
@@ -52,8 +58,8 @@ pledges beyond adding the registry slots.
    (`reaction_copy_templates`, the curated bucket lists, honor kinds, and the rest: query
    `information_schema.columns where column_name = 'sport_id'`). For each table, add a
    placeholder row only where the code needs one to compile, and allowlist it under A or B in
-   the registry with "filled by session A". **A and B then turn each allowlist entry into a
-   real row**, and the registry test fails until they do.
+   the registry with "filled by session A" (or B, or C). **A, B and C then turn each allowlist
+   entry into a real row**, and the registry test fails until they do.
 4. **Schools, teams and conferences.** `ingest/src/college/reference.ts --check|--write`:
    ESPN teams per sport filtered to Division I by group, joined into schools by ESPN's
    school-level identity (the same `location` and colours across sports; VERIFY that ESPN
@@ -63,8 +69,8 @@ pledges beyond adding the registry slots.
    like `seed/mlb_teams.generated.json`), and `seed/college_aliases.json` for search and
    tickets ("Bama", "the U", "Cuse", "Zags", "Nova", "UNC", "Pitt", "Penn State" versus "Penn").
    Then `team_seasons` from sportsdataverse's per-season conference columns.
-5. **Venues.** Collect every venue id seen in 2016-on schedules (football and basketball;
-   soccer later). Geocode with OpenStreetMap Nominatim at one request a second, cross-checked
+5. **Venues.** Collect every venue id seen in 2016-on schedules (football, basketball and
+   soccer). Geocode with OpenStreetMap Nominatim at one request a second, cross-checked
    against the city and state ESPN gives (reject a hit more than 30 km away). Zones with
    `seed/scripts/fill_timezones.py`, elevations with `fill_elevations.py`. Shared arenas and
    NFL stadiums used by colleges (Lincoln Financial for Temple, Ford Field for bowls) are
