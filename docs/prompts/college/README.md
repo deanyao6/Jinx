@@ -11,7 +11,7 @@ the lessons that night taught built in.
 | `00_foundation.md` | Session F, alone, first | Everything the sports share: schools, conferences by season, the ESPN college client, sport rows, the 700-team picker, palettes and venues at scale |
 | `01_football.md` | Session A, after F merges | FBS and FCS football end to end |
 | `02_basketball.md` | Session B, in parallel with A | Men's and women's Division I basketball end to end |
-| `03_soccer.md` | Session C, later (before August 2027) | Men's and women's Division I soccer, scores-first |
+| `03_soccer.md` | Session C, in parallel with A and B | Men's and women's Division I soccer, scores-first |
 | `04_integrator.md` | Session I, alongside A and B | Watches, verifies claims against the database, merges, runs the gate on the merged tree |
 
 **Read first, in this order:** `STATE.md`, `CLAUDE.md`, this file, your own brief, then the
@@ -88,7 +88,9 @@ otherwise here. Record any answer in this section before the sessions start.
 
 **Dean answered on 2026-11-29: yes to D1 (FBS and FCS), D2 (women's basketball), D4 (schools
 as rows) and D6 (the phone reads ESPN's college scoreboards).** These are decided; do not
-reopen them. D3, D5 and D7 to D10 were not answered, so their recommendations stand.
+reopen them. **D3, D5 and D7 to D9: the recommendations, accepted by Dean the same day.
+D10 changed: soccer is built now, in parallel with football and basketball**, because the
+College Cup is under way (the quarterfinals were on 2026-11-29) and its games are the test data.
 
 | # | Question | Recommended |
 |---|---|---|
@@ -101,7 +103,7 @@ reopen them. D3, D5 and D7 to D10 were not answered, so their recommendations st
 | D7 | Communities | One community per school (kind `school` already exists: Caltech), one per conference, and venue communities only for FBS stadiums. Not one per team per sport: that is 2,000 rows nobody browses |
 | D8 | Welcome wall | College is eligible only for postseason games and ranked-versus-ranked matchups, so the wall does not fill with 90-point non-conference blowouts |
 | D9 | CollegeFootballData key | **No.** sportsdataverse covers what we need keyless. Revisit only if a fact cannot be had otherwise |
-| D10 | Soccer | Plan now, build before August 2027. Scores-first like early MLS: schedules, results, logging, stamps, Passport, Elo with draws. No Relive (no events in the feed) |
+| D10 | Soccer | **Decided: build now, as session C alongside A and B.** Scores-first like early MLS: schedules, results, logging, stamps, Passport, Elo with draws. No Relive (no events in the feed) |
 
 ---
 
@@ -134,7 +136,7 @@ championship and tournament game are neutral-site (`games.is_neutral_site` alrea
                     |
             hosted rollout (Dean approves), native build only if a native dep changed
                     |
-            C soccer (later, same pattern, its own branch)
+            C soccer runs alongside A and B, from the same base
 ```
 
 F runs alone because A and B both build on what it lays down: the sport rows, the schools, the
@@ -146,7 +148,7 @@ client, the picker. Starting A and B before F merges is how the social v2 seams 
 | A | `college-football` (from `college`) | `~/Desktop/Jinx-cfb` | `20261201010000`+ | `110`+ | 8091 | "Jinx cfb" |
 | B | `college-basketball` (from `college`) | `~/Desktop/Jinx-cbb` | `20261201020000`+ | `120`+ | 8092 | "Jinx cbb" |
 | I | `college` | `~/Desktop/Jinx-college`, F's worktree after F ends (git lets a branch be checked out in only one worktree) | none of its own | none | none | none |
-| C | `college-soccer` | `~/Desktop/Jinx-csoc` | `20270601000100`+ | `130`+ | 8093 | "Jinx csoc" |
+| C | `college-soccer` (from `college`) | `~/Desktop/Jinx-csoc` | `20261201030000`+ | `130`+ | 8093 | "Jinx csoc" |
 
 The highest migration on `main` today is `20260924030300` and the highest test `090`. The
 worktree recipe (own simulator, own Metro, the scheme pre-approval, restarting Metro after edits)
@@ -234,8 +236,8 @@ In order, each proven by reading hosted, never by a job saying it succeeded:
      session I, watching sessions A and B.` Sessions on this machine can message each other,
      so A and B report to I, and I routes findings back.
 4. I merges and reports. Dean approves `main` and the hosted rollout (section 7).
-5. Soccer in summer 2027: `Read docs/prompts/college/README.md, then build 03_soccer.md as
-   session C.`
+5. Soccer starts with A and B, in a fourth terminal: `Read docs/prompts/college/README.md, then
+   build 03_soccer.md as session C.` I watches all three.
 
 Expect F to take one long session, A and B one to two each. Each brief says to stop short of
 100% rather than claim more than was seen: a report that lists what is not done is the point.

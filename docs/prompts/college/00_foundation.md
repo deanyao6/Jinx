@@ -15,8 +15,8 @@ pledges beyond adding the registry slots.
 
 | Area | Done when |
 |---|---|
-| Sport rows | `sports` accepts `ncaaf`, `ncaamb`, `ncaawb` (and reserves `ncaams`, `ncaaws` in the check constraint, unseeded). `Sport` in `packages/core/src/types.ts` has all five. `npm run typecheck` is clean, with every `Record<Sport, ...>` forced to grow |
-| Sport registry | One test fails when any sport-keyed table in the code lacks a row for a sport in `Sport`, with an explicit allowlist ("`ncaams`: not built yet, D10"). It replaces grepping for `'mlb' \| 'nfl'` |
+| Sport rows | `sports` accepts `ncaaf`, `ncaamb`, `ncaawb` and `ncaams`, `ncaaws` (soccer is built now, D10). `Sport` in `packages/core/src/types.ts` has all five. `npm run typecheck` is clean, with every `Record<Sport, ...>` forced to grow |
+| Sport registry | One test fails when any sport-keyed table in the code lacks a row for a sport in `Sport`, with an explicit allowlist ("`ncaams`: filled by session C"). It replaces grepping for `'mlb' \| 'nfl'` |
 | Schools | `schools` table, RLS read-for-all, pgTAP; every Division I school (FBS, FCS, and D-I basketball, about 365) seeded from ESPN with name, short name, ESPN `location`, state, colours |
 | Teams | One `teams` row per school per sport, `school_id` set, `provider = 'espn'`, `provider_team_id` = ESPN's id, `nickname` = the school's short name ("Ohio State", never "Buckeyes") |
 | Conferences | `conferences` and `team_seasons(team_id, season, conference_id, division_level)` filled for 2002 on (football) and 2005 on (basketball) from sportsdataverse, cross-checked against ESPN's core API for 2016, 2021, 2024 and 2026 |

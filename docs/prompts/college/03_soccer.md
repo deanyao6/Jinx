@@ -1,9 +1,11 @@
-# Session C: men's and women's college soccer (later: before August 2027)
+# Session C: men's and women's college soccer, now
 
-Not to be started until football and basketball are merged to `main`. The season runs late
-August to the College Cup in mid-December, so the first real test is August 2027; build in the
-summer, against the 2026 season's finals. Branch `college-soccer`, `~/Desktop/Jinx-csoc`,
-migrations from `20270601000100`, pgTAP from `130`, Metro on 8093.
+Dean, 2026-11-29: build it now, alongside football (A) and basketball (B), because the College
+Cup is under way and its games are real test data. Start from `college` **after F has merged**.
+Branch `college-soccer`, `~/Desktop/Jinx-csoc`, migrations from `20261201030000`, pgTAP from
+`130`, Metro on 8093, simulator "Jinx csoc". Session I watches you with A and B; the ownership
+rules in README section 5 apply to you as to them. F was asked to snapshot the 2026-11-29
+quarterfinals while they were live: start from those fixtures in `ingest/fixtures/college/`.
 
 Read `README.md` in this folder, `00_foundation.md`, then **`docs/MLS_ROLLOUT.md`**: MLS is the
 model, with its draws, its draw-aware Elo (`runEloThreeWay`) and its "a draw voids the pledge"
