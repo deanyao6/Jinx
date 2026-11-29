@@ -1,0 +1,2752 @@
+{
+ "format": {
+  "regulation": {
+   "periods": 2,
+   "displayName": "Half",
+   "slug": "half",
+   "clock": 2700
+  },
+  "overtime": {
+   "periods": 2,
+   "displayName": "Half",
+   "slug": "half",
+   "clock": 900
+  },
+  "suddenDeath": {
+   "periods": 2,
+   "clock": 900
+  },
+  "shootout": {
+   "periods": 1,
+   "displayName": "Penalties",
+   "slug": "penalties"
+  }
+ },
+ "gameInfo": {
+  "venue": {
+   "id": "11438",
+   "fullName": "Stanley H. Durwood Soccer Stadium & Recreational Field",
+   "shortName": "Stanley H. Durwood Soccer Stadiu",
+   "address": {
+    "city": "Kansas City, Missouri",
+    "country": "USA"
+   },
+   "images": []
+  }
+ },
+ "lastFiveGames": [
+  {
+   "displayOrder": 2,
+   "team": {
+    "id": "5626",
+    "uid": "s:600~t:5626",
+    "displayName": "Kansas City Kangaroos",
+    "abbreviation": "KC",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2023-01-20T22:36Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/140.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2023-01-20T22:35Z"
+     }
+    ]
+   },
+   "events": [
+    {
+     "id": "401898119",
+     "atVs": "vs",
+     "gameDate": "2026-10-20T22:00Z",
+     "score": "2-1",
+     "homeTeamId": "5704",
+     "awayTeamId": "5626",
+     "homeTeamScore": "1",
+     "awayTeamScore": "2",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC",
+     "opponent": {
+      "id": "5704",
+      "uid": "s:600~t:5704",
+      "displayName": "Pennsylvania Quakers",
+      "abbreviation": "PENN",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/219.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/219.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2023-01-25T22:36Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/219.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2023-01-25T22:35Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/219.png"
+    },
+    {
+     "id": "401899178",
+     "atVs": "vs",
+     "gameDate": "2026-10-25T17:00Z",
+     "score": "3-2",
+     "homeTeamId": "5626",
+     "awayTeamId": "5687",
+     "homeTeamScore": "3",
+     "awayTeamScore": "2",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC",
+     "opponent": {
+      "id": "5687",
+      "uid": "s:600~t:5687",
+      "displayName": "Massachusetts MInutewomen",
+      "abbreviation": "MASS",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/113.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/113.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2025-12-24T20:19Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/113.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2025-12-24T20:18Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/113.png"
+    },
+    {
+     "id": "401899179",
+     "atVs": "vs",
+     "gameDate": "2026-10-31T22:00Z",
+     "score": "4-0",
+     "homeTeamId": "17407",
+     "awayTeamId": "5626",
+     "homeTeamScore": "4",
+     "awayTeamScore": "0",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "L",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC",
+     "opponent": {
+      "id": "17407",
+      "uid": "s:600~t:17407",
+      "displayName": "Omaha Mavericks",
+      "abbreviation": "OMA",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2018-06-05T12:08Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2437.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2018-06-05T12:08Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png"
+    },
+    {
+     "id": "401929848",
+     "atVs": "vs",
+     "gameDate": "2026-11-12T00:00Z",
+     "score": "2-2",
+     "homeTeamId": "5626",
+     "awayTeamId": "21705",
+     "homeTeamScore": "2",
+     "awayTeamScore": "2",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "4",
+     "awayShootoutScore": "5",
+     "gameResult": "L",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC",
+     "opponent": {
+      "id": "21705",
+      "uid": "s:600~t:21705",
+      "displayName": "St. Thomas Tommies",
+      "abbreviation": "STMN",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2023-01-20T22:36Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2900.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2023-01-20T22:35Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png"
+    },
+    {
+     "id": "401932598",
+     "atVs": "vs",
+     "gameDate": "2026-11-22T23:00Z",
+     "score": "3-3",
+     "homeTeamId": "5626",
+     "awayTeamId": "5672",
+     "homeTeamScore": "3",
+     "awayTeamScore": "3",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "3",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC",
+     "opponent": {
+      "id": "5672",
+      "uid": "s:600~t:5672",
+      "displayName": "Stanford Cardinal",
+      "abbreviation": "STAN",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2025-12-19T22:33Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/24.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2025-12-19T22:35Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png"
+    }
+   ]
+  },
+  {
+   "displayOrder": 1,
+   "team": {
+    "id": "5638",
+    "uid": "s:600~t:5638",
+    "displayName": "Vermont Catamounts",
+    "abbreviation": "UVM",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/261.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/261.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2023-12-13T21:29Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/261.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2023-12-13T21:30Z"
+     }
+    ]
+   },
+   "events": [
+    {
+     "id": "401892244",
+     "atVs": "vs",
+     "gameDate": "2026-10-30T20:00Z",
+     "score": "1-1",
+     "homeTeamId": "5638",
+     "awayTeamId": "5634",
+     "homeTeamScore": "1",
+     "awayTeamScore": "1",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "D",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC",
+     "opponent": {
+      "id": "5634",
+      "uid": "s:600~t:5634",
+      "displayName": "Binghamton Bearcats",
+      "abbreviation": "BING",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2066.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2066.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2025-01-26T15:16Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2066.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2025-01-26T15:17Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2066.png"
+    },
+    {
+     "id": "401900560",
+     "atVs": "@",
+     "gameDate": "2026-11-03T23:00Z",
+     "score": "4-3",
+     "homeTeamId": "18390",
+     "awayTeamId": "5638",
+     "homeTeamScore": "3",
+     "awayTeamScore": "4",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC",
+     "opponent": {
+      "id": "18390",
+      "uid": "s:600~t:18390",
+      "displayName": "UMass Lowell River Hawks",
+      "abbreviation": "UML",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2349.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2349.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2018-06-05T12:08Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2349.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2018-06-05T12:08Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2349.png"
+    },
+    {
+     "id": "401929691",
+     "atVs": "vs",
+     "gameDate": "2026-11-12T00:00Z",
+     "score": "1-1",
+     "homeTeamId": "5638",
+     "awayTeamId": "17380",
+     "homeTeamScore": "1",
+     "awayTeamScore": "1",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "3",
+     "awayShootoutScore": "4",
+     "gameResult": "L",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC",
+     "opponent": {
+      "id": "17380",
+      "uid": "s:600~t:17380",
+      "displayName": "Bryant Bulldogs",
+      "abbreviation": "BRY",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2018-06-05T12:08Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2803.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2018-06-05T12:08Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png"
+    },
+    {
+     "id": "401932588",
+     "atVs": "vs",
+     "gameDate": "2026-11-20T00:00Z",
+     "score": "2-1",
+     "homeTeamId": "5638",
+     "awayTeamId": "7069",
+     "homeTeamScore": "2",
+     "awayTeamScore": "1",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "opponent": {
+      "id": "7069",
+      "uid": "s:600~t:7069",
+      "displayName": "North Florida Ospreys",
+      "abbreviation": "UNF",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2454.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2454.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2021-09-01T21:40Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2454.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2021-09-01T21:41Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2454.png",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC"
+    },
+    {
+     "id": "401932597",
+     "atVs": "@",
+     "gameDate": "2026-11-22T23:00Z",
+     "score": "0-0",
+     "homeTeamId": "5629",
+     "awayTeamId": "5638",
+     "homeTeamScore": "0",
+     "awayTeamScore": "0",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "5",
+     "awayShootoutScore": "6",
+     "gameResult": "W",
+     "competitionName": "2026 NCAA Division I Men's Soccer",
+     "roundName": "2026 NCAA Division I Men",
+     "leagueName": "NCAA Men's Soccer",
+     "leagueAbbreviation": "CMSOC",
+     "opponent": {
+      "id": "5629",
+      "uid": "s:600~t:5629",
+      "displayName": "Clemson Tigers",
+      "abbreviation": "CLEM",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "default"
+        ],
+        "lastUpdated": "2025-12-19T22:33Z"
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/228.png",
+        "width": 500,
+        "height": 500,
+        "alt": "",
+        "rel": [
+         "full",
+         "dark"
+        ],
+        "lastUpdated": "2026-01-05T20:04Z"
+       }
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png"
+    }
+   ]
+  }
+ ],
+ "broadcasts": [
+  {
+   "type": {
+    "id": "4",
+    "shortName": "STREAMING",
+    "longName": "Streaming",
+    "slug": "streaming"
+   },
+   "market": {
+    "id": "1",
+    "type": "National"
+   },
+   "media": {
+    "callLetters": "ESPN+",
+    "name": "ESPN+",
+    "shortName": "ESPN+"
+   },
+   "lang": "en",
+   "region": "us",
+   "isNational": true
+  }
+ ],
+ "pickcenter": [],
+ "hasOdds": false,
+ "rosters": [
+  {
+   "homeAway": "home",
+   "winner": false,
+   "team": {
+    "id": "5626",
+    "abbreviation": "KC",
+    "displayName": "Kansas City Kangaroos",
+    "color": "005293",
+    "alternateColor": "FECB00",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2023-01-20T22:36Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/140.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2023-01-20T22:35Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_on_white_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_on_white_color"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_on_black_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_on_black_color"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_on_primary_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_on_primary_color"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_on_secondary_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_on_secondary_color"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_black.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_black"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_white.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_white"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_on_white_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_on_white_color"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_on_black_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_on_black_color"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_on_primary_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_on_primary_color"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_on_secondary_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_on_secondary_color"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_black.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_black"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_white.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_white"
+      ],
+      "lastUpdated": "2026-07-23T17:30Z"
+     }
+    ]
+   }
+  },
+  {
+   "homeAway": "away",
+   "winner": false,
+   "team": {
+    "id": "5638",
+    "abbreviation": "UVM",
+    "displayName": "Vermont Catamounts",
+    "color": "005710",
+    "alternateColor": "FFC20E",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/261.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2023-12-13T21:29Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/261.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2023-12-13T21:30Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_on_white_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_on_white_color"
+      ],
+      "lastUpdated": "2026-07-23T17:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_on_black_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_on_black_color"
+      ],
+      "lastUpdated": "2026-07-23T17:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_on_primary_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_on_primary_color"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_on_secondary_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_on_secondary_color"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_black.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_black"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_white.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "primary_logo_white"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_on_white_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_on_white_color"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_on_black_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_on_black_color"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_on_primary_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_on_primary_color"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_on_secondary_color.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_on_secondary_color"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_black.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_black"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_white.png",
+      "width": 4096,
+      "height": 4096,
+      "alt": "",
+      "rel": [
+       "full",
+       "secondary_logo_white"
+      ],
+      "lastUpdated": "2026-07-23T17:48Z"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [],
+ "news": {
+  "header": "NCAAM Soccer News",
+  "link": {
+   "language": "en",
+   "rel": [
+    "index",
+    "desktop",
+    "league"
+   ],
+   "href": "https://www.espn.com/football/league/_/name/usa.ncaa.m.1",
+   "text": "All NCAAM Soccer News",
+   "shortText": "All News",
+   "isExternal": false,
+   "isPremium": false
+  },
+  "articles": [
+   {
+    "id": 50629032,
+    "nowId": "1-50629032",
+    "contentKey": "50629032-1-293-1",
+    "dataSourceIdentifier": "9287f57803dbd",
+    "type": "Media",
+    "headline": "Wake Forest vs. Marshall: Game Highlights",
+    "description": "Wake Forest vs. Marshall: Game Highlights",
+    "lastModified": "2026-11-29T03:35:41Z",
+    "published": "2026-11-29T03:35:41Z",
+    "images": [
+     {
+      "name": "Wake Forest vs. Marshall: Game Highlights",
+      "caption": "Wake Forest vs. Marshall: Game Highlights",
+      "alt": "",
+      "height": 324,
+      "width": 576,
+      "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/cc98f4bb-6233-46e2-9490-8357a5a778f0/cc98f4bb-6233-46e2-9490-8357a5a778f0.jpg"
+     }
+    ],
+    "categories": [
+     {
+      "id": 711821,
+      "type": "editorialindicator",
+      "guid": "f3e05446-8d07-3064-a239-c10c32884ea2",
+      "description": "SC4U - Full Highlight"
+     },
+     {
+      "id": 81497,
+      "type": "league",
+      "uid": "s:600",
+      "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+      "description": "Soccer",
+      "sportId": 600,
+      "leagueId": 600,
+      "league": {
+       "id": 600,
+       "description": "Soccer",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 134987,
+      "type": "league",
+      "uid": "s:600~l:5487",
+      "guid": "85a52883-6d07-38c7-8dd0-263cba0c24bf",
+      "description": "NCAA Men's Soccer",
+      "sportId": 600,
+      "leagueId": 1914,
+      "league": {
+       "id": 5487,
+       "description": "NCAA Men's Soccer",
+       "abbreviation": "CMSOC",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 711827,
+      "type": "editorialindicator",
+      "guid": "26380a67-7938-32a0-9c82-33abab9f7ad4",
+      "description": "3 Star Rating"
+     },
+     {
+      "id": 711824,
+      "type": "editorialindicator",
+      "guid": "d348c764-47d9-3e31-bd75-d39dfde52c26",
+      "description": "SC4U  - Eligible"
+     },
+     {
+      "id": 135305,
+      "type": "team",
+      "uid": "s:600~t:6816",
+      "guid": "15096121-dc52-3497-992c-dae9e38219e2",
+      "description": "Marshall Thundering Herd",
+      "sportId": 600,
+      "teamId": 6816,
+      "team": {
+       "id": 6816,
+       "description": "Marshall Thundering Herd",
+       "abbreviation": "MRSH",
+       "shortDisplayName": "Marshall"
+      }
+     },
+     {
+      "id": 276,
+      "type": "team",
+      "guid": "39c4c47a-66a7-3bd2-96f3-f1ed792f7d0f",
+      "description": "Marshall University",
+      "sportId": 3170,
+      "teamId": 276,
+      "team": {
+       "id": 276,
+       "description": "Marshall University",
+       "abbreviation": "Marshall",
+       "shortDisplayName": "Marshall"
+      }
+     },
+     {
+      "id": 135277,
+      "type": "team",
+      "uid": "s:600~t:5613",
+      "guid": "90cee0f4-1748-32cf-8143-8fa46b71ac73",
+      "description": "Wake Forest Demon Deacons",
+      "sportId": 600,
+      "teamId": 5613,
+      "team": {
+       "id": 5613,
+       "description": "Wake Forest Demon Deacons",
+       "abbreviation": "WAKE",
+       "shortDisplayName": "Wake Forest"
+      }
+     },
+     {
+      "id": 154,
+      "type": "team",
+      "guid": "877f20e8-720c-32d3-a900-8f7960900cfa",
+      "description": "Wake Forest University",
+      "sportId": 3170,
+      "teamId": 154,
+      "team": {
+       "id": 154,
+       "description": "Wake Forest University",
+       "abbreviation": "Wake Forest",
+       "shortDisplayName": "Wake Forest"
+      }
+     },
+     {
+      "type": "event",
+      "uid": "s:600~l:5487~e:401932609",
+      "guid": "8a9a0ff9-30ee-3692-a44c-4c6b311fa167",
+      "description": "Wake Forest @ Marshall",
+      "eventId": 401932609,
+      "event": {
+       "id": 401932609,
+       "sport": "soccer",
+       "league": "usa.ncaa.m.1",
+       "description": "Wake Forest @ Marshall"
+      }
+     }
+    ],
+    "links": {
+     "api": {
+      "artwork": {
+       "href": "https://artwork.api.espn.com/artwork/collections/media/b8f78e3a-45d4-4110-8420-68afd605ab94"
+      },
+      "self": {
+       "href": "https://content.core.api.espn.com/v1/video/clips/50629032"
+      }
+     },
+     "sportscenter": {
+      "href": "sportscenter://x-callback-url/showVideo?videoID=50629032&videoDSI=9287f57803dbd"
+     },
+     "web": {
+      "href": "https://www.espn.com/video/clip/_/id/50629032/game-highlights",
+      "self": {
+       "href": "https://www.espn.com/video/clip/_/id/50629032/game-highlights",
+       "dsi": {
+        "href": "https://www.espn.com/video/clip?id=9287f57803dbd"
+       }
+      }
+     }
+    },
+    "premium": false
+   },
+   {
+    "id": 50628366,
+    "nowId": "1-50628366",
+    "contentKey": "50628366-1-293-1",
+    "dataSourceIdentifier": "d3da237a7c647",
+    "type": "Media",
+    "headline": "Wisconsin vs. SMU: Game Highlights",
+    "description": "Wisconsin vs. SMU: Game Highlights",
+    "lastModified": "2026-11-29T02:21:16Z",
+    "published": "2026-11-29T02:21:16Z",
+    "images": [
+     {
+      "name": "Wisconsin vs. SMU: Game Highlights",
+      "caption": "Wisconsin vs. SMU: Game Highlights",
+      "alt": "",
+      "height": 324,
+      "width": 576,
+      "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/d5950e41-60cc-4487-a2cb-5c2aaa0e0a9a/d5950e41-60cc-4487-a2cb-5c2aaa0e0a9a.jpg"
+     }
+    ],
+    "categories": [
+     {
+      "id": 135330,
+      "type": "team",
+      "uid": "s:600~t:5586",
+      "guid": "009c463a-d1df-3fdc-b8e0-dc266cb5114e",
+      "description": "Wisconsin Badgers",
+      "sportId": 600,
+      "teamId": 5586,
+      "team": {
+       "id": 5586,
+       "description": "Wisconsin Badgers",
+       "abbreviation": "WIS",
+       "shortDisplayName": "Wisconsin"
+      }
+     },
+     {
+      "id": 275,
+      "type": "team",
+      "guid": "bf9dd7b3-8074-3ed4-8e25-21e5aa6f41ed",
+      "description": "University of Wisconsin",
+      "sportId": 3170,
+      "teamId": 275,
+      "team": {
+       "id": 275,
+       "description": "University of Wisconsin",
+       "abbreviation": "Wisconsin",
+       "shortDisplayName": "Wisconsin"
+      }
+     },
+     {
+      "id": 159715,
+      "type": "team",
+      "uid": "s:600~t:5603",
+      "guid": "321b447e-fb5a-3216-8a09-068083bbe6a6",
+      "description": "SMU Mustangs",
+      "sportId": 600,
+      "teamId": 5603,
+      "team": {
+       "id": 5603,
+       "description": "SMU Mustangs",
+       "abbreviation": "SMU",
+       "shortDisplayName": "SMU"
+      }
+     },
+     {
+      "id": 2567,
+      "type": "team",
+      "guid": "9f93eb92-ef55-358b-aaf4-3a4324f4be58",
+      "description": "Southern Methodist University",
+      "sportId": 3170,
+      "teamId": 2567,
+      "team": {
+       "id": 2567,
+       "description": "Southern Methodist University",
+       "abbreviation": "SMU",
+       "shortDisplayName": "SMU"
+      }
+     },
+     {
+      "id": 711821,
+      "type": "editorialindicator",
+      "guid": "f3e05446-8d07-3064-a239-c10c32884ea2",
+      "description": "SC4U - Full Highlight"
+     },
+     {
+      "id": 81497,
+      "type": "league",
+      "uid": "s:600",
+      "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+      "description": "Soccer",
+      "sportId": 600,
+      "leagueId": 600,
+      "league": {
+       "id": 600,
+       "description": "Soccer",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 134987,
+      "type": "league",
+      "uid": "s:600~l:5487",
+      "guid": "85a52883-6d07-38c7-8dd0-263cba0c24bf",
+      "description": "NCAA Men's Soccer",
+      "sportId": 600,
+      "leagueId": 1914,
+      "league": {
+       "id": 5487,
+       "description": "NCAA Men's Soccer",
+       "abbreviation": "CMSOC",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 711824,
+      "type": "editorialindicator",
+      "guid": "d348c764-47d9-3e31-bd75-d39dfde52c26",
+      "description": "SC4U  - Eligible"
+     },
+     {
+      "id": 711828,
+      "type": "editorialindicator",
+      "guid": "b14f9e1f-2d2c-3b10-b39d-d781f4c4aba7",
+      "description": "4 Star Rating"
+     },
+     {
+      "type": "event",
+      "uid": "s:600~l:5487~e:401932610",
+      "guid": "f4fc118e-502a-309f-90d9-13b56e34dd12",
+      "description": "Wisconsin @ SMU",
+      "eventId": 401932610,
+      "event": {
+       "id": 401932610,
+       "sport": "soccer",
+       "league": "usa.ncaa.m.1",
+       "description": "Wisconsin @ SMU"
+      }
+     }
+    ],
+    "links": {
+     "api": {
+      "artwork": {
+       "href": "https://artwork.api.espn.com/artwork/collections/media/9966d04a-9d3b-49eb-a67e-2ff2ed219213"
+      },
+      "self": {
+       "href": "https://content.core.api.espn.com/v1/video/clips/50628366"
+      }
+     },
+     "sportscenter": {
+      "href": "sportscenter://x-callback-url/showVideo?videoID=50628366&videoDSI=d3da237a7c647"
+     },
+     "web": {
+      "href": "https://www.espn.com/video/clip/_/id/50628366/game-highlights",
+      "self": {
+       "href": "https://www.espn.com/video/clip/_/id/50628366/game-highlights",
+       "dsi": {
+        "href": "https://www.espn.com/video/clip?id=d3da237a7c647"
+       }
+      }
+     }
+    },
+    "premium": false
+   },
+   {
+    "id": 50627713,
+    "nowId": "1-50627713",
+    "contentKey": "50627713-1-293-1",
+    "dataSourceIdentifier": "4f6f18ddd72a9",
+    "type": "Media",
+    "headline": "UCLA vs. Georgetown: Game Highlights",
+    "description": "UCLA vs. Georgetown: Game Highlights",
+    "lastModified": "2026-11-29T01:05:57Z",
+    "published": "2026-11-29T01:05:57Z",
+    "images": [
+     {
+      "name": "UCLA vs. Georgetown: Game Highlights",
+      "caption": "UCLA vs. Georgetown: Game Highlights",
+      "alt": "",
+      "height": 324,
+      "width": 576,
+      "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/0938592e-8199-4805-a23b-500b21cb3566/0938592e-8199-4805-a23b-500b21cb3566.jpg"
+     }
+    ],
+    "categories": [
+     {
+      "id": 135175,
+      "type": "team",
+      "uid": "s:600~t:5645",
+      "guid": "3783261a-a51e-3e9e-9e45-2fd206864d79",
+      "description": "Georgetown Hoyas",
+      "sportId": 600,
+      "teamId": 5645,
+      "team": {
+       "id": 5645,
+       "description": "Georgetown Hoyas",
+       "abbreviation": "GTWN",
+       "shortDisplayName": "Georgetown"
+      }
+     },
+     {
+      "id": 46,
+      "type": "team",
+      "guid": "debad436-4143-38b1-a5d7-f52a0eb7bf52",
+      "description": "Georgetown University",
+      "sportId": 3170,
+      "teamId": 46,
+      "team": {
+       "id": 46,
+       "description": "Georgetown University",
+       "abbreviation": "Georgetown",
+       "shortDisplayName": "Georgetown"
+      }
+     },
+     {
+      "id": 711821,
+      "type": "editorialindicator",
+      "guid": "f3e05446-8d07-3064-a239-c10c32884ea2",
+      "description": "SC4U - Full Highlight"
+     },
+     {
+      "id": 81497,
+      "type": "league",
+      "uid": "s:600",
+      "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+      "description": "Soccer",
+      "sportId": 600,
+      "leagueId": 600,
+      "league": {
+       "id": 600,
+       "description": "Soccer",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 134987,
+      "type": "league",
+      "uid": "s:600~l:5487",
+      "guid": "85a52883-6d07-38c7-8dd0-263cba0c24bf",
+      "description": "NCAA Men's Soccer",
+      "sportId": 600,
+      "leagueId": 1914,
+      "league": {
+       "id": 5487,
+       "description": "NCAA Men's Soccer",
+       "abbreviation": "CMSOC",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 711827,
+      "type": "editorialindicator",
+      "guid": "26380a67-7938-32a0-9c82-33abab9f7ad4",
+      "description": "3 Star Rating"
+     },
+     {
+      "id": 711824,
+      "type": "editorialindicator",
+      "guid": "d348c764-47d9-3e31-bd75-d39dfde52c26",
+      "description": "SC4U  - Eligible"
+     },
+     {
+      "id": 135166,
+      "type": "team",
+      "uid": "s:600~t:5589",
+      "guid": "27c8a3d3-cea5-3219-b492-647939a45a20",
+      "description": "UCLA Bruins",
+      "sportId": 600,
+      "teamId": 5589,
+      "team": {
+       "id": 5589,
+       "description": "UCLA Bruins",
+       "abbreviation": "UCLA",
+       "shortDisplayName": "UCLA"
+      }
+     },
+     {
+      "id": 26,
+      "type": "team",
+      "guid": "5da8e04c-d85c-376d-b336-9342e0bfdd7c",
+      "description": "University of California at Los Angeles",
+      "sportId": 3170,
+      "teamId": 26,
+      "team": {
+       "id": 26,
+       "description": "University of California at Los Angeles",
+       "abbreviation": "UCLA",
+       "shortDisplayName": "UCLA"
+      }
+     },
+     {
+      "type": "event",
+      "uid": "s:600~l:5487~e:401932611",
+      "guid": "9e9f78c3-fa66-39ce-823a-f40b79ee0728",
+      "description": "UCLA @ Georgetown",
+      "eventId": 401932611,
+      "event": {
+       "id": 401932611,
+       "sport": "soccer",
+       "league": "usa.ncaa.m.1",
+       "description": "UCLA @ Georgetown"
+      }
+     }
+    ],
+    "links": {
+     "api": {
+      "artwork": {
+       "href": "https://artwork.api.espn.com/artwork/collections/media/a2671f59-e19c-4c95-8936-e17b75fe5bce"
+      },
+      "self": {
+       "href": "https://content.core.api.espn.com/v1/video/clips/50627713"
+      }
+     },
+     "sportscenter": {
+      "href": "sportscenter://x-callback-url/showVideo?videoID=50627713&videoDSI=4f6f18ddd72a9"
+     },
+     "web": {
+      "href": "https://www.espn.com/video/clip/_/id/50627713/game-highlights",
+      "self": {
+       "href": "https://www.espn.com/video/clip/_/id/50627713/game-highlights",
+       "dsi": {
+        "href": "https://www.espn.com/video/clip?id=4f6f18ddd72a9"
+       }
+      }
+     }
+    },
+    "premium": false
+   },
+   {
+    "id": 50569066,
+    "nowId": "1-50569066",
+    "contentKey": "50569066-1-293-1",
+    "dataSourceIdentifier": "c843c9794982b",
+    "type": "Media",
+    "headline": "Portland vs. South Carolina: Game Highlights",
+    "description": "Portland vs. South Carolina: Game Highlights",
+    "lastModified": "2026-11-23T03:04:06Z",
+    "published": "2026-11-23T03:04:06Z",
+    "images": [
+     {
+      "name": "Portland vs. South Carolina: Game Highlights",
+      "caption": "Portland vs. South Carolina: Game Highlights",
+      "alt": "",
+      "height": 324,
+      "width": 576,
+      "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1123/5c6e3e89-039e-42ba-866b-5b1fdb6fc211/5c6e3e89-039e-42ba-866b-5b1fdb6fc211.jpg"
+     }
+    ],
+    "categories": [
+     {
+      "id": 711821,
+      "type": "editorialindicator",
+      "guid": "f3e05446-8d07-3064-a239-c10c32884ea2",
+      "description": "SC4U - Full Highlight"
+     },
+     {
+      "id": 81497,
+      "type": "league",
+      "uid": "s:600",
+      "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+      "description": "Soccer",
+      "sportId": 600,
+      "leagueId": 600,
+      "league": {
+       "id": 600,
+       "description": "Soccer",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 134987,
+      "type": "league",
+      "uid": "s:600~l:5487",
+      "guid": "85a52883-6d07-38c7-8dd0-263cba0c24bf",
+      "description": "NCAA Men's Soccer",
+      "sportId": 600,
+      "leagueId": 1914,
+      "league": {
+       "id": 5487,
+       "description": "NCAA Men's Soccer",
+       "abbreviation": "CMSOC",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 711824,
+      "type": "editorialindicator",
+      "guid": "d348c764-47d9-3e31-bd75-d39dfde52c26",
+      "description": "SC4U  - Eligible"
+     },
+     {
+      "id": 135177,
+      "type": "team",
+      "uid": "s:600~t:5644",
+      "guid": "0905695d-6a00-3c14-beba-b69a7228a0a1",
+      "description": "South Carolina Gamecocks",
+      "sportId": 600,
+      "teamId": 5644,
+      "team": {
+       "id": 5644,
+       "description": "South Carolina Gamecocks",
+       "abbreviation": "SC",
+       "shortDisplayName": "South Carolina"
+      }
+     },
+     {
+      "id": 2579,
+      "type": "team",
+      "guid": "9a4406c8-9b7f-35b3-858d-2041019203a8",
+      "description": "University of South Carolina",
+      "sportId": 3170,
+      "teamId": 2579,
+      "team": {
+       "id": 2579,
+       "description": "University of South Carolina",
+       "abbreviation": "South Carolina",
+       "shortDisplayName": "South Carolina"
+      }
+     },
+     {
+      "id": 135279,
+      "type": "team",
+      "uid": "s:600~t:5614",
+      "guid": "90b4aab4-37c4-35e6-bb57-5943adc34bf0",
+      "description": "Portland Pilots",
+      "sportId": 600,
+      "teamId": 5614,
+      "team": {
+       "id": 5614,
+       "description": "Portland Pilots",
+       "abbreviation": "PORT",
+       "shortDisplayName": "Portland"
+      }
+     },
+     {
+      "id": 2501,
+      "type": "team",
+      "guid": "a4ebcf27-32e1-3a73-b0f0-794554d14f13",
+      "description": "University of Portland",
+      "sportId": 3170,
+      "teamId": 2501,
+      "team": {
+       "id": 2501,
+       "description": "University of Portland",
+       "abbreviation": "Portland",
+       "shortDisplayName": "Portland"
+      }
+     },
+     {
+      "id": 711828,
+      "type": "editorialindicator",
+      "guid": "b14f9e1f-2d2c-3b10-b39d-d781f4c4aba7",
+      "description": "4 Star Rating"
+     },
+     {
+      "type": "event",
+      "uid": "s:600~l:5487~e:401932606",
+      "guid": "479068a7-d56f-387c-b9e8-c46226924378",
+      "description": "Portland @ South Carolina",
+      "eventId": 401932606,
+      "event": {
+       "id": 401932606,
+       "sport": "soccer",
+       "league": "usa.ncaa.m.1",
+       "description": "Portland @ South Carolina"
+      }
+     }
+    ],
+    "links": {
+     "api": {
+      "artwork": {
+       "href": "https://artwork.api.espn.com/artwork/collections/media/d40d0d4f-8635-4243-be3d-e2a7a9164ab5"
+      },
+      "self": {
+       "href": "https://content.core.api.espn.com/v1/video/clips/50569066"
+      }
+     },
+     "sportscenter": {
+      "href": "sportscenter://x-callback-url/showVideo?videoID=50569066&videoDSI=c843c9794982b"
+     },
+     "web": {
+      "href": "https://www.espn.com/video/clip/_/id/50569066/game-highlights",
+      "self": {
+       "href": "https://www.espn.com/video/clip/_/id/50569066/game-highlights",
+       "dsi": {
+        "href": "https://www.espn.com/video/clip?id=c843c9794982b"
+       }
+      }
+     }
+    },
+    "premium": false
+   },
+   {
+    "id": 50568802,
+    "nowId": "1-50568802",
+    "contentKey": "50568802-1-293-1",
+    "dataSourceIdentifier": "40e2e2f2ea828",
+    "type": "Media",
+    "headline": "Vermont vs. Clemson: Game Highlights",
+    "description": "Vermont vs. Clemson: Game Highlights",
+    "lastModified": "2026-11-23T02:32:35Z",
+    "published": "2026-11-23T02:32:35Z",
+    "images": [
+     {
+      "name": "Vermont vs. Clemson: Game Highlights",
+      "caption": "Vermont vs. Clemson: Game Highlights",
+      "alt": "",
+      "height": 324,
+      "width": 576,
+      "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1123/00cc3509-695b-49d5-b1c2-85c22763e8c5/00cc3509-695b-49d5-b1c2-85c22763e8c5.jpg"
+     }
+    ],
+    "categories": [
+     {
+      "id": 135202,
+      "type": "team",
+      "uid": "s:600~t:5629",
+      "guid": "f17135bd-047f-3dfa-b066-b68bb3e36783",
+      "description": "Clemson Tigers",
+      "sportId": 600,
+      "teamId": 5629,
+      "team": {
+       "id": 5629,
+       "description": "Clemson Tigers",
+       "abbreviation": "CLEM",
+       "shortDisplayName": "Clemson"
+      }
+     },
+     {
+      "id": 228,
+      "type": "team",
+      "guid": "babdc0ea-f349-3077-9d84-b02f8cdc09e5",
+      "description": "Clemson University",
+      "sportId": 3170,
+      "teamId": 228,
+      "team": {
+       "id": 228,
+       "description": "Clemson University",
+       "abbreviation": "Clemson",
+       "shortDisplayName": "Clemson"
+      }
+     },
+     {
+      "id": 135223,
+      "type": "team",
+      "uid": "s:600~t:5638",
+      "guid": "16df5798-0763-3f57-bc44-ca2b5ccc405f",
+      "description": "Vermont Catamounts",
+      "sportId": 600,
+      "teamId": 5638,
+      "team": {
+       "id": 5638,
+       "description": "Vermont Catamounts",
+       "abbreviation": "UVM",
+       "shortDisplayName": "Vermont"
+      }
+     },
+     {
+      "id": 261,
+      "type": "team",
+      "guid": "b9c3327e-8fb6-3893-8cb8-07f10c69f11f",
+      "description": "University of Vermont",
+      "sportId": 3170,
+      "teamId": 261,
+      "team": {
+       "id": 261,
+       "description": "University of Vermont",
+       "abbreviation": "Vermont",
+       "shortDisplayName": "Vermont"
+      }
+     },
+     {
+      "id": 711821,
+      "type": "editorialindicator",
+      "guid": "f3e05446-8d07-3064-a239-c10c32884ea2",
+      "description": "SC4U - Full Highlight"
+     },
+     {
+      "id": 81497,
+      "type": "league",
+      "uid": "s:600",
+      "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+      "description": "Soccer",
+      "sportId": 600,
+      "leagueId": 600,
+      "league": {
+       "id": 600,
+       "description": "Soccer",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 134987,
+      "type": "league",
+      "uid": "s:600~l:5487",
+      "guid": "85a52883-6d07-38c7-8dd0-263cba0c24bf",
+      "description": "NCAA Men's Soccer",
+      "sportId": 600,
+      "leagueId": 1914,
+      "league": {
+       "id": 5487,
+       "description": "NCAA Men's Soccer",
+       "abbreviation": "CMSOC",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 711827,
+      "type": "editorialindicator",
+      "guid": "26380a67-7938-32a0-9c82-33abab9f7ad4",
+      "description": "3 Star Rating"
+     },
+     {
+      "id": 711824,
+      "type": "editorialindicator",
+      "guid": "d348c764-47d9-3e31-bd75-d39dfde52c26",
+      "description": "SC4U  - Eligible"
+     },
+     {
+      "type": "event",
+      "uid": "s:600~l:5487~e:401932597",
+      "guid": "b31b0c92-439d-325a-b3b9-b8d8d565dda2",
+      "description": "Vermont @ Clemson",
+      "eventId": 401932597,
+      "event": {
+       "id": 401932597,
+       "sport": "soccer",
+       "league": "usa.ncaa.m.1",
+       "description": "Vermont @ Clemson"
+      }
+     }
+    ],
+    "links": {
+     "api": {
+      "artwork": {
+       "href": "https://artwork.api.espn.com/artwork/collections/media/c0f0fe0d-f470-4e20-a6b7-532512cc0c18"
+      },
+      "self": {
+       "href": "https://content.core.api.espn.com/v1/video/clips/50568802"
+      }
+     },
+     "sportscenter": {
+      "href": "sportscenter://x-callback-url/showVideo?videoID=50568802&videoDSI=40e2e2f2ea828"
+     },
+     "web": {
+      "href": "https://www.espn.com/video/clip/_/id/50568802/game-highlights",
+      "self": {
+       "href": "https://www.espn.com/video/clip/_/id/50568802/game-highlights",
+       "dsi": {
+        "href": "https://www.espn.com/video/clip?id=40e2e2f2ea828"
+       }
+      }
+     }
+    },
+    "premium": false
+   },
+   {
+    "id": 50568769,
+    "nowId": "1-50568769",
+    "contentKey": "50568769-1-293-1",
+    "dataSourceIdentifier": "7944ed70214d6",
+    "type": "Media",
+    "headline": "Bryant vs. SMU: Game Highlights",
+    "description": "Bryant vs. SMU: Game Highlights",
+    "lastModified": "2026-11-23T02:26:23Z",
+    "published": "2026-11-23T02:26:23Z",
+    "images": [
+     {
+      "name": "Bryant vs. SMU: Game Highlights",
+      "caption": "Bryant vs. SMU: Game Highlights",
+      "alt": "",
+      "height": 324,
+      "width": 576,
+      "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1123/223176bb-74e4-443a-8024-df799ed44e47/223176bb-74e4-443a-8024-df799ed44e47.jpg"
+     }
+    ],
+    "categories": [
+     {
+      "id": 156098,
+      "type": "team",
+      "uid": "s:600~t:17380",
+      "guid": "f46fbcb6-286a-3f7c-8079-e4c73732b0fa",
+      "description": "Bryant Bulldogs",
+      "sportId": 600,
+      "teamId": 17380,
+      "team": {
+       "id": 17380,
+       "description": "Bryant Bulldogs",
+       "abbreviation": "BRY",
+       "shortDisplayName": "Bryant"
+      }
+     },
+     {
+      "id": 2803,
+      "type": "team",
+      "guid": "61d6c7a7-efb8-3b4f-8dbf-adfd0ed5db6d",
+      "description": "Bryant University",
+      "sportId": 3170,
+      "teamId": 2803,
+      "team": {
+       "id": 2803,
+       "description": "Bryant University",
+       "abbreviation": "Bryant",
+       "shortDisplayName": "Bryant"
+      }
+     },
+     {
+      "id": 159715,
+      "type": "team",
+      "uid": "s:600~t:5603",
+      "guid": "321b447e-fb5a-3216-8a09-068083bbe6a6",
+      "description": "SMU Mustangs",
+      "sportId": 600,
+      "teamId": 5603,
+      "team": {
+       "id": 5603,
+       "description": "SMU Mustangs",
+       "abbreviation": "SMU",
+       "shortDisplayName": "SMU"
+      }
+     },
+     {
+      "id": 2567,
+      "type": "team",
+      "guid": "9f93eb92-ef55-358b-aaf4-3a4324f4be58",
+      "description": "Southern Methodist University",
+      "sportId": 3170,
+      "teamId": 2567,
+      "team": {
+       "id": 2567,
+       "description": "Southern Methodist University",
+       "abbreviation": "SMU",
+       "shortDisplayName": "SMU"
+      }
+     },
+     {
+      "id": 711821,
+      "type": "editorialindicator",
+      "guid": "f3e05446-8d07-3064-a239-c10c32884ea2",
+      "description": "SC4U - Full Highlight"
+     },
+     {
+      "id": 81497,
+      "type": "league",
+      "uid": "s:600",
+      "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+      "description": "Soccer",
+      "sportId": 600,
+      "leagueId": 600,
+      "league": {
+       "id": 600,
+       "description": "Soccer",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 134987,
+      "type": "league",
+      "uid": "s:600~l:5487",
+      "guid": "85a52883-6d07-38c7-8dd0-263cba0c24bf",
+      "description": "NCAA Men's Soccer",
+      "sportId": 600,
+      "leagueId": 1914,
+      "league": {
+       "id": 5487,
+       "description": "NCAA Men's Soccer",
+       "abbreviation": "CMSOC",
+       "links": {
+        "mobile": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        },
+        "web": {
+         "leagues": {
+          "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": 711827,
+      "type": "editorialindicator",
+      "guid": "26380a67-7938-32a0-9c82-33abab9f7ad4",
+      "description": "3 Star Rating"
+     },
+     {
+      "id": 711824,
+      "type": "editorialindicator",
+      "guid": "d348c764-47d9-3e31-bd75-d39dfde52c26",
+      "description": "SC4U  - Eligible"
+     },
+     {
+      "type": "event",
+      "uid": "s:600~l:5487~e:401932592",
+      "guid": "55dac556-9d57-3183-a210-6911dfd741c6",
+      "description": "Bryant @ SMU",
+      "eventId": 401932592,
+      "event": {
+       "id": 401932592,
+       "sport": "soccer",
+       "league": "usa.ncaa.m.1",
+       "description": "Bryant @ SMU"
+      }
+     }
+    ],
+    "links": {
+     "api": {
+      "artwork": {
+       "href": "https://artwork.api.espn.com/artwork/collections/media/735769c2-6dca-4a25-890a-7f5a7063b23c"
+      },
+      "self": {
+       "href": "https://content.core.api.espn.com/v1/video/clips/50568769"
+      }
+     },
+     "sportscenter": {
+      "href": "sportscenter://x-callback-url/showVideo?videoID=50568769&videoDSI=7944ed70214d6"
+     },
+     "web": {
+      "href": "https://www.espn.com/video/clip/_/id/50568769/game-highlights",
+      "self": {
+       "href": "https://www.espn.com/video/clip/_/id/50568769/game-highlights",
+       "dsi": {
+        "href": "https://www.espn.com/video/clip?id=7944ed70214d6"
+       }
+      }
+     }
+    },
+    "premium": false
+   }
+  ]
+ },
+ "header": {
+  "id": "401932613",
+  "uid": "s:600~l:5487~e:401932613",
+  "season": {
+   "year": 2026,
+   "current": true,
+   "type": 14219,
+   "name": "2026 NCAA Division I Men's Soccer, 2026 NCAA Division I Men"
+  },
+  "timeValid": true,
+  "competitions": [
+   {
+    "id": "401932613",
+    "uid": "s:600~l:5487~e:401932613~c:401932613",
+    "date": "2026-11-29T23:00Z",
+    "neutralSite": false,
+    "conferenceCompetition": false,
+    "boxscoreAvailable": true,
+    "commentaryAvailable": false,
+    "liveAvailable": true,
+    "onWatchESPN": true,
+    "recent": true,
+    "wallclockAvailable": false,
+    "boxscoreSource": "full",
+    "playByPlaySource": "full",
+    "competitors": [
+     {
+      "id": "5626",
+      "uid": "s:600~t:5626",
+      "order": 0,
+      "homeAway": "home",
+      "winner": false,
+      "team": {
+       "id": "5626",
+       "guid": "4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd",
+       "uid": "s:600~t:5626",
+       "location": "Kansas City",
+       "name": "Kansas City",
+       "nickname": "Kangaroos",
+       "abbreviation": "KC",
+       "displayName": "Kansas City Kangaroos",
+       "shortDisplayName": "Kansas City",
+       "color": "005293",
+       "alternateColor": "FECB00",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2023-01-20T22:36Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/140.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2023-01-20T22:35Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_black"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/primary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_white"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_black"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4d1ed2cb-7b7c-3178-9e5b-88604f8f6acd/logos/secondary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_white"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        }
+       ],
+       "links": [],
+       "form": "WLLWW"
+      },
+      "score": "0",
+      "linescores": [
+       {
+        "displayValue": "0"
+       }
+      ],
+      "record": [
+       {
+        "type": "total",
+        "summary": "11-4-3",
+        "displayValue": "11-4-3"
+       },
+       {
+        "type": "points",
+        "summary": "12",
+        "displayValue": "12"
+       }
+      ],
+      "possession": false
+     },
+     {
+      "id": "5638",
+      "uid": "s:600~t:5638",
+      "order": 1,
+      "homeAway": "away",
+      "winner": false,
+      "team": {
+       "id": "5638",
+       "guid": "16df5798-0763-3f57-bc44-ca2b5ccc405f",
+       "uid": "s:600~t:5638",
+       "location": "Vermont",
+       "name": "Vermont",
+       "nickname": "Catamounts",
+       "abbreviation": "UVM",
+       "displayName": "Vermont Catamounts",
+       "shortDisplayName": "Vermont",
+       "color": "005710",
+       "alternateColor": "FFC20E",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/261.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2023-12-13T21:29Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/261.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2023-12-13T21:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-23T17:47Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-23T17:47Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_black"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/primary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_white"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_black"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/16df5798-0763-3f57-bc44-ca2b5ccc405f/logos/secondary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_white"
+         ],
+         "lastUpdated": "2026-07-23T17:48Z"
+        }
+       ],
+       "links": [],
+       "form": "WWLWD"
+      },
+      "score": "0",
+      "linescores": [
+       {
+        "displayValue": "0"
+       }
+      ],
+      "record": [
+       {
+        "type": "total",
+        "summary": "11-6-2",
+        "displayValue": "11-6-2"
+       },
+       {
+        "type": "points",
+        "summary": "14",
+        "displayValue": "14"
+       }
+      ],
+      "possession": false
+     }
+    ],
+    "notes": [],
+    "status": {
+     "displayClock": "36'",
+     "period": 1,
+     "type": {
+      "id": "25",
+      "name": "STATUS_FIRST_HALF",
+      "state": "in",
+      "completed": false,
+      "description": "First Half",
+      "detail": "36'",
+      "shortDetail": "36'",
+      "statusPrimary": "36'"
+     },
+     "displayPeriod": "1st"
+    },
+    "broadcasts": [
+     {
+      "type": {
+       "id": "4",
+       "shortName": "STREAMING"
+      },
+      "market": {
+       "id": "1",
+       "type": "National"
+      },
+      "media": {
+       "shortName": "ESPN+"
+      },
+      "lang": "en",
+      "region": "us",
+      "isNational": true
+     }
+    ],
+    "details": [],
+    "groups": {
+     "id": "1",
+     "name": "Southeastern Conference",
+     "abbreviation": "SEC"
+    },
+    "isFinal": false,
+    "isThirdPlace": false,
+    "altGameNote": "NCAAM Soccer",
+    "boxscoreMinutes": false,
+    "shotMapAvailable": false
+   }
+  ],
+  "links": [
+   {
+    "rel": [
+     "commentary",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/soccer/commentary/_/gameId/401932613",
+    "text": "Commentary",
+    "shortText": "Commentary",
+    "isExternal": false,
+    "isPremium": false
+   }
+  ],
+  "league": {
+   "id": "5487",
+   "uid": "s:600~l:5487",
+   "name": "NCAA Men's Soccer",
+   "abbreviation": "CMSOC",
+   "shortName": "NCAAM Soccer",
+   "midsizeName": "USA.NCAA.M.1",
+   "slug": "usa.ncaa.m.1",
+   "isTournament": false,
+   "links": [
+    {
+     "rel": [
+      "index",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.m.1",
+     "text": "Index"
+    },
+    {
+     "rel": [
+      "index",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5487",
+     "text": "Index"
+    },
+    {
+     "rel": [
+      "schedule",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/soccer/schedule/_/league/usa.ncaa.m.1",
+     "text": "Schedule"
+    },
+    {
+     "rel": [
+      "schedule",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5487&section=scores",
+     "text": "Schedule"
+    },
+    {
+     "rel": [
+      "rankings",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/mens-college-soccer/rankings",
+     "text": "Rankings"
+    },
+    {
+     "rel": [
+      "rankings",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5487&section=rankings",
+     "text": "Rankings"
+    },
+    {
+     "rel": [
+      "scores",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/soccer/scoreboard/_/league/usa.ncaa.m.1",
+     "text": "Scores"
+    },
+    {
+     "rel": [
+      "scores",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5487&section=scores",
+     "text": "Scores"
+    },
+    {
+     "rel": [
+      "stats",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/soccer/stats/_/league/usa.ncaa.m.1",
+     "text": "Stats"
+    },
+    {
+     "rel": [
+      "stats",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5487&section=stats",
+     "text": "Stats"
+    },
+    {
+     "rel": [
+      "teams",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/soccer/teams/_/league/usa.ncaa.m.1",
+     "text": "Teams"
+    }
+   ],
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/sports-soccer-solid.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    },
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/ESPN-icon-soccer.png",
+     "rel": [
+      "full",
+      "dark"
+     ]
+    }
+   ]
+  },
+  "linksv4": [
+   {
+    "rel": [
+     "commentary",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/soccer/commentary/_/gameId/401932613",
+    "text": "Commentary",
+    "shortText": "Commentary",
+    "isExternal": false,
+    "isPremium": false
+   }
+  ]
+ },
+ "wallclockAvailable": false,
+ "meta": {
+  "gp_topic": "gp-soccer-usa.ncaa.m.1-401932613",
+  "gameSwitcherEnabled": false,
+  "picker_topic": "picker-soccer-usa.ncaa.m.1",
+  "gameState": "in"
+ }
+}
