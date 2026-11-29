@@ -7,3 +7,4 @@ export * from './nbaProvider.js';
 export * from './nbaRelive.js';
 export * from './relive.js';
 export * from './rosters.js';
+export * from './espnCollegeClient.js';

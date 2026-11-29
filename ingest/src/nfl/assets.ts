@@ -33,6 +33,8 @@ export const SNAP_COUNTS_FROM = 2013;
 export interface AssetRef {
   tag: string;
   file: string;
+  /** Release host other than nflverse-data (sportsdataverse-data uses the same layout). */
+  base?: string;
 }
 
 export const schedulesAsset = (): AssetRef => ({ tag: 'schedules', file: 'games.csv' });
@@ -56,7 +58,7 @@ export const weeklyRostersAsset = (season: number): AssetRef => ({
 });
 
 export function assetUrl(ref: AssetRef): string {
-  return `${NFLVERSE_BASE}/${ref.tag}/${ref.file}`;
+  return `${ref.base ?? NFLVERSE_BASE}/${ref.tag}/${ref.file}`;
 }
 
 interface CacheMeta {
