@@ -21,8 +21,13 @@ select is((select count(*) from public.venues where key in ('mlb-osceola-county-
 select is((select count(*) from public.venue_aliases va where va.alias in ('Osceola County Stadium', 'AL Stadium')), 0::bigint,
   'and so are their aliases');
 
-select is((select count(*) from public.venues v where v.lat is null and not exists (select 1 from public.games g where g.venue_id = v.id)), 0::bigint,
-  'no venue without coordinates is left without a game');
+-- A statement about the loaded data, so it is skipped on a database with no games (CI seeds
+-- venues but loads none, and every venue there is "without a game").
+select case when not exists (select 1 from public.games)
+  then skip('no games loaded: this checks real data', 1)
+  else is((select count(*) from public.venues v where v.lat is null and not exists (select 1 from public.games g where g.venue_id = v.id)), 0::bigint,
+    'no venue without coordinates is left without a game')
+end;
 
 select has_index('public', 'games', 'games_rescheduled_from_idx', 'the makeup-game link is indexed');
 select has_index('public', 'games', 'games_rescheduled_to_idx', 'the postponed-game link is indexed');

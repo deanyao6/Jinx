@@ -20,6 +20,10 @@ select is(public.welcome_wall_date_label('2026-09-21', true, '2026-09-24'), 'Mon
 select is(public.welcome_wall_date_label('2026-09-13', true, '2026-09-21'), 'Sep 13, 2026', 'a week or more ago is the date');
 select is(public.welcome_wall_date_label('2026-09-21', true, '2026-09-21'), 'Sep 21, 2026', 'today is the date too: the job runs in the morning');
 
+-- Start from an empty wall (rolled back at the end): the checks below count the whole table, and
+-- a database that has run the job in earlier weeks holds their cards too.
+delete from public.welcome_wall_cards;
+
 -- Synthetic games in the last week, scored far above anything real so the pick is deterministic.
 insert into public.venues (id, key, name, city, state, country, tz)
 values ('a1500000-0000-4000-8000-000000000001', 'welcome-test-park', 'Welcome Test Park', 'Philadelphia', 'PA', 'USA', 'America/New_York');
@@ -60,6 +64,23 @@ insert into public.games (id, sport_id, season, season_key, season_label, game_t
 select 'a1500000-0000-4000-8000-000000000014', 'mls', 2026, 'mls:2026', '2026', 'postseason', now() - interval '1 day', 'a1500000-0000-4000-8000-000000000001', h.id, a.id, 'final', 2, 2, true, 'welcome_test', 'g4'
 from (select id from public.teams where sport_id = 'mls' and abbreviation = 'LAFC') h,
      (select id from public.teams where sport_id = 'mls' and abbreviation = 'MIA') a;
+
+-- 5 to 8. Four ordinary finals between teams not used above (two NBA, two NFL), so the wall can
+--    fill six cards from this file alone. Without them the count depended on whatever real
+--    games the database held that week, and CI's seeded-only database has none.
+with t as (
+  select sport_id, id, row_number() over (partition by sport_id order by abbreviation, id) n
+  from public.teams
+  where sport_id in ('nba', 'nfl') and abbreviation not in ('PHI', 'DAL')
+), pairs(k, sport, hn, an, hs, aws) as (
+  values (21, 'nba', 1, 2, 101, 99), (22, 'nba', 3, 4, 110, 95), (23, 'nfl', 1, 2, 20, 10), (24, 'nfl', 3, 4, 17, 13)
+)
+insert into public.games (id, sport_id, season, game_type, scheduled_start, venue_id, home_team_id, away_team_id, status, home_score, away_score, winner_team_id, provider, provider_game_id)
+select ('a1500000-0000-4000-8000-0000000000' || p.k)::uuid, p.sport, 2026, 'regular', now() - interval '3 days',
+       'a1500000-0000-4000-8000-000000000001', h.id, a.id, 'final', p.hs, p.aws, h.id, 'welcome_test', 'f' || p.k
+from pairs p
+join t h on h.sport_id = p.sport and h.n = p.hn
+join t a on a.sport_id = p.sport and a.n = p.an;
 
 select is((select score from public.welcome_wall_score_games(now() - interval '7 days', now()) where game_id = 'a1500000-0000-4000-8000-000000000011'),
   100 + 40 + 35 + 30 + 10, 'the NFL playoff game scores postseason, primetime, rivalry, one score and big draw');

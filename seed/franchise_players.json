@@ -1,5 +1,5 @@
 {
-  "_about": "Dean owns this file. A player listed here is a superstar for every season from `from` to `to` (null = still), on top of the award bars in player_honors. `team` null is the transcendent tier: a star wherever they play. `id` (MLB person id or nflverse gsis id) is only needed when the name alone is ambiguous; ingest/src/famous/franchise.ts refuses to load a name that matches more than one player and says which ids to choose from. First draft by an agent on 2026-09-17: edit freely. NBA and MLS rows merged from an agent's draft on 2026-09-22 (tenures read from each player's Wikipedia infobox; NBA seasons are start years, MLS calendar years, clipped at 2000 and 2016).",
+  "_about": "Dean owns this file. A player listed here is a superstar for every season from `from` to `to` (null = still), on top of the award bars in player_honors. `team` null is the transcendent tier: a star wherever they play. `id` (MLB person id or nflverse gsis id) is only needed when the name alone is ambiguous; ingest/src/famous/franchise.ts refuses to load a name that matches more than one player and says which ids to choose from. First draft by an agent on 2026-09-17: edit freely. NBA and MLS rows merged from an agent's draft on 2026-09-22 (tenures read from each player's Wikipedia infobox; NBA seasons are start years, MLS calendar years, clipped at 2000 and 2016). Every NBA row carries its stats.nba.com PERSON_ID (pinned 2026-11-29 from the cached commonallplayers list): GitHub's runners cannot reach stats.nba.com, so a name-only NBA row would fail the daily job. Give any new NBA row its id.",
   "transcendent": [
     {
       "sport": "mlb",
@@ -65,61 +65,71 @@
       "sport": "nba",
       "name": "LeBron James",
       "from": 2003,
-      "to": null
+      "to": null,
+      "id": "2544"
     },
     {
       "sport": "nba",
       "name": "Stephen Curry",
       "from": 2009,
-      "to": null
+      "to": null,
+      "id": "201939"
     },
     {
       "sport": "nba",
       "name": "Kevin Durant",
       "from": 2007,
-      "to": null
+      "to": null,
+      "id": "201142"
     },
     {
       "sport": "nba",
       "name": "Giannis Antetokounmpo",
       "from": 2013,
-      "to": null
+      "to": null,
+      "id": "203507"
     },
     {
       "sport": "nba",
       "name": "Nikola Jokić",
       "from": 2015,
-      "to": null
+      "to": null,
+      "id": "203999"
     },
     {
       "sport": "nba",
       "name": "Kobe Bryant",
       "from": 2000,
-      "to": 2015
+      "to": 2015,
+      "id": "977"
     },
     {
       "sport": "nba",
       "name": "Shaquille O'Neal",
       "from": 2000,
-      "to": 2008
+      "to": 2008,
+      "id": "406"
     },
     {
       "sport": "nba",
       "name": "Tim Duncan",
       "from": 2000,
-      "to": 2015
+      "to": 2015,
+      "id": "1495"
     },
     {
       "sport": "nba",
       "name": "Luka Dončić",
       "from": 2018,
-      "to": null
+      "to": null,
+      "id": "1629029"
     },
     {
       "sport": "nba",
       "name": "Shai Gilgeous-Alexander",
       "from": 2019,
-      "to": null
+      "to": null,
+      "id": "1628983"
     },
     {
       "sport": "mls",
@@ -821,798 +831,912 @@
       "team": "ATL",
       "name": "Joe Johnson",
       "from": 2005,
-      "to": 2011
+      "to": 2011,
+      "id": "2207"
     },
     {
       "sport": "nba",
       "team": "ATL",
       "name": "Al Horford",
       "from": 2007,
-      "to": 2015
+      "to": 2015,
+      "id": "201143"
     },
     {
       "sport": "nba",
       "team": "ATL",
       "name": "Trae Young",
       "from": 2018,
-      "to": 2025
+      "to": 2025,
+      "id": "1629027"
     },
     {
       "sport": "nba",
       "team": "ATL",
       "name": "Jalen Johnson",
       "from": 2021,
-      "to": null
+      "to": null,
+      "id": "1630552"
     },
     {
       "sport": "nba",
       "team": "BOS",
       "name": "Paul Pierce",
       "from": 2000,
-      "to": 2012
+      "to": 2012,
+      "id": "1718"
     },
     {
       "sport": "nba",
       "team": "BOS",
       "name": "Kevin Garnett",
       "from": 2007,
-      "to": 2012
+      "to": 2012,
+      "id": "708"
     },
     {
       "sport": "nba",
       "team": "BOS",
       "name": "Jayson Tatum",
       "from": 2017,
-      "to": null
+      "to": null,
+      "id": "1628369"
     },
     {
       "sport": "nba",
       "team": "BOS",
       "name": "Jaylen Brown",
       "from": 2016,
-      "to": 2025
+      "to": 2025,
+      "id": "1627759"
     },
     {
       "sport": "nba",
       "team": "BKN",
       "name": "Jason Kidd",
       "from": 2001,
-      "to": 2007
+      "to": 2007,
+      "id": "467"
     },
     {
       "sport": "nba",
       "team": "BKN",
       "name": "Vince Carter",
       "from": 2004,
-      "to": 2008
+      "to": 2008,
+      "id": "1713"
     },
     {
       "sport": "nba",
       "team": "BKN",
       "name": "Kevin Durant",
       "from": 2019,
-      "to": 2022
+      "to": 2022,
+      "id": "201142"
     },
     {
       "sport": "nba",
       "team": "BKN",
       "name": "Brook Lopez",
       "from": 2008,
-      "to": 2016
+      "to": 2016,
+      "id": "201572"
     },
     {
       "sport": "nba",
       "team": "CHA",
       "name": "Kemba Walker",
       "from": 2011,
-      "to": 2018
+      "to": 2018,
+      "id": "202689"
     },
     {
       "sport": "nba",
       "team": "CHA",
       "name": "LaMelo Ball",
       "from": 2020,
-      "to": 2025
+      "to": 2025,
+      "id": "1630163"
     },
     {
       "sport": "nba",
       "team": "CHA",
       "name": "Gerald Wallace",
       "from": 2004,
-      "to": 2010
+      "to": 2010,
+      "id": "2222"
     },
     {
       "sport": "nba",
       "team": "CHI",
       "name": "Derrick Rose",
       "from": 2008,
-      "to": 2015
+      "to": 2015,
+      "id": "201565"
     },
     {
       "sport": "nba",
       "team": "CHI",
       "name": "Jimmy Butler",
       "from": 2011,
-      "to": 2016
+      "to": 2016,
+      "id": "202710"
     },
     {
       "sport": "nba",
       "team": "CHI",
       "name": "Zach LaVine",
       "from": 2017,
-      "to": 2024
+      "to": 2024,
+      "id": "203897"
     },
     {
       "sport": "nba",
       "team": "CHI",
       "name": "DeMar DeRozan",
       "from": 2021,
-      "to": 2023
+      "to": 2023,
+      "id": "201942"
     },
     {
       "sport": "nba",
       "team": "CLE",
       "name": "LeBron James",
       "from": 2003,
-      "to": 2009
+      "to": 2009,
+      "id": "2544"
     },
     {
       "sport": "nba",
       "team": "CLE",
       "name": "LeBron James",
       "from": 2014,
-      "to": 2017
+      "to": 2017,
+      "id": "2544"
     },
     {
       "sport": "nba",
       "team": "CLE",
       "name": "Kyrie Irving",
       "from": 2011,
-      "to": 2016
+      "to": 2016,
+      "id": "202681"
     },
     {
       "sport": "nba",
       "team": "CLE",
       "name": "Donovan Mitchell",
       "from": 2022,
-      "to": null
+      "to": null,
+      "id": "1628378"
     },
     {
       "sport": "nba",
       "team": "CLE",
       "name": "Evan Mobley",
       "from": 2021,
-      "to": null
+      "to": null,
+      "id": "1630596"
     },
     {
       "sport": "nba",
       "team": "DAL",
       "name": "Dirk Nowitzki",
       "from": 2000,
-      "to": 2018
+      "to": 2018,
+      "id": "1717"
     },
     {
       "sport": "nba",
       "team": "DAL",
       "name": "Luka Dončić",
       "from": 2018,
-      "to": 2024
+      "to": 2024,
+      "id": "1629029"
     },
     {
       "sport": "nba",
       "team": "DAL",
       "name": "Cooper Flagg",
       "from": 2025,
-      "to": null
+      "to": null,
+      "id": "1642843"
     },
     {
       "sport": "nba",
       "team": "DEN",
       "name": "Carmelo Anthony",
       "from": 2003,
-      "to": 2010
+      "to": 2010,
+      "id": "2546"
     },
     {
       "sport": "nba",
       "team": "DEN",
       "name": "Nikola Jokić",
       "from": 2015,
-      "to": null
+      "to": null,
+      "id": "203999"
     },
     {
       "sport": "nba",
       "team": "DEN",
       "name": "Jamal Murray",
       "from": 2016,
-      "to": null
+      "to": null,
+      "id": "1627750"
     },
     {
       "sport": "nba",
       "team": "DET",
       "name": "Chauncey Billups",
       "from": 2002,
-      "to": 2008
+      "to": 2008,
+      "id": "1497"
     },
     {
       "sport": "nba",
       "team": "DET",
       "name": "Ben Wallace",
       "from": 2000,
-      "to": 2005
+      "to": 2005,
+      "id": "1112"
     },
     {
       "sport": "nba",
       "team": "DET",
       "name": "Ben Wallace",
       "from": 2009,
-      "to": 2011
+      "to": 2011,
+      "id": "1112"
     },
     {
       "sport": "nba",
       "team": "DET",
       "name": "Cade Cunningham",
       "from": 2021,
-      "to": null
+      "to": null,
+      "id": "1630595"
     },
     {
       "sport": "nba",
       "team": "GSW",
       "name": "Stephen Curry",
       "from": 2009,
-      "to": null
+      "to": null,
+      "id": "201939"
     },
     {
       "sport": "nba",
       "team": "GSW",
       "name": "Klay Thompson",
       "from": 2011,
-      "to": 2023
+      "to": 2023,
+      "id": "202691"
     },
     {
       "sport": "nba",
       "team": "GSW",
       "name": "Draymond Green",
       "from": 2012,
-      "to": null
+      "to": null,
+      "id": "203110"
     },
     {
       "sport": "nba",
       "team": "HOU",
       "name": "Yao Ming",
       "from": 2002,
-      "to": 2010
+      "to": 2010,
+      "id": "2397"
     },
     {
       "sport": "nba",
       "team": "HOU",
       "name": "Tracy McGrady",
       "from": 2004,
-      "to": 2009
+      "to": 2009,
+      "id": "1503"
     },
     {
       "sport": "nba",
       "team": "HOU",
       "name": "James Harden",
       "from": 2012,
-      "to": 2020
+      "to": 2020,
+      "id": "201935"
     },
     {
       "sport": "nba",
       "team": "HOU",
       "name": "Alperen Şengün",
       "from": 2021,
-      "to": null
+      "to": null,
+      "id": "1630578"
     },
     {
       "sport": "nba",
       "team": "IND",
       "name": "Reggie Miller",
       "from": 2000,
-      "to": 2004
+      "to": 2004,
+      "id": "397"
     },
     {
       "sport": "nba",
       "team": "IND",
       "name": "Jermaine O'Neal",
       "from": 2000,
-      "to": 2007
+      "to": 2007,
+      "id": "979"
     },
     {
       "sport": "nba",
       "team": "IND",
       "name": "Paul George",
       "from": 2010,
-      "to": 2016
+      "to": 2016,
+      "id": "202331"
     },
     {
       "sport": "nba",
       "team": "IND",
       "name": "Tyrese Haliburton",
       "from": 2021,
-      "to": null
+      "to": null,
+      "id": "1630169"
     },
     {
       "sport": "nba",
       "team": "LAC",
       "name": "Chris Paul",
       "from": 2011,
-      "to": 2016
+      "to": 2016,
+      "id": "101108"
     },
     {
       "sport": "nba",
       "team": "LAC",
       "name": "Blake Griffin",
       "from": 2009,
-      "to": 2017
+      "to": 2017,
+      "id": "201933"
     },
     {
       "sport": "nba",
       "team": "LAC",
       "name": "Kawhi Leonard",
       "from": 2019,
-      "to": 2025
+      "to": 2025,
+      "id": "202695"
     },
     {
       "sport": "nba",
       "team": "LAC",
       "name": "Paul George",
       "from": 2019,
-      "to": 2023
+      "to": 2023,
+      "id": "202331"
     },
     {
       "sport": "nba",
       "team": "LAL",
       "name": "Kobe Bryant",
       "from": 2000,
-      "to": 2015
+      "to": 2015,
+      "id": "977"
     },
     {
       "sport": "nba",
       "team": "LAL",
       "name": "Shaquille O'Neal",
       "from": 2000,
-      "to": 2003
+      "to": 2003,
+      "id": "406"
     },
     {
       "sport": "nba",
       "team": "LAL",
       "name": "LeBron James",
       "from": 2018,
-      "to": 2025
+      "to": 2025,
+      "id": "2544"
     },
     {
       "sport": "nba",
       "team": "LAL",
       "name": "Anthony Davis",
       "from": 2019,
-      "to": 2024
+      "to": 2024,
+      "id": "203076"
     },
     {
       "sport": "nba",
       "team": "LAL",
       "name": "Luka Dončić",
       "from": 2024,
-      "to": null
+      "to": null,
+      "id": "1629029"
     },
     {
       "sport": "nba",
       "team": "MEM",
       "name": "Zach Randolph",
       "from": 2009,
-      "to": 2016
+      "to": 2016,
+      "id": "2216"
     },
     {
       "sport": "nba",
       "team": "MEM",
       "name": "Marc Gasol",
       "from": 2008,
-      "to": 2018
+      "to": 2018,
+      "id": "201188"
     },
     {
       "sport": "nba",
       "team": "MEM",
       "name": "Mike Conley",
       "from": 2007,
-      "to": 2018
+      "to": 2018,
+      "id": "201144"
     },
     {
       "sport": "nba",
       "team": "MEM",
       "name": "Ja Morant",
       "from": 2019,
-      "to": 2025
+      "to": 2025,
+      "id": "1629630"
     },
     {
       "sport": "nba",
       "team": "MIA",
       "name": "Dwyane Wade",
       "from": 2003,
-      "to": 2015
+      "to": 2015,
+      "id": "2548"
     },
     {
       "sport": "nba",
       "team": "MIA",
       "name": "Dwyane Wade",
       "from": 2017,
-      "to": 2018
+      "to": 2018,
+      "id": "2548"
     },
     {
       "sport": "nba",
       "team": "MIA",
       "name": "LeBron James",
       "from": 2010,
-      "to": 2013
+      "to": 2013,
+      "id": "2544"
     },
     {
       "sport": "nba",
       "team": "MIA",
       "name": "Jimmy Butler",
       "from": 2019,
-      "to": 2024
+      "to": 2024,
+      "id": "202710"
     },
     {
       "sport": "nba",
       "team": "MIA",
       "name": "Bam Adebayo",
       "from": 2017,
-      "to": null
+      "to": null,
+      "id": "1628389"
     },
     {
       "sport": "nba",
       "team": "MIL",
       "name": "Giannis Antetokounmpo",
       "from": 2013,
-      "to": 2025
+      "to": 2025,
+      "id": "203507"
     },
     {
       "sport": "nba",
       "team": "MIL",
       "name": "Khris Middleton",
       "from": 2013,
-      "to": 2024
+      "to": 2024,
+      "id": "203114"
     },
     {
       "sport": "nba",
       "team": "MIL",
       "name": "Damian Lillard",
       "from": 2023,
-      "to": 2024
+      "to": 2024,
+      "id": "203081"
     },
     {
       "sport": "nba",
       "team": "MIN",
       "name": "Kevin Garnett",
       "from": 2000,
-      "to": 2006
+      "to": 2006,
+      "id": "708"
     },
     {
       "sport": "nba",
       "team": "MIN",
       "name": "Kevin Garnett",
       "from": 2014,
-      "to": 2015
+      "to": 2015,
+      "id": "708"
     },
     {
       "sport": "nba",
       "team": "MIN",
       "name": "Karl-Anthony Towns",
       "from": 2015,
-      "to": 2023
+      "to": 2023,
+      "id": "1626157"
     },
     {
       "sport": "nba",
       "team": "MIN",
       "name": "Anthony Edwards",
       "from": 2020,
-      "to": null
+      "to": null,
+      "id": "1630162"
     },
     {
       "sport": "nba",
       "team": "NOP",
       "name": "Chris Paul",
       "from": 2005,
-      "to": 2010
+      "to": 2010,
+      "id": "101108"
     },
     {
       "sport": "nba",
       "team": "NOP",
       "name": "Anthony Davis",
       "from": 2012,
-      "to": 2018
+      "to": 2018,
+      "id": "203076"
     },
     {
       "sport": "nba",
       "team": "NOP",
       "name": "Zion Williamson",
       "from": 2019,
-      "to": null
+      "to": null,
+      "id": "1629627"
     },
     {
       "sport": "nba",
       "team": "NYK",
       "name": "Carmelo Anthony",
       "from": 2010,
-      "to": 2016
+      "to": 2016,
+      "id": "2546"
     },
     {
       "sport": "nba",
       "team": "NYK",
       "name": "Jalen Brunson",
       "from": 2022,
-      "to": null
+      "to": null,
+      "id": "1628973"
     },
     {
       "sport": "nba",
       "team": "NYK",
       "name": "Karl-Anthony Towns",
       "from": 2024,
-      "to": null
+      "to": null,
+      "id": "1626157"
     },
     {
       "sport": "nba",
       "team": "OKC",
       "name": "Kevin Durant",
       "from": 2007,
-      "to": 2015
+      "to": 2015,
+      "id": "201142"
     },
     {
       "sport": "nba",
       "team": "OKC",
       "name": "Russell Westbrook",
       "from": 2008,
-      "to": 2018
+      "to": 2018,
+      "id": "201566"
     },
     {
       "sport": "nba",
       "team": "OKC",
       "name": "Shai Gilgeous-Alexander",
       "from": 2019,
-      "to": null
+      "to": null,
+      "id": "1628983"
     },
     {
       "sport": "nba",
       "team": "ORL",
       "name": "Tracy McGrady",
       "from": 2000,
-      "to": 2003
+      "to": 2003,
+      "id": "1503"
     },
     {
       "sport": "nba",
       "team": "ORL",
       "name": "Dwight Howard",
       "from": 2004,
-      "to": 2011
+      "to": 2011,
+      "id": "2730"
     },
     {
       "sport": "nba",
       "team": "ORL",
       "name": "Paolo Banchero",
       "from": 2022,
-      "to": null
+      "to": null,
+      "id": "1631094"
     },
     {
       "sport": "nba",
       "team": "PHI",
       "name": "Allen Iverson",
       "from": 2000,
-      "to": 2006
+      "to": 2006,
+      "id": "947"
     },
     {
       "sport": "nba",
       "team": "PHI",
       "name": "Joel Embiid",
       "from": 2014,
-      "to": null
+      "to": null,
+      "id": "203954"
     },
     {
       "sport": "nba",
       "team": "PHI",
       "name": "Tyrese Maxey",
       "from": 2020,
-      "to": null
+      "to": null,
+      "id": "1630178"
     },
     {
       "sport": "nba",
       "team": "PHX",
       "name": "Steve Nash",
       "from": 2004,
-      "to": 2011
+      "to": 2011,
+      "id": "959"
     },
     {
       "sport": "nba",
       "team": "PHX",
       "name": "Amar'e Stoudemire",
       "from": 2002,
-      "to": 2009
+      "to": 2009,
+      "id": "2405"
     },
     {
       "sport": "nba",
       "team": "PHX",
       "name": "Devin Booker",
       "from": 2015,
-      "to": null
+      "to": null,
+      "id": "1626164"
     },
     {
       "sport": "nba",
       "team": "PHX",
       "name": "Kevin Durant",
       "from": 2022,
-      "to": 2024
+      "to": 2024,
+      "id": "201142"
     },
     {
       "sport": "nba",
       "team": "POR",
       "name": "Brandon Roy",
       "from": 2006,
-      "to": 2010
+      "to": 2010,
+      "id": "200750"
     },
     {
       "sport": "nba",
       "team": "POR",
       "name": "LaMarcus Aldridge",
       "from": 2006,
-      "to": 2014
+      "to": 2014,
+      "id": "200746"
     },
     {
       "sport": "nba",
       "team": "POR",
       "name": "Damian Lillard",
       "from": 2012,
-      "to": 2022
+      "to": 2022,
+      "id": "203081"
     },
     {
       "sport": "nba",
       "team": "POR",
       "name": "Damian Lillard",
       "from": 2025,
-      "to": null
+      "to": null,
+      "id": "203081"
     },
     {
       "sport": "nba",
       "team": "SAC",
       "name": "Chris Webber",
       "from": 2000,
-      "to": 2004
+      "to": 2004,
+      "id": "185"
     },
     {
       "sport": "nba",
       "team": "SAC",
       "name": "DeMarcus Cousins",
       "from": 2010,
-      "to": 2016
+      "to": 2016,
+      "id": "202326"
     },
     {
       "sport": "nba",
       "team": "SAC",
       "name": "De'Aaron Fox",
       "from": 2017,
-      "to": 2024
+      "to": 2024,
+      "id": "1628368"
     },
     {
       "sport": "nba",
       "team": "SAC",
       "name": "Domantas Sabonis",
       "from": 2021,
-      "to": null
+      "to": null,
+      "id": "1627734"
     },
     {
       "sport": "nba",
       "team": "SAS",
       "name": "Tim Duncan",
       "from": 2000,
-      "to": 2015
+      "to": 2015,
+      "id": "1495"
     },
     {
       "sport": "nba",
       "team": "SAS",
       "name": "Tony Parker",
       "from": 2001,
-      "to": 2017
+      "to": 2017,
+      "id": "2225"
     },
     {
       "sport": "nba",
       "team": "SAS",
       "name": "Manu Ginóbili",
       "from": 2002,
-      "to": 2017
+      "to": 2017,
+      "id": "1938"
     },
     {
       "sport": "nba",
       "team": "SAS",
       "name": "Kawhi Leonard",
       "from": 2011,
-      "to": 2017
+      "to": 2017,
+      "id": "202695"
     },
     {
       "sport": "nba",
       "team": "SAS",
       "name": "Victor Wembanyama",
       "from": 2023,
-      "to": null
+      "to": null,
+      "id": "1641705"
     },
     {
       "sport": "nba",
       "team": "TOR",
       "name": "Vince Carter",
       "from": 2000,
-      "to": 2004
+      "to": 2004,
+      "id": "1713"
     },
     {
       "sport": "nba",
       "team": "TOR",
       "name": "Chris Bosh",
       "from": 2003,
-      "to": 2009
+      "to": 2009,
+      "id": "2547"
     },
     {
       "sport": "nba",
       "team": "TOR",
       "name": "DeMar DeRozan",
       "from": 2009,
-      "to": 2017
+      "to": 2017,
+      "id": "201942"
     },
     {
       "sport": "nba",
       "team": "TOR",
       "name": "Kyle Lowry",
       "from": 2012,
-      "to": 2020
+      "to": 2020,
+      "id": "200768"
     },
     {
       "sport": "nba",
       "team": "TOR",
       "name": "Scottie Barnes",
       "from": 2021,
-      "to": null
+      "to": null,
+      "id": "1630567"
     },
     {
       "sport": "nba",
       "team": "UTA",
       "name": "Karl Malone",
       "from": 2000,
-      "to": 2002
+      "to": 2002,
+      "id": "252"
     },
     {
       "sport": "nba",
       "team": "UTA",
       "name": "Deron Williams",
       "from": 2005,
-      "to": 2010
+      "to": 2010,
+      "id": "101114"
     },
     {
       "sport": "nba",
       "team": "UTA",
       "name": "Donovan Mitchell",
       "from": 2017,
-      "to": 2021
+      "to": 2021,
+      "id": "1628378"
     },
     {
       "sport": "nba",
       "team": "UTA",
       "name": "Rudy Gobert",
       "from": 2013,
-      "to": 2021
+      "to": 2021,
+      "id": "203497"
     },
     {
       "sport": "nba",
       "team": "WAS",
       "name": "Gilbert Arenas",
       "from": 2003,
-      "to": 2010
+      "to": 2010,
+      "id": "2240"
     },
     {
       "sport": "nba",
       "team": "WAS",
       "name": "John Wall",
       "from": 2010,
-      "to": 2019
+      "to": 2019,
+      "id": "202322"
     },
     {
       "sport": "nba",
       "team": "WAS",
       "name": "Bradley Beal",
       "from": 2012,
-      "to": 2022
+      "to": 2022,
+      "id": "203078"
     },
     {
       "sport": "mls",

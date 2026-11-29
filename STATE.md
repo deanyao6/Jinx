@@ -50,13 +50,23 @@ orphan a loaded database.
 
 ## 3. The three environments, and what is in each
 
-**Hibernated 2026-10-21 (Dean).** The three scheduled GitHub workflows are switched off in the
-repo settings, not in the files: `gh workflow disable` on "Daily data jobs", "MLS schedules and
-results" and "NFL ingest (nflverse)". Nothing refreshes schedules, results, rosters, Relive or
-honors on hosted until they are turned back on with `gh workflow enable "<name>"` (and `gh
-workflow run "<name>"` to catch up). CI still runs on push. The hosted pg_cron jobs (mlb-sync,
-mlb-live, send-push, the storyline and wrapped jobs, the welcome wall, close-stale-checkins)
-keep running on the Supabase free tier; they cost nothing and send no mail.
+**Awake again since 2026-11-29 (Dean).** The project was hibernated from 2026-10-21: the three
+scheduled GitHub workflows ("Daily data jobs", "MLS schedules and results", "NFL ingest
+(nflverse)") were switched off in the repo settings. They are back on (`gh workflow enable`) and
+each was run by hand to catch up. The hosted pg_cron jobs kept running throughout. To hibernate
+again: `gh workflow disable "<name>"` on all three; CI keeps running on push either way.
+
+**The daily job had been failing since 2026-10-12**, nine days before the hibernation, always at
+the franchise players step: `ingest/src/famous/franchise.ts` looked NBA names up on
+`stats.nba.com`, which GitHub's runners cannot reach (trap below; the September runs had lived
+on a cache). Every later step was skipped: MLB detail, Elo, the NBA schedule and detail, MLB and
+NBA Relive. Fixed 2026-11-29 by pinning every NBA row of `seed/franchise_players.json` to its
+PERSON_ID, so nothing asks stats.nba.com; **a new NBA row needs its `id`**.
+
+**CI had been red since 2026-09-22** without anyone looking: Prettier found 113 unformatted
+files, and three pgTAP files (`046`, `050`, `090`) passed only on a database holding real games,
+which CI's seeded-only database does not. All four fixed 2026-11-29; a pgTAP file must pass on
+an empty, seeded database as well as on the loaded local one.
 
 
 | | What it is | State |

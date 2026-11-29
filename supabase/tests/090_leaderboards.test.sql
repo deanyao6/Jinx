@@ -25,7 +25,9 @@ insert into public.communities (id, slug, name, kind, team_id) values
 -- a: 3 verified games (earliest finishing last, so a "gets there" latest among the ties),
 -- b: 3 verified games (finishes its third game earlier than a), c: 1 verified + 1 unverified.
 insert into public.games (id, sport_id, season, game_type, scheduled_start, home_team_id, away_team_id, status, home_score, away_score, provider, provider_game_id)
-select ('00000000-0000-0000-0000-00000009000' || n)::uuid, 'mlb', public.current_season('mlb'), 'regular',
+-- current_season() reads the latest game, so it is null on a database with none (CI); these
+-- games are the latest either way, so the year is right there and agrees with it everywhere else.
+select ('00000000-0000-0000-0000-00000009000' || n)::uuid, 'mlb', coalesce(public.current_season('mlb'), extract(year from now())::integer), 'regular',
        now() - (10 - n) * interval '1 day',
        '00000000-0000-0000-0000-000000090a01', '00000000-0000-0000-0000-000000090a02', 'final', 5, 1, 'test', 'lb-g' || n
 from generate_series(1, 6) n;
