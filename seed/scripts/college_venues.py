@@ -77,6 +77,11 @@ def nominatim(q):
     return cached("nominatim", q, fetch)
 
 
+def building(hit):
+    """A Nominatim hit that can be a venue: not a road ("Arena Park Drive" for UD Arena), a town or a boundary."""
+    return hit.get("class") not in ("highway", "place", "boundary") and hit.get("addresstype") not in ("road", "city", "town", "village", "county", "state")
+
+
 def km(a, b):
     la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
@@ -123,6 +128,8 @@ def place(v):
         if isinstance(hits, dict):
             continue
         for h in hits:
+            if not building(h):
+                continue
             p = (float(h["lat"]), float(h["lon"]))
             if centre is None or km(p, centre) <= 30:
                 iso = (h.get("address") or {}).get("ISO3166-2-lvl4", "")
@@ -132,7 +139,9 @@ def place(v):
     # the same 30 km of ESPN's city. Without a city there is nothing to hold it to, so no.
     if centre is not None:
         got = wikipedia(f"{v['name']} {v['city'] or ''} {v['state'] or ''}".strip())
-        if got and km(got[:2], centre) <= 30:
+        # The article must be the building, not its city or university (the audit found
+        # "Morgantown, West Virginia" for Hope Coliseum): its title shares a word with the name.
+        if got and km(got[:2], centre) <= 30 and words(got[2]) & words(v["name"]):
             return (round(got[0], 6), round(got[1], 6), f"wikipedia {time.strftime('%Y-%m-%d')}: {got[2]}")
     return None
 
@@ -307,11 +316,58 @@ def main():
     # placed within 30 km of a wrong city would get coordinates 1,000 km from campus and a
     # geofence nobody can enter (session I's finding). A team with none close enough gets no
     # home venue and a line in home_misses for Dean.
-    team_homes, home_misses = {}, []
+    team_homes, home_misses, second_pass = {}, [], []
     if not report_only:
         schools = {x["key"]: x for x in json.load(open(os.path.join(ROOT, "seed", "college_schools.json")))}
         team_school = {f"{t['sport_id']}:{t['provider_team_id']}": schools[t["school_key"]]
                        for t in json.load(open(os.path.join(ROOT, "seed", "college_teams.json")))}
+        # Second pass for unplaced home venues (session I): the school names the building where
+        # ESPN's sponsored name does not ("Purcell Pavilion" is Notre Dame's Joyce Center). For
+        # each name variant, Wikipedia with the school's name, then Nominatim in the school's
+        # city; a hit counts only within 50 km of the school.
+        for k, r in rows.items():
+            if r["merge_into"] or r["lat"] is not None:
+                continue
+            owners = [team_school[f"{sp}:{i}"] for sp, ids in r["home_of"].items() for i in ids if f"{sp}:{i}" in team_school]
+            if not owners:
+                continue
+            school = owners[0]
+            centre = city_point(school["home_city"], school["state"], "USA")
+            if centre is None:
+                continue
+            bare = re.sub(r"^the\s+", "", re.sub(r"\s*\([^)]*\)", "", r["name"]), flags=re.I).strip()
+            variants = list(dict.fromkeys([r["name"], bare, *[x.strip() for x in re.split(r"\s+at\s+", bare) if x.strip()],
+                                          re.sub(r"\s+(by|presented by)\s+.*$", "", bare, flags=re.I).strip()]))
+            found = None
+            for name in variants:
+                got = wikipedia(f"{name} {school['short_name']}")
+                # The article must be the building: its title shares a word with the venue's name.
+                # Without this a search hit the school ("Alabama A&M University"), its city
+                # ("Chicago") or another arena ("Rupp Arena" for Baptist Health Arena), all within
+                # 50 km and all wrong (79 of 239 on the first run). A renamed building is lost
+                # this way and stays listed, which beats a geofence in the wrong place.
+                if got and km(got[:2], centre) <= 50 and words(got[2]) & words(name):
+                    found = (got[0], got[1], f"wikipedia {time.strftime('%Y-%m-%d')}: {got[2]} (home of {school['short_name']})")
+                    break
+                hits = nominatim(f"{name}, {school['home_city']}, {school['state']}")
+                for h in hits if isinstance(hits, list) else []:
+                    if not building(h):
+                        continue
+                    pt = (float(h["lat"]), float(h["lon"]))
+                    if km(pt, centre) <= 50 and words(h.get("display_name", "").split(",")[0]) & words(name):
+                        found = (pt[0], pt[1], f"nominatim {time.strftime('%Y-%m-%d')}: {name} (home of {school['short_name']})")
+                        break
+                if found:
+                    break
+            if found:
+                r["lat"], r["lng"], r["coords_source"] = round(found[0], 6), round(found[1], 6), found[2]
+                r["tz"] = tz_of(r["lat"], r["lng"])
+                e = elevation(r["lat"], r["lng"], r["country"])
+                r["elevation_ft"], r["elevation_source"] = (e[0], e[1]) if e else (None, None)
+                misses[:] = [m for m in misses if not (m["name"] == r["name"] and m["city"] == r["city"])]
+                second_pass.append(r["name"])
+        print(f"  second pass placed {len(second_pass)} home venues", flush=True)
+
         candidates = {}
         for k, r in rows.items():
             for sport, ids in r["home_of"].items():
