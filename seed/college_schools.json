@@ -33,7 +33,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "USAF Academy",
+  "home_city": "Colorado Springs",
   "state": "CO"
  },
  {
@@ -649,8 +649,8 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Owings Mills",
-  "state": "MD"
+  "home_city": "San Luis Obispo",
+  "state": "CA"
  },
  {
   "key": "cal-state-bakersfield",
@@ -943,7 +943,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Bridgeview",
+  "home_city": "Chicago",
   "state": "IL"
  },
  {
@@ -2190,8 +2190,8 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Lexington",
-  "state": "VA"
+  "home_city": "Champaign",
+  "state": "IL"
  },
  {
   "key": "illinois-state",
@@ -3156,7 +3156,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Miami Gardens",
+  "home_city": "Coral Gables",
   "state": "FL"
  },
  {
@@ -4007,7 +4007,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Notre Dame",
+  "home_city": "South Bend",
   "state": "IN"
  },
  {
@@ -4721,8 +4721,8 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Leavenworth",
-  "state": "KS"
+  "home_city": "Moraga",
+  "state": "CA"
  },
  {
   "key": "saint-peters",
@@ -4740,8 +4740,8 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Springfield",
-  "state": "MO"
+  "home_city": "Jersey City",
+  "state": "NJ"
  },
  {
   "key": "sam-houston",
@@ -4776,7 +4776,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Birmingham",
+  "home_city": "Homewood",
   "state": "AL"
  },
  {
@@ -5379,7 +5379,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "North Easton",
+  "home_city": "South Easton",
   "state": "MA"
  },
  {
@@ -5905,7 +5905,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Pasadena",
+  "home_city": "Los Angeles",
   "state": "CA"
  },
  {
@@ -5924,7 +5924,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "East Hartford",
+  "home_city": "Storrs",
   "state": "CT"
  },
  {
@@ -6195,7 +6195,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Saint George",
+  "home_city": "St. George",
   "state": "UT"
  },
  {
@@ -6340,7 +6340,7 @@
    "ncaawb",
    "ncaaws"
   ],
-  "home_city": "Philadelphia",
+  "home_city": "Villanova",
   "state": "PA"
  },
  {

@@ -18,7 +18,7 @@
   "name": "Air Force Falcons",
   "nickname": "Air Force",
   "abbreviation": "AF",
-  "city": "USAF Academy",
+  "city": "Colorado Springs",
   "franchise_id": "ncaaf-2005"
  },
  {
@@ -315,7 +315,7 @@
   "name": "Cal Poly Mustangs",
   "nickname": "Cal Poly",
   "abbreviation": "CP",
-  "city": "Owings Mills",
+  "city": "San Luis Obispo",
   "franchise_id": "ncaaf-13"
  },
  {
@@ -436,7 +436,7 @@
   "name": "Chicago State Cougars",
   "nickname": "Chicago State",
   "abbreviation": "CHST",
-  "city": "Bridgeview",
+  "city": "Chicago",
   "franchise_id": "ncaaf-2130"
  },
  {
@@ -997,7 +997,7 @@
   "name": "Illinois Fighting Illini",
   "nickname": "Illinois",
   "abbreviation": "ILL",
-  "city": "Lexington",
+  "city": "Champaign",
   "franchise_id": "ncaaf-356"
  },
  {
@@ -1415,7 +1415,7 @@
   "name": "Miami Hurricanes",
   "nickname": "Miami",
   "abbreviation": "MIA",
-  "city": "Miami Gardens",
+  "city": "Coral Gables",
   "franchise_id": "ncaaf-2390"
  },
  {
@@ -1866,7 +1866,7 @@
   "name": "Notre Dame Fighting Irish",
   "nickname": "Notre Dame",
   "abbreviation": "ND",
-  "city": "Notre Dame",
+  "city": "South Bend",
   "franchise_id": "ncaaf-87"
  },
  {
@@ -2141,7 +2141,7 @@
   "name": "St. Mary's (CA) Gaels",
   "nickname": "Saint Mary's",
   "abbreviation": "SMC",
-  "city": "Leavenworth",
+  "city": "Moraga",
   "franchise_id": "ncaaf-2608"
  },
  {
@@ -2152,7 +2152,7 @@
   "name": "St. Peter's Peacocks",
   "nickname": "Saint Peter's",
   "abbreviation": "SPU",
-  "city": "Springfield",
+  "city": "Jersey City",
   "franchise_id": "ncaaf-2612"
  },
  {
@@ -2174,7 +2174,7 @@
   "name": "Samford Bulldogs",
   "nickname": "Samford",
   "abbreviation": "SAM",
-  "city": "Birmingham",
+  "city": "Homewood",
   "franchise_id": "ncaaf-2535"
  },
  {
@@ -2438,7 +2438,7 @@
   "name": "Stonehill Skyhawks",
   "nickname": "Stonehill",
   "abbreviation": "STO",
-  "city": "North Easton",
+  "city": "South Easton",
   "franchise_id": "ncaaf-284"
  },
  {
@@ -2702,7 +2702,7 @@
   "name": "UCLA Bruins",
   "nickname": "UCLA",
   "abbreviation": "UCLA",
-  "city": "Pasadena",
+  "city": "Los Angeles",
   "franchise_id": "ncaaf-26"
  },
  {
@@ -2713,7 +2713,7 @@
   "name": "UConn Huskies",
   "nickname": "UConn",
   "abbreviation": "CONN",
-  "city": "East Hartford",
+  "city": "Storrs",
   "franchise_id": "ncaaf-41"
  },
  {
@@ -2801,7 +2801,7 @@
   "name": "Utah Tech Trailblazers",
   "nickname": "Utah Tech",
   "abbreviation": "UTU",
-  "city": "Saint George",
+  "city": "St. George",
   "franchise_id": "ncaaf-3101"
  },
  {
@@ -2856,7 +2856,7 @@
   "name": "Villanova Wildcats",
   "nickname": "Villanova",
   "abbreviation": "VILL",
-  "city": "Philadelphia",
+  "city": "Villanova",
   "franchise_id": "ncaaf-222"
  },
  {
@@ -3120,7 +3120,7 @@
   "name": "Air Force Falcons",
   "nickname": "Air Force",
   "abbreviation": "AF",
-  "city": "USAF Academy",
+  "city": "Colorado Springs",
   "franchise_id": "ncaamb-2005"
  },
  {
@@ -3483,7 +3483,7 @@
   "name": "Cal Poly Mustangs",
   "nickname": "Cal Poly",
   "abbreviation": "CP",
-  "city": "Owings Mills",
+  "city": "San Luis Obispo",
   "franchise_id": "ncaamb-13"
  },
  {
@@ -3659,7 +3659,7 @@
   "name": "Chicago State Cougars",
   "nickname": "Chicago State",
   "abbreviation": "CHST",
-  "city": "Bridgeview",
+  "city": "Chicago",
   "franchise_id": "ncaamb-2130"
  },
  {
@@ -4407,7 +4407,7 @@
   "name": "Illinois Fighting Illini",
   "nickname": "Illinois",
   "abbreviation": "ILL",
-  "city": "Lexington",
+  "city": "Champaign",
   "franchise_id": "ncaamb-356"
  },
  {
@@ -4979,7 +4979,7 @@
   "name": "Miami Hurricanes",
   "nickname": "Miami",
   "abbreviation": "MIA",
-  "city": "Miami Gardens",
+  "city": "Coral Gables",
   "franchise_id": "ncaamb-2390"
  },
  {
@@ -5496,7 +5496,7 @@
   "name": "Notre Dame Fighting Irish",
   "nickname": "Notre Dame",
   "abbreviation": "ND",
-  "city": "Notre Dame",
+  "city": "South Bend",
   "franchise_id": "ncaamb-87"
  },
  {
@@ -5925,7 +5925,7 @@
   "name": "Saint Mary's Gaels",
   "nickname": "Saint Mary's",
   "abbreviation": "SMC",
-  "city": "Leavenworth",
+  "city": "Moraga",
   "franchise_id": "ncaamb-2608"
  },
  {
@@ -5936,7 +5936,7 @@
   "name": "Saint Peter's Peacocks",
   "nickname": "Saint Peter's",
   "abbreviation": "SPU",
-  "city": "Springfield",
+  "city": "Jersey City",
   "franchise_id": "ncaamb-2612"
  },
  {
@@ -5958,7 +5958,7 @@
   "name": "Samford Bulldogs",
   "nickname": "Samford",
   "abbreviation": "SAM",
-  "city": "Birmingham",
+  "city": "Homewood",
   "franchise_id": "ncaamb-2535"
  },
  {
@@ -6321,7 +6321,7 @@
   "name": "Stonehill Skyhawks",
   "nickname": "Stonehill",
   "abbreviation": "STO",
-  "city": "North Easton",
+  "city": "South Easton",
   "franchise_id": "ncaamb-284"
  },
  {
@@ -6640,7 +6640,7 @@
   "name": "UCLA Bruins",
   "nickname": "UCLA",
   "abbreviation": "UCLA",
-  "city": "Pasadena",
+  "city": "Los Angeles",
   "franchise_id": "ncaamb-26"
  },
  {
@@ -6651,7 +6651,7 @@
   "name": "UConn Huskies",
   "nickname": "UConn",
   "abbreviation": "CONN",
-  "city": "East Hartford",
+  "city": "Storrs",
   "franchise_id": "ncaamb-41"
  },
  {
@@ -6816,7 +6816,7 @@
   "name": "Utah Tech Trailblazers",
   "nickname": "Utah Tech",
   "abbreviation": "UTU",
-  "city": "Saint George",
+  "city": "St. George",
   "franchise_id": "ncaamb-3101"
  },
  {
@@ -6904,7 +6904,7 @@
   "name": "Villanova Wildcats",
   "nickname": "Villanova",
   "abbreviation": "VILL",
-  "city": "Philadelphia",
+  "city": "Villanova",
   "franchise_id": "ncaamb-222"
  },
  {
@@ -7201,7 +7201,7 @@
   "name": "Air Force Falcons",
   "nickname": "Air Force",
   "abbreviation": "AF",
-  "city": "USAF Academy",
+  "city": "Colorado Springs",
   "franchise_id": "ncaams-5718"
  },
  {
@@ -7366,7 +7366,7 @@
   "name": "Cal Poly Mustangs",
   "nickname": "Cal Poly",
   "abbreviation": "CP",
-  "city": "Owings Mills",
+  "city": "San Luis Obispo",
   "franchise_id": "ncaams-5752"
  },
  {
@@ -7498,7 +7498,7 @@
   "name": "Chicago State Cougars",
   "nickname": "Chicago State",
   "abbreviation": "CHST",
-  "city": "Bridgeview",
+  "city": "Chicago",
   "franchise_id": "ncaams-21165"
  },
  {
@@ -8532,7 +8532,7 @@
   "name": "Notre Dame Fighting Irish",
   "nickname": "Notre Dame",
   "abbreviation": "ND",
-  "city": "Notre Dame",
+  "city": "South Bend",
   "franchise_id": "ncaams-5604"
  },
  {
@@ -8829,7 +8829,7 @@
   "name": "Saint Mary's Gaels",
   "nickname": "Saint Mary's",
   "abbreviation": "SMC",
-  "city": "Leavenworth",
+  "city": "Moraga",
   "franchise_id": "ncaams-5721"
  },
  {
@@ -8840,7 +8840,7 @@
   "name": "Saint Peter's Peacocks",
   "nickname": "Saint Peter's",
   "abbreviation": "SPU",
-  "city": "Springfield",
+  "city": "Jersey City",
   "franchise_id": "ncaams-5606"
  },
  {
@@ -9060,7 +9060,7 @@
   "name": "Stonehill Skyhawks",
   "nickname": "Stonehill",
   "abbreviation": "STO",
-  "city": "North Easton",
+  "city": "South Easton",
   "franchise_id": "ncaams-21976"
  },
  {
@@ -9203,7 +9203,7 @@
   "name": "UCLA Bruins",
   "nickname": "UCLA",
   "abbreviation": "UCLA",
-  "city": "Pasadena",
+  "city": "Los Angeles",
   "franchise_id": "ncaams-5589"
  },
  {
@@ -9214,7 +9214,7 @@
   "name": "UConn Huskies",
   "nickname": "UConn",
   "abbreviation": "CONN",
-  "city": "East Hartford",
+  "city": "Storrs",
   "franchise_id": "ncaams-5605"
  },
  {
@@ -9313,7 +9313,7 @@
   "name": "Utah Tech Trailblazers",
   "nickname": "Utah Tech",
   "abbreviation": "UTU",
-  "city": "Saint George",
+  "city": "St. George",
   "franchise_id": "ncaams-20910"
  },
  {
@@ -9357,7 +9357,7 @@
   "name": "Villanova Wildcats",
   "nickname": "Villanova",
   "abbreviation": "VILL",
-  "city": "Philadelphia",
+  "city": "Villanova",
   "franchise_id": "ncaams-5700"
  },
  {
@@ -9555,7 +9555,7 @@
   "name": "Air Force Falcons",
   "nickname": "Air Force",
   "abbreviation": "AF",
-  "city": "USAF Academy",
+  "city": "Colorado Springs",
   "franchise_id": "ncaawb-2005"
  },
  {
@@ -9929,7 +9929,7 @@
   "name": "Cal Poly Mustangs",
   "nickname": "Cal Poly",
   "abbreviation": "CP",
-  "city": "Owings Mills",
+  "city": "San Luis Obispo",
   "franchise_id": "ncaawb-13"
  },
  {
@@ -10105,7 +10105,7 @@
   "name": "Chicago State Cougars",
   "nickname": "Chicago State",
   "abbreviation": "CHST",
-  "city": "Bridgeview",
+  "city": "Chicago",
   "franchise_id": "ncaawb-2130"
  },
  {
@@ -10853,7 +10853,7 @@
   "name": "Illinois Fighting Illini",
   "nickname": "Illinois",
   "abbreviation": "ILL",
-  "city": "Lexington",
+  "city": "Champaign",
   "franchise_id": "ncaawb-356"
  },
  {
@@ -11436,7 +11436,7 @@
   "name": "Miami Hurricanes",
   "nickname": "Miami",
   "abbreviation": "MIA",
-  "city": "Miami Gardens",
+  "city": "Coral Gables",
   "franchise_id": "ncaawb-2390"
  },
  {
@@ -11942,7 +11942,7 @@
   "name": "Notre Dame Fighting Irish",
   "nickname": "Notre Dame",
   "abbreviation": "ND",
-  "city": "Notre Dame",
+  "city": "South Bend",
   "franchise_id": "ncaawb-87"
  },
  {
@@ -12371,7 +12371,7 @@
   "name": "Saint Mary's Gaels",
   "nickname": "Saint Mary's",
   "abbreviation": "SMC",
-  "city": "Leavenworth",
+  "city": "Moraga",
   "franchise_id": "ncaawb-2608"
  },
  {
@@ -12382,7 +12382,7 @@
   "name": "Saint Peter's Peacocks",
   "nickname": "Saint Peter's",
   "abbreviation": "SPU",
-  "city": "Springfield",
+  "city": "Jersey City",
   "franchise_id": "ncaawb-2612"
  },
  {
@@ -12404,7 +12404,7 @@
   "name": "Samford Bulldogs",
   "nickname": "Samford",
   "abbreviation": "SAM",
-  "city": "Birmingham",
+  "city": "Homewood",
   "franchise_id": "ncaawb-2535"
  },
  {
@@ -12767,7 +12767,7 @@
   "name": "Stonehill Skyhawks",
   "nickname": "Stonehill",
   "abbreviation": "STO",
-  "city": "North Easton",
+  "city": "South Easton",
   "franchise_id": "ncaawb-284"
  },
  {
@@ -13075,7 +13075,7 @@
   "name": "UCLA Bruins",
   "nickname": "UCLA",
   "abbreviation": "UCLA",
-  "city": "Pasadena",
+  "city": "Los Angeles",
   "franchise_id": "ncaawb-26"
  },
  {
@@ -13086,7 +13086,7 @@
   "name": "UConn Huskies",
   "nickname": "UConn",
   "abbreviation": "CONN",
-  "city": "East Hartford",
+  "city": "Storrs",
   "franchise_id": "ncaawb-41"
  },
  {
@@ -13251,7 +13251,7 @@
   "name": "Utah Tech Trailblazers",
   "nickname": "Utah Tech",
   "abbreviation": "UTU",
-  "city": "Saint George",
+  "city": "St. George",
   "franchise_id": "ncaawb-3101"
  },
  {
@@ -13339,7 +13339,7 @@
   "name": "Villanova Wildcats",
   "nickname": "Villanova",
   "abbreviation": "VILL",
-  "city": "Philadelphia",
+  "city": "Villanova",
   "franchise_id": "ncaawb-222"
  },
  {
@@ -13647,7 +13647,7 @@
   "name": "Air Force Falcons",
   "nickname": "Air Force",
   "abbreviation": "AF",
-  "city": "USAF Academy",
+  "city": "Colorado Springs",
   "franchise_id": "ncaaws-20442"
  },
  {
@@ -13988,7 +13988,7 @@
   "name": "Cal Poly Mustangs",
   "nickname": "Cal Poly",
   "abbreviation": "CP",
-  "city": "Owings Mills",
+  "city": "San Luis Obispo",
   "franchise_id": "ncaaws-20475"
  },
  {
@@ -14153,7 +14153,7 @@
   "name": "Chicago State Cougars",
   "nickname": "Chicago State",
   "abbreviation": "CHST",
-  "city": "Bridgeview",
+  "city": "Chicago",
   "franchise_id": "ncaaws-21556"
  },
  {
@@ -14857,7 +14857,7 @@
   "name": "Illinois Fighting Illini",
   "nickname": "Illinois",
   "abbreviation": "ILL",
-  "city": "Lexington",
+  "city": "Champaign",
   "franchise_id": "ncaaws-20497"
  },
  {
@@ -15407,7 +15407,7 @@
   "name": "Miami Hurricanes",
   "nickname": "Miami",
   "abbreviation": "MIA",
-  "city": "Miami Gardens",
+  "city": "Coral Gables",
   "franchise_id": "ncaaws-20502"
  },
  {
@@ -15847,7 +15847,7 @@
   "name": "Notre Dame Fighting Irish",
   "nickname": "Notre Dame",
   "abbreviation": "ND",
-  "city": "Notre Dame",
+  "city": "South Bend",
   "franchise_id": "ncaaws-20328"
  },
  {
@@ -16265,7 +16265,7 @@
   "name": "Saint Mary's Gaels",
   "nickname": "Saint Mary's",
   "abbreviation": "SMC",
-  "city": "Leavenworth",
+  "city": "Moraga",
   "franchise_id": "ncaaws-20445"
  },
  {
@@ -16276,7 +16276,7 @@
   "name": "Saint Peter's Peacocks",
   "nickname": "Saint Peter's",
   "abbreviation": "SPU",
-  "city": "Springfield",
+  "city": "Jersey City",
   "franchise_id": "ncaaws-20330"
  },
  {
@@ -16298,7 +16298,7 @@
   "name": "Samford Bulldogs",
   "nickname": "Samford",
   "abbreviation": "SAM",
-  "city": "Birmingham",
+  "city": "Homewood",
   "franchise_id": "ncaaws-20550"
  },
  {
@@ -16639,7 +16639,7 @@
   "name": "Stonehill Skyhawks",
   "nickname": "Stonehill",
   "abbreviation": "STO",
-  "city": "North Easton",
+  "city": "South Easton",
   "franchise_id": "ncaaws-126699"
  },
  {
@@ -16925,7 +16925,7 @@
   "name": "UCLA Bruins",
   "nickname": "UCLA",
   "abbreviation": "UCLA",
-  "city": "Pasadena",
+  "city": "Los Angeles",
   "franchise_id": "ncaaws-20313"
  },
  {
@@ -16936,7 +16936,7 @@
   "name": "UConn Huskies",
   "nickname": "UConn",
   "abbreviation": "CONN",
-  "city": "East Hartford",
+  "city": "Storrs",
   "franchise_id": "ncaaws-20329"
  },
  {
@@ -17090,7 +17090,7 @@
   "name": "Utah Tech Trailblazers",
   "nickname": "Utah Tech",
   "abbreviation": "UTU",
-  "city": "Saint George",
+  "city": "St. George",
   "franchise_id": "ncaaws-21816"
  },
  {
@@ -17178,7 +17178,7 @@
   "name": "Villanova Wildcats",
   "nickname": "Villanova",
   "abbreviation": "VILL",
-  "city": "Philadelphia",
+  "city": "Villanova",
   "franchise_id": "ncaaws-20424"
  },
  {

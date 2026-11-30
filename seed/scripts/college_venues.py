@@ -11,8 +11,9 @@ For each venue ESPN names (per namespace: football, basketball, soccer):
    stadium's `espn_soccer_venue_ids`) is the same building: the college ids join that row.
 2. Otherwise OpenStreetMap Nominatim, one request a second, User-Agent "Jinx-fan-passport/0.1"
    (the MLS pipeline's, docs/verification.md), trying "name, city, state", then "name, state",
-   then the name with the zip. A hit is kept only within 30 km of ESPN's city (itself geocoded
-   once per city), else it is a miss.
+   then the name with the zip, then the name without a leading "The" or a parenthetical; and
+   last the venue's Wikipedia article coordinate. A hit is kept only within 30 km of ESPN's city
+   (itself geocoded once per city), else it is a miss.
 3. A placed venue within 300 m of a pro venue whose name shares a word is that venue (Ford
    Field for a bowl, Lincoln Financial Field for Temple). A football and a soccer venue of the
    same school within 300 m sharing a word are one row (soccer on the football field).
@@ -105,6 +106,11 @@ def place(v):
         queries.append(f"{v['name']}, {v['state']}")
     if v["zip"]:
         queries.append(f"{v['name']} {v['zip']}")
+    # Name variants for the misses: ESPN's "The HTC Center" is OSM's "HTC Center", and ESPN
+    # disambiguates with a parenthetical ("Memorial Stadium (Clemson)") OSM does not carry.
+    bare = re.sub(r"^the\s+", "", re.sub(r"\s*\([^)]*\)", "", v["name"]), flags=re.I).strip()
+    if bare and bare != v["name"] and v["city"]:
+        queries.append(f"{bare}, {v['city']}, {v['state'] or ''}".strip(", "))
     for q in queries:
         hits = nominatim(q)
         if isinstance(hits, dict):
@@ -113,7 +119,37 @@ def place(v):
             p = (float(h["lat"]), float(h["lon"]))
             if centre is None or km(p, centre) <= 30:
                 return (round(p[0], 6), round(p[1], 6), f"nominatim {time.strftime('%Y-%m-%d')}: {q}")
+    # Last: the venue's Wikipedia article coordinate (the MLS pipeline's second source), held to
+    # the same 30 km of ESPN's city. Without a city there is nothing to hold it to, so no.
+    if centre is not None:
+        got = wikipedia(f"{v['name']} {v['city'] or ''} {v['state'] or ''}".strip())
+        if got and km(got[:2], centre) <= 30:
+            return (round(got[0], 6), round(got[1], 6), f"wikipedia {time.strftime('%Y-%m-%d')}: {got[2]}")
     return None
+
+
+def wikipedia(q):
+    """(lat, lng, title) of the first search hit that has a coordinate, or None."""
+    def fetch():
+        wait = 1.05 - (time.time() - _last[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last[0] = time.time()
+        url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrlimit": 3,
+            "prop": "coordinates", "colimit": 3})
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as res:
+                pages = json.loads(res.read().decode("utf8")).get("query", {}).get("pages", {})
+        except Exception as err:  # noqa: BLE001
+            return {"error": str(err)}
+        for page in sorted(pages.values(), key=lambda p: p.get("index", 99)):
+            for c in page.get("coordinates") or []:
+                return [c["lat"], c["lon"], page["title"]]
+        return None
+    got = cached("wikipedia", q, fetch)
+    return None if not got or isinstance(got, dict) else got
 
 
 def tz_of(lat, lng):

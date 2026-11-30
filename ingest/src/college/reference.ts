@@ -147,12 +147,17 @@ export async function crawl(log: (s: string) => void = console.log) {
     MEMBERSHIP_SPORTS.map((sport) => ({ sport, teams: lists[sport], ids: ids(sport) })),
   );
 
-  // Where each school is: its football venue's address, else its basketball one.
+  // Where each school is: its basketball arena's address first (on campus almost everywhere),
+  // then football's. A football stadium is often off campus (UCLA at the Rose Bowl, UConn in
+  // East Hartford), and a sport the school stopped playing more than three seasons ago is
+  // skipped: Saint Mary's football ended in 2003, and ESPN's venue for it is in Kansas (session
+  // I's finding, 2026-11-29). Schools whose two cities differ are printed for a look.
   const schools: SchoolRow[] = [];
+  const differ: string[] = [];
+  const CURRENT = Math.max(...Object.values(SEASONS).map((x) => x.to));
   for (const d of drafts) {
-    let home_city: string | null = null;
-    let state: string | null = null;
-    for (const sport of ['ncaaf', 'ncaamb', 'ncaawb'] as const) {
+    const found: Partial<Record<string, { city: string | null; state: string | null }>> = {};
+    for (const sport of ['ncaamb', 'ncaawb', 'ncaaf'] as const) {
       if (!d.sports.includes(sport)) continue;
       // The team's own id: a school ESPN numbers twice (SCHOOL_ID_ALIASES) has another in one sport.
       const teamIdHere =
@@ -166,15 +171,29 @@ export async function crawl(log: (s: string) => void = console.log) {
         );
         if (!t.venue?.$ref) continue;
         const v = await espn.getJson<CoreVenue>(t.venue.$ref, Infinity);
-        home_city = v.address?.city?.trim() || null;
-        state = v.address?.state?.trim() || null;
-        if (home_city) break;
+        const city = v.address?.city?.trim() || null;
+        if (city) found[sport] = { city, state: v.address?.state?.trim() || null };
+        if (city && CURRENT - season > 3) found[sport] = { ...found[sport]!, stale: true } as never;
       } catch (e) {
         log(`${d.short_name}: no ${sport} venue (${(e as Error).message})`);
       }
     }
-    schools.push({ ...d, home_city, state });
+    const fresh = (k: string) => found[k] && !(found[k] as { stale?: boolean }).stale;
+    const pick =
+      ['ncaamb', 'ncaawb', 'ncaaf'].map((k) => (fresh(k) ? found[k] : undefined)).find(Boolean) ??
+      ['ncaamb', 'ncaawb', 'ncaaf'].map((k) => found[k]).find(Boolean);
+    const bb = found['ncaamb'] ?? found['ncaawb'];
+    const fb = found['ncaaf'];
+    if (bb && fb && (bb.city !== fb.city || bb.state !== fb.state))
+      differ.push(
+        `${d.short_name}: basketball ${bb.city}, ${bb.state}; football ${fb.city}, ${fb.state}`,
+      );
+    schools.push({ ...d, home_city: pick?.city ?? null, state: pick?.state ?? null });
   }
+  log(
+    `schools whose basketball and football cities differ (${differ.length}; home is basketball's):`,
+  );
+  for (const line of differ) log(`  ${line}`);
   const bySchoolId = new Map(schools.map((s) => [s.espn_school_id, s]));
 
   // Conferences, across sports by key.
