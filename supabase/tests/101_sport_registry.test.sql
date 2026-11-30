@@ -15,7 +15,7 @@ select plan(6);
 
 -- Sports whose gaps must all be closed or explicitly allowed.
 create temp table registry_complete (sport text primary key) on commit drop;
-insert into registry_complete values ('mlb'), ('nfl'), ('nba'), ('mls');
+insert into registry_complete values ('mlb'), ('nfl'), ('nba'), ('mls'), ('ncaamb'), ('ncaawb');
 
 create temp table registry_allow (object text, sport text, reason text, primary key (object, sport)) on commit drop;
 insert into registry_allow (object, sport, reason) values
@@ -50,7 +50,29 @@ insert into registry_allow (object, sport, reason) values
   ('validate_pledges_for_game', 'nfl', 'only an MLS draw voids a pledge'),
   ('venue_noun', 'mls', 'stadium is the else arm'),
   ('venue_noun', 'nfl', 'stadium is the else arm'),
-  ('welcome_wall_score_games', 'mls', 'MLS is the else arm of each weight');
+  ('welcome_wall_score_games', 'mls', 'MLS is the else arm of each weight'),
+  -- College basketball (session B): read on college's bodies, no arm needed. Rows are checked
+  -- against the real test during B's Docker turn; any the catalog does not flag are dropped.
+  ('games_needing_live_poll', 'ncaamb', 'the phone reads men''s college basketball live (ESPN scoreboard, groups=50); Supabase cannot reach ESPN'),
+  ('games_needing_live_poll', 'ncaawb', 'the phone reads women''s college basketball live (ESPN scoreboard, groups=50); Supabase cannot reach ESPN'),
+  ('make_pledge', 'ncaamb', 'basketball cannot draw, so the 0.5 default is right; the lock comes from estimated_pledge_lock'),
+  ('make_pledge', 'ncaawb', 'basketball cannot draw, so the 0.5 default is right; the lock comes from estimated_pledge_lock'),
+  ('publish_wrapped_if_season_over', 'ncaamb', 'the title reads the season from games.season_label (2025-26) and the name from sports; only the four pros are named, for their initials'),
+  ('publish_wrapped_if_season_over', 'ncaawb', 'the title reads the season from games.season_label (2025-26) and the name from sports; only the four pros are named, for their initials'),
+  ('recompute_user_leaderboard_stats', 'ncaamb', 'per-sport stats show only in a community of that sport, and college has no team communities (D7)'),
+  ('recompute_user_leaderboard_stats', 'ncaawb', 'per-sport stats show only in a community of that sport, and college has no team communities (D7)'),
+  ('report_live_moment', 'ncaamb', 'refuses MLB reports only; men''s college basketball is phone-reported like the NBA'),
+  ('report_live_moment', 'ncaawb', 'refuses MLB reports only; women''s college basketball is phone-reported like the NBA'),
+  -- Rewrite when F lands the picker fix (a school under every conference its teams are in).
+  ('school_directory', 'ncaawb', 'palette tie-break only (all of a school''s teams share one palette); the conference listing prefers football, which misfiles 46 schools for basketball (finding sent to F)'),
+  ('seed_official_communities', 'ncaamb', 'no arena communities for college (D7: venue communities for FBS stadiums only); team communities follow sports.team_communities'),
+  ('seed_official_communities', 'ncaawb', 'no arena communities for college (D7: venue communities for FBS stadiums only); team communities follow sports.team_communities'),
+  ('user_game_results', 'ncaamb', 'only an MLS shootout overrides the score; a basketball game always has a winner'),
+  ('user_game_results', 'ncaawb', 'only an MLS shootout overrides the score; a basketball game always has a winner'),
+  ('validate_pledges_for_game', 'ncaamb', 'only an MLS draw voids a pledge; basketball cannot draw'),
+  ('validate_pledges_for_game', 'ncaawb', 'only an MLS draw voids a pledge; basketball cannot draw'),
+  ('generate_wrapped', 'ncaamb', 'one season rule for every sport but the NFL; the year a goal counts in is the start year, as for the NBA'),
+  ('generate_wrapped', 'ncaawb', 'one season rule for every sport but the NFL; the year a goal counts in is the start year, as for the NBA');
 
 -- Every public function that compares against a quoted sport id.
 create temp view registry_functions as

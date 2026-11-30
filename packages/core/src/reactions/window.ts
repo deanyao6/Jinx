@@ -62,6 +62,20 @@ export const SCHEDULED_WINDOWS: Readonly<Record<string, WindowRule>> = {
     middle: (l) => period(l) > 4 || (period(l) === 4 && clock(l) != null && clock(l)! <= 8 * 60),
     end: (l) => period(l) > 4 || (period(l) === 4 && clock(l) != null && clock(l)! <= 2 * 60),
   },
+  // College basketball (session B, 02_basketball.md section 2). Men in halves: from 8:00 left
+  // in the second half; women in quarters: the fourth quarter, as the NBA. Overtime stays open.
+  ncaamb: {
+    open: (l) => period(l) > 2 || (period(l) === 2 && clock(l) != null && clock(l)! <= 8 * 60),
+    closed: () => false,
+    middle: (l) => period(l) > 2 || (period(l) === 2 && clock(l) != null && clock(l)! <= 4 * 60),
+    end: (l) => period(l) > 2 || (period(l) === 2 && clock(l) != null && clock(l)! <= 60),
+  },
+  ncaawb: {
+    open: (l) => period(l) >= 4,
+    closed: () => false,
+    middle: (l) => period(l) > 4 || (period(l) === 4 && clock(l) != null && clock(l)! <= 5 * 60),
+    end: (l) => period(l) > 4 || (period(l) === 4 && clock(l) != null && clock(l)! <= 60),
+  },
   mls: {
     // `clockSeconds` carries the elapsed minute for soccer. Extra time and a shootout keep it open.
     open: (l) => period(l) >= 3 || (period(l) === 2 && clock(l) != null && clock(l)! >= 70),

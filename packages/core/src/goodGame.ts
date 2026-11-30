@@ -58,6 +58,15 @@ function pendingRule(owner: string): GoodGameRule {
   return pending({ summary: '', isGood: () => false }, `filled by session ${owner}`);
 }
 
+const COLLEGE_BASKETBALL_GOOD_GAME: GoodGameRule = {
+  summary: '25+ points, a triple-double, 15+ rebounds or 10+ assists',
+  isGood: (l) =>
+    n(l.pts) >= 25 ||
+    n(l.reb) >= 15 ||
+    n(l.ast) >= 10 ||
+    [l.pts, l.reb, l.ast, l.stl, l.blk].filter((v) => n(v) >= 10).length >= 3,
+};
+
 export const GOOD_GAME_RULES: Readonly<Record<Sport, GoodGameRule>> = {
   mlb: {
     summary:
@@ -94,8 +103,10 @@ export const GOOD_GAME_RULES: Readonly<Record<Sport, GoodGameRule>> = {
       n(l.goals) >= 1 || n(l.assists) >= 1 || (l.gk === true && l.clean_sheet === true),
   },
   ncaaf: pendingRule('A'),
-  ncaamb: pendingRule('B'),
-  ncaawb: pendingRule('B'),
+  // College basketball (session B): 40 minutes, not 48, so the bar sits below the NBA's.
+  // A product call for Dean to check; the same line for both sports.
+  ncaamb: COLLEGE_BASKETBALL_GOOD_GAME,
+  ncaawb: COLLEGE_BASKETBALL_GOOD_GAME,
   ncaams: pendingRule('C'),
   ncaaws: pendingRule('C'),
 };

@@ -19,6 +19,7 @@
  * Everything is keyed by sport in a table, so a sport this does not know falls back to the
  * play's own description, shortened. Nothing here does I/O.
  */
+import { clockedWhen, regulationPeriods } from './periods.js';
 import type {
   MlbPlay,
   MlbScoringKind,
@@ -351,6 +352,9 @@ export const EVENT_BY_SPORT: Record<string, (input: ScoringNoteInput) => string>
       ? nbaEvent(input.kind as NbaScoringKind, input.description)
       : '',
   mls: (input) => MLS_KIND_LABEL[input.kind ?? ''] ?? '',
+  // College basketball shares the NBA's kinds and words (session B).
+  ncaamb: (input) => EVENT_BY_SPORT['nba']!(input),
+  ncaawb: (input) => EVENT_BY_SPORT['nba']!(input),
 };
 
 /** "Goal, Lionel Messi"; "Penalty, ..."; "Own goal" (the scorer named is the unlucky one). */
@@ -502,23 +506,22 @@ const ORDINAL = (n: number): string => {
 
 /**
  * When a line happened, short enough for a kicker: "Top 2nd", "Bot 9th" in baseball;
- * "Q1 1:35", "OT 4:12" in football and basketball; the period number alone for a sport this
- * has no words for.
+ * "Q1 1:35", "OT 4:12" in football and basketball, "1st 12:40" in halves; the period number
+ * alone for a sport this has no words for. A clocked sport's format comes from
+ * `regulationPeriods` (periods.ts), or from the caller when it knows the game's season.
  */
 export function scoringWhen(
   sport: string,
   period: number,
   half: 'top' | 'bottom' | null,
   clock: string | null,
+  regulation?: number,
 ): string {
   if (sport === 'mlb') {
     const side = half === 'bottom' ? 'Bot' : half === 'top' ? 'Top' : '';
     return `${side} ${ORDINAL(period)}`.trim();
   }
-  if (sport === 'nfl' || sport === 'nba') {
-    const q = period <= 4 ? `Q${period}` : period === 5 ? 'OT' : `${period - 4}OT`;
-    const time = clock ? clock.replace(/^0(\d:)/, '$1') : null;
-    return time ? `${q} ${time}` : q;
-  }
+  const periods = regulation ?? regulationPeriods(sport);
+  if (periods != null) return clockedWhen(period, clock, periods);
   return String(period);
 }

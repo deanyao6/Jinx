@@ -74,39 +74,51 @@ const TABLES: Record<string, Readonly<Record<string, unknown>>> = {
 const A = 'filled by session A (college football)';
 const B = 'filled by session B (college basketball)';
 const C = 'filled by session C (college soccer)';
-const college = (table: string, a = A, b = B, c = C): Record<string, string> => ({
-  [`${table}|ncaaf`]: a,
-  [`${table}|ncaamb`]: b,
-  [`${table}|ncaawb`]: b,
-  [`${table}|ncaams`]: c,
-  [`${table}|ncaaws`]: c,
-});
+/** A session whose rows are real passes `DONE`, which leaves its sports out of the list. */
+const DONE = null;
+const college = (
+  table: string,
+  a: string | null = A,
+  b: string | null = B,
+  c: string | null = C,
+): Record<string, string> => {
+  const out: Record<string, string> = {};
+  const rows: Array<[string, string | null]> = [
+    ['ncaaf', a],
+    ['ncaamb', b],
+    ['ncaawb', b],
+    ['ncaams', c],
+    ['ncaaws', c],
+  ];
+  for (const [sport, why] of rows) if (why != null) out[`${table}|${sport}`] = why;
+  return out;
+};
 const NO_LIVE_SOCCER = 'no live feed for college soccer (03_soccer.md): leave it out, say so';
 
 /** "table|sport" -> why it has no real row yet. */
 const ALLOWLIST: Record<string, string> = {
   // Pro gaps that are deliberate, kept here so they stay visible.
   'app CLIENT_LIVE_FEEDS|mlb': 'MLB live state is server-side (mlb-live writes game_live_state)',
-  ...college('core GOOD_GAME_RULES'),
-  ...college('core LOCK_RULES'),
+  ...college('core GOOD_GAME_RULES', A, DONE),
+  ...college('core LOCK_RULES', A, DONE),
   ...college('core ELO_PARAMS + THREE_WAY_PARAMS'),
   ...college(
     'core MOMENT_DETECTORS',
     A,
-    B,
+    DONE,
     `${C}: no events in the soccer feed, so none, said plainly`,
   ),
   ...college(
     'core EVENT_BY_SPORT (scoring copy)',
     A,
-    B,
+    DONE,
     `${C}: no scoring plays in the soccer feed`,
   ),
-  ...college('core SCHEDULED_WINDOWS (reactions)', A, B, `${C}: ${NO_LIVE_SOCCER}`),
+  ...college('core SCHEDULED_WINDOWS (reactions)', A, DONE, `${C}: ${NO_LIVE_SOCCER}`),
   ...college(
     'core SITE_LABEL (highlights)',
     `${A}: until then it falls back to MLB.com`,
-    `${B}: until then it falls back to MLB.com`,
+    DONE,
     `${C}: until then it falls back to MLB.com`,
   ),
   ...college(
