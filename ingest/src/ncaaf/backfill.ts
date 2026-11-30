@@ -35,7 +35,7 @@ import {
   type Db,
 } from '../db.js';
 import { upsertGames } from '../games.js';
-import { gameDays, missingTeams, needsEspn, type NewTeam } from './plan.js';
+import { gameDays, missingTeams, needsEspn, uniqueAbbreviations, type NewTeam } from './plan.js';
 import { readSdvFootball, type SdvFootballRow } from './schedule.js';
 
 const FIRST_SEASON = 2002;
@@ -72,6 +72,16 @@ class Writer {
 
   async ensureTeams(teams: NewTeam[]): Promise<void> {
     if (teams.length === 0) return;
+    // Famous games and tickets find a team by its abbreviation within the sport, so a new
+    // opponent never takes one a school already has: it carries its ESPN id instead.
+    const { data, error } = await this.db
+      .from('teams')
+      .select('abbreviation')
+      .eq('sport_id', 'ncaaf')
+      .limit(5000);
+    if (error) throw new Error(`teams: ${error.message}`);
+    const taken = new Set(((data ?? []) as { abbreviation: string }[]).map((t) => t.abbreviation));
+    teams = uniqueAbbreviations(teams, taken);
     await upsertRows(
       this.db,
       'teams',

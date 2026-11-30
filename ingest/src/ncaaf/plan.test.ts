@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { seasonOf } from './backfill.js';
-import { gameDays, missingTeams, needsEspn } from './plan.js';
+import { gameDays, missingTeams, needsEspn, uniqueAbbreviations } from './plan.js';
 import { parseSdvFootball } from './schedule.js';
 
 const csv = readFileSync(
@@ -32,6 +32,18 @@ describe('the football backfill plan', () => {
     expect(
       missingTeams(rows, new Map([...known, ...missing.map((t) => [t.id, 'y'] as const)])),
     ).toEqual([]);
+  });
+
+  it('a new opponent never takes an abbreviation a school already has', () => {
+    const out = uniqueAbbreviations(
+      [
+        { id: '9001', name: 'Alabama A&T', abbreviation: 'ALA' },
+        { id: '9002', name: 'Quincy', abbreviation: 'QUI' },
+        { id: '9003', name: 'Quinnipiac Club', abbreviation: 'QUI' },
+      ],
+      new Set(['ALA', 'OSU']),
+    );
+    expect(out.map((t) => t.abbreviation)).toEqual(['ALA-9001', 'QUI', 'QUI-9003']);
   });
 
   it('asks ESPN only for what the file lacks', async () => {

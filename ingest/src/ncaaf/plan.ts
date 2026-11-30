@@ -52,3 +52,16 @@ export function gameDays(season: number): string[] {
     out.push(new Date(t).toISOString().slice(0, 10).replace(/-/g, ''));
   return out;
 }
+
+/** New teams with abbreviations nobody in the sport already has: a clash takes the ESPN id as a suffix. */
+export function uniqueAbbreviations(
+  teams: readonly NewTeam[],
+  taken: ReadonlySet<string>,
+): NewTeam[] {
+  const used = new Set(taken);
+  return teams.map((t) => {
+    const abbreviation = used.has(t.abbreviation) ? `${t.abbreviation}-${t.id}` : t.abbreviation;
+    used.add(abbreviation);
+    return { ...t, abbreviation };
+  });
+}
