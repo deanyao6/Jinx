@@ -15,11 +15,13 @@ import {
   THREE_WAY_PARAMS,
   runElo,
   runEloThreeWay,
+  type RunEloOptions,
   type EloGameInput,
   type Sport,
 } from '@jinx/core';
 
-import { createDb, selectAll, upsertRows } from '../db.js';
+import { createDb, selectAll, upsertRows, type Db } from '../db.js';
+import { NCAAF_ELO_SHAPE, collegeEloOptions, type TeamSeasons } from '../ncaaf/elo.js';
 
 interface GameRow {
   id: string;
@@ -38,6 +40,38 @@ function arg(name: string): string | null {
   const i = process.argv.indexOf(`--${name}`);
   return i >= 0 && process.argv[i + 1] ? process.argv[i + 1]! : null;
 }
+
+/** team_seasons as the college Elo reads it: where each team sat, season by season. */
+async function loadTeamSeasons(db: Db, sport: Sport): Promise<TeamSeasons> {
+  const rows = await selectAll<{
+    team_id: string;
+    season: number;
+    conference_id: string | null;
+    division_level: string | null;
+    teams: { sport_id: string };
+  }>(
+    db,
+    'team_seasons',
+    'team_id, season, conference_id, division_level, teams!inner(sport_id)',
+    (q) => q.eq('teams.sport_id', sport),
+  );
+  const out: TeamSeasons = new Map();
+  for (const r of rows) {
+    const m = out.get(r.team_id) ?? new Map();
+    m.set(r.season, { level: r.division_level, conference: r.conference_id });
+    out.set(r.team_id, m);
+  }
+  return out;
+}
+
+/**
+ * What a sport's Elo needs beyond its parameters, keyed by sport. College football starts FCS
+ * teams below FBS and regresses toward the conference's mean (ingest/src/ncaaf/elo.ts).
+ */
+const ELO_OPTIONS: Partial<Record<Sport, (db: Db, base: number) => Promise<RunEloOptions>>> = {
+  ncaaf: async (db, base) =>
+    collegeEloOptions(await loadTeamSeasons(db, 'ncaaf'), base, NCAAF_ELO_SHAPE),
+};
 
 export async function computeElo(sport: Sport, opts: { write: boolean }): Promise<void> {
   const db = createDb();
@@ -62,7 +96,7 @@ export async function computeElo(sport: Sport, opts: { write: boolean }): Promis
   const params = threeWay ?? ELO_PARAMS[sport as BinaryEloSport];
   const run = threeWay
     ? runEloThreeWay(games, threeWay, sport === 'mls' ? { scoreFromSeason: 2018 } : {})
-    : runElo(games, params);
+    : runElo(games, params, (await ELO_OPTIONS[sport]?.(db, params.base)) ?? {});
   const drawNote = threeWay ? `, draw=${threeWay.draw}` : '';
   console.log(
     `${sport}: ${games.length} games, ${run.scoredGames} scored; log loss ${run.logLoss?.toFixed(4) ?? 'n/a'} (K=${params.k}, home_adv=${params.homeAdv}, regression=${params.seasonRegression.toFixed(3)}${drawNote})`,
