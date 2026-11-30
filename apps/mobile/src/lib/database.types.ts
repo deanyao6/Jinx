@@ -3061,16 +3061,19 @@ export type Database = {
           id: string
           name: string
           short_label: string | null
+          team_communities: boolean
         }
         Insert: {
           id: string
           name: string
           short_label?: string | null
+          team_communities?: boolean
         }
         Update: {
           id?: string
           name?: string
           short_label?: string | null
+          team_communities?: boolean
         }
         Relationships: []
       }

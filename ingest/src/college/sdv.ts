@@ -78,6 +78,39 @@ export interface SdvCbbGame {
   awayScore: number | null;
   /** ESPN's scoreboard group for the event: "50" is Division I. */
   groupsId: string | null;
+  // Optional, for session B (all from the same file; null when the column is absent or empty).
+  tournamentId?: string | null;
+  /** ESPN's competition type ("STD", "TRNMNT"); "N/A" in 2006 reads as null. */
+  typeAbbreviation?: string | null;
+  /** The curated rank; ESPN's 99 (or "99.0") means unranked and reads as null. */
+  homeCurrentRank?: number | null;
+  awayCurrentRank?: number | null;
+  statusCompleted?: boolean | null;
+  statusName?: string | null;
+  /** 0 means not reported and reads as null. */
+  attendance?: number | null;
+  formatRegulationPeriods?: number | null;
+  /** How many periods the home linescore lists (a Python-style list from the 2025 files on). */
+  homeLinescoreCount?: number | null;
+}
+
+const rank = (r: RawRecord, k: string): number | null => {
+  const n = num(r, k);
+  return n == null || n >= 99 || n < 1 ? null : Math.round(n);
+};
+
+/** "[{'value': 30.0}, {'value': 41.0}]" or "[30, 41]" -> 2; anything unreadable -> null. */
+export function linescoreCount(cell: string | null): number | null {
+  if (!cell) return null;
+  const t = cell.trim();
+  if (!t.startsWith('[')) return null;
+  if (t === '[]') return 0;
+  const dicts = t.match(/\{[^}]*\}/g);
+  if (dicts) return dicts.length;
+  return t
+    .slice(1, -1)
+    .split(',')
+    .filter((x) => x.trim() !== '').length;
 }
 
 interface SdvTag<T> {
@@ -152,6 +185,19 @@ function cbbTag(tag: string, prefix: string): SdvTag<SdvCbbGame> {
         awayConferenceId: str(r, 'away_conference_id'),
         awayScore: num(r, 'away_score'),
         groupsId: str(r, 'groups_id'),
+        tournamentId: str(r, 'tournament_id'),
+        typeAbbreviation:
+          str(r, 'type_abbreviation') === 'N/A' ? null : str(r, 'type_abbreviation'),
+        homeCurrentRank: rank(r, 'home_current_rank'),
+        awayCurrentRank: rank(r, 'away_current_rank'),
+        statusCompleted: bool(r, 'status_type_completed'),
+        statusName: str(r, 'status_type_name'),
+        attendance: num(r, 'attendance') || null,
+        formatRegulationPeriods:
+          num(r, 'format_regulation_periods') == null
+            ? null
+            : Math.round(num(r, 'format_regulation_periods')!),
+        homeLinescoreCount: linescoreCount(str(r, 'home_linescores')),
       };
     },
   };

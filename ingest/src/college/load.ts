@@ -176,17 +176,11 @@ export async function load(log: (s: string) => void = console.log): Promise<void
     `venues: ${fresh.length} new, ${merged.length} pro venues gained college ids, ${aliasesOut.length} aliases`,
   );
 
-  // A team's home is the venue it was home at for the most games (the venue's total breaks ties).
-  const home = new Map<string, { key: string; games: number }>();
-  for (const v of venues)
-    for (const [sport, ids] of Object.entries(v.home_of))
-      for (const id of ids) {
-        const k = `${sport}:${id}`;
-        const cur = home.get(k);
-        if (!cur || v.games > cur.games)
-          home.set(k, { key: v.merge_into ?? v.key, games: v.games });
-      }
-
+  // A team's home venue was decided by seed/scripts/college_venues.py (`team_homes`): its
+  // most-used home venue within 50 km of its school's city.
+  const teamHomes =
+    (await read<{ team_homes: Record<string, string> }>('seed/college_venues.json')).team_homes ??
+    {};
   await upsertRows(
     db,
     'teams',
@@ -201,8 +195,7 @@ export async function load(log: (s: string) => void = console.log): Promise<void
       franchise_id: t.franchise_id,
       active: true,
       school_id: schoolId.get(t.school_key) ?? null,
-      home_venue_id:
-        venueId.get(home.get(`${t.sport_id}:${t.provider_team_id}`)?.key ?? '') ?? null,
+      home_venue_id: venueId.get(teamHomes[`${t.sport_id}:${t.provider_team_id}`] ?? '') ?? null,
     })),
     'provider,provider_team_id',
   );
@@ -216,7 +209,7 @@ export async function load(log: (s: string) => void = console.log): Promise<void
   );
   const teamId = new Map(collegeTeams.map((t) => [`${t.provider}:${t.provider_team_id}`, t.id]));
   log(
-    `teams: ${collegeTeams.length}, ${teams.filter((t) => home.has(`${t.sport_id}:${t.provider_team_id}`)).length} with a home venue`,
+    `teams: ${collegeTeams.length}, ${teams.filter((t) => teamHomes[`${t.sport_id}:${t.provider_team_id}`]).length} with a home venue`,
   );
 
   const tsRows: Record<string, unknown>[] = [];

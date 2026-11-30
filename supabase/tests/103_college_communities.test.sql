@@ -3,7 +3,7 @@
 -- never moves to a same-named college venue. Own "f103" fixtures; passes empty and loaded.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(8);
+select plan(10);
 
 insert into public.venues (id, key, name, state) values
   ('f1030000-0000-4000-8000-0000000000d1', 'f103-pro-dome', 'F103 Memorial Stadium', 'NE'),
@@ -21,6 +21,9 @@ insert into public.teams (id, sport_id, name, city, abbreviation, provider, prov
   ('f1030000-0000-4000-8000-0000000000b1', 'ncaaf', 'F103 Big U Owls', 'X', 'FBU', 'espn_ncaaf', 'f103-1', 'f103-f-1', 'f1030000-0000-4000-8000-0000000000a1', 'f1030000-0000-4000-8000-0000000000d2'),
   ('f1030000-0000-4000-8000-0000000000b2', 'ncaaf', 'F103 Small U Elk', 'X', 'FSU', 'espn_ncaaf', 'f103-2', 'f103-f-2', 'f1030000-0000-4000-8000-0000000000a2', 'f1030000-0000-4000-8000-0000000000d3'),
   ('f1030000-0000-4000-8000-0000000000b3', 'ncaamb', 'F103 Small U Elk', 'X', 'FSU', 'espn_ncaamb', 'f103-2', 'f103-mb-2', 'f1030000-0000-4000-8000-0000000000a2', 'f1030000-0000-4000-8000-0000000000d4');
+-- A lower-division opponent: college, active, no school. It must get no community.
+insert into public.teams (id, sport_id, name, city, abbreviation, provider, provider_team_id, franchise_id, nickname, home_venue_id) values
+  ('f1030000-0000-4000-8000-0000000000b9', 'ncaaf', 'F103 Div II Visitors', 'X', 'FDV', 'espn_ncaaf', 'f103-d2', 'f103-f-d2', 'F103 Div II', 'f1030000-0000-4000-8000-0000000000d3');
 insert into public.team_seasons (team_id, season, conference_id, division_level) values
   ('f1030000-0000-4000-8000-0000000000b1', 2026, 'f1030000-0000-4000-8000-0000000000c1', 'fbs'),
   ('f1030000-0000-4000-8000-0000000000b2', 2021, null, 'fcs'),
@@ -43,6 +46,10 @@ select is((select count(*) from public.communities where kind = 'venue' and venu
 select is((select count(*) from public.communities where kind = 'venue' and venue_id in
   ('f1030000-0000-4000-8000-0000000000d3', 'f1030000-0000-4000-8000-0000000000d4')), 0::bigint,
   'a stadium whose team is FCS in its latest season, and a gym, do not');
+select is((select count(*) from public.communities where team_id = 'f1030000-0000-4000-8000-0000000000b9'), 0::bigint,
+  'an outside opponent (college, active, no school) gets no team community');
+select is((select count(*) from public.communities where venue_id = 'f1030000-0000-4000-8000-0000000000d3'), 0::bigint,
+  'nor does its home field');
 select is((select venue_id from public.communities where slug = 'f103-memorial-stadium'), 'f1030000-0000-4000-8000-0000000000d1'::uuid,
   'the pro venue keeps its community and its slug');
 select is((select slug from public.communities where venue_id = 'f1030000-0000-4000-8000-0000000000d2'), 'f103-memorial-stadium-il',

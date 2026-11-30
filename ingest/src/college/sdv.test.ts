@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { SDV_TAGS, parseSdv } from './sdv.js';
+import { SDV_TAGS, linescoreCount, parseSdv } from './sdv.js';
 
 const csv = (name: string) =>
   readFileSync(new URL(`../../fixtures/college/sdv/${name}`, import.meta.url), 'utf8');
@@ -54,5 +54,27 @@ describe('sportsdataverse basketball schedules', () => {
   it("reads women's tournament games with their round in the notes", async () => {
     const rows = await parseSdv('wbb_schedules', 2024, csv('wbb_schedule_2025.head.csv'));
     expect(rows.some((r) => /Championship/.test(r.notesHeadline ?? ''))).toBe(true);
+  });
+});
+
+describe('the optional basketball fields', () => {
+  it('reads ranks (99 is unranked), completion, regulation periods and attendance', async () => {
+    const rows = await parseSdv('mbb_schedules', 2023, csv('mbb_schedule_2024.head.csv'));
+    for (const r of rows) {
+      expect(
+        r.homeCurrentRank === null || (r.homeCurrentRank! >= 1 && r.homeCurrentRank! <= 25),
+      ).toBe(true);
+      expect(r.formatRegulationPeriods === null || r.formatRegulationPeriods === 2).toBe(true);
+      expect(r.attendance === null || r.attendance! > 0).toBe(true);
+    }
+    expect(rows.some((r) => r.statusCompleted === true)).toBe(true);
+  });
+
+  it('counts a linescore in either shape', () => {
+    expect(linescoreCount("[{'value': 30.0}, {'value': 41.0}]")).toBe(2);
+    expect(linescoreCount('[30, 41, 5]')).toBe(3);
+    expect(linescoreCount('[]')).toBe(0);
+    expect(linescoreCount(null)).toBeNull();
+    expect(linescoreCount('n/a')).toBeNull();
   });
 });
