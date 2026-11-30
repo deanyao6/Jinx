@@ -90,3 +90,36 @@ K from 20 to 40 with a home edge of 100 to 120 and v = 0.8 lands within 0.002. T
 is large because MLS home sides win almost half their matches; v = 0.8 gives 27.6% draws
 between equals, close to the league rate. Written to `game_win_prob` as `home_win_prob` and
 `draw_prob` (method `elo_draw_v1`); a pledge on the away side carries 1 - home - draw.
+
+## College football (2026-11-29)
+
+`npx tsx ingest/src/ncaaf/elo_sweep.ts` needs no database: it reads every game with a Division
+I side from sportsdataverse's `cfb_schedules`, 2003 to 2025 (34,023 games; 2003 is the first
+season with FCS games), runs one chronological pass per combination, and scores the 14,555
+finals from 2016 on that were between two Division I sides with 20 prior games each.
+Reference: the home side wins 60.0%, so the constant model scores 0.6730.
+
+College needs two things the pros do not, both options of `runElo` and both fitted here:
+where a team starts (`startRating`: FCS below FBS, a lower-division opponent 200 below that)
+and what it regresses toward between seasons (`groupOf`: its conference's mean that season,
+not 1500, so the SEC does not drift back to the Sun Belt every winter).
+
+| K | home_adv | Regression | MOV | FCS start | Regress toward | Log loss 2016-2025 | FBS against FBS | Picks |
+|---|---|---|---|---|---|---|---|---|
+| 35 | 55 | 1/3 | yes | -400 | conference mean | **0.5197** | 0.5482 | 73.1% |
+| 35 | 40 | 1/3 | yes | -400 | conference mean | 0.5198 | 0.5486 | 73.0% |
+| 40 | 55 | 1/3 | yes | -400 | conference mean | 0.5202 | 0.5491 | 73.0% |
+| 30 | 55 | 1/3 | yes | -400 | conference mean | 0.5205 | 0.5487 | 73.0% |
+| 35 | 55 | 1/3 | yes | -300 | conference mean | 0.5206 | 0.5481 | 73.1% |
+| 35 | 55 | 0.45 | yes | -400 | conference mean | 0.5208 | 0.5486 | 72.9% |
+| 25 | 55 | 1/3 | yes | 0 | conference mean | 0.5321 (the brief's start) | 0.5511 | 72.6% |
+| 20 | 40 | 0.45 | no | 0 | division start | 0.6137 (the worst of 1,152) | 0.6192 | 69.7% |
+
+Chosen: K = 35, home_adv = 55, 1/3 toward the conference mean, multiplier on, FCS starting
+400 below FBS (`ELO_PARAMS.ncaaf`, and `NCAAF_ELO_SHAPE` in `ingest/src/ncaaf/elo.ts`). The
+floor is flat: K from 30 to 40 and a home edge of 40 to 65 land within 0.001. Every one of the
+best 15 uses the conference mean and the margin multiplier. 400 was the edge of the FCS grid
+(0, 200, 300, 400) and 300 scores 0.0009 worse, so the true floor may sit a little lower; it
+was not chased. Neutral-site games get no home advantage. The nightly run
+(`ingest/src/elo/run.ts --sport ncaaf`) reads the same shape from `team_seasons`; **it has not
+run against a database yet**, so `game_win_prob` holds no college football rows.
