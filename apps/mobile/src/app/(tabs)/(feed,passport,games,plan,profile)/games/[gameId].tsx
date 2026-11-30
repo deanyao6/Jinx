@@ -72,6 +72,12 @@ const MOMENT_ICONS: Record<string, IconName> = {
   overtime: 'i-clock',
   late_go_ahead_score: 'i-trend',
   comeback_14: 'i-trend',
+  comeback_21: 'i-trend',
+  multi_overtime: 'i-clock',
+  upset: 'i-swords',
+  top5_upset: 'i-swords',
+  rush_300: 'i-route',
+  pass_500: 'i-target',
   long_field_goal: 'i-target',
   shutout: 'i-lock',
 };

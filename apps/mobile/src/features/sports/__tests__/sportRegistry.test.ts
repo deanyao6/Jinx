@@ -112,15 +112,15 @@ const ALLOWLIST: Record<string, string> = {
   ),
   ...college(
     'app LOCK_RULES (check-in)',
-    `${A}: until then it falls back to MLB's rule`,
+    null,
     `${B}: until then it falls back to MLB's rule`,
     `${C}: until then it falls back to MLB's rule`,
   ),
-  ...college('app LOCK_RULE_COPY'),
-  ...college('app LOCK_NOTE_COPY'),
-  ...college('app EGG_SPORTS', A, B, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CLIENT_LIVE_FEEDS', A, B, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CHART_LABELS (Relive)', A, B, `${C}: no Relive for college soccer`),
+  ...college('app LOCK_RULE_COPY', null),
+  ...college('app LOCK_NOTE_COPY', null),
+  ...college('app EGG_SPORTS', null, B, `${C}: ${NO_LIVE_SOCCER}`),
+  ...college('app CLIENT_LIVE_FEEDS', null, B, `${C}: ${NO_LIVE_SOCCER}`),
+  ...college('app CHART_LABELS (Relive)', null, B, `${C}: no Relive for college soccer`),
 };
 
 /** Sports whose rows must all be real. A, B and C each add theirs as their last step. */

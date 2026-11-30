@@ -17,6 +17,7 @@
  * `pollMs`, backing off on errors (features/checkin/queries.ts, `useLiveState`).
  */
 import {
+  ESPN_NCAAF_SCOREBOARD_URL,
   ESPN_NFL_SCOREBOARD_URL,
   easternDateOf,
   findEspnNflEvent,
@@ -25,6 +26,7 @@ import {
   parseMlsKeyEvents,
   parseMlsLiveState,
   type CdnScoreboardGame,
+  type EspnNflEvent,
   type EspnNflScoreboard,
   type MlsPlay,
 } from '@jinx/core';
@@ -168,11 +170,37 @@ export const nflLiveFeed: LiveFeed = {
   },
 };
 
+/**
+ * College football: ESPN's scoreboard for one event (`scoreboard/{eventId}`, about 16 KB
+ * against 800 KB for a Saturday's whole board), matched by the event id every college game
+ * stores as its `provider_game_id`, so there is no club matching as there is for the NFL
+ * (Dean's D6, 2026-11-29). The event has the NFL board's shape, status, clock, score and
+ * `situation.lastPlay`, so the NFL's parser reads it. No two-minute warning in college: the
+ * signature break is halftime.
+ */
+export const ncaafLiveFeed: LiveFeed = {
+  sport: 'ncaaf',
+  pollMs: 30_000,
+  async fetchLive(game, now = new Date().toISOString()) {
+    const id = game.provider_game_id;
+    if (!id || !/^\d+$/.test(id)) return null;
+    const event = await getJson<EspnNflEvent>(`${ESPN_NCAAF_SCOREBOARD_URL}/${id}`);
+    if (!event?.competitions) return null;
+    const parsed = parseEspnNflLiveState(event, now);
+    if (!parsed) return null;
+    return {
+      ...toRow(parsed.live),
+      extras: { homeWp: parsed.extras.homeWp, lastPlay: parsed.extras.lastPlay },
+    };
+  },
+};
+
 /** The feeds the app reads itself. A sport not here reads `game_live_state` (MLB). */
 export const CLIENT_LIVE_FEEDS: Readonly<Record<string, LiveFeed>> = {
   nba: nbaLiveFeed,
   mls: mlsLiveFeed,
   nfl: nflLiveFeed,
+  ncaaf: ncaafLiveFeed,
 };
 
 export function clientLiveFeed(sport: string | null | undefined): LiveFeed | undefined {

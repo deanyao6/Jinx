@@ -19,6 +19,14 @@ const LABELS: Record<string, string> = {
   safety: 'Safety',
   long_field_goal: 'Long field goal',
   comeback_14: 'Comeback from 14 down',
+  // College football
+  comeback_21: 'Comeback from 21 down',
+  multi_overtime: 'Multiple overtimes',
+  final_play_return_td: 'Return touchdown on the final play',
+  upset: 'Upset',
+  top5_upset: 'Upset of a top-five team',
+  rush_300: '300-yard rusher',
+  pass_500: '500-yard passer',
   buzzer_beater: 'Buzzer-beater',
   fifty_points: '50-point game',
   triple_double: 'Triple-double',
@@ -44,6 +52,15 @@ export function momentDetail(type: string, detail: Record<string, unknown>): str
   ) {
     return `${yards} yards`;
   }
+  const overtimes = detail['overtimes'];
+  if (type === 'multi_overtime' && typeof overtimes === 'number') return `${overtimes} overtimes`;
+  const loserRank = detail['loserRank'];
+  if ((type === 'upset' || type === 'top5_upset') && typeof loserRank === 'number')
+    return `Over No. ${loserRank}`;
+  if ((type === 'rush_300' || type === 'pass_500') && typeof yards === 'number')
+    return `${yards} yards`;
+  const maxDeficit = detail['maxDeficit'];
+  if (type === 'comeback_21' && typeof maxDeficit === 'number') return `Down ${maxDeficit}`;
   const innings = detail['innings'];
   if (type === 'extra_innings' && typeof innings === 'number') return `${innings} innings`;
   const deficit = detail['deficit'];

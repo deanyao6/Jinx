@@ -54,10 +54,62 @@ function mockFetch(
 
 describe('the feeds the app reads itself', () => {
   it('are the NBA, MLS and the NFL, keyed by sport; MLB stays server-side', () => {
-    expect(Object.keys(CLIENT_LIVE_FEEDS).sort()).toEqual(['mls', 'nba', 'nfl']);
+    expect(Object.keys(CLIENT_LIVE_FEEDS).sort()).toEqual(['mls', 'nba', 'ncaaf', 'nfl']);
     expect(clientLiveFeed('mlb')).toBeUndefined();
     expect(clientLiveFeed('nfl')?.sport).toBe('nfl');
     expect(clientLiveFeed(null)).toBeUndefined();
+  });
+
+  it('college football: one event by its ESPN id, no board and no club matching', async () => {
+    // The shape of scoreboard/{eventId} (ingest/fixtures/ncaaf/scoreboard-event-401628566.json),
+    // put back in the third quarter.
+    const event = {
+      id: '401628566',
+      competitions: [
+        {
+          status: {
+            clock: 252,
+            displayClock: '4:12',
+            period: 3,
+            type: { name: 'STATUS_IN_PROGRESS', state: 'in', completed: false },
+          },
+          competitors: [
+            { homeAway: 'home', score: '10', team: { abbreviation: 'OSU' } },
+            { homeAway: 'away', score: '10', team: { abbreviation: 'MICH' } },
+          ],
+          situation: {
+            lastPlay: {
+              text: 'D. Edwards run for 3 yds',
+              type: { text: 'Rush' },
+              probability: { homeWinPercentage: 0.71 },
+            },
+          },
+        },
+      ],
+    };
+    const calls = mockFetch(() => ({ status: 200, body: event }));
+    const row = await clientLiveFeed('ncaaf')!.fetchLive(
+      { provider_game_id: '401628566', scheduled_start: '2024-11-30T17:00:00Z' },
+      '2024-11-30T19:10:00.000Z',
+    );
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.url).toBe(
+      'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard/401628566',
+    );
+    expect(row).toMatchObject({
+      status: 'live',
+      inning: 3,
+      inning_state: 'live',
+      clock: '4:12',
+      home_score: 10,
+      away_score: 10,
+      extras: { homeWp: 0.71, lastPlay: { type: 'Rush' } },
+    });
+    // A game with no ESPN id (never the case for college, but never a request either).
+    expect(
+      await clientLiveFeed('ncaaf')!.fetchLive({ provider_game_id: null, scheduled_start: '' }),
+    ).toBeNull();
+    expect(calls).toHaveLength(1);
   });
 
   it('NBA: the game on today’s board becomes the row Pick a side reads, with the CDN headers', async () => {

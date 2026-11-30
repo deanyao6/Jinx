@@ -49,7 +49,10 @@ export type EngineContext = {
 };
 
 /** The phone-side sports. MLB is the server's. */
-export const PHONE_SPORTS: ReadonlySet<string> = new Set(['nba', 'mls', 'nfl']);
+export const PHONE_SPORTS: ReadonlySet<string> = new Set(['nba', 'mls', 'nfl', 'ncaaf']);
+
+/** Sports read as a football scoreboard: a score that swings the margin, or a return score. */
+const FOOTBALL_BOARDS: ReadonlySet<string> = new Set(['nfl', 'ncaaf']);
 
 function reportFor(ctx: EngineContext, c: EventCandidate, inWindow: boolean): LiveMomentReport {
   return {
@@ -97,7 +100,7 @@ export function engineStep(
     });
     next.run = r.run;
     if (r.candidate) candidates.push(r.candidate);
-  } else if (ctx.sport === 'nfl' && state.previous) {
+  } else if (FOOTBALL_BOARDS.has(ctx.sport) && state.previous) {
     const c = nflScoreCandidate(state.previous, snapshot, {
       homeName: ctx.homeName,
       awayName: ctx.awayName,

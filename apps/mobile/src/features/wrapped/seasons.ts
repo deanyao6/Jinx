@@ -10,6 +10,8 @@ export type WrappedSeason = { sport_id: string; season: number; generated_at: st
 export function currentSeasonFor(sport: string, now = new Date()): number {
   const year = now.getFullYear();
   if (sport === 'nfl' && now.getMonth() < 2) return year - 1;
+  // College football ends with the title game in January.
+  if (sport === 'ncaaf' && now.getMonth() < 2) return year - 1;
   if (sport === 'nba' && now.getMonth() < 7) return year - 1;
   return year;
 }

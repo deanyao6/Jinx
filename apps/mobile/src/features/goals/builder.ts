@@ -101,6 +101,7 @@ function sportWord(sport: Sport | null, plural: boolean): string {
   if (sport === 'nfl') return plural ? 'NFL games' : 'an NFL game';
   if (sport === 'nba') return plural ? 'NBA games' : 'an NBA game';
   if (sport === 'mls') return plural ? 'MLS matches' : 'an MLS match';
+  if (sport === 'ncaaf') return plural ? 'college football games' : 'a college football game';
   return plural ? 'games' : 'a game';
 }
 

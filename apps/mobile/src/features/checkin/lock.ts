@@ -21,6 +21,9 @@ export const LOCK_RULES: Readonly<
   // so the estimate without a feed is a quarter of an hour.
   nba: { estimateMinutes: 30, firstScoreLocks: false, live: true },
   mls: { estimateMinutes: 15, firstScoreLocks: true, live: true },
+  // College football: the first score or the end of the 1st quarter (01_football.md); the
+  // phone reads ESPN's college scoreboard for one event (features/live/feeds.ts, D6).
+  ncaaf: { estimateMinutes: 12, firstScoreLocks: true, live: true },
 };
 
 function rule(sport: Sport) {
@@ -139,6 +142,7 @@ export const LOCK_RULE_COPY: Readonly<Record<string, string>> = {
   nfl: 'Locks at the first score or 10:00 left in Q1 (estimated)',
   nba: 'Locks at the end of the 1st quarter',
   mls: 'Locks at the first goal or halftime',
+  ncaaf: 'Locks at the first score or the end of the 1st quarter',
 };
 
 export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
@@ -146,6 +150,7 @@ export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
   nfl: 'or the moment anyone scores',
   nba: 'about 30 minutes after tip-off',
   mls: 'or the moment anyone scores',
+  ncaaf: 'or the moment anyone scores',
 };
 
 /** Plain-language lock rule for the sport. */
