@@ -35,7 +35,14 @@ import {
   type Db,
 } from '../db.js';
 import { upsertGames } from '../games.js';
-import { gameDays, missingTeams, needsEspn, uniqueAbbreviations, type NewTeam } from './plan.js';
+import {
+  gameDays,
+  missingTeams,
+  needsEspn,
+  outsideTeamRow,
+  uniqueAbbreviations,
+  type NewTeam,
+} from './plan.js';
 import { readSdvFootball, type SdvFootballRow } from './schedule.js';
 
 const FIRST_SEASON = 2002;
