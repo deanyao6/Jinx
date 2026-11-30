@@ -178,8 +178,6 @@ const LITERAL = /\[\s*(['"](mlb|nfl|nba|mls)['"]\s*,\s*){3}['"](mlb|nfl|nba|mls)
 
 /** file -> why its hand-written list stays. Fix the list, or say why it is pros only. */
 const LITERAL_LISTS: Record<string, string> = {
-  'apps/mobile/src/features/onboarding/ui/wall/types.ts': `welcome wall sports (D8 makes college eligible): ${A}, ${B}`,
-  'apps/mobile/src/features/wrapped/seasons.ts': `Wrapped sports: ${A}, ${B}; ${C} has no Wrapped`,
 };
 
 function walk(dir: string, out: string[]): void {

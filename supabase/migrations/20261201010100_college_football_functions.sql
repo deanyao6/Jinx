@@ -569,10 +569,12 @@ begin
     on conflict (user_id, sport_id, season) do update set payload = excluded.payload, generated_at = now(), published_at = now();
     insert into public.feed_events (actor_user_id, type, payload) values (u.user_id, 'wrapped_published', jsonb_build_object('sport_id', p_sport, 'season', p_season));
     insert into public.notifications (user_id, kind, title, body, data)
-    values (u.user_id, 'wrapped_ready', -- ncaaf (session A)
+    values (u.user_id, 'wrapped_ready',
+            -- ncaaf (session A)
             -- The sport's own label ("College football"), never the id shouted ("NCAAF").
             'Your ' || p_season || ' ' || coalesce((select case when s.id in ('mlb','nfl','nba','mls') then upper(s.id) else lower(s.name) end from public.sports s where s.id = p_sport), p_sport) || ' Wrapped is ready'
-            -- ncaaf (session A), 'See your season in numbers.', jsonb_build_object('sport_id', p_sport, 'season', p_season));
+            -- ncaaf (session A)
+            , 'See your season in numbers.', jsonb_build_object('sport_id', p_sport, 'season', p_season));
     v_count := v_count + 1;
   end loop;
   return v_count;

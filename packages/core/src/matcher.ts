@@ -4,8 +4,22 @@
  */
 import type { GameStatus, Sport, GameType } from './types.js';
 
+/**
+ * The sports a ticket can be for, in the parser's enum and its prompt. Each college session adds
+ * its own (README section 5: one row each, keep both at a conflict).
+ */
+export const TICKET_SPORTS = [
+  'mlb',
+  'nfl',
+  'nba',
+  'mls',
+  'ncaaf',
+] as const satisfies readonly Sport[];
+export type TicketSport = (typeof TICKET_SPORTS)[number];
+
 export interface ParsedTicket {
-  sport: 'mlb' | 'nfl' | 'nba' | 'mls' | 'unknown';
+  /** A sport the ticket parser can name (`TICKET_SPORTS`), or unknown. */
+  sport: TicketSport | 'unknown';
   home_team: string;
   away_team: string;
   /** YYYY-MM-DD in the venue's local time, or null. */
