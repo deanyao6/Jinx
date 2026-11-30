@@ -240,3 +240,35 @@ MLS Is Back exclusions, single-match penalties and aggregate advancement. Explic
 results propagate through Passport replay and share highlighting. See
 [evidence/mls/local-rollout.md](evidence/mls/local-rollout.md) and
 [MLS_ROLLOUT.md](MLS_ROLLOUT.md) for checks and blockers. This is not a hosted or app release.
+
+## College football (session A, 2026-11-29): built without a database
+
+Brief: `docs/prompts/college/01_football.md`; the bar is the NBA table above read for college
+football. **Docker stayed off for this session** (CLAUDE.md, "Docker stays off"), and the
+foundation's venues had not landed, so every row below says which kind of evidence it has: a
+unit test on a real fixture, CI's pgTAP on an empty database, or nothing yet. "The code
+exists" is not evidence, and the rows that only have code say **not run**.
+
+| Area | Status | Evidence |
+|---|---|---|
+| Sources verified | **met** | `docs/verification.md`, "College football": every VERIFY of the brief, with the files and event ids. Fixtures in `ingest/fixtures/ncaaf/` |
+| Parsers | **met** (unit) | `packages/core`: `npx vitest run src/providers/ncaaf` 50 tests on ten real ESPN summaries (2006 Rose Bowl, 2010 Iron Bowl, 2013 Kick Six, 2024 Michigan at Ohio State, Miami at Cal, SMU at Duke in overtime, TCU at Baylor, the Celebration Bowl, an FCS semifinal, the eight-overtime Georgia Tech at Georgia). No tie is emitted by any of them; a level final is refused (`NcaafTieError`) |
+| Postseason named | **met** (unit) | `postseason.test.ts` names all 286 distinct postseason notes of 2001 to 2025, sponsor stripped, bowls on one lineage through their names |
+| Schedules and finals, 2002 on | **not run** | `ingest/src/ncaaf/backfill.ts` and its tests (`schedule.test.ts`, `plan.test.ts`, 11 tests on a sample of the 2024 file). Per-season counts from the file itself are in `docs/verification.md`; nothing is in a database, so no `ingest_progress` row and no size |
+| Detail on demand | **not run** | `ingest/src/ncaaf/detail.ts`: one summary per queued game, through `detail_queue_pending('espn_ncaaf')`. The parser it calls is the tested one |
+| Relive | **met** (unit), verifier **not run** | `story.test.ts`: ESPN's line for 2024 games (Miami at Cal: Cal above 95% at 35-10, under 20% after the go-ahead touchdown), the state model for the 2006 Rose Bowl, no story for a game with no usable scoring list. `ingest/src/verify/relive.ts` gained five games against ESPN's core plays feed (overtime, a field goal at 0:00, a 25-point comeback, a bowl, an FCS game) and needs the stories in a database |
+| Moments | **met** (unit) | `moments.test.ts`, 11 tests: the Kick Six is `final_play_return_td` and `walk_off_score`; Auburn's 24-point comeback; Michigan over No. 2 Ohio State is `upset` and `top5_upset`; eight overtimes is `multi_overtime`; thresholds by rule |
+| Elo | **met** (backtest), **not written** | `npx tsx ingest/src/ncaaf/elo_sweep.ts`: 0.5197 over 14,555 games from 2016 (`docs/elo-backtest.md`). `game_win_prob` has no college football rows |
+| Check-in and Pick a side | **met** (unit) | The six cases in `parse.test.ts`, "the pledge lock", on real plays: first score locks (Michigan at Ohio State), a pick before, inside the 60 s grace, after it (void), the end of the first quarter when nobody has scored (Celebration Bowl), missing timestamps stay valid (2013). pgTAP 110: `estimated_pledge_lock('ncaaf')` is 12 minutes |
+| Live state | **met** (unit), **never seen live** | `feeds.test.ts`: one request to `scoreboard/{eventId}`, parsed to the live row. Checked against a final only |
+| Storylines | **not run** | No code change was needed (they are keyed by `sport_id`); none has been generated or read against a database |
+| Tickets | **met** (unit) | Six college football cases in `matcher.test.ts`; `parse-ticket`'s enum and prompt accept `ncaaf` (`functions:test` 26 passed). No real ticket has been parsed |
+| Rosters and favorites | **not run** | `ingest/src/ncaaf/rosters.ts`; the roster parser is tested on Ohio State's real response |
+| Honors and superstars | **seed pending** | Loader `ingest/src/ncaaf/honors.ts` validates the file (every row a source and an ESPN id). `seed/ncaaf_awards.json` is being compiled |
+| Famous games | **seeded**, **not resolved** | Five entries in `seed/famous_games.json` (the Kick Six, Boise State's Fiesta Bowl, Appalachian State at Michigan, the 2006 Rose Bowl, second and 26), home and away as the bulk file has them. `curated.ts --check` needs the games in a database |
+| Reactions, eggs, copy | **met** (unit) | The fourth-quarter window, the NFL's coarse score rule on the phone, halftime confetti with a pennant and a megaphone, scoring copy on real games ("45-yard touchdown catch, Jeremiah Smith"), `scoringWhen` "Q4 0:03" and "2OT". The copy test passes |
+| Goals and bucket lists | **met** (unit and pgTAP) | `goals.test.ts`: a 2019 visit to Texas counts toward the Big 12, not the SEC. pgTAP 110 on CI: "Every F110 stadium" with its target and filter, the playoff sites, ten bowls |
+| RLS and tests | **met on CI's empty database** | CI run on `6d4eb20`: both football migrations applied from scratch and all 28 checks of `110_college_football` passed (the run failed only on the plan count, 27, fixed in `528fb9f`); `101_sport_registry` ok. `npm test`, `typecheck`, `lint`, `functions:test`, `functions:check` pass. **Not run: `npm run db:test` on the loaded local database, and `supabase db diff`** |
+| Jobs | **written, off** | `.github/workflows/college-football.yml`, every step isolated, behind `COLLEGE_FOOTBALL_INGEST_ENABLED` |
+| Simulator | **not walked** | No screenshots under `docs/evidence/college/football/` |
+| Hosted | **not done, by design** | README rule 9: no hosted change from session A |
