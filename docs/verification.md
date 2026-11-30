@@ -1338,3 +1338,87 @@ placed them into **1,556 rows**:
   supplies it only where it placed the venue. The `new_state` badge treats null as never new.
 - Checked on local after the load: Ohio State plays at Ohio Stadium and the Schottenstein Center,
   Temple at Lincoln Financial Field, Illinois at Memorial Stadium (Gies) in Champaign.
+
+## College soccer (session C, 03_soccer.md) — VERIFIED 2026-11-30
+
+Every number below was read from ESPN's site API on 2026-11-30, from this laptop, one board a day
+(`site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.{m,w}.1/scoreboard?dates=YYYYMMDD&limit=500`,
+3,852 boards from 2016-07-25 to 2026-12-31, plus the spring of 2021), stripped into
+`ingest/.cache/espn-college-soccer/` by `ingest/src/ncaasoc/espn.ts`.
+
+**Coverage, and the first season by the 80% rule: 2025, for both.** Finals with a Division I
+side (`seed/college_teams.json`), with the 2026 count as the full-season reference (213 men's
+and 347 women's teams, a median of 17 and 19 matches each, every team seen):
+
+| Season | Men's finals | Women's finals | Share of a full season |
+|---|---|---|---|
+| 2016 | 438 | 613 | about 23% and 18% |
+| 2017 | 457 | 604 | |
+| 2018 | 446 | 597 | |
+| 2019 | 510 | 674 | |
+| 2020 (spring 2021) | 287 | 462 | a short season |
+| 2021 | 514 | 715 | |
+| 2022 | 508 | 719 | |
+| 2023 | 499 | 742 | |
+| 2024 | 548 | 834 | about 28% and 25% |
+| **2025** | **1,929** | **3,347** | **100%** (212 of 213 men's teams, all 347 women's) |
+| 2026 | 1,926 | 3,342 | the reference |
+
+Before 2025 the board holds roughly a quarter of the matches, but **every College Cup from 2016
+is whole** (below). The thin seasons are loaded anyway: each match in them is real, and they
+warm the Elo (docs/elo-backtest.md).
+
+**Venues: on the board from 2026 only.** About 1% of 2025's finals and none before 2025 name a
+venue, and the summary of a match without one has none either: 0 of 5,313 2025 summaries
+(`summary?event=`) carried `gameInfo.venue`. Such a match is loaded without a venue, never given
+its home side's field. Every one of the 370 soccer venue ids the 2025 and 2026 boards use is
+already in `seed/college_venues.json`. 194 of them, used by 2,765 matches, have no coordinates
+yet, which is F's second geocoding pass. A match there gets a stamp but no geofenced check-in.
+
+**Statuses.** The finals are STATUS_FULL_TIME, STATUS_FINAL_OT, STATUS_FINAL_2OT and
+STATUS_FINAL_PEN. The other statuses are STATUS_CANCELED, STATUS_POSTPONED, STATUS_SUSPENDED,
+STATUS_SCHEDULED, and in play STATUS_FIRST_HALF, STATUS_HALFTIME, STATUS_SECOND_HALF and
+STATUS_OVERTIME. A shootout carries `shootoutScore` on both sides with level goals. Two of 393
+STATUS_FINAL_PEN finals carry no kicks and no winner: 657006 (men, 2022) and 738316 (women,
+2025), both level regular-season matches. They load as draws with an unknown decision method.
+
+**Overtime (VERIFY in the brief).** ESPN's finals decided after 90 minutes (OT, 2OT or
+penalties) with a date before October 25 of their season, which is regular season:
+2016 to 2021, 57 to 119 a season for each of the men and the women; from 2022, none for the
+men and 3, 3, 0, 5 and 0 for the women (2022 to 2026). After that date, in conference
+tournaments and the College Cup, they continue every year. So the regular season stopped
+playing overtime in 2022 for both, not 2022 for the men and later for the women as the brief
+said. The women's handful were not traced. The NCAA's rule text itself was not read.
+
+**Season types.** The regular season is `{year}-ncaa-division-i-{men|women}`, or
+`2020-21-ncaa-division-i-*` for the spring of 2021, with `season.year` 2020. From 2024 ESPN adds
+round types (`first-round`, `second-round`, `third-round`, `quarterfinals`,
+`college-cup---semifinal` and `college-cup---championship` for the men, `semifinals` and
+`college-cup` for the women). The core API's `seasons/{y}/types` lists them from 2025, and they
+are not reliable: most 2025 men's tournament matches, and three 2026 third-round matches,
+carry the regular-season type. `neutralSite` is null throughout and the notes are empty.
+
+**The College Cup.** `seed/college_cup_{2016..2026}.json` holds a hand-kept frame for each year:
+field size, first-round days, final day, champion, and neutral rounds. The games come from the
+bracket (`ingest/src/ncaasoc/cup.ts`): every round is full, 48 teams (64 for the women) and
+36 and 48 in the spring of 2021. **The final's winner on ESPN matches the NCAA champion in every
+year from 2016 to 2024, men's and women's**: Stanford, Stanford, Maryland, Georgetown,
+Marshall, Clemson, Syracuse, Clemson, Vermont; USC, Stanford, Florida State, Stanford, Santa
+Clara, Florida State, UCLA, Florida State, North Carolina. 2025's champions (Washington,
+Florida State) come from ESPN's board alone. Two matches need a hand note. 528523 (2018 women's
+quarterfinal) is 2-2 after two overtimes with no kicks, and North Carolina played the
+semifinal. 621683 (2021 women's first round) was never finished on ESPN, and Duke played on.
+
+**Seed gaps found (reported to session I).** Tennessee's women (ESPN 20492) and Colorado
+College's women (20507) are Division I and missing from `seed/college_teams.json`. Until F's
+row lands, the backfill gives them inactive outside-team rows.
+
+**Live state.** The summary header of a match under way has the MLS shape: period 1 and 2, then
+3 and 4 for overtime, `displayClock` "49'" and HALFTIME with period 1. `parseMlsLiveState`
+reads it unchanged. This was verified on every one of the 2026-11-29 snapshots in
+`ingest/fixtures/college/soccer/2026-11-29/` (men only; ESPN's "quarterfinals" that night were
+the men's third round). The phone polls `summary?event=` (decision D6).
+
+**Highlights.** `https://www.espn.com/soccer/match/_/gameId/{id}` answered 200 with the match's
+own title for 401932613 and 761399, and 404 for a made-up 999999999. The sport's scoreboard page
+is the fallback.
