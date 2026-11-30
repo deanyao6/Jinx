@@ -6,13 +6,13 @@ describe('parseMarkdownLite', () => {
     const attribution = parseMarkdownLite(ATTRIBUTION_MD);
     expect(attribution[0]).toEqual({
       type: 'heading',
-      text: 'Data attribution (shown on the About screen)',
+      text: 'Data attribution',
     });
     expect(attribution[1]).toMatchObject({ type: 'paragraph', lead: 'MLB game data' });
 
     const terms = parseMarkdownLite(TERMS_MD);
     expect(terms.find((b) => b.type === 'note')?.type).toBe('note');
-    expect(terms.filter((b) => b.type === 'numbered')).toHaveLength(7);
+    expect(terms.filter((b) => b.type === 'numbered')).toHaveLength(8);
 
     const privacy = parseMarkdownLite(PRIVACY_MD);
     expect(privacy.some((b) => b.type === 'bullet' && b.text.startsWith('Check-ins'))).toBe(true);

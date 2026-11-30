@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { PageIntro } from '@/components/PageIntro';
 import { ICONS } from '@/components/reference/icons';
 import { Segmented } from '@/components/Segmented';
+import { GamesSessionCards } from '@/features/checkin/ui/GamesSessionCards';
 import type { FeedSegment } from '@/features/feed/types';
 import { DiscoverPeople } from '@/features/feed/ui/DiscoverPeople';
 import { FeedList } from '@/features/feed/ui/FeedList';
@@ -21,7 +22,8 @@ const SEGMENTS: { key: FeedSegment; label: string }[] = [
 /**
  * The Feed tab (social brief 02, section 2). Following is the people you follow and you,
  * newest first; Discover is creators, communities and fans at your games. `?tab=` is the
- * segment, rewritten in place, so switching never adds a back step.
+ * segment, rewritten in place, so switching never adds a back step. While a game is on, the
+ * check-in cards from Games sit at the top, so a fan in the feed is one tap from the session.
  */
 export default function FeedRoute() {
   const theme = useTheme();
@@ -46,11 +48,16 @@ export default function FeedRoute() {
           <Search color={theme.colors.ink} />
         </Pressable>
       </View>
-      <Segmented
-        options={SEGMENTS}
-        value={current}
-        onChange={(next) => router.setParams({ tab: next })}
-      />
+      {/* The open session and today's check-in offer, as at the top of Games (social brief 03,
+          section 1). Renders nothing unless a game is on. */}
+      <View style={{ gap: theme.spacing.sm }}>
+        <GamesSessionCards />
+        <Segmented
+          options={SEGMENTS}
+          value={current}
+          onChange={(next) => router.setParams({ tab: next })}
+        />
+      </View>
       <View style={{ height: theme.spacing.md }} />
       {current === 'following' ? <PendingTags /> : <DiscoverPeople />}
     </View>

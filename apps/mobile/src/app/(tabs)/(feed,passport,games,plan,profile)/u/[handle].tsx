@@ -26,6 +26,7 @@ import {
 } from '@/features/social/queries';
 import { CreatorLine, MuteButton, ProfilePosts, Together } from '@/features/feed/ui/ProfileSocial';
 import { FollowButton } from '@/features/social/ui/FollowButton';
+import { SeasonCounts } from '@/features/profile/SeasonCounts';
 import { ProfilePassport } from '@/features/social/ui/ProfilePassport';
 import { TeamPill } from '@/features/social/ui/TeamPill';
 import { TeamTheme } from '@/theme/reference/TeamTheme';
@@ -126,6 +127,7 @@ export default function ProfileScreen() {
       {p.can_view ? (
         <>
           <ProfileTiles stats={p.stats} />
+          <SeasonCounts userId={p.id} ink={theme.colors.ink} muted={theme.colors.muted} />
           {p.is_me ? null : <Together userId={p.id} isMutual={p.is_mutual} />}
           <ProfilePassport stats={p.stats} name={p.is_me ? 'You' : name} />
           <ProfilePosts userId={p.id} />

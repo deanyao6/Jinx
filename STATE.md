@@ -166,8 +166,8 @@ Known gaps recorded by the sessions, none of them blockers for `main`:
   `jinx:///you/eggs?probe=live`. Details in `docs/verification.md`.
 - **The NBA four-point play** is not detectable from a 30-second scoreboard poll and is not
   attempted. The **NFL fourth-down-then-score rule** is overnight-only.
-- **The Feed tab's check-in banner is not mounted**; `GamesSessionCards` is ready for the feed
-  screen to mount at its top.
+- **The Feed tab's check-in cards are mounted (2026-11-29)**: `GamesSessionCards` sits above the
+  Following/Discover switch, as on Games, and renders nothing unless a game is on.
 - **A push arrives up to two minutes after the in-app banner**, because `send-push` runs every
   two minutes.
 - **The simulated game day staged its data in SQL** and fired prompts through
@@ -298,8 +298,7 @@ hosted).** Brief: `docs/prompts/social/03_reactions.md` under `00_repo_reality.m
   what was staged and what the run found and fixed: an RLS refusal of any `posts` insert with
   RETURNING, a broken `pin_reactions`, orphaned reactions on a failed post).
 
-Not done, and known: the feed's copy of the check-in banner waits for prompt 2's Feed screen
-(`GamesSessionCards` is ready to mount); the NBA four-point play is not detectable from a
+Not done, and known: the NBA four-point play is not detectable from a
 30-second scoreboard poll and is not attempted; the NFL fourth-down-then-score rule needs
 play-by-play and is overnight-only; `send-push` runs every two minutes on hosted, so a push
 arrives up to two minutes after the banner. On the merged `social-v2` tree every gate is green
@@ -339,8 +338,9 @@ fixed and reverified from a database with the function fully dropped first, not 
 already-patched local state. Not done, and said plainly in `docs/COMMUNITIES.md`: user-created
 communities (`kind='custom'` exists in the schema only), an "unofficial" self-reported
 leaderboard, the streak "at risk" nudge (the pure function exists and is tested; nothing calls it
-server side), and Profile's counts block (`useCounts()` and `user_counts` are real and tested;
-no screen renders it).
+server side), and, until 2026-11-29, Profile's counts block, which now renders on your Profile and
+everyone else's (`features/profile/SeasonCounts.tsx`: "17 MLB this season", the season just
+ended in the offseason, and "14 of 48 verified"; hidden in demo mode, so parity is unchanged).
 
 **Social v2, prompt 2: the feed, on `main` since 2026-09-23 (merged as f014693; on local, not on
 hosted).** Migrations `20260924010000` to `010500`, pgTAP `070` to
@@ -377,7 +377,9 @@ adds and removes the tags that changed, so a friend is never asked twice. Modera
 `docs/moderation.md` (queue: `report_queue`, service role). Creators are set by
 `supabase/scripts/creator.sql`. **`expo-contacts` is new native code: this needs a native build,
 not an `eas update`**, and App Store Connect's privacy answers need Contacts (not linked).
-The invite rows share `APP_DOWNLOAD_TEXT`, which still has no real link.
+The invite rows share `appDownloadText()`: the link is `EXPO_PUBLIC_APP_DOWNLOAD_URL` from the
+EAS environment (App Store or public TestFlight, Dean's to set), and without it the invite carries
+no link and no placeholder.
 
 **The welcome screen is rebuilt (2026-09-22), and its wall restocks itself weekly.**
 `design/welcome-reference.html` is its source of truth; `app/(auth)/welcome.tsx` composes
@@ -655,8 +657,11 @@ the ones that disagree with the file.
   confetti are written and cannot fire until live NFL data exists (`EGG_SPORTS.nfl.liveFeed`).
 - **Build 5 needs a fresh native build**, not an update: `expo-sensors` was added for the rally
   cap's shake, and the camera and photo permission strings changed for profile pictures.
-- **`support@example.com` is the support address in the app**, and the privacy text still carries
-  a "Replace Jinx with the final name" line and "(draft)" titles. Fix before external TestFlight.
+- **The support address is `support@jinxsports.fans` and the legal text is final copy
+  (2026-11-29).** Receiving mail there needs Cloudflare Email Routing (Dean). The privacy policy
+  now covers reaction photos, check-in visibility, leaderboards, Resend and Sentry; the in-app
+  attribution names all four leagues and ESPN again (it had lost all but MLB); a test keeps the
+  in-app terms and privacy identical to `docs/`. **Dean should read both before a public launch.**
 - **`games.final_at` is filled (2026-09-22).** It was dead because the 15-minute schedule
   refresh wrote null over what the detail pass had written. Now: `upsertGames` leaves the column
   out when it has nothing, trigger `games_keep_final_at` never lets a schedule write replace a

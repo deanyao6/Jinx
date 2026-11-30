@@ -11,6 +11,7 @@ import { EmptyState } from '@/features/data/EmptyState';
 import { TabBar } from '@/features/passport/reference/parts';
 
 import { FriendsPanel } from './FriendsPanel';
+import { SeasonCounts } from '../SeasonCounts';
 import { fontFamily } from '@/theme/fonts';
 import { ReferenceThemeProvider, TeamTheme, useReferenceTheme } from '@/theme/reference/TeamTheme';
 import { border, screenPadding } from '@/theme/reference/tokens';
@@ -207,6 +208,8 @@ function Body({ onOpenPanel }: { onOpenPanel: (panel: 'friends') => void }) {
             );
           })}
         </View>
+
+        <SeasonCounts ink={base.ink} muted={base.muted} />
 
         <View>
           {profile.rows.map((row, i) => {
