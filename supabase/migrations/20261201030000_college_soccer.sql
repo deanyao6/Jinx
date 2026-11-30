@@ -57,63 +57,25 @@ as $$
   end;
 $$;
 
--- 3. A pledge without a model probability starts from the draw-aware prior, as MLS.
-create or replace function public.make_pledge(p_game_id uuid, p_team_id uuid)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public
-as $$
+-- 3. A pledge without a model probability starts from the draw-aware prior, as MLS. make_pledge
+-- is edited in place, not re-created from an older body: 20260924000200 rewrote its check-in
+-- guard through pg_get_functiondef, and a copied body would undo that.
+do $$
 declare
-  v_uid uuid := auth.uid();
-  g record;
-  v_prob numeric;
-  v_draw numeric;
-  v_team_prob numeric;
-  v_home_fav boolean;
-  v_away_fav boolean;
-  v_existing record;
+  v_def text;
+  v_old constant text := $f$when v_prob is null then (case when g.sport_id = 'mls' then 0.375 else 0.5 end)$f$;
 begin
-  if v_uid is null then raise exception 'not signed in' using errcode = 'insufficient_privilege'; end if;
-  select gm.*, ht.franchise_id home_fr, at.franchise_id away_fr into g
-  from public.games gm join public.teams ht on ht.id = gm.home_team_id join public.teams at on at.id = gm.away_team_id
-  where gm.id = p_game_id;
-  if not found then raise exception 'unknown game' using errcode = 'no_data_found'; end if;
-  if p_team_id not in (g.home_team_id, g.away_team_id) then raise exception 'team not in game' using errcode = 'check_violation'; end if;
-  if not exists (select 1 from public.checkins where user_id = v_uid and game_id = p_game_id) then
-    return jsonb_build_object('ok', false, 'reason', 'not_checked_in');
+  select pg_get_functiondef('public.make_pledge'::regproc) into v_def;
+  if position(v_old in v_def) = 0 then
+    raise exception 'make_pledge(): the prior is not where it was expected';
   end if;
-  v_home_fav := exists (select 1 from public.user_teams ut join public.teams t on t.id = ut.team_id where ut.user_id = v_uid and t.franchise_id = g.home_fr);
-  v_away_fav := exists (select 1 from public.user_teams ut join public.teams t on t.id = ut.team_id where ut.user_id = v_uid and t.franchise_id = g.away_fr);
-  if v_home_fav or v_away_fav then
-    return jsonb_build_object('ok', false, 'reason', 'not_neutral');
-  end if;
-  if g.status = 'final' or now() > g.scheduled_start + interval '6 hours' then
-    return jsonb_build_object('ok', false, 'reason', 'game_over');
-  end if;
-  select * into v_existing from public.pledges where user_id = v_uid and game_id = p_game_id;
-  if v_existing.id is not null and v_existing.status <> 'provisional' then
-    return jsonb_build_object('ok', false, 'reason', 'already_validated');
-  end if;
-  select home_win_prob, draw_prob into v_prob, v_draw from public.game_win_prob where game_id = p_game_id;
-  v_team_prob := case
-    when v_prob is null then (case when g.sport_id = 'mls' then 0.375
+  execute replace(v_def, v_old, $f$when v_prob is null then (case when g.sport_id = 'mls' then 0.375
       -- ncaams/ncaaws (session C)
       -- A side's share of a match that can be drawn, as MLS: never one minus the other side.
       when g.sport_id in ('ncaams', 'ncaaws') then 0.375
       -- ncaams/ncaaws (session C)
-      else 0.5 end)
-    when p_team_id = g.home_team_id then v_prob
-    else 1 - v_prob - coalesce(v_draw, 0) end;
-
-  insert into public.pledges (user_id, game_id, team_id, pledged_at, win_prob_at_pledge, estimated_lock_at, status)
-  values (v_uid, p_game_id, p_team_id, now(), v_team_prob, public.estimated_pledge_lock(g.sport_id, g.scheduled_start), 'provisional')
-  on conflict (user_id, game_id) do update
-    set team_id = excluded.team_id, pledged_at = excluded.pledged_at, win_prob_at_pledge = excluded.win_prob_at_pledge, status = 'provisional', void_reason = null, result = null;
-
-  return jsonb_build_object('ok', true) || public.game_context(p_game_id);
-end;
-$$;
+      else 0.5 end)$f$);
+end $$;
 
 -- 4. A level college soccer match voids the pledge (reason `draw`), shootout or not.
 create or replace function public.validate_pledges_for_game(p_game_id uuid)

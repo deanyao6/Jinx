@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  TICKET_SPORTS,
   aliasSimilarity,
   editDistance,
   localParts,
@@ -883,5 +884,35 @@ describe('MLS tickets', () => {
       mlsContext,
     );
     expect(result.decision).toBe('failed');
+  });
+});
+
+describe('college soccer tickets (session C)', () => {
+  it('the parser can name both college soccer sports', () => {
+    expect(TICKET_SPORTS).toContain('ncaams');
+    expect(TICKET_SPORTS).toContain('ncaaws');
+  });
+
+  it("a women's ticket matches the women's team, not the men's of the same school", () => {
+    const teams: TeamRef[] = [
+      {
+        id: 'unc-w',
+        sport: 'ncaaws',
+        name: 'North Carolina Tar Heels',
+        city: 'Chapel Hill',
+        abbreviation: 'UNC',
+        aliases: ['North Carolina'],
+      },
+      {
+        id: 'unc-m',
+        sport: 'ncaams',
+        name: 'North Carolina Tar Heels',
+        city: 'Chapel Hill',
+        abbreviation: 'UNC',
+        aliases: ['North Carolina'],
+      },
+    ];
+    expect(matchTeams('North Carolina', teams, 'ncaaws')[0]?.team.id).toBe('unc-w');
+    expect(matchTeams('North Carolina', teams, 'ncaams')[0]?.team.id).toBe('unc-m');
   });
 });
