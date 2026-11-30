@@ -101,6 +101,8 @@ on conflict do nothing;
 -- pledges (none counts here): mark both attended and choose the side after.
 update public.attendances set status = 'attended', rooting_team_id = 'c1300000-0000-4000-8000-0000000000a1', rooting_basis = 'chosen'
   where user_id = 'c1300000-0000-4000-8000-0000000000c1' and game_id in ('c1300000-0000-4000-8000-0000000000b1', 'c1300000-0000-4000-8000-0000000000b2');
+select diag((select coalesce(json_agg(a)::text, 'no attendances') from public.attendances a where a.user_id = 'c1300000-0000-4000-8000-0000000000c1'));
+select diag((select coalesce(json_agg(u)::text, 'no results') from public.user_game_results('c1300000-0000-4000-8000-0000000000c1') u));
 select is((select result from public.user_game_results('c1300000-0000-4000-8000-0000000000c1') where game_id = 'c1300000-0000-4000-8000-0000000000b2'),
   'win', 'a single-match shootout is the kicks'' winner''s in the record');
 select is((select result from public.user_game_results('c1300000-0000-4000-8000-0000000000c1') where game_id = 'c1300000-0000-4000-8000-0000000000b1'),
