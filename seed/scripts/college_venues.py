@@ -97,7 +97,8 @@ def city_point(city, state, country):
 
 
 def place(v):
-    """(lat, lng, source) or None."""
+    """(lat, lng, source) or None. Sets place.state to the US state code of a Nominatim hit."""
+    place.state = None
     centre = city_point(v["city"], v["state"], v["country"])
     queries = []
     if v["city"]:
@@ -109,8 +110,14 @@ def place(v):
     # Name variants for the misses: ESPN's "The HTC Center" is OSM's "HTC Center", and ESPN
     # disambiguates with a parenthetical ("Memorial Stadium (Clemson)") OSM does not carry.
     bare = re.sub(r"^the\s+", "", re.sub(r"\s*\([^)]*\)", "", v["name"]), flags=re.I).strip()
-    if bare and bare != v["name"] and v["city"]:
-        queries.append(f"{bare}, {v['city']}, {v['state'] or ''}".strip(", "))
+    variants = [bare]
+    # "McKale Center at ALKEME Arena", "Abessinio Court at Eleanor R. Baldwin Arena": either half
+    # may be what OSM calls it. "The Barn by Blue Cross ...": drop the sponsor.
+    variants += [part.strip() for part in re.split(r"\s+at\s+", bare) if part.strip()]
+    variants.append(re.sub(r"\s+(by|presented by)\s+.*$", "", bare, flags=re.I).strip())
+    if v["city"]:
+        for name in dict.fromkeys(x for x in variants if x and x != v["name"] and len(x) > 3):
+            queries.append(f"{name}, {v['city']}, {v['state'] or ''}".strip(", "))
     for q in queries:
         hits = nominatim(q)
         if isinstance(hits, dict):
@@ -118,6 +125,8 @@ def place(v):
         for h in hits:
             p = (float(h["lat"]), float(h["lon"]))
             if centre is None or km(p, centre) <= 30:
+                iso = (h.get("address") or {}).get("ISO3166-2-lvl4", "")
+                place.state = iso[3:] if iso.startswith("US-") else None
                 return (round(p[0], 6), round(p[1], 6), f"nominatim {time.strftime('%Y-%m-%d')}: {q}")
     # Last: the venue's Wikipedia article coordinate (the MLS pipeline's second source), held to
     # the same 30 km of ESPN's city. Without a city there is nothing to hold it to, so no.
@@ -171,6 +180,37 @@ def elevation(lat, lng, country):
     return cached("elevation", f"{lat},{lng}", fetch)
 
 
+def prefetch_elevations(points, workers=8):
+    """USGS answers in seconds per point, so fetch the uncached ones in parallel, write once."""
+    from concurrent.futures import ThreadPoolExecutor
+    path = os.path.join(CACHE, "elevation.json")
+    data = json.load(open(path)) if os.path.exists(path) else {}
+    todo = [(la, ln, c) for la, ln, c in points if f"{la},{ln}" not in data]
+    if not todo:
+        return
+    print(f"  elevations: fetching {len(todo)} ({len(points) - len(todo)} cached)", flush=True)
+
+    def one(p):
+        la, ln, country = p
+        try:
+            if country in USGS_COUNTRIES:
+                f = usgs_feet(la, ln)
+                return p, ([round(f), "usgs-epqs"] if f is not None else None)
+            f = open_elevation_feet(la, ln)
+            return p, ([round(f), "open-elevation"] if f is not None else None)
+        except Exception:  # noqa: BLE001
+            return p, None
+
+    with ThreadPoolExecutor(workers) as pool:
+        for i, (p, v) in enumerate(pool.map(one, todo), 1):
+            data[f"{p[0]},{p[1]}"] = v
+            if i % 100 == 0:
+                print(f"  elevations: {i}/{len(todo)}", flush=True)
+    with open(path + ".part", "w") as f:
+        json.dump(data, f)
+    os.replace(path + ".part", path)
+
+
 def main():
     report_only = "--report" in sys.argv
     collected = json.load(open(COLLECTED))
@@ -199,10 +239,14 @@ def main():
             got = place(v)
             if got:
                 lat, lng, source = got
+                if not v["state"] and place.state:
+                    v = {**v, "state": place.state}
         if lat is None and not pro:
+            # Kept as a venue without coordinates, so its games still link to it and a stamp
+            # names it; only a proximity check-in cannot work there. Listed for a later pass.
             misses.append({k: v[k] for k in ("namespace", "espn_venue_id", "name", "city", "state", "games", "sports")})
-            continue
-        if not pro:
+            source = None
+        if not pro and lat is not None:
             # The same building as a pro venue: within 300 m with a word in common.
             for k, p in pros.items():
                 if p.get("lat") is None:
@@ -211,7 +255,7 @@ def main():
                     pro = k
                     break
         target = None
-        if not pro:
+        if not pro and lat is not None:
             for k, r in rows.items():
                 if r["merge_into"] or r["lat"] is None:
                     continue
@@ -242,12 +286,58 @@ def main():
         rows[key] = r
 
     if not report_only:
+        prefetch_elevations([(r["lat"], r["lng"], r["country"]) for r in rows.values()
+                             if not r["merge_into"] and r["lat"] is not None])
         for r in rows.values():
-            if r["merge_into"] or r["lat"] is None:
+            if r["merge_into"]:
+                continue
+            if r["lat"] is None:
+                # No building, but the city is known: its zone is right for the local date.
+                c = city_point(r["city"], r["state"], r["country"])
+                r["tz"] = tz_of(*c) if c else None
+                r["elevation_ft"], r["elevation_source"] = None, None
                 continue
             r["tz"] = tz_of(r["lat"], r["lng"])
             e = elevation(r["lat"], r["lng"], r["country"])
             r["elevation_ft"], r["elevation_source"] = (e[0], e[1]) if e else (None, None)
+
+    # Each team's home venue, decided here once (load.ts writes it): its most-used non-neutral
+    # venue within 50 km of its school's home city, which is the arena's (reference.ts). ESPN's
+    # own address is wrong for some football venues (Illinois "in Lexington, VA"), and a venue
+    # placed within 30 km of a wrong city would get coordinates 1,000 km from campus and a
+    # geofence nobody can enter (session I's finding). A team with none close enough gets no
+    # home venue and a line in home_misses for Dean.
+    team_homes, home_misses = {}, []
+    if not report_only:
+        schools = {x["key"]: x for x in json.load(open(os.path.join(ROOT, "seed", "college_schools.json")))}
+        team_school = {f"{t['sport_id']}:{t['provider_team_id']}": schools[t["school_key"]]
+                       for t in json.load(open(os.path.join(ROOT, "seed", "college_teams.json")))}
+        candidates = {}
+        for k, r in rows.items():
+            for sport, ids in r["home_of"].items():
+                for i in ids:
+                    candidates.setdefault(f"{sport}:{i}", []).append(r)
+        for team, venues_ in candidates.items():
+            school = team_school.get(team)
+            if not school:
+                continue  # a non-Division I team's home: A, B and C keep those teams school-less
+            centre = city_point(school["home_city"], school["state"], "USA")
+            chosen = None
+            for r in sorted(venues_, key=lambda r: -r["games"]):
+                lat, lng = (pros[r["merge_into"]]["lat"], pros[r["merge_into"]]["lng"]) if r["merge_into"] else (r["lat"], r["lng"])
+                if lat is None:
+                    same_city = (r["city"] or "").lower() == (school["home_city"] or "").lower() and r["state"] == school["state"]
+                    if same_city:
+                        chosen = r["merge_into"] or r["key"]
+                        break
+                    continue
+                if centre is None or km((lat, lng), centre) <= 50:
+                    chosen = r["merge_into"] or r["key"]
+                    break
+                home_misses.append({"team": team, "school": school["short_name"], "venue": r["name"],
+                                    "km_from_school": round(km((lat, lng), centre))})
+            if chosen:
+                team_homes[team] = chosen
 
     out = sorted(rows.values(), key=lambda r: (r["merge_into"] is not None, r["key"]))
     doc = {
@@ -258,6 +348,8 @@ def main():
             "merge_into names the pro venue a row is (the college ESPN ids join it); misses are listed apart.",
         ],
         "venues": out,
+        "team_homes": dict(sorted(team_homes.items())),
+        "home_misses": sorted(home_misses, key=lambda m: -m["km_from_school"]),
         "misses": sorted(misses, key=lambda m: -m["games"]),
     }
     if not report_only:
@@ -265,8 +357,10 @@ def main():
             json.dump(doc, f, indent=1)
             f.write("\n")
     placed = [r for r in out if not r["merge_into"]]
-    print(f"{len(collected)} ESPN venues -> {len(out)} rows: {len(placed)} new, {len(out) - len(placed)} pro venues gained college ids; "
-          f"{len(misses)} misses ({sum(m['games'] for m in misses)} games)")
+    print(f"{len(collected)} ESPN venues -> {len(out)} rows: {len(placed)} new ({sum(1 for r in placed if r['lat'] is None)} without coordinates), "
+          f"{len(out) - len(placed)} pro venues gained college ids; "
+          f"{len(misses)} misses ({sum(m['games'] for m in misses)} games); {len(team_homes)} team homes, "
+          f"{len(home_misses)} home venues refused as more than 50 km from the school")
 
 
 if __name__ == "__main__":

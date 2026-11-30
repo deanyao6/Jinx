@@ -3,7 +3,7 @@
 -- never moves to a same-named college venue. Own "f103" fixtures; passes empty and loaded.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(10);
+select plan(11);
 
 insert into public.venues (id, key, name, state) values
   ('f1030000-0000-4000-8000-0000000000d1', 'f103-pro-dome', 'F103 Memorial Stadium', 'NE'),
@@ -13,7 +13,8 @@ insert into public.venues (id, key, name, state) values
 insert into public.teams (id, sport_id, name, city, abbreviation, provider, provider_team_id, franchise_id, nickname, home_venue_id) values
   ('f1030000-0000-4000-8000-0000000000e9', 'nfl', 'F103 Pros', 'X', 'F13', 'test', 'f103-pro', 'f103-pro', 'F103 Pros', 'f1030000-0000-4000-8000-0000000000d1');
 insert into public.conferences (id, key, name, short_name) values
-  ('f1030000-0000-4000-8000-0000000000c1', 'f103-conf', 'F103 Conference', 'F103');
+  ('f1030000-0000-4000-8000-0000000000c1', 'f103-conf', 'F103 Conference', 'F103'),
+  ('f1030000-0000-4000-8000-0000000000c2', 'f103-gone', 'F103 Defunct Conference', 'F103 Gone');
 insert into public.schools (id, key, short_name, name, espn_location, espn_school_id) values
   ('f1030000-0000-4000-8000-0000000000a1', 'f103-big-u', 'F103 Big U', 'F103 Big U Owls', 'F103 Big U', 'f103-1'),
   ('f1030000-0000-4000-8000-0000000000a2', 'f103-small-u', 'F103 Small U', 'F103 Small U Elk', 'F103 Small U', 'f103-2');
@@ -26,7 +27,7 @@ insert into public.teams (id, sport_id, name, city, abbreviation, provider, prov
   ('f1030000-0000-4000-8000-0000000000b9', 'ncaaf', 'F103 Div II Visitors', 'X', 'FDV', 'espn_ncaaf', 'f103-d2', 'f103-f-d2', 'F103 Div II', 'f1030000-0000-4000-8000-0000000000d3');
 insert into public.team_seasons (team_id, season, conference_id, division_level) values
   ('f1030000-0000-4000-8000-0000000000b1', 2026, 'f1030000-0000-4000-8000-0000000000c1', 'fbs'),
-  ('f1030000-0000-4000-8000-0000000000b2', 2021, null, 'fcs'),
+  ('f1030000-0000-4000-8000-0000000000b2', 2021, 'f1030000-0000-4000-8000-0000000000c2', 'fcs'),
   ('f1030000-0000-4000-8000-0000000000b2', 2022, null, 'fbs'),
   ('f1030000-0000-4000-8000-0000000000b2', 2026, null, 'fcs');
 
@@ -38,6 +39,8 @@ select is((select slug from public.communities where school_id = 'f1030000-0000-
   'a school community is slugged by the school key');
 select is((select count(*) from public.communities where kind = 'conference' and conference_id = 'f1030000-0000-4000-8000-0000000000c1'),
   1::bigint, 'one community per conference');
+select is((select count(*) from public.communities where conference_id = 'f1030000-0000-4000-8000-0000000000c2'), 0::bigint,
+  'a conference with no member this season gets no community');
 select is((select count(*) from public.communities where kind = 'team' and team_id in
   ('f1030000-0000-4000-8000-0000000000b1', 'f1030000-0000-4000-8000-0000000000b2', 'f1030000-0000-4000-8000-0000000000b3')),
   0::bigint, 'no community per college team');

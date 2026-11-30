@@ -1282,3 +1282,18 @@ from ESPN, nearly all golds and yellows that cannot read on white without darken
 State, Missouri, West Virginia, Tennessee's orange); `node scripts/design/college-palettes.mjs`
 prints both lists. Men's soccer's placeholder colours are never used: soccer teams take their
 school's palette.
+
+### College Cup snapshots, 2026-11-29 and 11-30 (session F, step 1) — CAPTURED
+
+`ingest/fixtures/college/soccer/<date>/<league>/`: ESPN's men's and women's scoreboards and
+every match's summary, every 15 minutes while any match was in progress, hourly before, and a
+last pass after all were final (media, logos and odds stripped; unchanged pre-game summaries
+dropped). First in-progress responses seen for college soccer: `STATUS_FIRST_HALF` with
+`displayClock` "29'", halftime as "HT", full time as "FT", state `in` and `post`.
+
+**A postponed match moves to another day's board and leaves the first.** Washington at
+Indiana (event `401932617`) was on the 2026-11-29 men's board for a 7 pm ET kickoff; at
+01:44Z it was gone from that board (and from the undated one) and on 2026-11-30's, "Mon,
+November 30th at 7:00 PM EST" (summary `header.competitions[0].date` 2026-12-01T00:00Z). A
+reader that syncs one day at a time must not treat a match missing from its board as cancelled:
+look the event up by id. A second loop captures it on 11-30 under `2026-11-30/usa.ncaa.m.1/`.
