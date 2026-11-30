@@ -97,8 +97,9 @@ insert into public.attendances (user_id, game_id, source, status, rooting_team_i
 values ('c1300000-0000-4000-8000-0000000000c1', 'c1300000-0000-4000-8000-0000000000b2', 'manual', 'attended', 'c1300000-0000-4000-8000-0000000000a1', 'chosen'),
        ('c1300000-0000-4000-8000-0000000000c1', 'c1300000-0000-4000-8000-0000000000b1', 'manual', 'attended', 'c1300000-0000-4000-8000-0000000000a1', 'chosen')
 on conflict do nothing;
--- Inserting recomputes the side from favorites and pledges (none counts here), so choose it after.
-update public.attendances set rooting_team_id = 'c1300000-0000-4000-8000-0000000000a1', rooting_basis = 'chosen'
+-- Checking in already made an attendance, and inserting recomputes the side from favorites and
+-- pledges (none counts here): mark both attended and choose the side after.
+update public.attendances set status = 'attended', rooting_team_id = 'c1300000-0000-4000-8000-0000000000a1', rooting_basis = 'chosen'
   where user_id = 'c1300000-0000-4000-8000-0000000000c1' and game_id in ('c1300000-0000-4000-8000-0000000000b1', 'c1300000-0000-4000-8000-0000000000b2');
 select is((select result from public.user_game_results('c1300000-0000-4000-8000-0000000000c1') where game_id = 'c1300000-0000-4000-8000-0000000000b2'),
   'win', 'a single-match shootout is the kicks'' winner''s in the record');
