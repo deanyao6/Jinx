@@ -192,6 +192,10 @@ npx tsx ingest/src/mls/finals.ts --attended --recent 14   # exact final_at from 
 npx tsx ingest/src/mls/rosters.ts                          # MLS current rosters (ESPN) into team_rosters
 npx tsx ingest/src/mls/detail.ts --queue                   # MLS detail + Relive from ESPN's summary for queued matches (--events ids, --attended)
 npx tsx ingest/src/elo/run.ts --sport mls                  # the three-outcome Elo: home, draw, away (docs/elo-backtest.md)
+node scripts/ncaasoc-local.mjs --from 2016 --to 2026       # college soccer, men's and women's, into LOCAL (--sport ncaams|ncaaws; --recent 3 for the daily window)
+npx tsx ingest/src/ncaasoc/backfill.ts --sport ncaaws --recent 3   # same against whatever SUPABASE_URL points at
+npx tsx ingest/src/ncaasoc/college_cup.ts --check          # seed/college_cup_{year}.json against ESPN's boards (--write --season 2026 once the final is played)
+npx tsx ingest/src/ncaasoc/elo_sweep.ts --sport ncaams     # the college soccer three-way Elo grid, offline from the cache (docs/elo-backtest.md)
 npx tsx ingest/src/famous/curated.ts [--check]             # famous games: seed/famous_games.json by local date (refuses on 0 or 2+ matches), then the championship rows
 npx tsx ingest/src/famous/franchise.ts [--check]           # curated superstars from seed/franchise_players.json (refuses on an ambiguous name)
 npx tsx ingest/src/mlb/honors.ts [--from 1997 --to 2026]   # MLB MVP, Cy Young, ROY winners and All-Stars into player_honors

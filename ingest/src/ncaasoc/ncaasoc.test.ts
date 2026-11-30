@@ -225,3 +225,32 @@ describe('boards and the cache', () => {
     expect(JSON.stringify(sum)).not.toContain('rosters');
   });
 });
+
+describe('palettes', () => {
+  it("every soccer team takes its school's palette, never the men's feed's placeholder black", () => {
+    const teams = JSON.parse(readFileSync(path.join(REPO, 'seed/college_teams.json'), 'utf8')) as {
+      sport_id: string;
+      school_key: string;
+    }[];
+    const palettes = new Map(
+      (
+        JSON.parse(readFileSync(path.join(REPO, 'seed/college_colors.json'), 'utf8')) as {
+          schools: { school_key: string; fill_hex: string }[];
+        }
+      ).schools.map((p) => [p.school_key, p.fill_hex]),
+    );
+    const soccer = teams.filter((t) => t.sport_id === 'ncaams' || t.sport_id === 'ncaaws');
+    expect(soccer.length).toBeGreaterThan(500);
+    for (const t of soccer) expect(palettes.has(t.school_key), t.school_key).toBe(true);
+    // A black fill is a school's own (Campbell is orange and black), shared with its other teams.
+    const msocSchools = new Set(
+      soccer.filter((t) => t.sport_id === 'ncaams').map((t) => t.school_key),
+    );
+    const black = [...msocSchools].filter((k) => /^#?000000$/i.test(palettes.get(k)!));
+    for (const k of black)
+      expect(
+        teams.some((t) => t.school_key === k && t.sport_id !== 'ncaams'),
+        k,
+      ).toBe(true);
+  });
+});
