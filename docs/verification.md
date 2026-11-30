@@ -1412,3 +1412,46 @@ each with `items`.
 `site.api.espn.com`, `sports.core.api.espn.com` and the sportsdataverse release assets. The
 football scripts themselves have not run on a runner: the workflow
 (`.github/workflows/college-football.yml`) is off until hosted has the migrations.
+
+## College football honors and superstars (session A) — SOURCED 2026-11-29
+
+`seed/ncaaf_awards.json`, 306 rows for 2016 to 2025: the Heisman winner (10), the other
+finalists at the ceremony (29) and consensus All-Americans (267), each with ESPN's athlete id
+and the page it was read from. `npx tsx ingest/src/ncaaf/honors.ts --check` passes. Compiled by
+a research agent and checked afterwards; **Dean should skim it**, as he did the NFL file.
+
+- **Sources.** Consensus All-Americans: the "Consensus All-Americans" table of Wikipedia's
+  `YYYY All-America college football team` page, cross-checked against Wikipedia's consensus
+  navbox for all ten years. Winners: heisman.com's winner pages. Finalists: heisman.com for
+  2016 to 2020, 2022 and 2025; for 2021, 2023 and 2024 a Sportskeeda year-by-year table (no
+  heisman.com post names all of them), and every finalist set equals the top of that year's
+  vote table on Wikipedia.
+- **The id is the college id, which is not always the NFL id.** For a player who enrolled before
+  about 2014, ESPN's college box scores use an older id: Baker Mayfield is `550373` in a college
+  box score and `3052587` in the NFL. 20 rows of 2016 and 2017 and 12 of the 20 transcendent
+  players are on the college id, each found in a real box score or season roster and confirmed
+  by `athlete.proAthlete.id` on the college record. Newer players have one id.
+- **Checked independently against this repo's own fixtures**: 20 ids in the two files appear in
+  the box scores under `ingest/fixtures/`, and every one carries the same name there (Reggie
+  Bush `145158`, Vince Young `135107` and Matt Leinart `120511` in the 2006 Rose Bowl, Cam
+  Newton `232016` in the 2010 Iron Bowl, Cam Ward, Fernando Mendoza, Jeremiah Smith and others
+  in 2024). No name in the files appears in a fixture under a different id.
+- **Three players on weaker evidence** (four rows; delete them to be strict): Cody O'Connell,
+  Washington State, 2016 and 2017 (`550638`; ESPN has a second record, `4055183`, and a lineman
+  is in no box score); Graham Nicholson, Miami (OH), 2023 (`4880212`; his profile now says
+  Alabama, where he transferred); J. R. Reed, Georgia, 2019 (`3917012`; another J.R. Reed,
+  `5654`, played at South Florida).
+- **Names.** The file keeps the name the honor was given under; ESPN spells a few differently
+  (Kentucky's Josh Allen is "Josh Hines-Allen", `3915239`). A player already in `players` keeps
+  the name the detail pipeline gave him.
+- **Endpoints used for the ids**: `site.web.api.espn.com/apis/common/v3/search?query=&type=player`,
+  `site.web.api.espn.com/apis/search/v2?query=&type=player` where the first found nobody (23
+  rows), `.../common/v3/sports/football/college-football/athletes/{id}` and the NFL equivalent
+  to confirm name and school, and team schedules, summaries and season rosters for the older ids.
+
+`seed/franchise_players.json` gained 20 college football rows in the transcendent tier (Tebow,
+Bush, Young, Newton, Manziel, Jackson, Mayfield, Burrow, Caleb Williams, Travis Hunter, Leinart,
+Griffin, Winston, Mariota, Henry, Watson, Tagovailoa, Lawrence, DeVonta Smith, Suh), each with
+its college id pinned and the seasons he played for that school from his Wikipedia article.
+`ingest/src/famous/franchise.ts` refuses a college row without an id, so no name is ever looked
+up on a host a runner might not reach. **Dean owns this list**: it is a first draft.

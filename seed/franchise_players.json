@@ -1,5 +1,5 @@
 {
-  "_about": "Dean owns this file. A player listed here is a superstar for every season from `from` to `to` (null = still), on top of the award bars in player_honors. `team` null is the transcendent tier: a star wherever they play. `id` (MLB person id or nflverse gsis id) is only needed when the name alone is ambiguous; ingest/src/famous/franchise.ts refuses to load a name that matches more than one player and says which ids to choose from. First draft by an agent on 2026-09-17: edit freely. NBA and MLS rows merged from an agent's draft on 2026-09-22 (tenures read from each player's Wikipedia infobox; NBA seasons are start years, MLS calendar years, clipped at 2000 and 2016). Every NBA row carries its stats.nba.com PERSON_ID (pinned 2026-11-29 from the cached commonallplayers list): GitHub's runners cannot reach stats.nba.com, so a name-only NBA row would fail the daily job. Give any new NBA row its id.",
+  "_about": "Dean owns this file. A player listed here is a superstar for every season from `from` to `to` (null = still), on top of the award bars in player_honors. `team` null is the transcendent tier: a star wherever they play. `id` (MLB person id or nflverse gsis id) is only needed when the name alone is ambiguous; ingest/src/famous/franchise.ts refuses to load a name that matches more than one player and says which ids to choose from. First draft by an agent on 2026-09-17: edit freely. NBA and MLS rows merged from an agent's draft on 2026-09-22 (tenures read from each player's Wikipedia infobox; NBA seasons are start years, MLS calendar years, clipped at 2000 and 2016). College football rows (session A, 2026-11-29) are the transcendent tier only and each carries its ESPN college athlete id, the one a college box score uses (for players who enrolled before about 2014 it differs from their NFL id); from and to are the seasons they played for that school. Every NBA row carries its stats.nba.com PERSON_ID (pinned 2026-11-29 from the cached commonallplayers list): GitHub's runners cannot reach stats.nba.com, so a name-only NBA row would fail the daily job. Give any new NBA row its id.",
   "transcendent": [
     {
       "sport": "mlb",
@@ -180,6 +180,146 @@
       "from": 2016,
       "to": 2017,
       "id": "21364"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Tim Tebow",
+      "from": 2006,
+      "to": 2009,
+      "id": "183484"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Reggie Bush",
+      "from": 2003,
+      "to": 2005,
+      "id": "145158"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Vince Young",
+      "from": 2003,
+      "to": 2005,
+      "id": "135107"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Cam Newton",
+      "from": 2010,
+      "to": 2010,
+      "id": "232016"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Johnny Manziel",
+      "from": 2012,
+      "to": 2013,
+      "id": "517475"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Lamar Jackson",
+      "from": 2015,
+      "to": 2017,
+      "id": "3916387"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Baker Mayfield",
+      "from": 2015,
+      "to": 2017,
+      "id": "550373"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Joe Burrow",
+      "from": 2018,
+      "to": 2019,
+      "id": "3915511"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Caleb Williams",
+      "from": 2022,
+      "to": 2023,
+      "id": "4431611"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Travis Hunter",
+      "from": 2023,
+      "to": 2024,
+      "id": "4685415"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Matt Leinart",
+      "from": 2002,
+      "to": 2005,
+      "id": "120511"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Robert Griffin III",
+      "from": 2008,
+      "to": 2011,
+      "id": "378497"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Jameis Winston",
+      "from": 2013,
+      "to": 2014,
+      "id": "530308"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Marcus Mariota",
+      "from": 2012,
+      "to": 2014,
+      "id": "511459"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Derrick Henry",
+      "from": 2013,
+      "to": 2015,
+      "id": "546368"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Deshaun Watson",
+      "from": 2014,
+      "to": 2016,
+      "id": "3122840"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Tua Tagovailoa",
+      "from": 2017,
+      "to": 2019,
+      "id": "4241479"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Trevor Lawrence",
+      "from": 2018,
+      "to": 2020,
+      "id": "4360310"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "DeVonta Smith",
+      "from": 2017,
+      "to": 2020,
+      "id": "4241478"
+    },
+    {
+      "sport": "ncaaf",
+      "name": "Ndamukong Suh",
+      "from": 2005,
+      "to": 2009,
+      "id": "175300"
     }
   ],
   "teams": [
