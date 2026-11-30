@@ -1547,7 +1547,9 @@ export type Database = {
       games: {
         Row: {
           attendance: number | null
+          away_rank: number | null
           away_score: number | null
+          away_seed: number | null
           away_shootout_score: number | null
           away_team_id: string
           decision_method: string | null
@@ -1557,7 +1559,9 @@ export type Database = {
           duration_minutes: number | null
           final_at: string | null
           game_type: string
+          home_rank: number | null
           home_score: number | null
+          home_seed: number | null
           home_shootout_score: number | null
           home_team_id: string
           id: string
@@ -1566,6 +1570,8 @@ export type Database = {
           is_tie: boolean
           pledge_lock_at: string | null
           pledge_lock_reliable: boolean | null
+          postseason_note: string | null
+          postseason_round: string | null
           provider: string
           provider_game_id: string
           relive_checked_at: string | null
@@ -1585,7 +1591,9 @@ export type Database = {
         }
         Insert: {
           attendance?: number | null
+          away_rank?: number | null
           away_score?: number | null
+          away_seed?: number | null
           away_shootout_score?: number | null
           away_team_id: string
           decision_method?: string | null
@@ -1595,7 +1603,9 @@ export type Database = {
           duration_minutes?: number | null
           final_at?: string | null
           game_type: string
+          home_rank?: number | null
           home_score?: number | null
+          home_seed?: number | null
           home_shootout_score?: number | null
           home_team_id: string
           id?: string
@@ -1604,6 +1614,8 @@ export type Database = {
           is_tie?: boolean
           pledge_lock_at?: string | null
           pledge_lock_reliable?: boolean | null
+          postseason_note?: string | null
+          postseason_round?: string | null
           provider: string
           provider_game_id: string
           relive_checked_at?: string | null
@@ -1623,7 +1635,9 @@ export type Database = {
         }
         Update: {
           attendance?: number | null
+          away_rank?: number | null
           away_score?: number | null
+          away_seed?: number | null
           away_shootout_score?: number | null
           away_team_id?: string
           decision_method?: string | null
@@ -1633,7 +1647,9 @@ export type Database = {
           duration_minutes?: number | null
           final_at?: string | null
           game_type?: string
+          home_rank?: number | null
           home_score?: number | null
+          home_seed?: number | null
           home_shootout_score?: number | null
           home_team_id?: string
           id?: string
@@ -1642,6 +1658,8 @@ export type Database = {
           is_tie?: boolean
           pledge_lock_at?: string | null
           pledge_lock_reliable?: boolean | null
+          postseason_note?: string | null
+          postseason_round?: string | null
           provider?: string
           provider_game_id?: string
           relive_checked_at?: string | null
@@ -3042,17 +3060,17 @@ export type Database = {
         Row: {
           id: string
           name: string
-          short_label: string
+          short_label: string | null
         }
         Insert: {
           id: string
           name: string
-          short_label: string
+          short_label?: string | null
         }
         Update: {
           id?: string
           name?: string
-          short_label?: string
+          short_label?: string | null
         }
         Relationships: []
       }
@@ -4725,6 +4743,22 @@ export type Database = {
         Returns: string
       }
       rotate_inbound_token: { Args: never; Returns: string }
+      school_directory: {
+        Args: never
+        Returns: {
+          conference_key: string
+          conference_name: string
+          home_city: string
+          key: string
+          name: string
+          school_id: string
+          short_name: string
+          sports: string[]
+          state: string
+          team_ids: string[]
+          theme_team_id: string
+        }[]
+      }
       search_entities_v2: {
         Args: { p_phrases: string[]; p_sport?: string }
         Returns: Json
@@ -4788,22 +4822,6 @@ export type Database = {
           is_private: boolean
         }[]
       }
-      school_directory: {
-        Args: never
-        Returns: {
-          conference_key: string
-          conference_name: string
-          home_city: string
-          key: string
-          name: string
-          school_id: string
-          short_name: string
-          sports: string[]
-          state: string
-          team_ids: string[]
-          theme_team_id: string
-        }[]
-      }
       search_schools: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
@@ -4818,9 +4836,9 @@ export type Database = {
           short_name: string
           sports: string[]
           state: string
-          tier: number
           team_ids: string[]
           theme_team_id: string
+          tier: number
         }[]
       }
       search_teams: {
@@ -4920,7 +4938,9 @@ export type Database = {
         }
         Returns: {
           attendance: number | null
+          away_rank: number | null
           away_score: number | null
+          away_seed: number | null
           away_shootout_score: number | null
           away_team_id: string
           decision_method: string | null
@@ -4930,7 +4950,9 @@ export type Database = {
           duration_minutes: number | null
           final_at: string | null
           game_type: string
+          home_rank: number | null
           home_score: number | null
+          home_seed: number | null
           home_shootout_score: number | null
           home_team_id: string
           id: string
@@ -4939,6 +4961,8 @@ export type Database = {
           is_tie: boolean
           pledge_lock_at: string | null
           pledge_lock_reliable: boolean | null
+          postseason_note: string | null
+          postseason_round: string | null
           provider: string
           provider_game_id: string
           relive_checked_at: string | null
