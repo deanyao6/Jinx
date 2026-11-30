@@ -76,6 +76,20 @@ export const EGG_SPORTS: Readonly<Record<string, EggSport>> = {
     signatureBreak: { name: 'Halftime', periods: [1, 2], states: ['halftime'] },
     pieces: ['soccerBall', 'scarf', 'whistle'],
   },
+  // College soccer (session C): the phone reads ESPN's summary as it does for MLS, with the
+  // same periods and states (verified on the 2026-11-29 College Cup snapshots).
+  ncaams: {
+    liveFeed: true,
+    lateFrom: 2,
+    signatureBreak: { name: 'Halftime', periods: [1, 2], states: ['halftime'] },
+    pieces: ['soccerBall', 'scarf', 'whistle'],
+  },
+  ncaaws: {
+    liveFeed: true,
+    lateFrom: 2,
+    signatureBreak: { name: 'Halftime', periods: [1, 2], states: ['halftime'] },
+    pieces: ['soccerBall', 'scarf', 'whistle'],
+  },
 };
 
 /** Whether the app has live state to read for this sport today. */

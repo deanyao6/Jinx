@@ -91,14 +91,11 @@ export const LOCK_RULES: Record<
     { estimateMinutes: 30, firstScoreLocks: false, live: false },
     'filled by session B',
   ),
-  ncaams: pending(
-    { estimateMinutes: 45, firstScoreLocks: true, live: false },
-    'filled by session C',
-  ),
-  ncaaws: pending(
-    { estimateMinutes: 45, firstScoreLocks: true, live: false },
-    'filled by session C',
-  ),
+  // College soccer (session C): the MLS rule, the first goal or halftime. The phone reads the
+  // match from ESPN's summary (features/live/feeds.ts); without it, nothing reports the first
+  // goal, so the estimate is halftime: kickoff plus 45 minutes (03_soccer.md section 2).
+  ncaams: { estimateMinutes: 45, firstScoreLocks: true, live: true },
+  ncaaws: { estimateMinutes: 45, firstScoreLocks: true, live: true },
 };
 
 /**

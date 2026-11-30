@@ -179,14 +179,13 @@ export const THREE_WAY_PARAMS: Record<ThreeWaySport, ThreeWayParams> = {
   // Fitted 2026-09-22 on 2016-2025 (docs/elo-backtest.md): three-way log loss 1.0358 over 3,911
   // matches from 2018 against 1.0518 for the base rates; the grid's floor was flat around it.
   mls: { k: 30, homeAdv: 100, seasonRegression: 1 / 3, base: 1500, movMultiplier: true, draw: 0.8 },
-  ncaams: pending(
-    { k: 30, homeAdv: 100, seasonRegression: 1 / 3, base: 1500, movMultiplier: true, draw: 0.8 },
-    'filled by session C',
-  ),
-  ncaaws: pending(
-    { k: 30, homeAdv: 100, seasonRegression: 1 / 3, base: 1500, movMultiplier: true, draw: 0.8 },
-    'filled by session C',
-  ),
+  // College soccer (session C), fitted 2026-11-30 on ESPN's boards (docs/elo-backtest.md): the
+  // thin 2016-2024 seasons (about a quarter of the matches, every College Cup) and 2025 warm up,
+  // and 2026 is scored. Three-way log loss 0.9720 over 1,853 men's matches against 1.0370 for
+  // the base rates, 0.9040 over 3,252 women's against 1.0406. One scored season and no
+  // regression at the grid's edge (0): read both as provisional until 2027 can be scored.
+  ncaams: { k: 50, homeAdv: 60, seasonRegression: 0, base: 1500, movMultiplier: true, draw: 0.6 },
+  ncaaws: { k: 90, homeAdv: 60, seasonRegression: 0, base: 1500, movMultiplier: true, draw: 0.6 },
 };
 
 export interface ThreeWayProbabilities {

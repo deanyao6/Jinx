@@ -3,6 +3,7 @@
  * Deno Edge Functions so there is exactly one place that knows the column names.
  */
 import { trueLock } from './pledge.js';
+import { isThreeWaySport } from './elo.js';
 import { isGoodGame } from './goodGame.js';
 import type { CanonicalGame, CanonicalGameDetail, GameEvent, Side } from './types.js';
 
@@ -72,7 +73,9 @@ export function gameRow(g: CanonicalGame, ctx: RowContext): GameRow {
       home_seed: g.homeSeed,
       away_seed: g.awaySeed,
     }),
-    ...(g.sport === 'mls'
+    // Soccer (MLS and both college sports, the sports with draws) keeps how a final was
+    // decided and the shootout kicks, apart from the goals.
+    ...(isThreeWaySport(g.sport)
       ? {
           season_key: g.seasonKey,
           season_label: g.seasonLabel,

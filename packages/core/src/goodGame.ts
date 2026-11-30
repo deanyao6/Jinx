@@ -96,8 +96,10 @@ export const GOOD_GAME_RULES: Readonly<Record<Sport, GoodGameRule>> = {
   ncaaf: pendingRule('A'),
   ncaamb: pendingRule('B'),
   ncaawb: pendingRule('B'),
-  ncaams: pendingRule('C'),
-  ncaaws: pendingRule('C'),
+  // College soccer (session C): ESPN's soccer summary has no box score, so no line exists to
+  // judge; the row is real and says so, and nobody has a good game until a source does.
+  ncaams: { summary: 'no box score in the college soccer feed', isGood: () => false },
+  ncaaws: { summary: 'no box score in the college soccer feed', isGood: () => false },
 };
 
 /** How many good games a fan must have seen from a non-superstar for the player to earn a row. */

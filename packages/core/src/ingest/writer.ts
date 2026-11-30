@@ -200,13 +200,17 @@ export interface DetailWriteResult {
 
 /** The moment detectors, by the sport the plays belong to. */
 export const MOMENT_DETECTORS: Record<
-  'mlb' | 'nfl' | 'nba' | 'mls',
+  'mlb' | 'nfl' | 'nba' | 'mls' | 'ncaams' | 'ncaaws',
   (d: CanonicalGameDetail) => GameEvent[]
 > = {
   mlb: detectMlbMoments,
   nfl: detectNflMoments,
   nba: detectNbaMoments,
   mls: detectMlsMoments,
+  // College soccer (session C): ESPN's soccer summary has no goal events, no commentary and no
+  // box score (03_soccer.md), so there are no plays to find a moment in. Said plainly: none.
+  ncaams: () => [],
+  ncaaws: () => [],
 };
 
 /**

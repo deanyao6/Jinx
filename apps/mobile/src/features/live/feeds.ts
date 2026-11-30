@@ -22,8 +22,11 @@ import {
   findEspnNflEvent,
   parseCdnLiveState,
   parseEspnNflLiveState,
+  COLLEGE_SOCCER_SUMMARY_URL,
+  parseCollegeSoccerLiveState,
   parseMlsKeyEvents,
   parseMlsLiveState,
+  type CollegeSoccerSport,
   type CdnScoreboardGame,
   type EspnNflScoreboard,
   type MlsPlay,
@@ -168,11 +171,34 @@ export const nflLiveFeed: LiveFeed = {
   },
 };
 
+/**
+ * College soccer (session C; decision D6, the phone reads ESPN's college feeds): the match's
+ * summary, whose header has the same status names, periods and display clock as MLS (verified
+ * on the 2026-11-29 College Cup snapshots, ingest/fixtures/college/soccer/2026-11-29/). The
+ * summary carries no key events, so there are no plays for the reaction rules.
+ */
+export function collegeSoccerLiveFeed(sport: CollegeSoccerSport): LiveFeed {
+  return {
+    sport,
+    pollMs: 30_000,
+    async fetchLive(game, now = new Date().toISOString()) {
+      if (!game.provider_game_id) return null;
+      const doc = await getJson<Parameters<typeof parseCollegeSoccerLiveState>[0]>(
+        `${COLLEGE_SOCCER_SUMMARY_URL[sport]}?event=${encodeURIComponent(game.provider_game_id)}`,
+      );
+      const live = parseCollegeSoccerLiveState(doc, now);
+      return live ? toRow(live) : null;
+    },
+  };
+}
+
 /** The feeds the app reads itself. A sport not here reads `game_live_state` (MLB). */
 export const CLIENT_LIVE_FEEDS: Readonly<Record<string, LiveFeed>> = {
   nba: nbaLiveFeed,
   mls: mlsLiveFeed,
   nfl: nflLiveFeed,
+  ncaams: collegeSoccerLiveFeed('ncaams'),
+  ncaaws: collegeSoccerLiveFeed('ncaaws'),
 };
 
 export function clientLiveFeed(sport: string | null | undefined): LiveFeed | undefined {
