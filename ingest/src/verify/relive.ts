@@ -59,6 +59,18 @@ const NBA_BUZZER = new Set(['0022400718', '0022400807']);
  */
 const MLS = ['655997', '761829', '692761', '726902', '693055'];
 const MLS_SHOOTOUT = new Set(['655997']);
+/**
+ * College football, story vs ESPN's core plays endpoint (`events/{id}/competitions/{id}/plays`),
+ * which the story never reads: it is built from the site summary's `scoringPlays`.
+ * 401635595 went to overtime (SMU 28, Duke 27, 2024-10-26); 401636912 ended on a field goal at
+ * 0:00 (Baylor 37, TCU 34, 2024-11-02); 401635568 is Miami's 25-point comeback at Cal
+ * (39-38, 2024-10-05); 401677076 a bowl at a neutral site (the 2024 Celebration Bowl, an HBCU
+ * game); 401729786 an FCS semifinal (North Dakota State 28, South Dakota State 21).
+ */
+const NCAAF = ['401635595', '401636912', '401635568', '401677076', '401729786'];
+const NCAAF_OVERTIME = new Set(['401635595']);
+const NCAAF_WALK_OFF = new Set(['401636912']);
+const NCAAF_COMEBACK = new Set(['401635568']);
 /** Two overtime games among them. */
 const NFL = [
   '2025_16_GB_CHI',
@@ -488,6 +500,95 @@ async function checkMls(db: ReturnType<typeof createDb>, id: string): Promise<vo
   );
 }
 
+async function checkNcaaf(db: ReturnType<typeof createDb>, id: string): Promise<void> {
+  const { data: game } = await db
+    .from('games')
+    .select('id, home_score, away_score, innings_or_periods')
+    .eq('provider', 'espn_ncaaf')
+    .eq('provider_game_id', id)
+    .maybeSingle();
+  const g = game as {
+    id: string;
+    home_score: number;
+    away_score: number;
+    innings_or_periods: number | null;
+  } | null;
+  if (!g) return fail(id, 'not in the database');
+  const [{ data: stepRows }, { data: pointRows }, { data: eventRows }] = await Promise.all([
+    db
+      .from('game_story_steps')
+      .select('seq, wp_seq, away_score, home_score, label, kind')
+      .eq('game_id', g.id)
+      .order('seq'),
+    db.from('game_wp_timeline').select('seq, home_wp').eq('game_id', g.id).order('seq'),
+    db.from('game_events').select('type').eq('game_id', g.id),
+  ]);
+  const steps = (stepRows ?? []) as {
+    seq: number;
+    wp_seq: number;
+    away_score: number;
+    home_score: number;
+    label: string;
+    kind: string | null;
+  }[];
+  const points = (pointRows ?? []) as { seq: number; home_wp: number }[];
+  const moments = new Set(((eventRows ?? []) as { type: string }[]).map((e) => e.type));
+  if (steps.length === 0)
+    return fail(id, 'no story; run ingest/src/ncaaf/detail.ts --events first');
+
+  const url = `https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/events/${id}/competitions/${id}/plays?limit=1000`;
+  const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+  if (!res.ok) return fail(id, `core plays HTTP ${res.status}`);
+  const doc = (await res.json()) as {
+    pageCount?: number;
+    items: { scoringPlay?: boolean; awayScore?: number; homeScore?: number }[];
+  };
+  if ((doc.pageCount ?? 1) > 1) return fail(id, 'core plays came back in more than one page');
+  // The core feed prints the running score on every play; the changes are the scores.
+  const core = dedupe(
+    doc.items.filter((p) => p.scoringPlay).map((p) => `${p.awayScore ?? 0}-${p.homeScore ?? 0}`),
+  );
+  const story = dedupe(
+    steps.filter((s) => s.kind != null).map((s) => `${s.away_score}-${s.home_score}`),
+  );
+  const issues: string[] = [];
+  // Before about 2014 the try is its own row in the story and folded in the core feed (or the
+  // other way round), so the story must hold every state the core feed saw, in order.
+  let at = 0;
+  for (const state of core) {
+    const next = story.indexOf(state, at);
+    if (next < 0) issues.push(`core score ${state} is not a step`);
+    else at = next + 1;
+  }
+  const last = steps[steps.length - 1]!;
+  if (
+    last.label !== 'Final' ||
+    last.home_score !== g.home_score ||
+    last.away_score !== g.away_score
+  )
+    issues.push(
+      `final step ${last.away_score}-${last.home_score}, game ${g.away_score}-${g.home_score}`,
+    );
+  if (core[core.length - 1] !== `${g.away_score}-${g.home_score}`)
+    issues.push(`core feed ends ${core[core.length - 1] ?? 'nowhere'}`);
+  const seqs = new Set(points.map((p) => p.seq));
+  if (steps.some((s) => !seqs.has(s.wp_seq))) issues.push('a step sits on no probability point');
+  const end = points[points.length - 1]?.home_wp;
+  if (end !== 0 && end !== 1) issues.push(`the line ends at ${String(end)}, not decided`);
+  if ((end === 1) !== g.home_score > g.away_score) issues.push('the line ends on the loser');
+  if (NCAAF_OVERTIME.has(id)) {
+    if (!steps.some((s) => /^Overtime/.test(s.label))) issues.push('no step is labelled overtime');
+    if ((g.innings_or_periods ?? 0) < 5) issues.push('periods do not say overtime');
+    if (!moments.has('overtime')) issues.push('no overtime moment');
+  }
+  if (NCAAF_WALK_OFF.has(id) && !moments.has('walk_off_score')) issues.push('no walk-off moment');
+  if (NCAAF_COMEBACK.has(id) && !moments.has('comeback_21')) issues.push('no comeback moment');
+  if (issues.length > 0) return fail(id, issues.join('; '));
+  console.log(
+    `  ok   ${id}: ${story.length} scores, ${points.length} points, ${[...moments].join(', ') || 'no moments'}`,
+  );
+}
+
 async function main() {
   const client = new MlbClient();
   console.log('MLB, story vs the game feed');
@@ -500,6 +601,8 @@ async function main() {
   for (const id of NBA) await checkNba(db, nba, id);
   console.log("\nMLS, story vs the scoreboard's details");
   for (const id of MLS) await checkMls(db, id);
+  console.log('\nCollege football, story vs the core plays feed');
+  for (const id of NCAAF) await checkNcaaf(db, id);
   console.log(
     problems.length === 0 ? '\nall 20 games check out' : `\n${problems.length} problem(s)`,
   );

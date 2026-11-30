@@ -58,6 +58,22 @@ describe('college football moments, on real games', () => {
     expect(find(events, 'overtime')).toBeDefined();
   });
 
+  it('2024 TCU at Baylor: a field goal as time expires is a walk-off', () => {
+    const { detail } = load('tcuBaylor');
+    const events = detectNcaafMoments(detail);
+    expect(find(events, 'walk_off_score')).toMatchObject({
+      side: 'home',
+      detail: { clock: '0:00' },
+    });
+    expect(detail.timeline[detail.timeline.length - 1]).toMatchObject({
+      kind: 'field_goal',
+      scorerName: 'Isaiah Hankins',
+      awayScore: 34,
+      homeScore: 37,
+    });
+    expect(find(events, 'final_play_return_td')).toBeUndefined();
+  });
+
   it('a quiet game has no moments', () => {
     expect(types(detectNcaafMoments(load('celebration').detail))).toEqual([]);
     expect(types(detectNcaafMoments(load('fcsSemi').detail))).toEqual([]);

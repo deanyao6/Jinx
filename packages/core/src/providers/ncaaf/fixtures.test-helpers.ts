@@ -16,6 +16,7 @@ export const FIXTURES = {
   michOsu: 'summary-401628566-2024-mich-osu',
   miamiCal: 'summary-401635568-2024-comeback-miami-cal',
   smuDuke: 'summary-401635595-2024-ot-smu-duke',
+  tcuBaylor: 'summary-401636912-2024-walkoff-fg-tcu-baylor',
   celebration: 'summary-401677076-2024-celebration-bowl',
   fcsSemi: 'summary-401729786-2024-fcs-semi-ndsu-sdsu',
 } as const;
