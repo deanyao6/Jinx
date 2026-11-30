@@ -76,6 +76,21 @@ export function memoryDb(
       lte: (c, v) => where((r) => compare(r[c], v) <= 0),
       gt: (c, v) => where((r) => compare(r[c], v) > 0),
       lt: (c, v) => where((r) => compare(r[c], v) < 0),
+      // SQL LIKE: % is any run, _ is one character, everything else literal.
+      like: (c, pattern) => {
+        const re = new RegExp(
+          '^' +
+            pattern
+              .split('')
+              .map((ch) =>
+                ch === '%' ? '.*' : ch === '_' ? '.' : ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+              )
+              .join('') +
+            '$',
+          's',
+        );
+        return where((r) => typeof r[c] === 'string' && re.test(r[c] as string));
+      },
       not: (c, operator, v) => {
         if (operator !== 'is') throw new Error(`memoryDb: not.${operator} is not supported`);
         return where((r) => (r[c] ?? null) !== v);

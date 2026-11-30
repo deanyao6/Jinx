@@ -1,0 +1,4 @@
+search "osu" as the user -> Ohio State [OSU] tier 0; Oklahoma State [OKST] tier 0; Oregon State [ORST] tier 0
+Butler in search: Big East | all: Big East [ncaamb,ncaawb], Pioneer [ncaaf]
+follow_school(Butler, men's basketball) -> 1 team
+favorites read back as the user: Ohio State Buckeyes (ncaaf); Ohio State Buckeyes (ncaamb); Butler Bulldogs (ncaamb)
