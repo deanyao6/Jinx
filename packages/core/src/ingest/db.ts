@@ -19,6 +19,7 @@ export interface DbBuilder extends PromiseLike<DbResult<unknown[]>> {
   gt(column: string, value: unknown): DbBuilder;
   lt(column: string, value: unknown): DbBuilder;
   not(column: string, operator: string, value: unknown): DbBuilder;
+  like(column: string, pattern: string): DbBuilder;
   order(column: string, opts?: { ascending?: boolean }): DbBuilder;
   range(from: number, to: number): DbBuilder;
   limit(count: number): DbBuilder;

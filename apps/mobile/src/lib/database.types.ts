@@ -3060,18 +3060,21 @@ export type Database = {
         Row: {
           id: string
           name: string
+          season_spans_years: boolean
           short_label: string | null
           team_communities: boolean
         }
         Insert: {
           id: string
           name: string
+          season_spans_years?: boolean
           short_label?: string | null
           team_communities?: boolean
         }
         Update: {
           id?: string
           name?: string
+          season_spans_years?: boolean
           short_label?: string | null
           team_communities?: boolean
         }
@@ -4757,6 +4760,7 @@ export type Database = {
       school_directory: {
         Args: never
         Returns: {
+          abbreviation: string
           conference_key: string
           conference_name: string
           conference_sports: string[]
@@ -4837,6 +4841,7 @@ export type Database = {
       search_schools: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
+          abbreviation: string
           conference_key: string
           conference_name: string
           conferences: Json

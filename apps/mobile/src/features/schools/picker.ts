@@ -24,6 +24,8 @@ export type School = {
   sports: string[];
   team_ids: string[];
   theme_team_id: string | null;
+  /** ESPN's abbreviation for the badge ("FIU"); null for an old row. */
+  abbreviation?: string | null;
 };
 
 /** What a new fan follows until they say otherwise: the two big ones. */

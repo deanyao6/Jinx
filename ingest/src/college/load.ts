@@ -161,6 +161,26 @@ export async function load(log: (s: string) => void = console.log): Promise<void
     })),
     'key',
   );
+  // A college venue an earlier load wrote under a key the seed no longer has (a rerun of the
+  // geocoder can rename or merge one) goes, when nothing refers to it.
+  const keep = new Set(fresh.map((v) => v.key));
+  const stale = (
+    await selectAll<{ id: string; key: string }>(db, 'venues', 'id, key', (q) =>
+      q.like('key', 'college-%'),
+    )
+  ).filter((v) => !keep.has(v.key));
+  let pruned = 0;
+  for (const v of stale) {
+    const used = await db.from('games').select('id').eq('venue_id', v.id).limit(1);
+    const home = await db.from('teams').select('id').eq('home_venue_id', v.id).limit(1);
+    if ((used.data ?? []).length || (home.data ?? []).length) continue;
+    await db.from('communities').delete().eq('venue_id', v.id);
+    const { error } = await db.from('venues').delete().eq('id', v.id);
+    if (error) throw new Error(`prune venue ${v.key}: ${error.message}`);
+    pruned++;
+  }
+  if (stale.length)
+    log(`venues: pruned ${pruned} of ${stale.length} no longer in the seed (the rest are in use)`);
   const venueId = new Map(
     (await selectAll<{ id: string; key: string }>(db, 'venues', 'id, key')).map((r) => [
       r.key,

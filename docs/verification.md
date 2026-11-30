@@ -1297,3 +1297,32 @@ Indiana (event `401932617`) was on the 2026-11-29 men's board for a 7 pm ET kick
 November 30th at 7:00 PM EST" (summary `header.competitions[0].date` 2026-12-01T00:00Z). A
 reader that syncs one day at a time must not treat a match missing from its board as cancelled:
 look the event up by id. A second loop captures it on 11-30 under `2026-11-30/usa.ncaa.m.1/`.
+
+### College venues (session F, step 5) — PLACED 2026-11-30
+
+`ingest/src/college/venues.ts` collected every venue a game with a Division I side used from
+2016 on: football and basketball from the sportsdataverse schedules (football addresses from
+ESPN's core `venues/{id}`), soccer from ESPN's day boards (about 3,100 requests). **1,600 ESPN
+venue ids** (football 436, basketball 794, soccer 370), on 148,742 games. `seed/scripts/college_venues.py`
+placed them into **1,556 rows**:
+
+- **119 are pro venues** the college ids join (Lincoln Financial Field for Temple, Ford Field,
+  Madison Square Garden, Chase Center, Gillette Stadium, Wrigley Field...): 55 by a shared ESPN
+  id (college basketball shares the NBA's ids, soccer MLS's), the rest within 300 m with a word
+  of the name in common.
+- **959 placed by OpenStreetMap Nominatim** and **57 by their Wikipedia article's coordinate**,
+  each within 30 km of ESPN's city; zones from timezonefinder, elevations from USGS.
+- **485 not placed** (33,633 games, 22.6%): mostly small gyms and soccer fields, and arenas whose
+  OSM names differ from ESPN's sponsored ones (The Barn, Global Credit Union Arena, Purcell
+  Pavilion). They are rows **without coordinates**, so games link and stamps name them; their
+  zone comes from ESPN's city (20 without even a city have none), and check-in cannot verify
+  proximity there. `seed/college_venues.json` lists them under `misses`, by games played, for a
+  later pass (a hand-kept coordinate file, as MLS had, would close the top hundred quickly).
+- **Team homes**: 1,282 teams have one, each its most-used home venue **within 50 km of its
+  school's city** (the arena's, `reference.ts`). 53 far "homes" were refused and listed in
+  `home_misses`, nearly all tournament hosts filed as non-neutral (Stanford women's soccer at CPKC
+  Stadium) and a few ESPN errors; the team then takes its next venue within range.
+- **212 rows have no state**: soccer boards and some football venues give none, and Nominatim
+  supplies it only where it placed the venue. The `new_state` badge treats null as never new.
+- Checked on local after the load: Ohio State plays at Ohio Stadium and the Schottenstein Center,
+  Temple at Lincoln Financial Field, Illinois at Memorial Stadium (Gies) in Champaign.

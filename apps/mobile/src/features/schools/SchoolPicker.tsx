@@ -32,6 +32,10 @@ import { fetchTeams, useSchoolDirectory, useSearchSchools } from './queries';
 type Props = {
   selected: Team[];
   onChange: (teams: Team[]) => void;
+  /** Development builds only: a deep link's `?schoolQuery=` and `?openConference=`, so a
+   * scripted walk can show search and a conference section (the simulator takes no taps). */
+  initialQuery?: string;
+  initialOpen?: string;
 };
 
 /**
@@ -42,11 +46,13 @@ type Props = {
  * pick adds; a school already picked is unpicked whole. Plain names in the school's colours,
  * never a logo or an association's mark.
  */
-export function SchoolPicker({ selected, onChange }: Props) {
+export function SchoolPicker({ selected, onChange, initialQuery, initialOpen }: Props) {
   const theme = useTheme();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(__DEV__ ? (initialQuery ?? '') : '');
   const [sports, setSports] = useState<CollegeSport[]>(() => followedSports(selected));
-  const [open, setOpen] = useState<Set<string>>(new Set());
+  const [open, setOpen] = useState<Set<string>>(
+    new Set(__DEV__ && initialOpen ? [initialOpen] : []),
+  );
   const [busy, setBusy] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
 
@@ -80,7 +86,7 @@ export function SchoolPicker({ selected, onChange }: Props) {
     return (
       <TeamTheme key={s.school_id} team={s.theme_team_id ?? NEUTRAL_TEAM_KEY}>
         <PickRow
-          badge={s.short_name.slice(0, 3).toUpperCase()}
+          badge={(s.abbreviation || s.short_name.slice(0, 3)).toUpperCase()}
           title={s.short_name}
           meta={meta || null}
           selected={on}

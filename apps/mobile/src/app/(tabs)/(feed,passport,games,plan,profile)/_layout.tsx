@@ -44,6 +44,7 @@ const OWN_HEADER = new Set([
   'settings/favorites/league',
   'settings/favorites/players',
   'settings/favorites/roster',
+  'settings/favorites/schools',
   'settings/favorites/teams',
 ]);
 

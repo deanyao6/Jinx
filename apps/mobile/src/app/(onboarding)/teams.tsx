@@ -8,6 +8,7 @@ import { Loading } from '@/components/Loading';
 import { Notice, errorMessage } from '@/components/Notice';
 import { Screen } from '@/components/Screen';
 import { StepIntro } from '@/features/onboarding/ui/StepIntro';
+import { useDevPickerParams } from '@/features/schools/devParams';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
 import { SectionHeader } from '@/components/SectionHeader';
 import { TeamTiles } from '@/features/onboarding/ui/TeamTiles';
@@ -68,6 +69,7 @@ function TeamsPage({
 }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const devPicker = useDevPickerParams();
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.screen }}>
       <Screen>
@@ -81,7 +83,7 @@ function TeamsPage({
         <TeamTiles selected={selected} onChange={onChange} />
         {/* College is picked by school, not team: about 365 schools do not fit the tiles above. */}
         <SectionHeader title="College" />
-        <SchoolPicker selected={selected} onChange={onChange} />
+        <SchoolPicker selected={selected} onChange={onChange} {...devPicker} />
       </Screen>
       {/* Sixty teams is a long scroll, so the one action stays in reach under it. */}
       <View

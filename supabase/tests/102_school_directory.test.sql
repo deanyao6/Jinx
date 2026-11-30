@@ -3,7 +3,7 @@
 -- fixtures, so it passes on CI's empty database and on the loaded local one.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(14);
+select plan(15);
 
 insert into public.conferences (id, key, name, short_name) values
   ('f1020000-0000-4000-8000-0000000000c1', 'f102-old', 'F102 Old Conference', 'F102 Old'),
@@ -51,6 +51,8 @@ select is((select conference_key from public.search_schools('fmoverx') where key
 select is((select team_ids from public.search_schools('fmoverx') where key = 'f102-mover'),
   array['f1020000-0000-4000-8000-0000000000b2','f1020000-0000-4000-8000-0000000000b1']::uuid[],
   'search returns the school''s teams');
+select is((select distinct abbreviation from public.school_directory() where key = 'f102-mover'), 'FMV',
+  'the badge reads the team''s abbreviation');
 select is((select tier from public.search_schools('fmov') where key = 'f102-mover'), 1, 'a prefix is tier 1');
 
 select is((select array_agg(short_label order by id) from public.sports where id like 'ncaa%'),
