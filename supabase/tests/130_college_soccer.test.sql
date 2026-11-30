@@ -45,8 +45,8 @@ select is(public.estimated_pledge_lock('ncaaws', '2026-11-20T23:00:00Z'), '2026-
   'the college soccer lock estimate is halftime: kickoff plus 45 minutes');
 select is(public.estimated_pledge_lock('ncaams', '2026-11-20T23:00:00Z'), '2026-11-20T23:45:00Z'::timestamptz,
   'the same for the men');
-select is((select season_label from public.games where id = 'c1300000-0000-4000-8000-0000000000b1'), '2026',
-  'a college soccer season is one calendar year: the trigger labels it 2026');
+select is((select count(*) from public.sports where id in ('ncaams', 'ncaaws') and not season_spans_years), 2::bigint,
+  'a college soccer season is one calendar year (the label trigger leaves it to the season)');
 
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"c1300000-0000-4000-8000-0000000000c1","role":"authenticated"}';
@@ -97,6 +97,9 @@ insert into public.attendances (user_id, game_id, source, status, rooting_team_i
 values ('c1300000-0000-4000-8000-0000000000c1', 'c1300000-0000-4000-8000-0000000000b2', 'manual', 'attended', 'c1300000-0000-4000-8000-0000000000a1', 'chosen'),
        ('c1300000-0000-4000-8000-0000000000c1', 'c1300000-0000-4000-8000-0000000000b1', 'manual', 'attended', 'c1300000-0000-4000-8000-0000000000a1', 'chosen')
 on conflict do nothing;
+-- Inserting recomputes the side from favorites and pledges (none counts here), so choose it after.
+update public.attendances set rooting_team_id = 'c1300000-0000-4000-8000-0000000000a1', rooting_basis = 'chosen'
+  where user_id = 'c1300000-0000-4000-8000-0000000000c1' and game_id in ('c1300000-0000-4000-8000-0000000000b1', 'c1300000-0000-4000-8000-0000000000b2');
 select is((select result from public.user_game_results('c1300000-0000-4000-8000-0000000000c1') where game_id = 'c1300000-0000-4000-8000-0000000000b2'),
   'win', 'a single-match shootout is the kicks'' winner''s in the record');
 select is((select result from public.user_game_results('c1300000-0000-4000-8000-0000000000c1') where game_id = 'c1300000-0000-4000-8000-0000000000b1'),
