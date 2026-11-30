@@ -1,6 +1,7 @@
 import type { Team } from '@/features/teams/queries';
 
 import {
+  conferenceLine,
   followedSports,
   groupByConference,
   isPicked,
@@ -125,5 +126,20 @@ describe('asking which', () => {
   it('places a school', () => {
     expect(placeLine(osu)).toBe('Columbus, OH');
     expect(placeLine({ home_city: null, state: 'OH' })).toBe('OH');
+  });
+});
+
+describe('a school in two conferences', () => {
+  it('a search result names every conference, basketball first', () => {
+    expect(
+      conferenceLine({
+        conference_name: 'Big East',
+        conferences: [
+          { key: 'big-east', name: 'Big East', sports: ['ncaamb', 'ncaawb'] },
+          { key: 'pioneer-football', name: 'Pioneer', sports: ['ncaaf'] },
+        ],
+      }),
+    ).toBe('Big East · Pioneer');
+    expect(conferenceLine({ conference_name: 'SEC', conferences: null })).toBe('SEC');
   });
 });

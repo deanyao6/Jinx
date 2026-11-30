@@ -4746,11 +4746,20 @@ export type Database = {
         Returns: string
       }
       rotate_inbound_token: { Args: never; Returns: string }
+      school_conferences: {
+        Args: never
+        Returns: {
+          conference_id: string
+          school_id: string
+          sports: string[]
+        }[]
+      }
       school_directory: {
         Args: never
         Returns: {
           conference_key: string
           conference_name: string
+          conference_sports: string[]
           home_city: string
           key: string
           name: string
@@ -4830,6 +4839,7 @@ export type Database = {
         Returns: {
           conference_key: string
           conference_name: string
+          conferences: Json
           home_city: string
           key: string
           match_alias: string

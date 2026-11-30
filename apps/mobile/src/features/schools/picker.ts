@@ -17,6 +17,10 @@ export type School = {
   state: string | null;
   conference_key: string | null;
   conference_name: string | null;
+  /** The school's sports in this conference (a directory row is one school in one conference). */
+  conference_sports?: string[] | null;
+  /** Every conference the school's teams are in, basketball's first (search results). */
+  conferences?: { key: string; name: string; sports: string[] }[] | null;
   sports: string[];
   team_ids: string[];
   theme_team_id: string | null;
@@ -100,6 +104,12 @@ export function whichQuestion(
   const close = results.filter((r) => r.tier <= 1);
   if (!q || close.length < 2) return null;
   return `${close.length} schools match "${q}". Which one?`;
+}
+
+/** "Big East · Pioneer" for a search result; the one conference for a directory row. */
+export function conferenceLine(s: Pick<School, 'conference_name' | 'conferences'>): string | null {
+  const names = (s.conferences ?? []).map((c) => c.name);
+  return names.length ? names.join(' · ') : s.conference_name;
 }
 
 /** "Columbus, OH" or "OH" or null, for the row's meta line. */

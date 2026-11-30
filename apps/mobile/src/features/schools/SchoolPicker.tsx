@@ -20,6 +20,7 @@ import {
   PICKER_SPORTS,
   followedSports,
   groupByConference,
+  conferenceLine,
   isPicked,
   placeLine,
   toggleSchool,
@@ -75,7 +76,7 @@ export function SchoolPicker({ selected, onChange }: Props) {
     const on = isPicked(s, selected);
     const place = placeLine(s);
     const meta =
-      busy === s.school_id ? 'Adding…' : [place, s.conference_name].filter(Boolean).join(' · ');
+      busy === s.school_id ? 'Adding…' : [place, conferenceLine(s)].filter(Boolean).join(' · ');
     return (
       <TeamTheme key={s.school_id} team={s.theme_team_id ?? NEUTRAL_TEAM_KEY}>
         <PickRow
