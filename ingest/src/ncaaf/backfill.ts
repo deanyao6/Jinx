@@ -82,22 +82,7 @@ class Writer {
     if (error) throw new Error(`teams: ${error.message}`);
     const taken = new Set(((data ?? []) as { abbreviation: string }[]).map((t) => t.abbreviation));
     teams = uniqueAbbreviations(teams, taken);
-    await upsertRows(
-      this.db,
-      'teams',
-      teams.map((t) => ({
-        sport_id: 'ncaaf',
-        name: t.name,
-        nickname: t.name,
-        city: '',
-        abbreviation: t.abbreviation,
-        active: true,
-        provider: NCAAF_PROVIDER,
-        provider_team_id: t.id,
-        franchise_id: `ncaaf-${t.id}`,
-      })),
-      'provider,provider_team_id',
-    );
+    await upsertRows(this.db, 'teams', teams.map(outsideTeamRow), 'provider,provider_team_id');
     this.newTeams += teams.length;
     this.teamMap = await loadTeamMap(this.db, NCAAF_PROVIDER);
   }

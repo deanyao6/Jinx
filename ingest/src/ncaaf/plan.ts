@@ -65,3 +65,25 @@ export function uniqueAbbreviations(
     return { ...t, abbreviation };
   });
 }
+
+/**
+ * The `teams` row of an opponent from outside the foundation's seed (below Division I, mostly).
+ * No school, so no favorite and no school community; and **inactive**, so nothing that lists
+ * current teams offers it and `seed_official_communities()` never makes it an official fan
+ * community (D7). Its games still show: a game reads its two teams by id, whatever `active` says,
+ * as a relocated franchise's games do.
+ */
+export function outsideTeamRow(t: NewTeam): Record<string, unknown> {
+  return {
+    sport_id: 'ncaaf',
+    name: t.name,
+    // The school's own name ("Valdosta State"), never the abbreviation, which may carry an id.
+    nickname: t.name,
+    city: '',
+    abbreviation: t.abbreviation,
+    active: false,
+    provider: 'espn_ncaaf',
+    provider_team_id: t.id,
+    franchise_id: `ncaaf-${t.id}`,
+  };
+}

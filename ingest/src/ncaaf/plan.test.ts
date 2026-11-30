@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { seasonOf } from './backfill.js';
-import { gameDays, missingTeams, needsEspn, uniqueAbbreviations } from './plan.js';
+import { gameDays, missingTeams, needsEspn, outsideTeamRow, uniqueAbbreviations } from './plan.js';
 import { parseSdvFootball } from './schedule.js';
 
 const csv = readFileSync(
@@ -44,6 +44,23 @@ describe('the football backfill plan', () => {
       new Set(['ALA', 'OSU']),
     );
     expect(out.map((t) => t.abbreviation)).toEqual(['ALA-9001', 'QUI', 'QUI-9003']);
+  });
+
+  it('an outside opponent is inactive, has no school, and is named by its name', () => {
+    const row = outsideTeamRow({ id: '2674', name: 'Valdosta State', abbreviation: 'VAL-2674' });
+    expect(row).toEqual({
+      sport_id: 'ncaaf',
+      name: 'Valdosta State',
+      nickname: 'Valdosta State',
+      city: '',
+      abbreviation: 'VAL-2674',
+      active: false,
+      provider: 'espn_ncaaf',
+      provider_team_id: '2674',
+      franchise_id: 'ncaaf-2674',
+    });
+    // No school_id key at all: the column stays null, so no favorite and no school community.
+    expect(Object.keys(row)).not.toContain('school_id');
   });
 
   it('asks ESPN only for what the file lacks', async () => {
