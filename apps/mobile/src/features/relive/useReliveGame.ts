@@ -51,6 +51,8 @@ export const CHART_LABELS: Readonly<Record<string, ReliveFixture['chartLabels']>
   nfl: { left: 'Kickoff', middle: 'Halftime', right: 'Final' },
   nba: { left: 'Tip-off', middle: 'Halftime', right: 'Final' },
   mls: { left: 'Kick-off', middle: 'Halftime', right: 'Full time' },
+  ncaamb: { left: 'Tip-off', middle: 'Halftime', right: 'Final' },
+  ncaawb: { left: 'Tip-off', middle: 'Halftime', right: 'Final' },
 };
 
 export function chartLabelsForSport(sportId: string): ReliveFixture['chartLabels'] {

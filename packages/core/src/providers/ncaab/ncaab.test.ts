@@ -32,7 +32,9 @@ import {
   ncaabSeasonLabel,
   outsideTeamRow,
 } from './games.js';
+import { findNcaabEvent, ncaabScoreboardUrl, parseNcaabLiveState } from './live.js';
 import { detectNcaabMoments, isRareNcaabMoment } from './moments.js';
+import type { EspnNflEvent } from '../nfl/live.js';
 import {
   type NcaabEspnSummary,
   ncaabAttendance,
@@ -1127,5 +1129,76 @@ describe('a game from sportsdataverse history matches the same game from the sco
         statusCompleted: false,
       })!.status,
     ).toBe('postponed');
+  });
+});
+
+describe('the live board the phone reads', () => {
+  const board = (name: string) =>
+    JSON.parse(readFileSync(path.join(FIX, name), 'utf8')) as EspnNflEvent;
+  const at = '2026-01-10T20:00:00Z';
+
+  it('asks for the Division I board of the Eastern date', () => {
+    // 01:19Z on April 5 is the evening of April 4 in the East: the 2016 final.
+    expect(ncaabScoreboardUrl('ncaamb', '2016-04-05T01:19Z')).toBe(
+      'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=500&dates=20160404',
+    );
+    expect(ncaabScoreboardUrl('ncaawb', '2025-04-06T19:00Z')).toContain(
+      'womens-college-basketball/scoreboard?groups=50&limit=500&dates=20250406',
+    );
+  });
+
+  it('matches the game by ESPN id and reads a final', () => {
+    const e = board('mcbb-scoreboard-event-400873651.json');
+    expect(findNcaabEvent({ events: [e] }, '400873651')).toBe(e);
+    expect(findNcaabEvent({ events: [e] }, '1')).toBeNull();
+    expect(parseNcaabLiveState(e, at)).toEqual({
+      status: 'final',
+      inning: 2,
+      inningState: 'end',
+      clock: null,
+      homeScore: 74,
+      awayScore: 77,
+      fetchedAt: at,
+    });
+  });
+
+  it('reads a half under way, and the pledge locks at 8:00 of the first half from it', () => {
+    const e = board('mcbb-scoreboard-event-400873651.json');
+    const live = (period: number, clock: string, name = 'STATUS_IN_PROGRESS') => {
+      const c = e.competitions[0]!;
+      return parseNcaabLiveState(
+        {
+          ...e,
+          competitions: [
+            {
+              ...c,
+              status: {
+                period,
+                displayClock: clock,
+                type: { name, state: 'in', completed: false },
+              },
+            },
+          ],
+        },
+        at,
+      )!;
+    };
+    expect(live(1, '8:01')).toMatchObject({
+      status: 'live',
+      inning: 1,
+      inningState: 'live',
+      clock: '8:01',
+    });
+    expect(live(1, '0:00', 'STATUS_HALFTIME')).toMatchObject({
+      inningState: 'halftime',
+      clock: null,
+    });
+    const start = '2016-04-05T01:19:00Z';
+    expect(estimatedLock('ncaamb', start, live(1, '8:01'), at).locked).toBe(false);
+    expect(estimatedLock('ncaamb', start, live(1, '8:00'), at).locked).toBe(true);
+    // A first poll at halftime has no clock: the half is over, so it is locked.
+    expect(estimatedLock('ncaamb', start, live(1, '0:00', 'STATUS_HALFTIME'), at).locked).toBe(
+      true,
+    );
   });
 });

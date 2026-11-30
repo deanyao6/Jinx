@@ -154,7 +154,11 @@ export function estimatedLock(
     const pastFirst =
       (live.inning ?? 0) > 1 ||
       ((live.inning ?? 0) === 1 && live.inningState === 'end') ||
-      (inLockPeriod && clockLeft != null && clockLeft <= rule.lockAt!.secondsRemaining) ||
+      // A lock inside the period: the clock reaches it, or the period is over (halftime ends the
+      // 1st half, and the clock is gone by then).
+      (inLockPeriod &&
+        (live.inningState === 'halftime' ||
+          (clockLeft != null && clockLeft <= rule.lockAt!.secondsRemaining))) ||
       live.status === 'final';
     if (pastFirst)
       return {

@@ -20,6 +20,9 @@ import {
   ESPN_NFL_SCOREBOARD_URL,
   easternDateOf,
   findEspnNflEvent,
+  findNcaabEvent,
+  ncaabScoreboardUrl,
+  parseNcaabLiveState,
   parseCdnLiveState,
   parseEspnNflLiveState,
   parseMlsKeyEvents,
@@ -27,6 +30,7 @@ import {
   type CdnScoreboardGame,
   type EspnNflScoreboard,
   type MlsPlay,
+  type NcaabSport,
 } from '@jinx/core';
 
 import type { LiveState } from '@/features/checkin/lock';
@@ -168,11 +172,31 @@ export const nflLiveFeed: LiveFeed = {
   },
 };
 
+/**
+ * ESPN's Division I scoreboard for the game's Eastern date, men's or women's, matched by ESPN's
+ * id (`provider_game_id`). The period in `inning`, `live`, `halftime` or `end` in `inning_state`.
+ */
+export function ncaabLiveFeed(sport: NcaabSport): LiveFeed {
+  return {
+    sport,
+    pollMs: 30_000,
+    async fetchLive(game, now = new Date().toISOString()) {
+      if (!game.provider_game_id) return null;
+      const doc = await getJson<EspnNflScoreboard>(ncaabScoreboardUrl(sport, game.scheduled_start));
+      const event = findNcaabEvent(doc, game.provider_game_id);
+      const live = event ? parseNcaabLiveState(event, now) : null;
+      return live ? toRow(live) : null;
+    },
+  };
+}
+
 /** The feeds the app reads itself. A sport not here reads `game_live_state` (MLB). */
 export const CLIENT_LIVE_FEEDS: Readonly<Record<string, LiveFeed>> = {
   nba: nbaLiveFeed,
   mls: mlsLiveFeed,
   nfl: nflLiveFeed,
+  ncaamb: ncaabLiveFeed('ncaamb'),
+  ncaawb: ncaabLiveFeed('ncaawb'),
 };
 
 export function clientLiveFeed(sport: string | null | undefined): LiveFeed | undefined {

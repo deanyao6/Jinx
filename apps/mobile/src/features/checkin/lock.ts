@@ -10,7 +10,16 @@ export type Sport = 'mlb' | 'nfl' | 'nba' | string;
  * a first score locks it, and whether there is live state to read.
  */
 export const LOCK_RULES: Readonly<
-  Record<string, { estimateMinutes: number; firstScoreLocks: boolean; live: boolean }>
+  Record<
+    string,
+    {
+      estimateMinutes: number;
+      firstScoreLocks: boolean;
+      live: boolean;
+      /** A lock inside a period, read from the clock: 8:00 left in the 1st half. */
+      lockAt?: { period: number; secondsRemaining: number };
+    }
+  >
 > = {
   mlb: { estimateMinutes: 30, firstScoreLocks: true, live: true },
   // The phone reads ESPN's NFL scoreboard since 2026-09-23 (features/live/feeds.ts), so the
@@ -21,7 +30,23 @@ export const LOCK_RULES: Readonly<
   // so the estimate without a feed is a quarter of an hour.
   nba: { estimateMinutes: 30, firstScoreLocks: false, live: true },
   mls: { estimateMinutes: 15, firstScoreLocks: true, live: true },
+  // College basketball: the phone reads ESPN's Division I scoreboard (features/live/feeds.ts).
+  // Men lock at 8:00 left in the 1st half, women at the end of the 1st quarter (SPEC 6.4 for
+  // college; pledge.ts LOCK_RULES).
+  ncaamb: {
+    estimateMinutes: 20,
+    firstScoreLocks: false,
+    live: true,
+    lockAt: { period: 1, secondsRemaining: 8 * 60 },
+  },
+  ncaawb: { estimateMinutes: 25, firstScoreLocks: false, live: true },
 };
+
+/** "7:59" or "0:42.3" to whole seconds; null for anything else. */
+function clockSeconds(clock: string | null | undefined): number | null {
+  const m = /^(\d+):(\d+)/.exec(clock ?? '');
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
 
 function rule(sport: Sport) {
   return LOCK_RULES[sport] ?? LOCK_RULES['mlb']!;
@@ -115,8 +140,16 @@ export function estimateLock(
     return { at: live.fetched_at, locked: true, reason: 'first_score' };
   }
   const inning = live.inning ?? 0;
+  const left = clockSeconds(live.clock);
   const pastFirst =
-    inning > 1 || (inning === 1 && live.inning_state === 'end') || live.status === 'final';
+    inning > 1 ||
+    (inning === 1 && live.inning_state === 'end') ||
+    // A lock inside the period: the clock reaches it, or the period is over (halftime ends the
+    // 1st half, and the clock is gone by then).
+    (r.lockAt != null &&
+      inning === r.lockAt.period &&
+      (live.inning_state === 'halftime' || (left != null && left <= r.lockAt.secondsRemaining))) ||
+    live.status === 'final';
   if (pastFirst) return { at: live.fetched_at, locked: true, reason: 'end_of_first' };
   // Scoreless in the first: the fallback timer stays the visible target, but never before the next poll.
   const at = new Date(Math.max(Date.parse(fallbackAt), Date.parse(live.fetched_at) + MIN));
@@ -139,6 +172,8 @@ export const LOCK_RULE_COPY: Readonly<Record<string, string>> = {
   nfl: 'Locks at the first score or 10:00 left in Q1 (estimated)',
   nba: 'Locks at the end of the 1st quarter',
   mls: 'Locks at the first goal or halftime',
+  ncaamb: 'Locks at 8:00 left in the 1st half',
+  ncaawb: 'Locks at the end of the 1st quarter',
 };
 
 export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
@@ -146,6 +181,8 @@ export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
   nfl: 'or the moment anyone scores',
   nba: 'about 30 minutes after tip-off',
   mls: 'or the moment anyone scores',
+  ncaamb: 'about 20 minutes after tip-off',
+  ncaawb: 'about 25 minutes after tip-off',
 };
 
 /** Plain-language lock rule for the sport. */

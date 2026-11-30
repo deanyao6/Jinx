@@ -83,7 +83,7 @@ const college = (
   c: string | null = C,
 ): Record<string, string> => {
   const out: Record<string, string> = {};
-  const rows: Array<[string, string | null]> = [
+  const rows: [string, string | null][] = [
     ['ncaaf', a],
     ['ncaamb', b],
     ['ncaawb', b],
@@ -124,14 +124,14 @@ const ALLOWLIST: Record<string, string> = {
   ...college(
     'app LOCK_RULES (check-in)',
     `${A}: until then it falls back to MLB's rule`,
-    `${B}: until then it falls back to MLB's rule`,
+    DONE,
     `${C}: until then it falls back to MLB's rule`,
   ),
-  ...college('app LOCK_RULE_COPY'),
-  ...college('app LOCK_NOTE_COPY'),
-  ...college('app EGG_SPORTS', A, B, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CLIENT_LIVE_FEEDS', A, B, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CHART_LABELS (Relive)', A, B, `${C}: no Relive for college soccer`),
+  ...college('app LOCK_RULE_COPY', A, DONE),
+  ...college('app LOCK_NOTE_COPY', A, DONE),
+  ...college('app EGG_SPORTS', A, DONE, `${C}: ${NO_LIVE_SOCCER}`),
+  ...college('app CLIENT_LIVE_FEEDS', A, DONE, `${C}: ${NO_LIVE_SOCCER}`),
+  ...college('app CHART_LABELS (Relive)', A, DONE, `${C}: no Relive for college soccer`),
 };
 
 /** Sports whose rows must all be real. A, B and C each add theirs as their last step. */
