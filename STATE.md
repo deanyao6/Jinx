@@ -264,6 +264,37 @@ Known gaps recorded by the sessions, none of them blockers for `main`:
    **ticket forwarding** (Email Routing on Cloudflare, `wrangler login` once): the exact steps
    are in `docs/prompts/next-wave.md` section H.
 
+**College football is built on branch `college-football`, without a database yet (session A,
+2026-11-29).** Brief: `docs/prompts/college/01_football.md`; the foundation it stands on is
+session F's (`college`). Docker stayed off (CLAUDE.md), so **everything below is proven by unit
+tests on real fixtures and by CI's pgTAP on an empty database, and nothing has been loaded,
+logged or walked on a simulator**: no college football game is in any database.
+What exists: the ESPN parsers (`packages/core/src/providers/ncaaf/`: scoreboard event, summary,
+roster), tested on ten real summaries from the 2006 Rose Bowl to 2024; postseason naming by
+bowl lineage over every note sportsdataverse has carried since 2001; moments (the NFL's, plus a
+21-point comeback, three or more overtimes, a final-play return touchdown, an upset of a
+top-10 team by an unranked one, 300 rushing and 500 passing yards); the pledge lock (first
+score or the end of the first quarter); scoring copy ("45-yard touchdown catch, Jeremiah
+Smith"); Relive on ESPN's own win probability, or a state model for games before about 2016;
+Elo fitted without a database (log loss 0.5197, `docs/elo-backtest.md`); the phone's live feed
+(`scoreboard/{eventId}`, 16 KB a poll), lock copy, halftime confetti, reactions; ticket
+parsing; the welcome wall (postseason and ranked-against-ranked only) and Wrapped; the ingest
+scripts (`ingest/src/ncaaf/`: backfill, detail, rosters, honors) and a workflow that stays off
+until hosted has the migrations (`COLLEGE_FOOTBALL_INGEST_ENABLED`); migrations
+`20261201010000` and `20261201010100`, pgTAP `110`.
+**Not done, and known:** the backfill has never run (per-season counts and the database size
+are unrecorded); no game has been detailed, so Relive's five-game check against ESPN's core
+plays feed (`ingest/src/verify/relive.ts`) has not run; storylines have not been generated for
+a college game; nothing has been seen on a simulator or a device; the live feed has only been
+read against a final. ESPN's scoring list is unusable for some games (the 2024 eight-overtime
+Georgia Tech at Georgia game): those keep a score and a box score and get no timeline and no
+Relive. The FCS title game is not a schedule-famous game (the last postseason game of a season
+is the CFP's). 2002 has no bulk file with FCS games and is read from ESPN day by day. Facts:
+`docs/verification.md`, "College football".
+**A college card on the welcome wall breaks the wall for builds 4 and 5**: they accept four
+sports and ignore a payload that names a fifth, falling back to the six bundled cards. It only
+matters once hosted holds college games.
+
 **Social v2, prompt 1, on `main` since 2026-09-23 (merged as f014693; on local, not on hosted).**
 Briefs: `docs/prompts/social/`, and `00_repo_reality.md` wins where they disagree. Five tabs,
 Feed, Passport, Games, Plan, Profile, each its own stack: `app/(tabs)/(<tab>)/` holds what one
