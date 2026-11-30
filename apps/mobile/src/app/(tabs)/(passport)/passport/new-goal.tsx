@@ -1,4 +1,4 @@
-import { GOAL_TEMPLATES, type Sport } from '@jinx/core';
+import { GOAL_TEMPLATES } from '@jinx/core';
 import { useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -7,6 +7,7 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { CheckRow } from '@/components/CheckRow';
 import { Chip } from '@/components/Chip';
+import { SportChips } from '@/features/sports/SportChips';
 import { FormScreen } from '@/components/FormScreen';
 import { Notice, errorMessage } from '@/components/Notice';
 import { IconPlus } from '@/components/reference/icons';
@@ -28,7 +29,7 @@ import { useCreateGoal } from '@/features/goals/queries';
 import { OptionCard } from '@/features/goals/ui/OptionCard';
 import { templateMeta } from '@/features/goals/ui/templateMeta';
 import { useFavoriteTeams } from '@/features/profile/queries';
-import { currentSeason, sportLabel } from '@/lib/format';
+import { currentSeason } from '@/lib/format';
 import { useTheme } from '@/theme/ThemeProvider';
 
 const EVENTS = [
@@ -232,21 +233,7 @@ export default function NewGoalScreen() {
           {/* Chips sit on the canvas, not in a card: an unselected chip is the card colour. */}
           <View style={{ marginBottom: theme.spacing.md }}>
             <SectionHeader title="Sport" />
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-              <Chip
-                label="Any"
-                selected={custom.sport === null}
-                onPress={() => patch({ sport: null })}
-              />
-              {(['mlb', 'nfl', 'nba', 'mls'] as Sport[]).map((sp) => (
-                <Chip
-                  key={sp}
-                  label={sportLabel(sp)}
-                  selected={custom.sport === sp}
-                  onPress={() => patch({ sport: sp })}
-                />
-              ))}
-            </View>
+            <SportChips any="Any" selected={custom.sport} onSelect={(sp) => patch({ sport: sp })} />
           </View>
           <View style={{ marginBottom: theme.spacing.md }}>
             <SectionHeader title="Moment in the game" />

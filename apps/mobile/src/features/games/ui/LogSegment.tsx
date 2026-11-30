@@ -5,6 +5,7 @@ import { ScrollView, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
+import { SportChips } from '@/features/sports/SportChips';
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorNotice } from '@/components/ErrorNotice';
 import { GameRow } from '@/components/GameRow';
@@ -13,11 +14,9 @@ import { TextField } from '@/components/TextField';
 import { useMyAttendances } from '@/features/attendances/queries';
 import { hasSearchInput, useSearchGames, type GameSearchParams } from '@/features/games/queries';
 import { useSearchTeams } from '@/features/teams/queries';
-import { isIsoDate, seasonOptions, sportLabel } from '@/lib/format';
+import { isIsoDate, seasonOptions } from '@/lib/format';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useDebounced } from './useDebounced';
-
-const SPORTS = ['mlb', 'nfl', 'nba', 'mls'] as const;
 
 type Props = {
   /** Prefill from an import that could not be matched (teams and the ticket date). */
@@ -82,16 +81,9 @@ export function LogSegment({ initialQuery = '', initialDate = '' }: Props) {
         </View>
       ) : null}
 
+      <SportChips toggle selected={sport} onSelect={(s) => setSport(s)} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
         {team ? <Chip label={team.name} selected onPress={() => setTeam(null)} /> : null}
-        {SPORTS.map((s) => (
-          <Chip
-            key={s}
-            label={sportLabel(s)}
-            selected={sport === s}
-            onPress={() => setSport(sport === s ? null : s)}
-          />
-        ))}
         <Chip
           label={season ? String(season) : 'Season'}
           selected={season != null}

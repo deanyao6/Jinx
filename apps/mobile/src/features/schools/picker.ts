@@ -94,7 +94,7 @@ export function groupByConference(schools: readonly School[]): ConferenceSection
  */
 export function whichQuestion(
   query: string,
-  results: ReadonlyArray<Pick<School, 'short_name'> & { tier: number }>,
+  results: readonly (Pick<School, 'short_name'> & { tier: number })[],
 ): string | null {
   const q = query.trim();
   const close = results.filter((r) => r.tier <= 1);

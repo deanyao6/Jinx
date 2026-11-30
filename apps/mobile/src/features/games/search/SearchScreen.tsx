@@ -5,6 +5,7 @@ import { View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { SportChips } from '@/features/sports/SportChips';
 import { FormScreen } from '@/components/FormScreen';
 import { GameRow } from '@/components/GameRow';
 import { Loading } from '@/components/Loading';
@@ -124,17 +125,14 @@ export function SearchScreen({
       <Text variant="caption" color="muted">
         A year means calendar year. Add “season” to search by season.
       </Text>
+      <View style={{ marginTop: 12 }}>
+        <SportChips
+          toggle
+          selected={filters.sport}
+          onSelect={(sport) => setFilters((old) => ({ ...old, sport: sport ?? undefined }))}
+        />
+      </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginVertical: 12 }}>
-        {['mlb', 'nfl', 'nba', 'mls'].map((sport) => (
-          <Chip
-            key={sport}
-            label={sport.toUpperCase()}
-            selected={filters.sport === sport}
-            onPress={() =>
-              setFilters((old) => ({ ...old, sport: old.sport === sport ? undefined : sport }))
-            }
-          />
-        ))}
         <Chip label="Dates" selected={showDates} onPress={() => setShowDates(!showDates)} />
         <Chip
           label="Past"
