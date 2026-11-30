@@ -4,6 +4,7 @@
 import { detectMlbMoments } from '../providers/mlb/moments.js';
 import { detectMlsMoments } from '../providers/mls/detail.js';
 import { detectNbaMoments } from '../providers/nba/moments.js';
+import { detectNcaafMoments } from '../providers/ncaaf/moments.js';
 import { detectNflMoments } from '../providers/nfl/moments.js';
 import {
   appearanceRows,
@@ -200,13 +201,14 @@ export interface DetailWriteResult {
 
 /** The moment detectors, by the sport the plays belong to. */
 export const MOMENT_DETECTORS: Record<
-  'mlb' | 'nfl' | 'nba' | 'mls',
+  CanonicalGameDetail['plays']['sport'],
   (d: CanonicalGameDetail) => GameEvent[]
 > = {
   mlb: detectMlbMoments,
   nfl: detectNflMoments,
   nba: detectNbaMoments,
   mls: detectMlsMoments,
+  ncaaf: detectNcaafMoments,
 };
 
 /**

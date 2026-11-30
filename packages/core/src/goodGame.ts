@@ -93,7 +93,18 @@ export const GOOD_GAME_RULES: Readonly<Record<Sport, GoodGameRule>> = {
     isGood: (l) =>
       n(l.goals) >= 1 || n(l.assists) >= 1 || (l.gk === true && l.clean_sheet === true),
   },
-  ncaaf: pendingRule('A'),
+  // College football reads the same line as the NFL, from ESPN's box score.
+  ncaaf: {
+    summary:
+      'a touchdown, 100+ rushing yards, 100+ receiving yards, 300+ passing yards, 2+ sacks or an interception; never a kick',
+    isGood: (l) =>
+      n(l.td) >= 1 ||
+      n(l.rush_yds) >= 100 ||
+      n(l.rec_yds) >= 100 ||
+      n(l.pass_yds) >= 300 ||
+      n(l.sacks) >= 2 ||
+      n(l.int) >= 1,
+  },
   ncaamb: pendingRule('B'),
   ncaawb: pendingRule('B'),
   ncaams: pendingRule('C'),
@@ -123,7 +134,7 @@ export function lineCaption(sport: Sport, line: BoxLine | null | undefined): str
       parts.push(`${n(line.er)} ER`);
       if (l(line.sv)) parts.push('save');
     }
-  } else if (sport === 'nfl') {
+  } else if (sport === 'nfl' || sport === 'ncaaf') {
     if (l(line.td)) parts.push(`${line.td} TD`);
     if (l(line.pass_yds)) parts.push(`${line.pass_yds} pass yds`);
     if (l(line.rush_yds)) parts.push(`${line.rush_yds} rush yds`);
