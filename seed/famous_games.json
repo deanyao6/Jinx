@@ -211,5 +211,45 @@
     "title": "Freddie Freeman's walk-off grand slam",
     "story": "The first walk-off grand slam in World Series history won Game 1 in the tenth inning.",
     "about": "league"
+  },
+  {
+    "sport": "ncaamb",
+    "local_date": "2016-04-04",
+    "home": "UNC",
+    "away": "VILL",
+    "category": "championship",
+    "title": "Kris Jenkins at the buzzer",
+    "story": "Villanova beat North Carolina 77–74 for the national championship on Kris Jenkins' three as time ran out, seconds after Marcus Paige had tied it.",
+    "about": { "team": "VILL" }
+  },
+  {
+    "sport": "ncaamb",
+    "local_date": "2018-03-16",
+    "home": "UVA",
+    "away": "UMBC",
+    "category": "playoff",
+    "title": "The first 16 seed to beat a 1",
+    "story": "UMBC beat Virginia, the top overall seed, 74–54. No 16 seed had ever won a men's tournament game against a 1.",
+    "about": { "team": "UMBC" }
+  },
+  {
+    "sport": "ncaamb",
+    "local_date": "2021-04-03",
+    "home": "GONZ",
+    "away": "UCLA",
+    "category": "playoff",
+    "title": "Jalen Suggs banks it in at the horn",
+    "story": "Gonzaga beat UCLA 93–90 in overtime in the Final Four on Jalen Suggs' bank shot from beyond the arc at the buzzer, keeping its unbeaten season alive.",
+    "about": { "team": "GONZ" }
+  },
+  {
+    "sport": "ncaawb",
+    "local_date": "2023-03-31",
+    "home": "SC",
+    "away": "IOWA",
+    "category": "playoff",
+    "title": "Caitlin Clark ends South Carolina's run",
+    "story": "Iowa beat unbeaten South Carolina 77–73 in the Final Four behind 41 points from Caitlin Clark, ending the Gamecocks' 42-game winning streak.",
+    "about": { "team": "IOWA" }
   }
 ]
