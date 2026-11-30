@@ -395,3 +395,24 @@ describe('scoring copy', () => {
     expect(scoringWhen('ncaaf', 6, null, null)).toBe('2OT');
   });
 });
+
+describe('rosters', () => {
+  it('flattens the units into one entry per athlete', async () => {
+    const { parseNcaafRoster } = await import('./roster.js');
+    const entries = parseNcaafRoster(readJson('roster-194-sample.json'));
+    expect(entries).toHaveLength(12); // four from each of offense, defense, special teams
+    expect(entries[0]).toEqual({
+      providerPlayerId: '5081820',
+      fullName: 'David Adolph',
+      position: 'WR',
+      jersey: '82',
+      status: 'A',
+    });
+    expect(new Set(entries.map((e) => e.providerPlayerId)).size).toBe(12);
+    expect(
+      parseNcaafRoster({
+        athletes: [{ position: 'suspended', items: [{ id: 1, fullName: 'X Y' }] }],
+      })[0],
+    ).toMatchObject({ status: 'SUS', jersey: null, position: null });
+  });
+});
