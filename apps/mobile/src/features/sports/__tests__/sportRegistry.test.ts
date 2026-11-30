@@ -74,8 +74,9 @@ const TABLES: Record<string, Readonly<Record<string, unknown>>> = {
 const A = 'filled by session A (college football)';
 const B = 'filled by session B (college basketball)';
 const C = 'filled by session C (college soccer)';
-const college = (table: string, a = A, b = B, c = C): Record<string, string> => ({
-  [`${table}|ncaaf`]: a,
+/** `a` is null once session A's football row is real: the entry is gone, the work is done. */
+const college = (table: string, a: string | null = A, b = B, c = C): Record<string, string> => ({
+  ...(a ? { [`${table}|ncaaf`]: a } : {}),
   [`${table}|ncaamb`]: b,
   [`${table}|ncaawb`]: b,
   [`${table}|ncaams`]: c,
@@ -87,25 +88,25 @@ const NO_LIVE_SOCCER = 'no live feed for college soccer (03_soccer.md): leave it
 const ALLOWLIST: Record<string, string> = {
   // Pro gaps that are deliberate, kept here so they stay visible.
   'app CLIENT_LIVE_FEEDS|mlb': 'MLB live state is server-side (mlb-live writes game_live_state)',
-  ...college('core GOOD_GAME_RULES'),
-  ...college('core LOCK_RULES'),
-  ...college('core ELO_PARAMS + THREE_WAY_PARAMS'),
+  ...college('core GOOD_GAME_RULES', null),
+  ...college('core LOCK_RULES', null),
+  ...college('core ELO_PARAMS + THREE_WAY_PARAMS', null),
   ...college(
     'core MOMENT_DETECTORS',
-    A,
+    null,
     B,
     `${C}: no events in the soccer feed, so none, said plainly`,
   ),
   ...college(
     'core EVENT_BY_SPORT (scoring copy)',
-    A,
+    null,
     B,
     `${C}: no scoring plays in the soccer feed`,
   ),
-  ...college('core SCHEDULED_WINDOWS (reactions)', A, B, `${C}: ${NO_LIVE_SOCCER}`),
+  ...college('core SCHEDULED_WINDOWS (reactions)', null, B, `${C}: ${NO_LIVE_SOCCER}`),
   ...college(
     'core SITE_LABEL (highlights)',
-    `${A}: until then it falls back to MLB.com`,
+    null,
     `${B}: until then it falls back to MLB.com`,
     `${C}: until then it falls back to MLB.com`,
   ),

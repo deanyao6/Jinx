@@ -22,3 +22,4 @@ export {
   type NcaafRound,
 } from './postseason.js';
 export { NCAAF_COMEBACK_DEFICIT, NCAAF_RARE_MOMENTS, detectNcaafMoments } from './moments.js';
+export { NCAAF_WP_MODEL, buildNcaafStory, ncaafModelHomeWp, type NcaafStory } from './story.js';
