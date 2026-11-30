@@ -4,7 +4,7 @@
 -- real lives, so a count over a window is the fixture's alone.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(27);
+select plan(28);
 
 -- Rows --------------------------------------------------------------------------------------
 select is((select array_agg(honor order by rank) from public.honor_kinds where sport_id = 'ncaaf'),
