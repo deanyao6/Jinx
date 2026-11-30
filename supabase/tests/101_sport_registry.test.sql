@@ -56,6 +56,7 @@ insert into registry_allow (object, sport, reason) values
   -- College football (session A): read on college's bodies, no arm needed.
   ('games_needing_live_poll', 'ncaaf', 'the phone reads college football live itself (scoreboard/{eventId}); Supabase cannot reach ESPN'),
   ('make_pledge', 'ncaaf', 'two outcomes: the 0.5 default is right, and the lock comes from estimated_pledge_lock'),
+  ('publish_wrapped_if_season_over', 'ncaaf', 'the four pros are named to keep their initials in the title; every other sport reads its name from sports'),
   ('recompute_user_leaderboard_stats', 'ncaaf', 'generic stats only for now; per-sport stats are a follow-up after the merge (session I)'),
   ('report_live_moment', 'ncaaf', 'refuses MLB reports only; college football is phone-reported like the NFL'),
   ('user_game_results', 'ncaaf', 'only an MLS shootout overrides the score'),
