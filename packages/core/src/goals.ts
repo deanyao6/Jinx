@@ -39,6 +39,14 @@ export interface GoalGame {
   /** Great-circle miles from the user's home to the venue, when both are known (badges only). */
   distanceFromHomeMiles: number | null;
   pledge?: { status: 'provisional' | 'valid' | 'void'; winProbAtPledge: number } | undefined;
+  /**
+   * College: the home side's conference key in the season of the game, the postseason round
+   * (`NCAAF_ROUNDS` and basketball's), and whether the game was at a neutral site. Optional:
+   * a payload from before these existed has none, and no pro filter reads them.
+   */
+  homeConference?: string | null;
+  postseasonRound?: string | null;
+  isNeutralSite?: boolean;
   /** True when the game was final at evaluation time. */
   isFinal: boolean;
 }
@@ -63,6 +71,15 @@ export interface GoalFilter {
   temperature_max?: number;
   /** The venue must be at least this many miles from home. */
   min_distance_miles?: number;
+  /**
+   * College: the home side was in this conference (its key) in the season of the game, so a
+   * 2019 visit to Texas counts toward the Big 12, not the SEC.
+   */
+  home_conference?: string;
+  /** The game's postseason round is one of these. */
+  postseason_rounds?: string[];
+  /** true: neutral-site games only; false: never a neutral-site game. */
+  neutral_site?: boolean;
 }
 
 export type GoalDefinition =
@@ -131,6 +148,13 @@ export function matchesFilter(g: GoalGame, f: GoalFilter | undefined): boolean {
     (g.distanceFromHomeMiles === null || g.distanceFromHomeMiles < f.min_distance_miles)
   )
     return false;
+  if (f.home_conference !== undefined && g.homeConference !== f.home_conference) return false;
+  if (
+    f.postseason_rounds &&
+    (g.postseasonRound == null || !f.postseason_rounds.includes(g.postseasonRound))
+  )
+    return false;
+  if (f.neutral_site !== undefined && (g.isNeutralSite ?? false) !== f.neutral_site) return false;
   return true;
 }
 

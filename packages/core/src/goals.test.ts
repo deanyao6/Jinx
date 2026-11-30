@@ -184,3 +184,81 @@ describe('evaluateGoal: templates and edge cases', () => {
     expect(suggestAttendanceGoal(0)).toBeNull();
   });
 });
+
+describe('college lists: conference by season, postseason rounds, neutral sites', () => {
+  const bigTwelve2019 = g({
+    gameId: 'a',
+    sport: 'ncaaf',
+    venueId: 'dkr',
+    homeConference: 'big-12',
+  });
+  const sec2024 = g({ gameId: 'b', sport: 'ncaaf', venueId: 'dkr', homeConference: 'sec' });
+  const sec2 = g({ gameId: 'c', sport: 'ncaaf', venueId: 'tiger', homeConference: 'sec' });
+  const neutral = g({
+    gameId: 'd',
+    sport: 'ncaaf',
+    venueId: 'atl',
+    homeConference: 'sec',
+    isNeutralSite: true,
+    postseasonRound: 'conference_championship',
+  });
+  const rose = g({
+    gameId: 'e',
+    sport: 'ncaaf',
+    venueId: 'rose',
+    postseasonRound: 'cfp_quarterfinal',
+    isNeutralSite: true,
+  });
+  const games = [bigTwelve2019, sec2024, sec2, neutral, rose];
+  const list = (
+    filter: GoalDefinition extends infer D ? (D extends { filter?: infer F } ? F : never) : never,
+    target: number,
+  ): GoalDefinition => ({
+    type: 'distinct_venues',
+    target,
+    filter,
+  });
+
+  it('a 2019 visit to Texas counts toward the Big 12, not the SEC', () => {
+    expect(
+      evaluateGoal(
+        list({ sport: 'ncaaf', home_conference: 'big-12', neutral_site: false }, 10),
+        games,
+      ).current,
+    ).toBe(1);
+    // The same stadium in 2024 and one more: two SEC stadiums, and the title game in Atlanta is not one.
+    expect(
+      evaluateGoal(list({ sport: 'ncaaf', home_conference: 'sec', neutral_site: false }, 16), games)
+        .current,
+    ).toBe(2);
+    expect(evaluateGoal(list({ sport: 'ncaaf', home_conference: 'sec' }, 16), games).current).toBe(
+      3,
+    );
+  });
+
+  it('counts playoff sites and bowls by round', () => {
+    const playoff = list(
+      {
+        sport: 'ncaaf',
+        postseason_rounds: [
+          'cfp_first_round',
+          'cfp_quarterfinal',
+          'cfp_semifinal',
+          'national_championship',
+        ],
+      },
+      5,
+    );
+    expect(evaluateGoal(playoff, games).current).toBe(1);
+    expect(evaluateGoal(list({ postseason_rounds: ['bowl'] }, 10), games).current).toBe(0);
+  });
+
+  it('a game with none of the college fields matches no college filter and every pro one', () => {
+    const pro = g({ gameId: 'p', sport: 'nfl' });
+    expect(evaluateGoal(list({ home_conference: 'sec' }, 1), [pro]).current).toBe(0);
+    expect(evaluateGoal(list({ neutral_site: false }, 1), [pro]).current).toBe(1);
+    expect(
+      evaluateGoal({ type: 'count', target: 1, filter: { sport: 'nfl' } }, [pro]).current,
+    ).toBe(1);
+  });
+});
