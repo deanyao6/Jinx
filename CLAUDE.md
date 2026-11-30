@@ -51,6 +51,16 @@ of all three environments. Highlights that change how you work:
   `eas init`: it rewrites the slug and injects Android permissions.
 - **The repo is public** at `deanyao6/Jinx`. No secrets are tracked; keep it that way.
 
+## College (branch `college`, session F's foundation, 2026-11-29)
+
+Five sports (`ncaaf`, `ncaamb`, `ncaawb`, `ncaams`, `ncaaws`) built by parallel sessions from
+`docs/prompts/college/` (README first). F laid down what they share: `schools` that `teams`
+point at, `conferences`, `team_seasons` (membership and division per season), the ESPN college
+client, the sportsdataverse reader, palettes per school, venues, D7 communities and the school
+picker. **No college game is loaded and nothing is on hosted.** The sport registry test
+(`features/sports/__tests__/sportRegistry.test.ts`, pgTAP `101`) lists every gap and who fills
+it. College provider ids are per league (`espn_ncaaf`, ...), as MLS's are (`espn_mls`).
+
 ## Social v2 (on `main` since 2026-09-23, commit `f014693`)
 
 Four parallel sessions built the feed and posts, reactions, communities and leaderboards,
@@ -194,6 +204,12 @@ npx tsx ingest/src/nfl/moves.ts [--from 2016 --to 2026]    # NFL joins from the 
 npx tsx ingest/src/nfl/firsts.ts [--from 2000 --to 2026]   # NFL first touchdowns (play-by-play) and rookie seasons
 npx tsx ingest/src/nfl/relabel.ts [--game 2026_03_ATL_GB]  # rewrite coarse live NFL reaction prompts to the real play (nightly, after relive)
 npx tsx ingest/src/social/seedBadges.ts                    # badges table from packages/core's BADGE_CATALOG (social v2, prompt 4)
+npx tsx ingest/src/college/probe.ts                        # can this machine reach ESPN's site and core APIs and the sportsdataverse downloads
+npx tsx ingest/src/college/reference.ts --check|--write    # college schools, teams, conferences, team_seasons from ESPN's core API into seed/college_*.json
+npx tsx ingest/src/college/crosscheck.ts                   # conference membership against sportsdataverse (fails under 98%)
+npx tsx ingest/src/college/venues.ts && python3 seed/scripts/college_venues.py   # collect every college venue since 2016, then geocode into seed/college_venues.json
+node scripts/design/college-palettes.mjs [--check]        # one palette per school from ESPN colours, tuned to 4.5:1
+node scripts/college-local.mjs                             # load all of the above into the LOCAL database (ingest/src/college/load.ts; idempotent)
 ```
 
 ## Conventions

@@ -1300,6 +1300,18 @@ look the event up by id. A second loop captures it on 11-30 under `2026-11-30/us
 
 ### College venues (session F, step 5) — PLACED 2026-11-30
 
+**Update, second pass (same day).** Session I asked for one more pass on the home venues: each
+unplaced home venue was searched on Wikipedia with its school's name and on Nominatim in the
+school's city, within 50 km of the school. Its first run was audited before commit and **79 of its
+239 Wikipedia hits were not the building** (the school, "Alabama A&M University"; a city,
+"Chicago"; another arena, Rupp Arena for Baptist Health Arena), and the same audit caught first-pass
+hits of that kind ("Morgantown, West Virginia" for Hope Coliseum; a road, "Arena Park Drive", for
+UD Arena). Now, in both passes, a Wikipedia title must share a word with the venue's name and a
+Nominatim hit must be a building rather than a road, place or boundary; a renamed building whose
+new name shares nothing stays unplaced. **Before, after: venues without coordinates 485, 315; home
+venues without 118, 44; teams whose home has none 205, 77; games at those homes 25,736, 9,035;
+teams with a home venue 1,282, 1,397.** The numbers below are the first pass's.
+
 `ingest/src/college/venues.ts` collected every venue a game with a Division I side used from
 2016 on: football and basketball from the sportsdataverse schedules (football addresses from
 ESPN's core `venues/{id}`), soccer from ESPN's day boards (about 3,100 requests). **1,600 ESPN
