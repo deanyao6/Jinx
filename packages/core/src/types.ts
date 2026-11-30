@@ -115,6 +115,19 @@ export interface CanonicalGame {
   isNeutralSite: boolean;
   /** Set when the provider reports a completed game. */
   finalAt: IsoTimestamp | null;
+  /**
+   * College (migration 20261130000500). Each is written only when present, so a provider that
+   * never sets them leaves the columns alone. The note is the plain display name ("Rose Bowl",
+   * "CFP Semifinal"); the round is a stable snake_case key for goals ('bowl', 'final_four'),
+   * never parsed from the note. Rank is the AP rank at kickoff (1 to 25); seed is the
+   * tournament or playoff seed (1 to 16), kept apart because an 11 seed is not ranked 11th.
+   */
+  postseasonNote?: string | null;
+  postseasonRound?: string | null;
+  homeRank?: number | null;
+  awayRank?: number | null;
+  homeSeed?: number | null;
+  awaySeed?: number | null;
 }
 
 /** One row of the scoring timeline (score changes only). */
@@ -414,7 +427,10 @@ export type MomentType =
   | 'hat_trick'
   | 'red_card'
   | 'shootout'
-  | 'comeback_2';
+  | 'comeback_2'
+  // College, shared by football and basketball: an unranked team beats a top-10 team.
+  // Each college session adds its sport's own moments in its own branch.
+  | 'upset';
 
 export interface GameEvent {
   type: MomentType;

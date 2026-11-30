@@ -15,6 +15,14 @@ export interface RowContext {
 
 export type GameRow = Record<string, unknown>;
 
+/**
+ * Only the fields a provider set. A batch upsert writes the union of its rows' keys, so a
+ * provider must set a field on every row of a batch or on none (the pros set none).
+ */
+function present(fields: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
+}
+
 export function gameRow(g: CanonicalGame, ctx: RowContext): GameRow {
   const home = ctx.teamMap.get(g.homeProviderTeamId);
   const away = ctx.teamMap.get(g.awayProviderTeamId);
@@ -54,6 +62,16 @@ export function gameRow(g: CanonicalGame, ctx: RowContext): GameRow {
     provider: g.provider,
     provider_game_id: g.providerGameId,
     final_at: g.finalAt,
+    ...present({
+      season_key: g.seasonKey,
+      season_label: g.seasonLabel,
+      postseason_note: g.postseasonNote,
+      postseason_round: g.postseasonRound,
+      home_rank: g.homeRank,
+      away_rank: g.awayRank,
+      home_seed: g.homeSeed,
+      away_seed: g.awaySeed,
+    }),
     ...(g.sport === 'mls'
       ? {
           season_key: g.seasonKey,
