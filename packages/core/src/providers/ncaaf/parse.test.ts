@@ -344,3 +344,54 @@ describe('scoring words', () => {
     expect(ncaafScorerName('X Run For Two-Point Conversion', '', 'two_point')).toBeNull();
   });
 });
+
+describe('scoring copy', () => {
+  it('says how the points came, then who', async () => {
+    const { scoringLines, scoringWhen } = await import('../../scoring.js');
+    const rows = (name: FixtureName) =>
+      load(name).detail.timeline.map((e) => ({
+        seq: e.seq,
+        period: e.period,
+        half: e.half,
+        clock: e.clock,
+        homeScore: e.homeScore,
+        awayScore: e.awayScore,
+        scoringSide: e.scoringSide,
+        description: e.description,
+        kind: e.kind ?? null,
+        scorerPlayerId: e.scorerProviderId ?? null,
+        scorerName: e.scorerName ?? null,
+      }));
+    const miami = scoringLines('ncaaf', rows('miamiCal'));
+    expect(miami.map((l) => l.note)).toEqual([
+      '3-yard touchdown run, Mark Fletcher Jr.',
+      '57-yard touchdown catch, Jack Endries',
+      '5-yard touchdown run, Jaydn Ott',
+      '46-yard field goal, Andy Borregales', // the box score's name wins over the play's
+      '66-yard touchdown catch, Jaydn Ott',
+      '40-yard interception return, Nohl Williams',
+      '9-yard touchdown run, Chandler Rogers',
+      '1-yard touchdown run, Damien Martinez',
+      '37-yard field goal, Ryan Coe',
+      '18-yard touchdown catch, Isaiah Horton',
+      '24-yard touchdown run, Cam Ward',
+      '5-yard touchdown catch, Elijah Arroyo',
+    ]);
+    expect(miami[0]!.suffix).toBe('PAT good');
+    expect(miami[7]!.suffix).toBe('Two-point conversion good');
+
+    // The older shape: the try is its own row and folds into the touchdown.
+    const rose = scoringLines('ncaaf', rows('rose2005'));
+    const last = rose[rose.length - 1]!;
+    expect(last.note).toBe('8-yard touchdown run, Vince Young');
+    expect(last.suffix).toBe('Two-point conversion good');
+    expect([last.awayScore, last.homeScore]).toEqual([38, 41]);
+    expect(rose.some((l) => /Extra point/.test(l.note))).toBe(false);
+
+    const duke = scoringLines('ncaaf', rows('smuDuke'));
+    expect(duke[duke.length - 1]!.suffix).toBe('Two-point conversion failed');
+    expect(scoringWhen('ncaaf', 4, null, '0:03')).toBe('Q4 0:03');
+    expect(scoringWhen('ncaaf', 5, null, null)).toBe('OT');
+    expect(scoringWhen('ncaaf', 6, null, null)).toBe('2OT');
+  });
+});

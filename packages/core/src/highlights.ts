@@ -28,6 +28,8 @@ export interface HighlightsGame {
 
 export const MLB_VIDEO_HUB = 'https://www.mlb.com/video';
 export const NFL_VIDEO_HUB = 'https://www.nfl.com/videos/';
+export const ESPN_CFB_HUB = 'https://www.espn.com/college-football/';
+export const ESPN_CFB_GAME = 'https://www.espn.com/college-football/game/_/gameId/';
 export const NBA_VIDEO_HUB = 'https://www.nba.com/watch/';
 export const MLS_VIDEO_HUB = 'https://www.mlssoccer.com/video/';
 
@@ -88,6 +90,11 @@ export function officialHighlightsUrl(game: HighlightsGame): string {
     return /^\d{10}$/.test(id) ? `https://www.nba.com/game/${id}` : NBA_VIDEO_HUB;
   }
   if (game.sport === 'mls') return MLS_VIDEO_HUB;
+  if (game.sport === 'ncaaf') {
+    // The provider id is ESPN's event id; its game page carries the highlights.
+    const id = (game.providerGameId ?? '').trim();
+    return /^\d+$/.test(id) ? `${ESPN_CFB_GAME}${id}` : ESPN_CFB_HUB;
+  }
   return MLB_VIDEO_HUB;
 }
 
@@ -96,6 +103,7 @@ export const SITE_LABEL: Record<string, string> = {
   nfl: 'Opens on NFL.com',
   nba: 'Opens on NBA.com',
   mls: 'Opens on MLSsoccer.com',
+  ncaaf: 'Opens on ESPN.com',
 };
 
 /** What the row under the link says, so it never promises MLB's site for an NFL game. */

@@ -25,6 +25,7 @@ import type {
   NbaPlay,
   NbaScoringKind,
   NflPlay,
+  NcaafScoringKind,
   NflScoringKind,
   ScoringKind,
 } from './types.js';
@@ -240,6 +241,56 @@ function nflEvent(kind: NflScoringKind, description: string): string {
   return NFL_KIND_LABEL[kind];
 }
 
+/**
+ * College football says how the points came, because ESPN's summary does: "45-yard touchdown
+ * catch", "2-yard touchdown run", "40-yard interception return", "31-yard field goal". The
+ * scorer's name follows, as everywhere: "45-yard touchdown catch, Jeremiah Smith".
+ */
+const NCAAF_KIND_LABEL: Record<NcaafScoringKind, string> = {
+  ...NFL_KIND_LABEL,
+  defensive_two_point: 'Defensive two-point return',
+};
+
+function ncaafEvent(kind: NcaafScoringKind, description: string): string {
+  const yards = (n: string | undefined) => (n ? `${n}-yard ` : '');
+  if (kind === 'field_goal') {
+    const m = /(\d+)\s*(?:yd|yard)s?\.? field goal/i.exec(description);
+    return m ? `${m[1]}-yard field goal` : 'Field goal';
+  }
+  if (kind !== 'touchdown') return NCAAF_KIND_LABEL[kind] ?? '';
+  // "Jeremiah Smith 45 Yd pass from Will Howard (...)", from about 2014.
+  const modern = /^.+? (-?\d+) Yds? (.+?)(?: \(|$)/i.exec(description);
+  if (modern) {
+    const [, n, how] = modern;
+    if (/^pass\b/i.test(how!)) return `${yards(n)}touchdown catch`;
+    if (/^run\b/i.test(how!)) return `${yards(n)}touchdown run`;
+    const ret =
+      /^(interception|fumble|kickoff|punt|blocked punt|blocked field goal|missed field goal|field goal) (return|recovery)/i.exec(
+        how!,
+      );
+    if (ret) return `${yards(n)}${ret[1]!.toLowerCase()} ${ret[2]!.toLowerCase()}`;
+    return 'Touchdown';
+  }
+  // The older sentence: "Vince Young rush for 8 yards for a TOUCHDOWN."
+  if (/returned|intercepted|recovered/i.test(description)) return 'Return touchdown';
+  const pass = /pass complete to .+? for (\d+) yards?/i.exec(description);
+  if (pass) return `${pass[1]}-yard touchdown catch`;
+  const rush = /(?:rush|run) for (\d+) yards?/i.exec(description);
+  if (rush) return `${rush[1]}-yard touchdown run`;
+  return 'Touchdown';
+}
+
+/** What became of the try, from a modern touchdown row's parentheses. Null when it does not say. */
+export function ncaafTrySuffix(description: string): string | null {
+  const attempt = /\(([^)]*)\)\s*$/.exec(description)?.[1];
+  if (!attempt) return null;
+  const two = /two-point/i.test(attempt);
+  if (/fail|miss|block|no good/i.test(attempt))
+    return two ? 'Two-point conversion failed' : 'PAT missed';
+  if (two) return 'Two-point conversion good';
+  return /kick|pat/i.test(attempt) ? 'PAT good' : null;
+}
+
 /** "RBI double", "2-run double", "Grand slam": the event with the runs it drove in. */
 function mlbEvent(kind: MlbScoringKind, runs: number): string {
   const multi = (noun: string): string => (runs >= 2 ? `${runs}-run ${noun}` : `RBI ${noun}`);
@@ -351,6 +402,10 @@ export const EVENT_BY_SPORT: Record<string, (input: ScoringNoteInput) => string>
       ? nbaEvent(input.kind as NbaScoringKind, input.description)
       : '',
   mls: (input) => MLS_KIND_LABEL[input.kind ?? ''] ?? '',
+  ncaaf: (input) =>
+    input.kind != null && Object.prototype.hasOwnProperty.call(NCAAF_KIND_LABEL, input.kind)
+      ? ncaafEvent(input.kind as NcaafScoringKind, input.description)
+      : '',
 };
 
 /** "Goal, Lionel Messi"; "Penalty, ..."; "Own goal" (the scorer named is the unlucky one). */
@@ -410,6 +465,11 @@ export interface ScoringLine {
   folded: number[];
 }
 
+/** Sports where a try follows a touchdown and folds into its line. */
+const FOOTBALL: ReadonlySet<string> = new Set(['nfl', 'ncaaf']);
+/** Sports told in quarters with a running clock: "Q1 1:35", "OT 4:12", "2OT". */
+const QUARTERS: ReadonlySet<string> = new Set(['nfl', 'nba', 'ncaaf']);
+
 /** The runs or points a row added, from the row before it. */
 function pointsOf(row: ScoringRow, prev: ScoringRow | undefined): number {
   const before = prev ? prev.homeScore + prev.awayScore : 0;
@@ -432,7 +492,7 @@ export function scoringLines(sport: string, rows: readonly ScoringRow[]): Scorin
     const runs = pointsOf(row, sorted[i - 1]);
     const last = lines[lines.length - 1];
     if (
-      sport === 'nfl' &&
+      FOOTBALL.has(sport) &&
       (row.kind === 'extra_point' || row.kind === 'two_point') &&
       last &&
       last.suffix == null &&
@@ -484,7 +544,9 @@ export function scoringLines(sport: string, rows: readonly ScoringRow[]): Scorin
         description: row.description,
         runs,
       }),
-      suffix: null,
+      // ESPN's college rows carry the try inside the touchdown.
+      suffix:
+        sport === 'ncaaf' && row.kind === 'touchdown' ? ncaafTrySuffix(row.description) : null,
       homeScore: row.homeScore,
       awayScore: row.awayScore,
       folded: [],
@@ -515,7 +577,7 @@ export function scoringWhen(
     const side = half === 'bottom' ? 'Bot' : half === 'top' ? 'Top' : '';
     return `${side} ${ORDINAL(period)}`.trim();
   }
-  if (sport === 'nfl' || sport === 'nba') {
+  if (QUARTERS.has(sport)) {
     const q = period <= 4 ? `Q${period}` : period === 5 ? 'OT' : `${period - 4}OT`;
     const time = clock ? clock.replace(/^0(\d:)/, '$1') : null;
     return time ? `${q} ${time}` : q;
