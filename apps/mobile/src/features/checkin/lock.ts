@@ -21,6 +21,10 @@ export const LOCK_RULES: Readonly<
   // so the estimate without a feed is a quarter of an hour.
   nba: { estimateMinutes: 30, firstScoreLocks: false, live: true },
   mls: { estimateMinutes: 15, firstScoreLocks: true, live: true },
+  // College soccer (session C): the MLS rule, read from ESPN's summary on the phone. Without a
+  // feed nothing reports the first goal, so the estimate is halftime, kickoff plus 45 minutes.
+  ncaams: { estimateMinutes: 45, firstScoreLocks: true, live: true },
+  ncaaws: { estimateMinutes: 45, firstScoreLocks: true, live: true },
 };
 
 function rule(sport: Sport) {
@@ -139,6 +143,8 @@ export const LOCK_RULE_COPY: Readonly<Record<string, string>> = {
   nfl: 'Locks at the first score or 10:00 left in Q1 (estimated)',
   nba: 'Locks at the end of the 1st quarter',
   mls: 'Locks at the first goal or halftime',
+  ncaams: 'Locks at the first goal or halftime',
+  ncaaws: 'Locks at the first goal or halftime',
 };
 
 export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
@@ -146,6 +152,8 @@ export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
   nfl: 'or the moment anyone scores',
   nba: 'about 30 minutes after tip-off',
   mls: 'or the moment anyone scores',
+  ncaams: 'or the moment anyone scores',
+  ncaaws: 'or the moment anyone scores',
 };
 
 /** Plain-language lock rule for the sport. */

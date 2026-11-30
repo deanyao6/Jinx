@@ -1,0 +1,7918 @@
+{
+ "_comment": "Stripped ESPN college soccer scoreboard events, one per kind (status, draw, College Cup type, missing venue, ranked), picked from the 2016-2026 daily boards fetched 2026-11-30. Logos, odds and broadcasts removed.",
+ "ncaams": [
+  {
+   "id": "464365",
+   "date": "2016-08-26T20:00Z",
+   "name": "Boston College at Quinnipiac",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "464365",
+     "date": "2016-08-26T20:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "5633",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5633",
+        "location": "Quinnipiac",
+        "name": "Quinnipiac",
+        "abbreviation": "QUIN",
+        "displayName": "Quinnipiac",
+        "shortDisplayName": "Quinnipiac",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5592",
+       "homeAway": "away",
+       "score": "2",
+       "winner": true,
+       "curatedRank": {
+        "current": 11
+       },
+       "team": {
+        "id": "5592",
+        "location": "Boston College",
+        "name": "Boston College",
+        "abbreviation": "BC",
+        "displayName": "Boston College",
+        "shortDisplayName": "Boston College",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "464357",
+   "date": "2016-08-26T23:00Z",
+   "name": "Denver at Monmouth",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "110'",
+    "period": 4,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "464357",
+     "date": "2016-08-26T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "110'",
+      "period": 4
+     },
+     "competitors": [
+      {
+       "id": "5623",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "5623",
+        "location": "Monmouth",
+        "name": "Monmouth",
+        "abbreviation": "MONM",
+        "displayName": "Monmouth",
+        "shortDisplayName": "Monmouth",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5732",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "curatedRank": {
+        "current": 20
+       },
+       "team": {
+        "id": "5732",
+        "location": "Denver",
+        "name": "Denver",
+        "abbreviation": "DEN",
+        "displayName": "Denver",
+        "shortDisplayName": "Denver",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "464341",
+   "date": "2016-08-28T23:00Z",
+   "name": "UC Santa Barbara at Ohio State",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "93'",
+    "period": 3,
+    "clock": 5580
+   },
+   "competitions": [
+    {
+     "id": "464341",
+     "date": "2016-08-28T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "93'",
+      "period": 3
+     },
+     "competitors": [
+      {
+       "id": "5607",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 18
+       },
+       "team": {
+        "id": "5607",
+        "location": "Ohio State",
+        "name": "Ohio State",
+        "abbreviation": "OSU",
+        "displayName": "Ohio State",
+        "shortDisplayName": "Ohio State",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5618",
+       "homeAway": "away",
+       "score": "1",
+       "winner": true,
+       "curatedRank": {
+        "current": 13
+       },
+       "team": {
+        "id": "5618",
+        "location": "UC Santa Barbara",
+        "name": "UC Santa Barbara",
+        "abbreviation": "UCSB",
+        "displayName": "UC Santa Barbara",
+        "shortDisplayName": "Santa Barbara",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "464330",
+   "date": "2016-08-30T00:00Z",
+   "name": "San Francisco at Creighton",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "5",
+     "name": "STATUS_CANCELED",
+     "state": "post",
+     "completed": false,
+     "description": "Canceled",
+     "detail": "Canceled",
+     "shortDetail": "Canceled"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "464330",
+     "date": "2016-08-30T00:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "5",
+       "name": "STATUS_CANCELED",
+       "state": "post",
+       "completed": false,
+       "description": "Canceled",
+       "detail": "Canceled",
+       "shortDetail": "Canceled"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "5615",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 7
+       },
+       "team": {
+        "id": "5615",
+        "location": "Creighton",
+        "name": "Creighton",
+        "abbreviation": "CREI",
+        "displayName": "Creighton",
+        "shortDisplayName": "Creighton",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5657",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5657",
+        "location": "San Francisco",
+        "name": "San Francisco",
+        "abbreviation": "SF",
+        "displayName": "San Francisco",
+        "shortDisplayName": "San Francisco",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "464327",
+   "date": "2016-08-30T23:00Z",
+   "name": "Mercer at South Carolina",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'+13'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "464327",
+     "date": "2016-08-30T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'+13'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "5644",
+       "homeAway": "home",
+       "score": "2",
+       "winner": false,
+       "team": {
+        "id": "5644",
+        "location": "South Carolina",
+        "name": "South Carolina",
+        "abbreviation": "SC",
+        "displayName": "South Carolina",
+        "shortDisplayName": "South Carolina",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5677",
+       "homeAway": "away",
+       "score": "3",
+       "winner": true,
+       "team": {
+        "id": "5677",
+        "location": "Mercer",
+        "name": "Mercer",
+        "abbreviation": "MER",
+        "displayName": "Mercer",
+        "shortDisplayName": "Mercer",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "466589",
+   "date": "2016-09-02T23:30Z",
+   "name": "NC State at North Carolina",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "6",
+     "name": "STATUS_POSTPONED",
+     "state": "post",
+     "completed": false,
+     "description": "Postponed",
+     "detail": "Postponed",
+     "shortDetail": "Postponed"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "466589",
+     "date": "2016-09-02T23:30Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "6",
+       "name": "STATUS_POSTPONED",
+       "state": "post",
+       "completed": false,
+       "description": "Postponed",
+       "detail": "Postponed",
+       "shortDetail": "Postponed"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "5610",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 3
+       },
+       "team": {
+        "id": "5610",
+        "location": "North Carolina",
+        "name": "North Carolina",
+        "abbreviation": "UNC",
+        "displayName": "North Carolina",
+        "shortDisplayName": "North Carolina",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5642",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5642",
+        "location": "NC State",
+        "name": "NC State",
+        "abbreviation": "NCSU",
+        "displayName": "NC State",
+        "shortDisplayName": "NC State",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "468794",
+   "date": "2016-09-10T02:00Z",
+   "name": "UT Rio Grande Valley at San Diego State",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "468794",
+     "date": "2016-09-10T02:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "5619",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5619",
+        "location": "San Diego State",
+        "name": "San Diego State",
+        "abbreviation": "SDSU",
+        "displayName": "San Diego State",
+        "shortDisplayName": "San Diego St",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "18023",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "18023",
+        "location": "UT Rio Grande Valley",
+        "name": "UT Rio Grande Valley",
+        "abbreviation": "RGV",
+        "displayName": "UT Rio Grande Valley",
+        "shortDisplayName": "Rio Grande",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "467569",
+   "date": "2016-10-18T23:00Z",
+   "name": "Boston College at UConn",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "100'",
+    "period": 3,
+    "clock": 6000
+   },
+   "competitions": [
+    {
+     "id": "467569",
+     "date": "2016-10-18T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "100'",
+      "period": 3
+     },
+     "competitors": [
+      {
+       "id": "5605",
+       "homeAway": "home",
+       "score": "1",
+       "winner": true,
+       "team": {
+        "id": "5605",
+        "location": "UConn",
+        "name": "UConn",
+        "abbreviation": "CONN",
+        "displayName": "UConn",
+        "shortDisplayName": "UConn",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5592",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5592",
+        "location": "Boston College",
+        "name": "Boston College",
+        "abbreviation": "BC",
+        "displayName": "Boston College",
+        "shortDisplayName": "Boston College",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "468266",
+   "date": "2016-11-09T19:00Z",
+   "name": "New Mexico at Kentucky",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "120'",
+    "period": 5,
+    "clock": 7200
+   },
+   "competitions": [
+    {
+     "id": "468266",
+     "date": "2016-11-09T19:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "New Mexico win 2-1 on penalties",
+       "headline": "New Mexico win 2-1 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "120'",
+      "period": 5
+     },
+     "competitors": [
+      {
+       "id": "5703",
+       "homeAway": "home",
+       "score": "2",
+       "shootoutScore": 1,
+       "winner": false,
+       "curatedRank": {
+        "current": 19
+       },
+       "team": {
+        "id": "5703",
+        "location": "Kentucky",
+        "name": "Kentucky",
+        "abbreviation": "UK",
+        "displayName": "Kentucky",
+        "shortDisplayName": "Kentucky",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5597",
+       "homeAway": "away",
+       "score": "2",
+       "shootoutScore": 2,
+       "winner": true,
+       "team": {
+        "id": "5597",
+        "location": "New Mexico",
+        "name": "New Mexico",
+        "abbreviation": "UNM",
+        "displayName": "New Mexico",
+        "shortDisplayName": "New Mexico",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "468349",
+   "date": "2016-11-17T22:00Z",
+   "name": "St. Francis Brooklyn at Dartmouth",
+   "season": {
+    "year": 2016,
+    "type": 7044,
+    "slug": "2016-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "104'",
+    "period": 4,
+    "clock": 6240
+   },
+   "competitions": [
+    {
+     "id": "468349",
+     "date": "2016-11-17T22:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "104'",
+      "period": 4
+     },
+     "competitors": [
+      {
+       "id": "5737",
+       "homeAway": "home",
+       "score": "1",
+       "winner": true,
+       "team": {
+        "id": "5737",
+        "location": "Dartmouth",
+        "name": "Dartmouth",
+        "abbreviation": "DART",
+        "displayName": "Dartmouth",
+        "shortDisplayName": "Dartmouth",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5738",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5738",
+        "location": "St. Francis Brooklyn",
+        "name": "St. Francis Brooklyn",
+        "abbreviation": "SFBK",
+        "displayName": "St. Francis Brooklyn",
+        "shortDisplayName": "St Francis BK",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "497961",
+   "date": "2017-10-29T23:00Z",
+   "name": "Florida International at Kentucky",
+   "season": {
+    "year": 2017,
+    "type": 7755,
+    "slug": "2017-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'+20'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "497961",
+     "date": "2017-10-29T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'+20'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "5703",
+       "homeAway": "home",
+       "score": "2",
+       "winner": false,
+       "team": {
+        "id": "5703",
+        "location": "Kentucky",
+        "name": "Kentucky",
+        "abbreviation": "UK",
+        "displayName": "Kentucky",
+        "shortDisplayName": "Kentucky",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5691",
+       "homeAway": "away",
+       "score": "2",
+       "winner": false,
+       "curatedRank": {
+        "current": 8
+       },
+       "team": {
+        "id": "5691",
+        "location": "Florida International",
+        "name": "Florida International",
+        "abbreviation": "FIU",
+        "displayName": "Florida International",
+        "shortDisplayName": "FIU",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "498610",
+   "date": "2017-11-17T00:00Z",
+   "name": "UAlbany at Maryland",
+   "season": {
+    "year": 2017,
+    "type": 7755,
+    "slug": "2017-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "498610",
+     "date": "2017-11-17T00:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "UAlbany win 5-4 on penalties",
+       "headline": "UAlbany win 5-4 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "competitors": [
+      {
+       "id": "5617",
+       "homeAway": "home",
+       "score": "0",
+       "shootoutScore": 4,
+       "winner": false,
+       "team": {
+        "id": "5617",
+        "location": "Maryland",
+        "name": "Maryland",
+        "abbreviation": "MD",
+        "displayName": "Maryland",
+        "shortDisplayName": "Maryland",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5693",
+       "homeAway": "away",
+       "score": "0",
+       "shootoutScore": 5,
+       "winner": true,
+       "team": {
+        "id": "5693",
+        "location": "UAlbany",
+        "name": "UAlbany",
+        "abbreviation": "UALB",
+        "displayName": "UAlbany",
+        "shortDisplayName": "UAlbany",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "556101",
+   "date": "2019-10-01T23:00Z",
+   "name": "UAlbany at Syracuse",
+   "season": {
+    "year": 2019,
+    "type": 9090,
+    "slug": "2019-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "5",
+     "name": "STATUS_CANCELED",
+     "state": "post",
+     "completed": false,
+     "description": "Canceled",
+     "detail": "Canceled",
+     "shortDetail": "Canceled"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "556101",
+     "date": "2019-10-01T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "5",
+       "name": "STATUS_CANCELED",
+       "state": "post",
+       "completed": false,
+       "description": "Canceled",
+       "detail": "Canceled",
+       "shortDetail": "Canceled"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "5676",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5676",
+        "location": "Syracuse",
+        "name": "Syracuse",
+        "abbreviation": "SYR",
+        "displayName": "Syracuse",
+        "shortDisplayName": "Syracuse",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5693",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5693",
+        "location": "UAlbany",
+        "name": "UAlbany",
+        "abbreviation": "UALB",
+        "displayName": "UAlbany",
+        "shortDisplayName": "UAlbany",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "558499",
+   "date": "2019-10-22T23:00Z",
+   "name": "Navy at UMBC",
+   "season": {
+    "year": 2019,
+    "type": 9090,
+    "slug": "2019-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "6",
+     "name": "STATUS_POSTPONED",
+     "state": "post",
+     "completed": false,
+     "description": "Postponed",
+     "detail": "Postponed",
+     "shortDetail": "Postponed"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "558499",
+     "date": "2019-10-22T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "6",
+       "name": "STATUS_POSTPONED",
+       "state": "post",
+       "completed": false,
+       "description": "Postponed",
+       "detail": "Postponed",
+       "shortDetail": "Postponed"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "5729",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5729",
+        "location": "UMBC",
+        "name": "UMBC",
+        "abbreviation": "UMBC",
+        "displayName": "UMBC",
+        "shortDisplayName": "UMBC",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5869",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5869",
+        "location": "Navy",
+        "name": "Navy",
+        "abbreviation": "NAVY",
+        "displayName": "Navy",
+        "shortDisplayName": "Navy",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "721422",
+   "date": "2024-09-21T23:00Z",
+   "name": "Viterbo University at Wisconsin",
+   "season": {
+    "year": 2024,
+    "type": 12594,
+    "slug": "2024-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "8",
+     "name": "STATUS_SUSPENDED",
+     "state": "post",
+     "completed": false,
+     "description": "Suspended",
+     "detail": "Suspended",
+     "shortDetail": "Susp"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "721422",
+     "date": "2024-09-21T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "8",
+       "name": "STATUS_SUSPENDED",
+       "state": "post",
+       "completed": false,
+       "description": "Suspended",
+       "detail": "Suspended",
+       "shortDetail": "Susp"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "5586",
+       "homeAway": "home",
+       "score": "3",
+       "winner": false,
+       "curatedRank": {
+        "current": 17
+       },
+       "team": {
+        "id": "5586",
+        "location": "Wisconsin",
+        "name": "Wisconsin",
+        "abbreviation": "WIS",
+        "displayName": "Wisconsin",
+        "shortDisplayName": "Wisconsin",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "22387",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "22387",
+        "location": "Viterbo University",
+        "name": "Viterbo University",
+        "abbreviation": "VIT",
+        "displayName": "Viterbo University",
+        "shortDisplayName": "Viterbo",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723601",
+   "date": "2024-11-21T18:00Z",
+   "name": "Evansville at Massachusetts",
+   "season": {
+    "year": 2024,
+    "type": 12593,
+    "slug": "first-round"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "723601",
+     "date": "2024-11-21T18:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "5687",
+       "homeAway": "home",
+       "score": "2",
+       "winner": true,
+       "team": {
+        "id": "5687",
+        "location": "Massachusetts",
+        "name": "Massachusetts",
+        "abbreviation": "MASS",
+        "displayName": "Massachusetts",
+        "shortDisplayName": "UMass",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5682",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "5682",
+        "location": "Evansville",
+        "name": "Evansville",
+        "abbreviation": "EVAN",
+        "displayName": "Evansville",
+        "shortDisplayName": "Evansville",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723602",
+   "date": "2024-11-21T22:00Z",
+   "name": "Furman at North Carolina",
+   "season": {
+    "year": 2024,
+    "type": 12593,
+    "slug": "first-round"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "723602",
+     "date": "2024-11-21T22:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "Furman win 5-3 on penalties",
+       "headline": "Furman win 5-3 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "competitors": [
+      {
+       "id": "5610",
+       "homeAway": "home",
+       "score": "0",
+       "shootoutScore": 3,
+       "winner": false,
+       "team": {
+        "id": "5610",
+        "location": "North Carolina",
+        "name": "North Carolina",
+        "abbreviation": "UNC",
+        "displayName": "North Carolina",
+        "shortDisplayName": "North Carolina",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5739",
+       "homeAway": "away",
+       "score": "0",
+       "shootoutScore": 5,
+       "winner": true,
+       "team": {
+        "id": "5739",
+        "location": "Furman",
+        "name": "Furman",
+        "abbreviation": "FUR",
+        "displayName": "Furman",
+        "shortDisplayName": "Furman",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723604",
+   "date": "2024-11-22T00:00Z",
+   "name": "Charlotte at NC State",
+   "season": {
+    "year": 2024,
+    "type": 12593,
+    "slug": "first-round"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "103'",
+    "period": 4,
+    "clock": 6145
+   },
+   "competitions": [
+    {
+     "id": "723604",
+     "date": "2024-11-22T00:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "103'",
+      "period": 4
+     },
+     "competitors": [
+      {
+       "id": "5642",
+       "homeAway": "home",
+       "score": "2",
+       "winner": true,
+       "team": {
+        "id": "5642",
+        "location": "NC State",
+        "name": "NC State",
+        "abbreviation": "NCSU",
+        "displayName": "NC State",
+        "shortDisplayName": "NC State",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5628",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "5628",
+        "location": "Charlotte",
+        "name": "Charlotte",
+        "abbreviation": "CLT",
+        "displayName": "Charlotte",
+        "shortDisplayName": "Charlotte",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723612",
+   "date": "2024-11-22T03:00Z",
+   "name": "UC Santa Barbara at UCLA",
+   "season": {
+    "year": 2024,
+    "type": 12593,
+    "slug": "first-round"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "93'",
+    "period": 3,
+    "clock": 5561
+   },
+   "competitions": [
+    {
+     "id": "723612",
+     "date": "2024-11-22T03:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "93'",
+      "period": 3
+     },
+     "competitors": [
+      {
+       "id": "5589",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5589",
+        "location": "UCLA",
+        "name": "UCLA",
+        "abbreviation": "UCLA",
+        "displayName": "UCLA",
+        "shortDisplayName": "UCLA",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5618",
+       "homeAway": "away",
+       "score": "1",
+       "winner": true,
+       "team": {
+        "id": "5618",
+        "location": "UC Santa Barbara",
+        "name": "UC Santa Barbara",
+        "abbreviation": "UCSB",
+        "displayName": "UC Santa Barbara",
+        "shortDisplayName": "Santa Barbara",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723695",
+   "date": "2024-11-24T17:00Z",
+   "name": "NC State at Georgetown",
+   "season": {
+    "year": 2024,
+    "type": 12592,
+    "slug": "second-round"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "723695",
+     "date": "2024-11-24T17:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "5645",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 4
+       },
+       "team": {
+        "id": "5645",
+        "location": "Georgetown",
+        "name": "Georgetown",
+        "abbreviation": "GTWN",
+        "displayName": "Georgetown",
+        "shortDisplayName": "Georgetown",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5642",
+       "homeAway": "away",
+       "score": "2",
+       "winner": true,
+       "team": {
+        "id": "5642",
+        "location": "NC State",
+        "name": "NC State",
+        "abbreviation": "NCSU",
+        "displayName": "NC State",
+        "shortDisplayName": "NC State",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723693",
+   "date": "2024-11-24T18:00Z",
+   "name": "Akron at Indiana",
+   "season": {
+    "year": 2024,
+    "type": 12592,
+    "slug": "second-round"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "100'",
+    "period": 3,
+    "clock": 6000
+   },
+   "competitions": [
+    {
+     "id": "723693",
+     "date": "2024-11-24T18:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "100'",
+      "period": 3
+     },
+     "competitors": [
+      {
+       "id": "5585",
+       "homeAway": "home",
+       "score": "2",
+       "winner": true,
+       "curatedRank": {
+        "current": 14
+       },
+       "team": {
+        "id": "5585",
+        "location": "Indiana",
+        "name": "Indiana",
+        "abbreviation": "IU",
+        "displayName": "Indiana",
+        "shortDisplayName": "Indiana",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5640",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "5640",
+        "location": "Akron",
+        "name": "Akron",
+        "abbreviation": "AKR",
+        "displayName": "Akron",
+        "shortDisplayName": "Akron",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723700",
+   "date": "2024-11-25T01:00Z",
+   "name": "UC Santa Barbara at Stanford",
+   "season": {
+    "year": 2024,
+    "type": 12592,
+    "slug": "second-round"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "723700",
+     "date": "2024-11-25T01:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "Stanford win 6-5 on penalties",
+       "headline": "Stanford win 6-5 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "competitors": [
+      {
+       "id": "5672",
+       "homeAway": "home",
+       "score": "2",
+       "shootoutScore": 6,
+       "winner": true,
+       "curatedRank": {
+        "current": 16
+       },
+       "team": {
+        "id": "5672",
+        "location": "Stanford",
+        "name": "Stanford",
+        "abbreviation": "STAN",
+        "displayName": "Stanford",
+        "shortDisplayName": "Stanford",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5618",
+       "homeAway": "away",
+       "score": "2",
+       "shootoutScore": 5,
+       "winner": false,
+       "team": {
+        "id": "5618",
+        "location": "UC Santa Barbara",
+        "name": "UC Santa Barbara",
+        "abbreviation": "UCSB",
+        "displayName": "UC Santa Barbara",
+        "shortDisplayName": "Santa Barbara",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723937",
+   "date": "2024-12-08T00:00Z",
+   "name": "Marshall at SMU",
+   "season": {
+    "year": 2024,
+    "type": 12590,
+    "slug": "quarterfinals"
+   },
+   "status": {
+    "type": {
+     "id": "6",
+     "name": "STATUS_POSTPONED",
+     "state": "post",
+     "completed": false,
+     "description": "Postponed",
+     "detail": "Postponed",
+     "shortDetail": "Postponed"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "723937",
+     "date": "2024-12-08T00:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "6",
+       "name": "STATUS_POSTPONED",
+       "state": "post",
+       "completed": false,
+       "description": "Postponed",
+       "detail": "Postponed",
+       "shortDetail": "Postponed"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "5603",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5603",
+        "location": "SMU",
+        "name": "SMU",
+        "abbreviation": "SMU",
+        "displayName": "SMU",
+        "shortDisplayName": "SMU",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "6816",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "6816",
+        "location": "Marshall",
+        "name": "Marshall",
+        "abbreviation": "MRSH",
+        "displayName": "Marshall",
+        "shortDisplayName": "Marshall",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "724830",
+   "date": "2024-12-17T01:00Z",
+   "name": "Vermont at Marshall",
+   "season": {
+    "year": 2024,
+    "type": 12588,
+    "slug": "college-cup---championship"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "95'",
+    "period": 3,
+    "clock": 5693
+   },
+   "competitions": [
+    {
+     "id": "724830",
+     "date": "2024-12-17T01:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "95'",
+      "period": 3
+     },
+     "competitors": [
+      {
+       "id": "6816",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "curatedRank": {
+        "current": 13
+       },
+       "team": {
+        "id": "6816",
+        "location": "Marshall",
+        "name": "Marshall",
+        "abbreviation": "MRSH",
+        "displayName": "Marshall",
+        "shortDisplayName": "Marshall",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5638",
+       "homeAway": "away",
+       "score": "2",
+       "winner": true,
+       "team": {
+        "id": "5638",
+        "location": "Vermont",
+        "name": "Vermont",
+        "abbreviation": "UVM",
+        "displayName": "Vermont",
+        "shortDisplayName": "Vermont",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "762059",
+   "date": "2025-11-06T02:00Z",
+   "name": "Justice at Grand Canyon",
+   "season": {
+    "year": 2025,
+    "type": 13340,
+    "slug": "2025-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "762059",
+     "date": "2025-11-06T02:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "10841",
+      "fullName": "GCU Stadium",
+      "address": {
+       "city": "Phoenix, Arizona",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "18010",
+       "homeAway": "home",
+       "score": "7",
+       "winner": true,
+       "team": {
+        "id": "18010",
+        "location": "Grand Canyon",
+        "name": "Grand Canyon",
+        "abbreviation": "GCU",
+        "displayName": "Grand Canyon",
+        "shortDisplayName": "Grand Canyon",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "131560",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131560",
+        "location": "Justice",
+        "name": "Justice",
+        "abbreviation": "JUS",
+        "displayName": "Justice",
+        "shortDisplayName": "Justice",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "761400",
+   "date": "2025-11-23T18:00Z",
+   "name": "Western Michigan at Furman",
+   "season": {
+    "year": 2025,
+    "type": 13340,
+    "slug": "2025-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "761400",
+     "date": "2025-11-23T18:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "10663",
+      "fullName": "Eugene Stone Soccer Stadium",
+      "address": {
+       "city": "Mauldin",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5739",
+       "homeAway": "home",
+       "score": "1",
+       "winner": true,
+       "curatedRank": {
+        "current": 16
+       },
+       "team": {
+        "id": "5739",
+        "location": "Furman",
+        "name": "Furman",
+        "abbreviation": "FUR",
+        "displayName": "Furman",
+        "shortDisplayName": "Furman",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5741",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5741",
+        "location": "Western Michigan",
+        "name": "Western Michigan",
+        "abbreviation": "WMU",
+        "displayName": "Western Michigan",
+        "shortDisplayName": "W Michigan",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "761399",
+   "date": "2025-11-23T22:55Z",
+   "name": "UNC Greensboro at Virginia",
+   "season": {
+    "year": 2025,
+    "type": 13340,
+    "slug": "2025-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "761399",
+     "date": "2025-11-23T22:55Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "UNC Greensboro win 4-3 on penalties",
+       "headline": "UNC Greensboro win 4-3 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "venue": {
+      "id": "10701",
+      "fullName": "Klockner Stadium",
+      "address": {
+       "city": "Charlottesville",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5612",
+       "homeAway": "home",
+       "score": "2",
+       "shootoutScore": 3,
+       "winner": false,
+       "curatedRank": {
+        "current": 2
+       },
+       "team": {
+        "id": "5612",
+        "location": "Virginia",
+        "name": "Virginia",
+        "abbreviation": "UVA",
+        "displayName": "Virginia",
+        "shortDisplayName": "Virginia",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5627",
+       "homeAway": "away",
+       "score": "2",
+       "shootoutScore": 4,
+       "winner": true,
+       "team": {
+        "id": "5627",
+        "location": "UNC Greensboro",
+        "name": "UNC Greensboro",
+        "abbreviation": "UNCG",
+        "displayName": "UNC Greensboro",
+        "shortDisplayName": "UNC Greensboro",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "761961",
+   "date": "2025-11-29T18:00Z",
+   "name": "UConn at Maryland",
+   "season": {
+    "year": 2025,
+    "type": 13337,
+    "slug": "third-round"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "761961",
+     "date": "2025-11-29T18:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "10777",
+      "fullName": "Ludwig Field",
+      "address": {
+       "city": "College Park",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5617",
+       "homeAway": "home",
+       "score": "3",
+       "winner": true,
+       "curatedRank": {
+        "current": 4
+       },
+       "team": {
+        "id": "5617",
+        "location": "Maryland",
+        "name": "Maryland",
+        "abbreviation": "MD",
+        "displayName": "Maryland",
+        "shortDisplayName": "Maryland",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5605",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 13
+       },
+       "team": {
+        "id": "5605",
+        "location": "UConn",
+        "name": "UConn",
+        "abbreviation": "CONN",
+        "displayName": "UConn",
+        "shortDisplayName": "UConn",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "761960",
+   "date": "2025-11-30T18:00Z",
+   "name": "Hofstra at Furman",
+   "season": {
+    "year": 2025,
+    "type": 13337,
+    "slug": "third-round"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "761960",
+     "date": "2025-11-30T18:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "Furman win 5-4 on penalties",
+       "headline": "Furman win 5-4 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "venue": {
+      "id": "10663",
+      "fullName": "Eugene Stone Soccer Stadium",
+      "address": {
+       "city": "Mauldin",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5739",
+       "homeAway": "home",
+       "score": "3",
+       "shootoutScore": 5,
+       "winner": true,
+       "curatedRank": {
+        "current": 16
+       },
+       "team": {
+        "id": "5739",
+        "location": "Furman",
+        "name": "Furman",
+        "abbreviation": "FUR",
+        "displayName": "Furman",
+        "shortDisplayName": "Furman",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5727",
+       "homeAway": "away",
+       "score": "3",
+       "shootoutScore": 4,
+       "winner": false,
+       "team": {
+        "id": "5727",
+        "location": "Hofstra",
+        "name": "Hofstra",
+        "abbreviation": "HOF",
+        "displayName": "Hofstra",
+        "shortDisplayName": "Hofstra",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "762643",
+   "date": "2025-12-16T00:00Z",
+   "name": "Washington at NC State",
+   "season": {
+    "year": 2025,
+    "type": 13340,
+    "slug": "2025-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "92'",
+    "period": 3,
+    "clock": 5514
+   },
+   "competitions": [
+    {
+     "id": "762643",
+     "date": "2025-12-16T00:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "92'",
+      "period": 3
+     },
+     "venue": {
+      "id": "6541",
+      "fullName": "WakeMed Soccer Park",
+      "address": {
+       "city": "Cary, North Carolina",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5642",
+       "homeAway": "home",
+       "score": "2",
+       "winner": false,
+       "curatedRank": {
+        "current": 15
+       },
+       "team": {
+        "id": "5642",
+        "location": "NC State",
+        "name": "NC State",
+        "abbreviation": "NCSU",
+        "displayName": "NC State",
+        "shortDisplayName": "NC State",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5636",
+       "homeAway": "away",
+       "score": "3",
+       "winner": true,
+       "team": {
+        "id": "5636",
+        "location": "Washington",
+        "name": "Washington",
+        "abbreviation": "WASH",
+        "displayName": "Washington",
+        "shortDisplayName": "Washington",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401898410",
+   "date": "2026-08-20T17:00Z",
+   "name": "Rutgers at American University",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "401898410",
+     "date": "2026-08-20T17:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "11337",
+      "fullName": "Reeves Field",
+      "address": {
+       "city": "Washington, District of Columbia",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5730",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5730",
+        "location": "American University",
+        "name": "American University",
+        "abbreviation": "AMER",
+        "displayName": "American University",
+        "shortDisplayName": "American",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5650",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5650",
+        "location": "Rutgers",
+        "name": "Rutgers",
+        "abbreviation": "RUTG",
+        "displayName": "Rutgers",
+        "shortDisplayName": "Rutgers",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401892341",
+   "date": "2026-08-20T17:00Z",
+   "name": "UNC Wilmington at UMBC",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "5",
+     "name": "STATUS_CANCELED",
+     "state": "post",
+     "completed": false,
+     "description": "Canceled",
+     "detail": "Canceled",
+     "shortDetail": "Canceled"
+    },
+    "displayClock": "83'",
+    "period": 2,
+    "clock": 4973
+   },
+   "competitions": [
+    {
+     "id": "401892341",
+     "date": "2026-08-20T17:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "5",
+       "name": "STATUS_CANCELED",
+       "state": "post",
+       "completed": false,
+       "description": "Canceled",
+       "detail": "Canceled",
+       "shortDetail": "Canceled"
+      },
+      "displayClock": "83'",
+      "period": 2
+     },
+     "venue": {
+      "id": "11270",
+      "fullName": "Retriever Soccer Park",
+      "address": {
+       "city": "Arbutus, Maryland",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5729",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "5729",
+        "location": "UMBC",
+        "name": "UMBC",
+        "abbreviation": "UMBC",
+        "displayName": "UMBC",
+        "shortDisplayName": "UMBC",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5688",
+       "homeAway": "away",
+       "score": "2",
+       "winner": false,
+       "team": {
+        "id": "5688",
+        "location": "UNC Wilmington",
+        "name": "UNC Wilmington",
+        "abbreviation": "UNCW",
+        "displayName": "UNC Wilmington",
+        "shortDisplayName": "UNC Wilmington",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401892246",
+   "date": "2026-08-20T22:00Z",
+   "name": "Massachusetts at Bryant",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "401892246",
+     "date": "2026-08-20T22:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "9866",
+      "fullName": "Beirne Stadium",
+      "address": {
+       "city": "Smithfield",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "17380",
+       "homeAway": "home",
+       "score": "2",
+       "winner": false,
+       "curatedRank": {
+        "current": 10
+       },
+       "team": {
+        "id": "17380",
+        "location": "Bryant",
+        "name": "Bryant",
+        "abbreviation": "BRY",
+        "displayName": "Bryant",
+        "shortDisplayName": "Bryant",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5687",
+       "homeAway": "away",
+       "score": "2",
+       "winner": false,
+       "team": {
+        "id": "5687",
+        "location": "Massachusetts",
+        "name": "Massachusetts",
+        "abbreviation": "MASS",
+        "displayName": "Massachusetts",
+        "shortDisplayName": "UMass",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401902242",
+   "date": "2026-08-27T22:00Z",
+   "name": "Manhattan at NJIT",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "6",
+     "name": "STATUS_POSTPONED",
+     "state": "post",
+     "completed": false,
+     "description": "Postponed",
+     "detail": "Postponed",
+     "shortDetail": "Postponed"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401902242",
+     "date": "2026-08-27T22:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "6",
+       "name": "STATUS_POSTPONED",
+       "state": "post",
+       "completed": false,
+       "description": "Postponed",
+       "detail": "Postponed",
+       "shortDetail": "Postponed"
+      },
+      "displayClock": "0'"
+     },
+     "venue": {
+      "id": "11033",
+      "fullName": "Lubetkin Field at Mal Simon Stadium",
+      "address": {
+       "city": "Newark, New Jersey",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5755",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5755",
+        "location": "NJIT",
+        "name": "NJIT",
+        "abbreviation": "NJIT",
+        "displayName": "NJIT",
+        "shortDisplayName": "NJIT",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5707",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5707",
+        "location": "Manhattan",
+        "name": "Manhattan",
+        "abbreviation": "MAN",
+        "displayName": "Manhattan",
+        "shortDisplayName": "Manhattan",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401929729",
+   "date": "2026-11-05T00:00Z",
+   "name": "Virginia at Notre Dame",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "401929729",
+     "date": "2026-11-05T00:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "Virginia win 5-4 on penalties",
+       "headline": "Virginia win 5-4 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "venue": {
+      "id": "11193",
+      "fullName": "Alumni Stadium",
+      "address": {
+       "city": "Notre Dame, Indiana",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5604",
+       "homeAway": "home",
+       "score": "2",
+       "shootoutScore": 4,
+       "winner": false,
+       "team": {
+        "id": "5604",
+        "location": "Notre Dame",
+        "name": "Notre Dame",
+        "abbreviation": "ND",
+        "displayName": "Notre Dame",
+        "shortDisplayName": "Notre Dame",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5612",
+       "homeAway": "away",
+       "score": "2",
+       "shootoutScore": 5,
+       "winner": true,
+       "team": {
+        "id": "5612",
+        "location": "Virginia",
+        "name": "Virginia",
+        "abbreviation": "UVA",
+        "displayName": "Virginia",
+        "shortDisplayName": "Virginia",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401929693",
+   "date": "2026-11-06T23:00Z",
+   "name": "Florida International at Charlotte",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "96'",
+    "period": 3,
+    "clock": 5750
+   },
+   "competitions": [
+    {
+     "id": "401929693",
+     "date": "2026-11-06T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "96'",
+      "period": 3
+     },
+     "venue": {
+      "id": "7122",
+      "fullName": "Transamerica Field",
+      "address": {
+       "city": "Charlotte, North Carolina",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5628",
+       "homeAway": "home",
+       "score": "4",
+       "winner": true,
+       "team": {
+        "id": "5628",
+        "location": "Charlotte",
+        "name": "Charlotte",
+        "abbreviation": "CLT",
+        "displayName": "Charlotte",
+        "shortDisplayName": "Charlotte",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5691",
+       "homeAway": "away",
+       "score": "3",
+       "winner": false,
+       "team": {
+        "id": "5691",
+        "location": "Florida International",
+        "name": "Florida International",
+        "abbreviation": "FIU",
+        "displayName": "Florida International",
+        "shortDisplayName": "FIU",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401929719",
+   "date": "2026-11-07T00:00Z",
+   "name": "Davidson at Rhode Island",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "8",
+     "name": "STATUS_SUSPENDED",
+     "state": "post",
+     "completed": false,
+     "description": "Suspended",
+     "detail": "Suspended",
+     "shortDetail": "Susp"
+    },
+    "displayClock": "11'",
+    "period": 1,
+    "clock": 602
+   },
+   "competitions": [
+    {
+     "id": "401929719",
+     "date": "2026-11-07T00:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "8",
+       "name": "STATUS_SUSPENDED",
+       "state": "post",
+       "completed": false,
+       "description": "Suspended",
+       "detail": "Suspended",
+       "shortDetail": "Susp"
+      },
+      "displayClock": "11'",
+      "period": 1
+     },
+     "venue": {
+      "id": "11254",
+      "fullName": "URI Soccer Complex",
+      "address": {
+       "city": "Kingston",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5746",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5746",
+        "location": "Rhode Island",
+        "name": "Rhode Island",
+        "abbreviation": "URI",
+        "displayName": "Rhode Island",
+        "shortDisplayName": "Rhode Island",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5694",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "5694",
+        "location": "Davidson",
+        "name": "Davidson",
+        "abbreviation": "DAV",
+        "displayName": "Davidson",
+        "shortDisplayName": "Davidson",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401929732",
+   "date": "2026-11-08T17:00Z",
+   "name": "North Carolina at Clemson",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "106'",
+    "period": 4,
+    "clock": 6306
+   },
+   "competitions": [
+    {
+     "id": "401929732",
+     "date": "2026-11-08T17:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "106'",
+      "period": 4
+     },
+     "venue": {
+      "id": "11132",
+      "fullName": "Historic Riggs Field",
+      "address": {
+       "city": "Clemson, South Carolina",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5629",
+       "homeAway": "home",
+       "score": "2",
+       "winner": false,
+       "curatedRank": {
+        "current": 3
+       },
+       "team": {
+        "id": "5629",
+        "location": "Clemson",
+        "name": "Clemson",
+        "abbreviation": "CLEM",
+        "displayName": "Clemson",
+        "shortDisplayName": "Clemson",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5610",
+       "homeAway": "away",
+       "score": "3",
+       "winner": true,
+       "curatedRank": {
+        "current": 17
+       },
+       "team": {
+        "id": "5610",
+        "location": "North Carolina",
+        "name": "North Carolina",
+        "abbreviation": "UNC",
+        "displayName": "North Carolina",
+        "shortDisplayName": "North Carolina",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401929734",
+   "date": "2026-11-08T23:00Z",
+   "name": "Syracuse at Stanford",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "103'",
+    "period": 4,
+    "clock": 6133
+   },
+   "competitions": [
+    {
+     "id": "401929734",
+     "date": "2026-11-08T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "103'",
+      "period": 4
+     },
+     "venue": {
+      "id": "10700",
+      "fullName": "Maloney Field at Laird Q. Cagan Stadium",
+      "address": {
+       "city": "Stanford, California",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5672",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "5672",
+        "location": "Stanford",
+        "name": "Stanford",
+        "abbreviation": "STAN",
+        "displayName": "Stanford",
+        "shortDisplayName": "Stanford",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5676",
+       "homeAway": "away",
+       "score": "2",
+       "winner": true,
+       "team": {
+        "id": "5676",
+        "location": "Syracuse",
+        "name": "Syracuse",
+        "abbreviation": "SYR",
+        "displayName": "Syracuse",
+        "shortDisplayName": "Syracuse",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401932618",
+   "date": "2026-11-30T02:00Z",
+   "name": "NC State at Oregon State",
+   "season": {
+    "year": 2026,
+    "type": 14216,
+    "slug": "third-round"
+   },
+   "status": {
+    "type": {
+     "id": "24",
+     "name": "STATUS_OVERTIME",
+     "state": "in",
+     "completed": false,
+     "description": "Overtime",
+     "detail": "110'",
+     "shortDetail": "110'"
+    },
+    "displayClock": "110'",
+    "period": 4,
+    "clock": 6582
+   },
+   "competitions": [
+    {
+     "id": "401932618",
+     "date": "2026-11-30T02:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "24",
+       "name": "STATUS_OVERTIME",
+       "state": "in",
+       "completed": false,
+       "description": "Overtime",
+       "detail": "110'",
+       "shortDetail": "110'"
+      },
+      "displayClock": "110'",
+      "period": 4
+     },
+     "venue": {
+      "id": "11205",
+      "fullName": "Paul Lorenz Field",
+      "address": {
+       "city": "Corvallis",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5674",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "curatedRank": {
+        "current": 6
+       },
+       "team": {
+        "id": "5674",
+        "location": "Oregon State",
+        "name": "Oregon State",
+        "abbreviation": "ORST",
+        "displayName": "Oregon State",
+        "shortDisplayName": "Oregon State",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5642",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "5642",
+        "location": "NC State",
+        "name": "NC State",
+        "abbreviation": "NCSU",
+        "displayName": "NC State",
+        "shortDisplayName": "NC State",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401932617",
+   "date": "2026-12-01T00:00Z",
+   "name": "Washington at Indiana",
+   "season": {
+    "year": 2026,
+    "type": 14219,
+    "slug": "2026-ncaa-division-i-men"
+   },
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Mon, November 30th at 7:00 PM EST",
+     "shortDetail": "Scheduled"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401932617",
+     "date": "2026-12-01T00:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Mon, November 30th at 7:00 PM EST",
+       "shortDetail": "Scheduled"
+      },
+      "displayClock": "0'"
+     },
+     "venue": {
+      "id": "11178",
+      "fullName": "Bill Armstrong Stadium",
+      "address": {
+       "city": "Bloomington, Indiana",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "5585",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 1
+       },
+       "team": {
+        "id": "5585",
+        "location": "Indiana",
+        "name": "Indiana",
+        "abbreviation": "IU",
+        "displayName": "Indiana",
+        "shortDisplayName": "Indiana",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "5636",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 5
+       },
+       "team": {
+        "id": "5636",
+        "location": "Washington",
+        "name": "Washington",
+        "abbreviation": "WASH",
+        "displayName": "Washington",
+        "shortDisplayName": "Washington",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401932619",
+   "date": "2026-12-04T20:00Z",
+   "name": "TBD Away at TBD Home",
+   "season": {
+    "year": 2026,
+    "type": 14215,
+    "slug": "quarterfinals"
+   },
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "TBD",
+     "shortDetail": "TBD"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401932619",
+     "date": "2026-12-04T20:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "TBD",
+       "shortDetail": "TBD"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "131556",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131556",
+        "location": "TBD Home",
+        "name": "TBD Home",
+        "abbreviation": "TBD Home",
+        "displayName": "TBD Home",
+        "shortDisplayName": "TBD Home",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "131554",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131554",
+        "location": "TBD Away",
+        "name": "TBD Away",
+        "abbreviation": "TBD Away",
+        "displayName": "TBD Away",
+        "shortDisplayName": "TBD Away",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401932623",
+   "date": "2026-12-11T20:00Z",
+   "name": "TBD Away at TBD Home",
+   "season": {
+    "year": 2026,
+    "type": 14214,
+    "slug": "college-cup---semifinal"
+   },
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "TBD",
+     "shortDetail": "TBD"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401932623",
+     "date": "2026-12-11T20:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAM Soccer",
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "TBD",
+       "shortDetail": "TBD"
+      },
+      "displayClock": "0'"
+     },
+     "venue": {
+      "id": "6541",
+      "fullName": "WakeMed Soccer Park",
+      "address": {
+       "city": "Cary, North Carolina",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "131556",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131556",
+        "location": "TBD Home",
+        "name": "TBD Home",
+        "abbreviation": "TBD Home",
+        "displayName": "TBD Home",
+        "shortDisplayName": "TBD Home",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "131554",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131554",
+        "location": "TBD Away",
+        "name": "TBD Away",
+        "abbreviation": "TBD Away",
+        "displayName": "TBD Away",
+        "shortDisplayName": "TBD Away",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ncaaws": [
+  {
+   "id": "462461",
+   "date": "2016-08-19T20:00Z",
+   "name": "Vanderbilt at Miami (OH)",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "95'",
+    "period": 3,
+    "clock": 5657
+   },
+   "competitions": [
+    {
+     "id": "462461",
+     "date": "2016-08-19T20:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "95'",
+      "period": 3
+     },
+     "competitors": [
+      {
+       "id": "20510",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "20510",
+        "location": "Miami (OH)",
+        "name": "Miami (OH)",
+        "abbreviation": "M-OH",
+        "displayName": "Miami (OH)",
+        "shortDisplayName": "Miami (OH)",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20370",
+       "homeAway": "away",
+       "score": "2",
+       "winner": false,
+       "team": {
+        "id": "20370",
+        "location": "Vanderbilt",
+        "name": "Vanderbilt",
+        "abbreviation": "VAN",
+        "displayName": "Vanderbilt",
+        "shortDisplayName": "Vanderbilt",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "462950",
+   "date": "2016-08-19T21:00Z",
+   "name": "Wofford at Duke",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "462950",
+     "date": "2016-08-19T21:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "20317",
+       "homeAway": "home",
+       "score": "9",
+       "winner": false,
+       "curatedRank": {
+        "current": 3
+       },
+       "team": {
+        "id": "20317",
+        "location": "Duke",
+        "name": "Duke",
+        "abbreviation": "DUKE",
+        "displayName": "Duke",
+        "shortDisplayName": "Duke",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20482",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "20482",
+        "location": "Wofford",
+        "name": "Wofford",
+        "abbreviation": "WOF",
+        "displayName": "Wofford",
+        "shortDisplayName": "Wofford",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "462949",
+   "date": "2016-08-19T21:00Z",
+   "name": "Tulsa at Loyola Marymount",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "120'",
+    "period": 4,
+    "clock": 7200
+   },
+   "competitions": [
+    {
+     "id": "462949",
+     "date": "2016-08-19T21:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "120'",
+      "period": 4
+     },
+     "competitors": [
+      {
+       "id": "20387",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "curatedRank": {
+        "current": 25
+       },
+       "team": {
+        "id": "20387",
+        "location": "Loyola Marymount",
+        "name": "Loyola Marymount",
+        "abbreviation": "LMU",
+        "displayName": "Loyola Marymount",
+        "shortDisplayName": "LMU",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20319",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "20319",
+        "location": "Tulsa",
+        "name": "Tulsa",
+        "abbreviation": "TLSA",
+        "displayName": "Tulsa",
+        "shortDisplayName": "Tulsa",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "463937",
+   "date": "2016-08-19T23:00Z",
+   "name": "Oklahoma State at Georgia",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "110'",
+    "period": 4,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "463937",
+     "date": "2016-08-19T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "110'",
+      "period": 4
+     },
+     "competitors": [
+      {
+       "id": "20532",
+       "homeAway": "home",
+       "score": "2",
+       "winner": false,
+       "team": {
+        "id": "20532",
+        "location": "Georgia",
+        "name": "Georgia",
+        "abbreviation": "UGA",
+        "displayName": "Georgia",
+        "shortDisplayName": "Georgia",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20501",
+       "homeAway": "away",
+       "score": "2",
+       "winner": false,
+       "team": {
+        "id": "20501",
+        "location": "Oklahoma State",
+        "name": "Oklahoma State",
+        "abbreviation": "OKST",
+        "displayName": "Oklahoma State",
+        "shortDisplayName": "Oklahoma St",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "462459",
+   "date": "2016-08-19T23:00Z",
+   "name": "Southeast Missouri State at Tennessee",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "462459",
+     "date": "2016-08-19T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "20492",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20492",
+        "location": "Tennessee",
+        "name": "Tennessee",
+        "abbreviation": "TENN",
+        "displayName": "Tennessee",
+        "shortDisplayName": "Tennessee",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20582",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "20582",
+        "location": "Southeast Missouri State",
+        "name": "Southeast Missouri State",
+        "abbreviation": "SEMO",
+        "displayName": "Southeast Missouri State",
+        "shortDisplayName": "SE Missouri",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "462936",
+   "date": "2016-08-20T02:30Z",
+   "name": "USC at Santa Clara",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "97'",
+    "period": 3,
+    "clock": 5771
+   },
+   "competitions": [
+    {
+     "id": "462936",
+     "date": "2016-08-20T02:30Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "97'",
+      "period": 3
+     },
+     "competitors": [
+      {
+       "id": "20312",
+       "homeAway": "home",
+       "score": "3",
+       "winner": false,
+       "curatedRank": {
+        "current": 21
+       },
+       "team": {
+        "id": "20312",
+        "location": "Santa Clara",
+        "name": "Santa Clara",
+        "abbreviation": "SCU",
+        "displayName": "Santa Clara",
+        "shortDisplayName": "Santa Clara",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20511",
+       "homeAway": "away",
+       "score": "2",
+       "winner": false,
+       "curatedRank": {
+        "current": 11
+       },
+       "team": {
+        "id": "20511",
+        "location": "USC",
+        "name": "USC",
+        "abbreviation": "USC",
+        "displayName": "USC",
+        "shortDisplayName": "USC",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "465040",
+   "date": "2016-08-26T23:00Z",
+   "name": "North Carolina at Florida Gulf Coast",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "5",
+     "name": "STATUS_CANCELED",
+     "state": "post",
+     "completed": false,
+     "description": "Canceled",
+     "detail": "Canceled",
+     "shortDetail": "Canceled"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "465040",
+     "date": "2016-08-26T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "5",
+       "name": "STATUS_CANCELED",
+       "state": "post",
+       "completed": false,
+       "description": "Canceled",
+       "detail": "Canceled",
+       "shortDetail": "Canceled"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "20609",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20609",
+        "location": "Florida Gulf Coast",
+        "name": "Florida Gulf Coast",
+        "abbreviation": "FGCU",
+        "displayName": "Florida Gulf Coast",
+        "shortDisplayName": "FGCU",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20334",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 9
+       },
+       "team": {
+        "id": "20334",
+        "location": "North Carolina",
+        "name": "North Carolina",
+        "abbreviation": "UNC",
+        "displayName": "North Carolina",
+        "shortDisplayName": "North Carolina",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "465022",
+   "date": "2016-08-28T21:00Z",
+   "name": "Western Michigan at Notre Dame",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "6",
+     "name": "STATUS_POSTPONED",
+     "state": "post",
+     "completed": false,
+     "description": "Postponed",
+     "detail": "Postponed",
+     "shortDetail": "Postponed"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "465022",
+     "date": "2016-08-28T21:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "6",
+       "name": "STATUS_POSTPONED",
+       "state": "post",
+       "completed": false,
+       "description": "Postponed",
+       "detail": "Postponed",
+       "shortDetail": "Postponed"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "20328",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 12
+       },
+       "team": {
+        "id": "20328",
+        "location": "Notre Dame",
+        "name": "Notre Dame",
+        "abbreviation": "ND",
+        "displayName": "Notre Dame",
+        "shortDisplayName": "Notre Dame",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20465",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20465",
+        "location": "Western Michigan",
+        "name": "Western Michigan",
+        "abbreviation": "WMU",
+        "displayName": "Western Michigan",
+        "shortDisplayName": "W Michigan",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "468068",
+   "date": "2016-10-30T17:00Z",
+   "name": "Miami at Clemson",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "120'",
+    "period": 5,
+    "clock": 7200
+   },
+   "competitions": [
+    {
+     "id": "468068",
+     "date": "2016-10-30T17:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "Miami win 5-4 on penalties",
+       "headline": "Miami win 5-4 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "120'",
+      "period": 5
+     },
+     "competitors": [
+      {
+       "id": "20353",
+       "homeAway": "home",
+       "score": "1",
+       "shootoutScore": 5,
+       "winner": false,
+       "curatedRank": {
+        "current": 14
+       },
+       "team": {
+        "id": "20353",
+        "location": "Clemson",
+        "name": "Clemson",
+        "abbreviation": "CLEM",
+        "displayName": "Clemson",
+        "shortDisplayName": "Clemson",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20502",
+       "homeAway": "away",
+       "score": "1",
+       "shootoutScore": 4,
+       "winner": false,
+       "team": {
+        "id": "20502",
+        "location": "Miami",
+        "name": "Miami",
+        "abbreviation": "MIA",
+        "displayName": "Miami",
+        "shortDisplayName": "Miami",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "468226",
+   "date": "2016-11-12T01:05Z",
+   "name": "South Dakota State at Nebraska",
+   "season": {
+    "year": 2016,
+    "type": 7045,
+    "slug": "2016-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "468226",
+     "date": "2016-11-12T01:05Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "South Dakota State win 3-0 on penalties",
+       "headline": "South Dakota State win 3-0 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "competitors": [
+      {
+       "id": "20498",
+       "homeAway": "home",
+       "score": "0",
+       "shootoutScore": 3,
+       "winner": false,
+       "team": {
+        "id": "20498",
+        "location": "Nebraska",
+        "name": "Nebraska",
+        "abbreviation": "NEB",
+        "displayName": "Nebraska",
+        "shortDisplayName": "Nebraska",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20634",
+       "homeAway": "away",
+       "score": "0",
+       "shootoutScore": 0,
+       "winner": false,
+       "team": {
+        "id": "20634",
+        "location": "South Dakota State",
+        "name": "South Dakota State",
+        "abbreviation": "SDST",
+        "displayName": "South Dakota State",
+        "shortDisplayName": "S Dakota St",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "494583",
+   "date": "2017-08-25T22:00Z",
+   "name": "Minnesota at Notre Dame",
+   "season": {
+    "year": 2017,
+    "type": 7756,
+    "slug": "2017-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "494583",
+     "date": "2017-08-25T22:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "20328",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "curatedRank": {
+        "current": 24
+       },
+       "team": {
+        "id": "20328",
+        "location": "Notre Dame",
+        "name": "Notre Dame",
+        "abbreviation": "ND",
+        "displayName": "Notre Dame",
+        "shortDisplayName": "Notre Dame",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20542",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "20542",
+        "location": "Minnesota",
+        "name": "Minnesota",
+        "abbreviation": "MINN",
+        "displayName": "Minnesota",
+        "shortDisplayName": "Minnesota",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "493078",
+   "date": "2017-08-26T00:30Z",
+   "name": "Missouri at Oregon State",
+   "season": {
+    "year": 2017,
+    "type": 7756,
+    "slug": "2017-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "10'",
+    "period": 2,
+    "clock": 600
+   },
+   "competitions": [
+    {
+     "id": "493078",
+     "date": "2017-08-26T00:30Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "10'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "20398",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20398",
+        "location": "Oregon State",
+        "name": "Oregon State",
+        "abbreviation": "ORST",
+        "displayName": "Oregon State",
+        "shortDisplayName": "Oregon State",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20523",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20523",
+        "location": "Missouri",
+        "name": "Missouri",
+        "abbreviation": "MIZ",
+        "displayName": "Missouri",
+        "shortDisplayName": "Missouri",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "493065",
+   "date": "2017-08-27T23:30Z",
+   "name": "Ole Miss at Louisiana",
+   "season": {
+    "year": 2017,
+    "type": 7756,
+    "slug": "2017-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "5",
+     "name": "STATUS_CANCELED",
+     "state": "post",
+     "completed": false,
+     "description": "Canceled",
+     "detail": "Canceled",
+     "shortDetail": "Canceled"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "493065",
+     "date": "2017-08-27T23:30Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "5",
+       "name": "STATUS_CANCELED",
+       "state": "post",
+       "completed": false,
+       "description": "Canceled",
+       "detail": "Canceled",
+       "shortDetail": "Canceled"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "20559",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20559",
+        "location": "Louisiana",
+        "name": "Louisiana",
+        "abbreviation": "UL",
+        "displayName": "Louisiana",
+        "shortDisplayName": "Louisiana",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20509",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20509",
+        "location": "Ole Miss",
+        "name": "Ole Miss",
+        "abbreviation": "MISS",
+        "displayName": "Ole Miss",
+        "shortDisplayName": "Ole Miss",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "492958",
+   "date": "2017-10-08T22:00Z",
+   "name": "Auburn at Alabama",
+   "season": {
+    "year": 2017,
+    "type": 7756,
+    "slug": "2017-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "6",
+     "name": "STATUS_POSTPONED",
+     "state": "post",
+     "completed": false,
+     "description": "Postponed",
+     "detail": "Postponed",
+     "shortDetail": "Postponed"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "492958",
+     "date": "2017-10-08T22:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "6",
+       "name": "STATUS_POSTPONED",
+       "state": "post",
+       "completed": false,
+       "description": "Postponed",
+       "detail": "Postponed",
+       "shortDetail": "Postponed"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "20524",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20524",
+        "location": "Alabama",
+        "name": "Alabama",
+        "abbreviation": "ALA",
+        "displayName": "Alabama",
+        "shortDisplayName": "Alabama",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20527",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20527",
+        "location": "Auburn",
+        "name": "Auburn",
+        "abbreviation": "AUB",
+        "displayName": "Auburn",
+        "shortDisplayName": "Auburn",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723451",
+   "date": "2024-11-15T21:00Z",
+   "name": "Washington at Utah State",
+   "season": {
+    "year": 2024,
+    "type": 12600,
+    "slug": "first-round"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "90'",
+    "period": 5,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "723451",
+     "date": "2024-11-15T21:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "Washington win 3-1 on penalties",
+       "headline": "Washington win 3-1 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "90'",
+      "period": 5
+     },
+     "competitors": [
+      {
+       "id": "20558",
+       "homeAway": "home",
+       "score": "0",
+       "shootoutScore": 1,
+       "winner": false,
+       "curatedRank": {
+        "current": 8
+       },
+       "team": {
+        "id": "20558",
+        "location": "Utah State",
+        "name": "Utah State",
+        "abbreviation": "USU",
+        "displayName": "Utah State",
+        "shortDisplayName": "Utah State",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20360",
+       "homeAway": "away",
+       "score": "0",
+       "shootoutScore": 3,
+       "winner": true,
+       "team": {
+        "id": "20360",
+        "location": "Washington",
+        "name": "Washington",
+        "abbreviation": "WASH",
+        "displayName": "Washington",
+        "shortDisplayName": "Washington",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723452",
+   "date": "2024-11-15T21:30Z",
+   "name": "Colorado at Georgia",
+   "season": {
+    "year": 2024,
+    "type": 12600,
+    "slug": "first-round"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "723452",
+     "date": "2024-11-15T21:30Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "competitors": [
+      {
+       "id": "20532",
+       "homeAway": "home",
+       "score": "2",
+       "winner": false,
+       "curatedRank": {
+        "current": 7
+       },
+       "team": {
+        "id": "20532",
+        "location": "Georgia",
+        "name": "Georgia",
+        "abbreviation": "UGA",
+        "displayName": "Georgia",
+        "shortDisplayName": "Georgia",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20528",
+       "homeAway": "away",
+       "score": "3",
+       "winner": true,
+       "team": {
+        "id": "20528",
+        "location": "Colorado",
+        "name": "Colorado",
+        "abbreviation": "COLO",
+        "displayName": "Colorado",
+        "shortDisplayName": "Colorado",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723473",
+   "date": "2024-11-16T02:00Z",
+   "name": "California Baptist at UCLA",
+   "season": {
+    "year": 2024,
+    "type": 12600,
+    "slug": "first-round"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "102'",
+    "period": 4,
+    "clock": 6075
+   },
+   "competitions": [
+    {
+     "id": "723473",
+     "date": "2024-11-16T02:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "102'",
+      "period": 4
+     },
+     "competitors": [
+      {
+       "id": "20313",
+       "homeAway": "home",
+       "score": "2",
+       "winner": true,
+       "curatedRank": {
+        "current": 2
+       },
+       "team": {
+        "id": "20313",
+        "location": "UCLA",
+        "name": "UCLA",
+        "abbreviation": "UCLA",
+        "displayName": "UCLA",
+        "shortDisplayName": "UCLA",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "21551",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "21551",
+        "location": "California Baptist",
+        "name": "California Baptist",
+        "abbreviation": "CBUW",
+        "displayName": "California Baptist",
+        "shortDisplayName": "CA Baptist",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "723579",
+   "date": "2024-11-22T21:00Z",
+   "name": "Michigan State at Texas",
+   "season": {
+    "year": 2024,
+    "type": 12599,
+    "slug": "second-round"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "93'",
+    "period": 3,
+    "clock": 5536
+   },
+   "competitions": [
+    {
+     "id": "723579",
+     "date": "2024-11-22T21:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "93'",
+      "period": 3
+     },
+     "competitors": [
+      {
+       "id": "20517",
+       "homeAway": "home",
+       "score": "2",
+       "winner": false,
+       "curatedRank": {
+        "current": 4
+       },
+       "team": {
+        "id": "20517",
+        "location": "Texas",
+        "name": "Texas",
+        "abbreviation": "TEX",
+        "displayName": "Texas",
+        "shortDisplayName": "Texas",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20425",
+       "homeAway": "away",
+       "score": "3",
+       "winner": true,
+       "curatedRank": {
+        "current": 5
+       },
+       "team": {
+        "id": "20425",
+        "location": "Michigan State",
+        "name": "Michigan State",
+        "abbreviation": "MSU",
+        "displayName": "Michigan State",
+        "shortDisplayName": "Michigan St",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "761117",
+   "date": "2025-11-21T22:00Z",
+   "name": "North Carolina at Texas Tech",
+   "season": {
+    "year": 2025,
+    "type": 13345,
+    "slug": "second-round"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "761117",
+     "date": "2025-11-21T22:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "North Carolina win 4-3 on penalties",
+       "headline": "North Carolina win 4-3 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "venue": {
+      "id": "10694",
+      "fullName": "John Walker Soccer Complex",
+      "address": {
+       "city": "Lubbock, Texas",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20540",
+       "homeAway": "home",
+       "score": "1",
+       "shootoutScore": 3,
+       "winner": false,
+       "curatedRank": {
+        "current": 6
+       },
+       "team": {
+        "id": "20540",
+        "location": "Texas Tech",
+        "name": "Texas Tech",
+        "abbreviation": "TTU",
+        "displayName": "Texas Tech",
+        "shortDisplayName": "Texas Tech",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20334",
+       "homeAway": "away",
+       "score": "1",
+       "shootoutScore": 4,
+       "winner": true,
+       "team": {
+        "id": "20334",
+        "location": "North Carolina",
+        "name": "North Carolina",
+        "abbreviation": "UNC",
+        "displayName": "North Carolina",
+        "shortDisplayName": "North Carolina",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "761305",
+   "date": "2025-11-22T01:54Z",
+   "name": "Memphis at TCU",
+   "season": {
+    "year": 2025,
+    "type": 13347,
+    "slug": "2025-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "761305",
+     "date": "2025-11-22T01:54Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "10698",
+      "fullName": "Garvey-Rosenthal Soccer Stadium",
+      "address": {
+       "city": "Fort Worth",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20518",
+       "homeAway": "home",
+       "score": "4",
+       "winner": true,
+       "curatedRank": {
+        "current": 2
+       },
+       "team": {
+        "id": "20518",
+        "location": "TCU",
+        "name": "TCU",
+        "abbreviation": "TCU",
+        "displayName": "TCU",
+        "shortDisplayName": "TCU",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20394",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 7
+       },
+       "team": {
+        "id": "20394",
+        "location": "Memphis",
+        "name": "Memphis",
+        "abbreviation": "MEM",
+        "displayName": "Memphis",
+        "shortDisplayName": "Memphis",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "761404",
+   "date": "2025-11-23T19:00Z",
+   "name": "Ohio State at Baylor",
+   "season": {
+    "year": 2025,
+    "type": 13347,
+    "slug": "2025-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "105'",
+    "period": 4,
+    "clock": 6274
+   },
+   "competitions": [
+    {
+     "id": "761404",
+     "date": "2025-11-23T19:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "105'",
+      "period": 4
+     },
+     "venue": {
+      "id": "10702",
+      "fullName": "Alumni Soccer Stadium",
+      "address": {
+       "city": "Davidson",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20522",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "curatedRank": {
+        "current": 5
+       },
+       "team": {
+        "id": "20522",
+        "location": "Baylor",
+        "name": "Baylor",
+        "abbreviation": "BAY",
+        "displayName": "Baylor",
+        "shortDisplayName": "Baylor",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20331",
+       "homeAway": "away",
+       "score": "2",
+       "winner": true,
+       "team": {
+        "id": "20331",
+        "location": "Ohio State",
+        "name": "Ohio State",
+        "abbreviation": "OSU",
+        "displayName": "Ohio State",
+        "shortDisplayName": "Ohio State",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "761403",
+   "date": "2025-11-23T19:00Z",
+   "name": "Washington at Virginia",
+   "season": {
+    "year": 2025,
+    "type": 13347,
+    "slug": "2025-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "761403",
+     "date": "2025-11-23T19:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "Washington win 5-4 on penalties",
+       "headline": "Washington win 5-4 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "venue": {
+      "id": "10701",
+      "fullName": "Klockner Stadium",
+      "address": {
+       "city": "Charlottesville",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20336",
+       "homeAway": "home",
+       "score": "1",
+       "shootoutScore": 4,
+       "winner": false,
+       "curatedRank": {
+        "current": 1
+       },
+       "team": {
+        "id": "20336",
+        "location": "Virginia",
+        "name": "Virginia",
+        "abbreviation": "UVA",
+        "displayName": "Virginia",
+        "shortDisplayName": "Virginia",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20360",
+       "homeAway": "away",
+       "score": "1",
+       "shootoutScore": 5,
+       "winner": true,
+       "curatedRank": {
+        "current": 4
+       },
+       "team": {
+        "id": "20360",
+        "location": "Washington",
+        "name": "Washington",
+        "abbreviation": "WASH",
+        "displayName": "Washington",
+        "shortDisplayName": "Washington",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "761986",
+   "date": "2025-11-30T00:30Z",
+   "name": "TCU at Vanderbilt",
+   "season": {
+    "year": 2025,
+    "type": 13347,
+    "slug": "2025-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "96'",
+    "period": 3,
+    "clock": 5748
+   },
+   "competitions": [
+    {
+     "id": "761986",
+     "date": "2025-11-30T00:30Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "96'",
+      "period": 3
+     },
+     "venue": {
+      "id": "10699",
+      "fullName": "Vanderbilt Soccer/Lacrosse Complex",
+      "address": {
+       "city": "Nashville, Tennessee",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20370",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "curatedRank": {
+        "current": 1
+       },
+       "team": {
+        "id": "20370",
+        "location": "Vanderbilt",
+        "name": "Vanderbilt",
+        "abbreviation": "VAN",
+        "displayName": "Vanderbilt",
+        "shortDisplayName": "Vanderbilt",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20518",
+       "homeAway": "away",
+       "score": "2",
+       "winner": true,
+       "curatedRank": {
+        "current": 2
+       },
+       "team": {
+        "id": "20518",
+        "location": "TCU",
+        "name": "TCU",
+        "abbreviation": "TCU",
+        "displayName": "TCU",
+        "shortDisplayName": "TCU",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "762443",
+   "date": "2025-12-09T00:00Z",
+   "name": "Florida State at Stanford",
+   "season": {
+    "year": 2025,
+    "type": 13341,
+    "slug": "college-cup"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "762443",
+     "date": "2025-12-09T00:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "9895",
+      "fullName": "CPKC Stadium",
+      "address": {
+       "city": "Kansas City, Missouri",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20396",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 1
+       },
+       "team": {
+        "id": "20396",
+        "location": "Stanford",
+        "name": "Stanford",
+        "abbreviation": "STAN",
+        "displayName": "Stanford",
+        "shortDisplayName": "Stanford",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20505",
+       "homeAway": "away",
+       "score": "1",
+       "winner": true,
+       "curatedRank": {
+        "current": 3
+       },
+       "team": {
+        "id": "20505",
+        "location": "Florida State",
+        "name": "Florida State",
+        "abbreviation": "FSU",
+        "displayName": "Florida State",
+        "shortDisplayName": "Florida St",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401901120",
+   "date": "2026-08-12T15:00Z",
+   "name": "Northern Kentucky at Austin Peay",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "401901120",
+     "date": "2026-08-12T15:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "11361",
+      "fullName": "Morgan Bros. Field",
+      "address": {
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20598",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "20598",
+        "location": "Austin Peay",
+        "name": "Austin Peay",
+        "abbreviation": "APSU",
+        "displayName": "Austin Peay",
+        "shortDisplayName": "Austin Peay",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20647",
+       "homeAway": "away",
+       "score": "4",
+       "winner": true,
+       "team": {
+        "id": "20647",
+        "location": "Northern Kentucky",
+        "name": "Northern Kentucky",
+        "abbreviation": "NKU",
+        "displayName": "Northern Kentucky",
+        "shortDisplayName": "N Kentucky",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401889497",
+   "date": "2026-08-12T22:00Z",
+   "name": "North Alabama at East Tennessee State",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "5",
+     "name": "STATUS_CANCELED",
+     "state": "post",
+     "completed": false,
+     "description": "Canceled",
+     "detail": "Canceled",
+     "shortDetail": "Canceled"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401889497",
+     "date": "2026-08-12T22:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "5",
+       "name": "STATUS_CANCELED",
+       "state": "post",
+       "completed": false,
+       "description": "Canceled",
+       "detail": "Canceled",
+       "shortDetail": "Canceled"
+      },
+      "displayClock": "0'"
+     },
+     "venue": {
+      "id": "11357",
+      "fullName": "Summers-Taylor Stadium",
+      "address": {
+       "city": "Johnson City",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20606",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20606",
+        "location": "East Tennessee State",
+        "name": "East Tennessee State",
+        "abbreviation": "ETSU",
+        "displayName": "East Tennessee State",
+        "shortDisplayName": "ETSU",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "19286",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "19286",
+        "location": "North Alabama",
+        "name": "North Alabama",
+        "abbreviation": "UNA",
+        "displayName": "North Alabama",
+        "shortDisplayName": "North Alabama",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401890035",
+   "date": "2026-08-12T22:00Z",
+   "name": "Quinnipiac at Holy Cross",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "401890035",
+     "date": "2026-08-12T22:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "11253",
+      "fullName": "Linda Johnson Smith Soccer Stadium",
+      "address": {
+       "city": "Worcester",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20326",
+       "homeAway": "home",
+       "score": "2",
+       "winner": false,
+       "team": {
+        "id": "20326",
+        "location": "Holy Cross",
+        "name": "Holy Cross",
+        "abbreviation": "HC",
+        "displayName": "Holy Cross",
+        "shortDisplayName": "Holy Cross",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20357",
+       "homeAway": "away",
+       "score": "2",
+       "winner": false,
+       "team": {
+        "id": "20357",
+        "location": "Quinnipiac",
+        "name": "Quinnipiac",
+        "abbreviation": "QUIN",
+        "displayName": "Quinnipiac",
+        "shortDisplayName": "Quinnipiac",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401885780",
+   "date": "2026-08-12T23:00Z",
+   "name": "Clemson at Auburn",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    },
+    "displayClock": "90'",
+    "period": 2,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "401885780",
+     "date": "2026-08-12T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      },
+      "displayClock": "90'",
+      "period": 2
+     },
+     "venue": {
+      "id": "11167",
+      "fullName": "Auburn Soccer Complex",
+      "address": {
+       "city": "Auburn",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20527",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20527",
+        "location": "Auburn",
+        "name": "Auburn",
+        "abbreviation": "AUB",
+        "displayName": "Auburn",
+        "shortDisplayName": "Auburn",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20353",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 25
+       },
+       "team": {
+        "id": "20353",
+        "location": "Clemson",
+        "name": "Clemson",
+        "abbreviation": "CLEM",
+        "displayName": "Clemson",
+        "shortDisplayName": "Clemson",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401889904",
+   "date": "2026-08-20T23:00Z",
+   "name": "Manhattan at Fordham",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "6",
+     "name": "STATUS_POSTPONED",
+     "state": "post",
+     "completed": false,
+     "description": "Postponed",
+     "detail": "Postponed",
+     "shortDetail": "Postponed"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401889904",
+     "date": "2026-08-20T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "6",
+       "name": "STATUS_POSTPONED",
+       "state": "post",
+       "completed": false,
+       "description": "Postponed",
+       "detail": "Postponed",
+       "shortDetail": "Postponed"
+      },
+      "displayClock": "0'"
+     },
+     "venue": {
+      "id": "11390",
+      "fullName": "Moglia Stadium at Jack Coffey Field",
+      "address": {
+       "city": "New York City",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20554",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20554",
+        "location": "Fordham",
+        "name": "Fordham",
+        "abbreviation": "FOR",
+        "displayName": "Fordham",
+        "shortDisplayName": "Fordham",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20431",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20431",
+        "location": "Manhattan",
+        "name": "Manhattan",
+        "abbreviation": "MAN",
+        "displayName": "Manhattan",
+        "shortDisplayName": "Manhattan",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401886311",
+   "date": "2026-08-27T23:00Z",
+   "name": "West Virginia at Princeton",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "5",
+     "name": "STATUS_CANCELED",
+     "state": "post",
+     "completed": false,
+     "description": "Canceled",
+     "detail": "Canceled",
+     "shortDetail": "Canceled"
+    },
+    "displayClock": "0'",
+    "period": 1,
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401886311",
+     "date": "2026-08-27T23:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "5",
+       "name": "STATUS_CANCELED",
+       "state": "post",
+       "completed": false,
+       "description": "Canceled",
+       "detail": "Canceled",
+       "shortDetail": "Canceled"
+      },
+      "displayClock": "0'",
+      "period": 1
+     },
+     "venue": {
+      "id": "11247",
+      "fullName": "Myslik Field at Roberts Stadium",
+      "address": {
+       "city": "Princeton",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20393",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20393",
+        "location": "Princeton",
+        "name": "Princeton",
+        "abbreviation": "PRIN",
+        "displayName": "Princeton",
+        "shortDisplayName": "Princeton",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20382",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 7
+       },
+       "team": {
+        "id": "20382",
+        "location": "West Virginia",
+        "name": "West Virginia",
+        "abbreviation": "WVU",
+        "displayName": "West Virginia",
+        "shortDisplayName": "West Virginia",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401901151",
+   "date": "2026-09-03T22:00Z",
+   "name": "UCF at Florida International",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "6",
+     "name": "STATUS_POSTPONED",
+     "state": "post",
+     "completed": false,
+     "description": "Postponed",
+     "detail": "Postponed",
+     "shortDetail": "Postponed"
+    },
+    "displayClock": "0'",
+    "period": 1,
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401901151",
+     "date": "2026-09-03T22:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "6",
+       "name": "STATUS_POSTPONED",
+       "state": "post",
+       "completed": false,
+       "description": "Postponed",
+       "detail": "Postponed",
+       "shortDetail": "Postponed"
+      },
+      "displayClock": "0'",
+      "period": 1
+     },
+     "venue": {
+      "id": "11383",
+      "fullName": "Leyva Family Field at FIU Soccer Stadium",
+      "address": {
+       "city": "Miami, Florida",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20415",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20415",
+        "location": "Florida International",
+        "name": "Florida International",
+        "abbreviation": "FIU",
+        "displayName": "Florida International",
+        "shortDisplayName": "FIU",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20504",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 13
+       },
+       "team": {
+        "id": "20504",
+        "location": "UCF",
+        "name": "UCF",
+        "abbreviation": "UCF",
+        "displayName": "UCF",
+        "shortDisplayName": "UCF",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401889615",
+   "date": "2026-09-06T18:30Z",
+   "name": "Presbyterian at Wofford",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "8",
+     "name": "STATUS_SUSPENDED",
+     "state": "post",
+     "completed": false,
+     "description": "Suspended",
+     "detail": "Suspended",
+     "shortDetail": "Susp"
+    },
+    "displayClock": "37'",
+    "period": 1,
+    "clock": 2204
+   },
+   "competitions": [
+    {
+     "id": "401889615",
+     "date": "2026-09-06T18:30Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "8",
+       "name": "STATUS_SUSPENDED",
+       "state": "post",
+       "completed": false,
+       "description": "Suspended",
+       "detail": "Suspended",
+       "shortDetail": "Susp"
+      },
+      "displayClock": "37'",
+      "period": 1
+     },
+     "venue": {
+      "id": "11356",
+      "fullName": "Snyder Field",
+      "address": {
+       "city": "Spartanburg",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20482",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20482",
+        "location": "Wofford",
+        "name": "Wofford",
+        "abbreviation": "WOF",
+        "displayName": "Wofford",
+        "shortDisplayName": "Wofford",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20626",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "20626",
+        "location": "Presbyterian",
+        "name": "Presbyterian",
+        "abbreviation": "PRES",
+        "displayName": "Presbyterian",
+        "shortDisplayName": "Presbyterian",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401929916",
+   "date": "2026-11-05T03:00Z",
+   "name": "Cal Poly at California Baptist",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "151",
+     "name": "STATUS_FINAL_2OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final Second Overtime",
+     "detail": "F/2OT",
+     "shortDetail": "F/2OT"
+    },
+    "displayClock": "110'",
+    "period": 4,
+    "clock": 6596
+   },
+   "competitions": [
+    {
+     "id": "401929916",
+     "date": "2026-11-05T03:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "151",
+       "name": "STATUS_FINAL_2OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final Second Overtime",
+       "detail": "F/2OT",
+       "shortDetail": "F/2OT"
+      },
+      "displayClock": "110'",
+      "period": 4
+     },
+     "venue": {
+      "id": "11432",
+      "fullName": "CBU Soccer Stadium",
+      "address": {
+       "city": "Riverside",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "21551",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "21551",
+        "location": "California Baptist",
+        "name": "California Baptist",
+        "abbreviation": "CBUW",
+        "displayName": "California Baptist",
+        "shortDisplayName": "CA Baptist",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20475",
+       "homeAway": "away",
+       "score": "1",
+       "winner": true,
+       "team": {
+        "id": "20475",
+        "location": "Cal Poly",
+        "name": "Cal Poly",
+        "abbreviation": "CP",
+        "displayName": "Cal Poly",
+        "shortDisplayName": "Cal Poly",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401929865",
+   "date": "2026-11-05T20:00Z",
+   "name": "UMBC at Vermont",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "150",
+     "name": "STATUS_FINAL_OT",
+     "state": "post",
+     "completed": true,
+     "description": "Final First Overtime",
+     "detail": "F/OT",
+     "shortDetail": "F/OT"
+    },
+    "displayClock": "93'",
+    "period": 3,
+    "clock": 5561
+   },
+   "competitions": [
+    {
+     "id": "401929865",
+     "date": "2026-11-05T20:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "150",
+       "name": "STATUS_FINAL_OT",
+       "state": "post",
+       "completed": true,
+       "description": "Final First Overtime",
+       "detail": "F/OT",
+       "shortDetail": "F/OT"
+      },
+      "displayClock": "93'",
+      "period": 3
+     },
+     "venue": {
+      "id": "9912",
+      "fullName": "Virtue Field",
+      "address": {
+       "city": "Burlington, Vermont",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20362",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20362",
+        "location": "Vermont",
+        "name": "Vermont",
+        "abbreviation": "UVM",
+        "displayName": "Vermont",
+        "shortDisplayName": "Vermont",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20453",
+       "homeAway": "away",
+       "score": "1",
+       "winner": true,
+       "team": {
+        "id": "20453",
+        "location": "UMBC",
+        "name": "UMBC",
+        "abbreviation": "UMBC",
+        "displayName": "UMBC",
+        "shortDisplayName": "UMBC",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401929958",
+   "date": "2026-11-07T22:00Z",
+   "name": "Bowling Green at Miami (OH)",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "110'",
+    "period": 5,
+    "clock": 6600
+   },
+   "competitions": [
+    {
+     "id": "401929958",
+     "date": "2026-11-07T22:00Z",
+     "attendance": 0,
+     "notes": [
+      {
+       "text": "Miami (OH) win 3-0 on penalties",
+       "headline": "Miami (OH) win 3-0 on penalties",
+       "type": "event"
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "110'",
+      "period": 5
+     },
+     "venue": {
+      "id": "8689",
+      "fullName": "ScottsMiracle-Gro Field",
+      "address": {
+       "city": "Columbus, Ohio",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20510",
+       "homeAway": "home",
+       "score": "0",
+       "shootoutScore": 3,
+       "winner": true,
+       "team": {
+        "id": "20510",
+        "location": "Miami (OH)",
+        "name": "Miami (OH)",
+        "abbreviation": "M-OH",
+        "displayName": "Miami (OH)",
+        "shortDisplayName": "Miami (OH)",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20413",
+       "homeAway": "away",
+       "score": "0",
+       "shootoutScore": 0,
+       "winner": false,
+       "team": {
+        "id": "20413",
+        "location": "Bowling Green",
+        "name": "Bowling Green",
+        "abbreviation": "BGSU",
+        "displayName": "Bowling Green",
+        "shortDisplayName": "Bowling Green",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401932680",
+   "date": "2026-11-30T21:00Z",
+   "name": "Duke at Virginia",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Mon, November 30th at 4:00 PM EST",
+     "shortDetail": "Scheduled"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401932680",
+     "date": "2026-11-30T21:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Mon, November 30th at 4:00 PM EST",
+       "shortDetail": "Scheduled"
+      },
+      "displayClock": "0'"
+     },
+     "venue": {
+      "id": "10701",
+      "fullName": "Klockner Stadium",
+      "address": {
+       "city": "Charlottesville",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20336",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 2
+       },
+       "team": {
+        "id": "20336",
+        "location": "Virginia",
+        "name": "Virginia",
+        "abbreviation": "UVA",
+        "displayName": "Virginia",
+        "shortDisplayName": "Virginia",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20317",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "curatedRank": {
+        "current": 3
+       },
+       "team": {
+        "id": "20317",
+        "location": "Duke",
+        "name": "Duke",
+        "abbreviation": "DUKE",
+        "displayName": "Duke",
+        "shortDisplayName": "Duke",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401932687",
+   "date": "2026-12-05T20:00Z",
+   "name": "TBD Away at TBD Home",
+   "season": {
+    "year": 2026,
+    "type": 14222,
+    "slug": "quarterfinals"
+   },
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "TBD",
+     "shortDetail": "TBD"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401932687",
+     "date": "2026-12-05T20:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "TBD",
+       "shortDetail": "TBD"
+      },
+      "displayClock": "0'"
+     },
+     "competitors": [
+      {
+       "id": "131556",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131556",
+        "location": "TBD Home",
+        "name": "TBD Home",
+        "abbreviation": "TBD Home",
+        "displayName": "TBD Home",
+        "shortDisplayName": "TBD Home",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "131554",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131554",
+        "location": "TBD Away",
+        "name": "TBD Away",
+        "abbreviation": "TBD Away",
+        "displayName": "TBD Away",
+        "shortDisplayName": "TBD Away",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401932691",
+   "date": "2026-12-10T20:00Z",
+   "name": "TBD Away at TBD Home",
+   "season": {
+    "year": 2026,
+    "type": 14221,
+    "slug": "semifinals"
+   },
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "TBD",
+     "shortDetail": "TBD"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401932691",
+     "date": "2026-12-10T20:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "TBD",
+       "shortDetail": "TBD"
+      },
+      "displayClock": "0'"
+     },
+     "venue": {
+      "id": "6541",
+      "fullName": "WakeMed Soccer Park",
+      "address": {
+       "city": "Cary, North Carolina",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "131556",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131556",
+        "location": "TBD Home",
+        "name": "TBD Home",
+        "abbreviation": "TBD Home",
+        "displayName": "TBD Home",
+        "shortDisplayName": "TBD Home",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "131554",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131554",
+        "location": "TBD Away",
+        "name": "TBD Away",
+        "abbreviation": "TBD Away",
+        "displayName": "TBD Away",
+        "shortDisplayName": "TBD Away",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401896627",
+   "date": "2026-12-30T20:00Z",
+   "name": "TBD Away at Belmont",
+   "season": {
+    "year": 2026,
+    "type": 14226,
+    "slug": "2026-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "TBD",
+     "shortDetail": "TBD"
+    },
+    "displayClock": "0'",
+    "clock": 0
+   },
+   "competitions": [
+    {
+     "id": "401896627",
+     "date": "2026-12-30T20:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "TBD",
+       "shortDetail": "TBD"
+      },
+      "displayClock": "0'"
+     },
+     "venue": {
+      "id": "11353",
+      "fullName": "E. S. Rose Park",
+      "address": {
+       "city": "Nashville, Tennessee",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "20423",
+       "homeAway": "home",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "20423",
+        "location": "Belmont",
+        "name": "Belmont",
+        "abbreviation": "BEL",
+        "displayName": "Belmont",
+        "shortDisplayName": "Belmont",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "131554",
+       "homeAway": "away",
+       "score": "0",
+       "winner": false,
+       "team": {
+        "id": "131554",
+        "location": "TBD Away",
+        "name": "TBD Away",
+        "abbreviation": "TBD Away",
+        "displayName": "TBD Away",
+        "shortDisplayName": "TBD Away",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "738316",
+   "date": "2025-10-19T19:00Z",
+   "name": "George Washington at Richmond",
+   "season": {
+    "year": 2025,
+    "type": 13347,
+    "slug": "2025-ncaa-division-i-women"
+   },
+   "status": {
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    },
+    "displayClock": "90'",
+    "period": 5,
+    "clock": 5400
+   },
+   "competitions": [
+    {
+     "id": "738316",
+     "date": "2025-10-19T19:00Z",
+     "attendance": 0,
+     "notes": [],
+     "format": {
+      "regulation": {
+       "periods": 2
+      },
+      "overtime": {
+       "periods": 2
+      },
+      "shootout": {
+       "periods": 1
+      }
+     },
+     "altGameNote": "NCAAW Soccer",
+     "status": {
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      },
+      "displayClock": "90'",
+      "period": 5
+     },
+     "competitors": [
+      {
+       "id": "20345",
+       "homeAway": "home",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "20345",
+        "location": "Richmond",
+        "name": "Richmond",
+        "abbreviation": "RICH",
+        "displayName": "Richmond",
+        "shortDisplayName": "Richmond",
+        "schoolId": null
+       }
+      },
+      {
+       "id": "20484",
+       "homeAway": "away",
+       "score": "1",
+       "winner": false,
+       "team": {
+        "id": "20484",
+        "location": "George Washington",
+        "name": "George Washington",
+        "abbreviation": "GW",
+        "displayName": "George Washington",
+        "shortDisplayName": "G Washington",
+        "schoolId": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

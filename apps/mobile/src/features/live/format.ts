@@ -1,3 +1,5 @@
+import { isThreeWaySport } from '@jinx/core';
+
 import type { LiveState } from '@/features/checkin/lock';
 
 const ORDINAL = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
@@ -39,7 +41,8 @@ export function liveStatusLabel(sport: string, live: LiveState | null | undefine
             : 'End';
     return `${half} ${ordinal(period)}`;
   }
-  if (sport === 'mls') {
+  // Soccer (MLS and college: the sports with draws) plays halves and a match clock.
+  if (isThreeWaySport(sport)) {
     if (period >= 5) return 'Penalties';
     const half = period > 2 ? `ET ${period - 2}` : null;
     return live.clock ? (half ? `${half} ${live.clock}` : live.clock) : `${ordinal(period)} half`;

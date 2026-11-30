@@ -74,56 +74,47 @@ const TABLES: Record<string, Readonly<Record<string, unknown>>> = {
 const A = 'filled by session A (college football)';
 const B = 'filled by session B (college basketball)';
 const C = 'filled by session C (college soccer)';
-const college = (table: string, a = A, b = B, c = C): Record<string, string> => ({
+/** `c` is null once session C's soccer rows are real: the entries are gone, the work is done. */
+const college = (table: string, a = A, b = B, c: string | null = C): Record<string, string> => ({
   [`${table}|ncaaf`]: a,
   [`${table}|ncaamb`]: b,
   [`${table}|ncaawb`]: b,
-  [`${table}|ncaams`]: c,
-  [`${table}|ncaaws`]: c,
+  ...(c ? { [`${table}|ncaams`]: c, [`${table}|ncaaws`]: c } : {}),
 });
-const NO_LIVE_SOCCER = 'no live feed for college soccer (03_soccer.md): leave it out, say so';
 
 /** "table|sport" -> why it has no real row yet. */
 const ALLOWLIST: Record<string, string> = {
   // Pro gaps that are deliberate, kept here so they stay visible.
   'app CLIENT_LIVE_FEEDS|mlb': 'MLB live state is server-side (mlb-live writes game_live_state)',
-  ...college('core GOOD_GAME_RULES'),
-  ...college('core LOCK_RULES'),
-  ...college('core ELO_PARAMS + THREE_WAY_PARAMS'),
-  ...college(
-    'core MOMENT_DETECTORS',
-    A,
-    B,
-    `${C}: no events in the soccer feed, so none, said plainly`,
-  ),
-  ...college(
-    'core EVENT_BY_SPORT (scoring copy)',
-    A,
-    B,
-    `${C}: no scoring plays in the soccer feed`,
-  ),
-  ...college('core SCHEDULED_WINDOWS (reactions)', A, B, `${C}: ${NO_LIVE_SOCCER}`),
+  // College soccer (session C, 2026-11-30): every row is real. Where the feed has nothing
+  // (moments, scoring copy, reactions, Relive), the row says so itself rather than being absent.
+  ...college('core GOOD_GAME_RULES', A, B, null),
+  ...college('core LOCK_RULES', A, B, null),
+  ...college('core ELO_PARAMS + THREE_WAY_PARAMS', A, B, null),
+  ...college('core MOMENT_DETECTORS', A, B, null),
+  ...college('core EVENT_BY_SPORT (scoring copy)', A, B, null),
+  ...college('core SCHEDULED_WINDOWS (reactions)', A, B, null),
   ...college(
     'core SITE_LABEL (highlights)',
     `${A}: until then it falls back to MLB.com`,
     `${B}: until then it falls back to MLB.com`,
-    `${C}: until then it falls back to MLB.com`,
+    null,
   ),
   ...college(
     'app LOCK_RULES (check-in)',
     `${A}: until then it falls back to MLB's rule`,
     `${B}: until then it falls back to MLB's rule`,
-    `${C}: until then it falls back to MLB's rule`,
+    null,
   ),
-  ...college('app LOCK_RULE_COPY'),
-  ...college('app LOCK_NOTE_COPY'),
-  ...college('app EGG_SPORTS', A, B, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CLIENT_LIVE_FEEDS', A, B, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CHART_LABELS (Relive)', A, B, `${C}: no Relive for college soccer`),
+  ...college('app LOCK_RULE_COPY', A, B, null),
+  ...college('app LOCK_NOTE_COPY', A, B, null),
+  ...college('app EGG_SPORTS', A, B, null),
+  ...college('app CLIENT_LIVE_FEEDS', A, B, null),
+  ...college('app CHART_LABELS (Relive)', A, B, null),
 };
 
 /** Sports whose rows must all be real. A, B and C each add theirs as their last step. */
-const COMPLETE: readonly Sport[] = ['mlb', 'nfl', 'nba', 'mls'];
+const COMPLETE: readonly Sport[] = ['mlb', 'nfl', 'nba', 'mls', 'ncaams', 'ncaaws'];
 
 function realRow(table: Readonly<Record<string, unknown>>, sport: string): boolean {
   if (!Object.prototype.hasOwnProperty.call(table, sport)) return false;
@@ -178,7 +169,7 @@ const LITERAL = /\[\s*(['"](mlb|nfl|nba|mls)['"]\s*,\s*){3}['"](mlb|nfl|nba|mls)
 /** file -> why its hand-written list stays. Fix the list, or say why it is pros only. */
 const LITERAL_LISTS: Record<string, string> = {
   'apps/mobile/src/features/onboarding/ui/wall/types.ts': `welcome wall sports (D8 makes college eligible): ${A}, ${B}`,
-  'apps/mobile/src/features/wrapped/seasons.ts': `Wrapped sports: ${A}, ${B}; ${C} has no Wrapped`,
+  'apps/mobile/src/features/wrapped/seasons.ts': `Wrapped sports: ${A}, ${B}; college soccer has no Wrapped (session C: two seasons of real coverage)`,
 };
 
 function walk(dir: string, out: string[]): void {

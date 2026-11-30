@@ -30,6 +30,16 @@ export const MLB_VIDEO_HUB = 'https://www.mlb.com/video';
 export const NFL_VIDEO_HUB = 'https://www.nfl.com/videos/';
 export const NBA_VIDEO_HUB = 'https://www.nba.com/watch/';
 export const MLS_VIDEO_HUB = 'https://www.mlssoccer.com/video/';
+/**
+ * College soccer: ESPN's match page by ESPN's event id (checked 2026-11-30: 401932613 and 761399
+ * answer 200 with the match's own title, a made-up 999999999 answers 404), or the sport's
+ * scoreboard when the id is missing. No league has a video page for these matches.
+ */
+export const ESPN_SOCCER_MATCH = 'https://www.espn.com/soccer/match/_/gameId/';
+export const ESPN_COLLEGE_SOCCER_HUB: Readonly<Record<string, string>> = {
+  ncaams: 'https://www.espn.com/soccer/scoreboard/_/league/usa.ncaa.m.1',
+  ncaaws: 'https://www.espn.com/soccer/scoreboard/_/league/usa.ncaa.w.1',
+};
 
 /** "49ers" -> "49ers", "Football Team" -> "football-team". */
 function slug(name: string): string {
@@ -88,6 +98,11 @@ export function officialHighlightsUrl(game: HighlightsGame): string {
     return /^\d{10}$/.test(id) ? `https://www.nba.com/game/${id}` : NBA_VIDEO_HUB;
   }
   if (game.sport === 'mls') return MLS_VIDEO_HUB;
+  const soccerHub = ESPN_COLLEGE_SOCCER_HUB[game.sport];
+  if (soccerHub) {
+    const id = (game.providerGameId ?? '').trim();
+    return /^\d+$/.test(id) ? `${ESPN_SOCCER_MATCH}${id}` : soccerHub;
+  }
   return MLB_VIDEO_HUB;
 }
 
@@ -96,6 +111,8 @@ export const SITE_LABEL: Record<string, string> = {
   nfl: 'Opens on NFL.com',
   nba: 'Opens on NBA.com',
   mls: 'Opens on MLSsoccer.com',
+  ncaams: 'Opens on ESPN.com',
+  ncaaws: 'Opens on ESPN.com',
 };
 
 /** What the row under the link says, so it never promises MLB's site for an NFL game. */

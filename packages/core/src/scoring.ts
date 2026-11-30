@@ -351,6 +351,10 @@ export const EVENT_BY_SPORT: Record<string, (input: ScoringNoteInput) => string>
       ? nbaEvent(input.kind as NbaScoringKind, input.description)
       : '',
   mls: (input) => MLS_KIND_LABEL[input.kind ?? ''] ?? '',
+  // College soccer (session C): the feed has no scoring plays, so no timeline row is ever
+  // written and the note is always empty.
+  ncaams: () => '',
+  ncaaws: () => '',
 };
 
 /** "Goal, Lionel Messi"; "Penalty, ..."; "Own goal" (the scorer named is the unlucky one). */
