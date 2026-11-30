@@ -71,7 +71,11 @@ from (select id from public.teams where sport_id = 'mls' and abbreviation = 'LAF
 with t as (
   select sport_id, id, row_number() over (partition by sport_id order by abbreviation, id) n
   from public.teams
+  -- Active teams with a provider id only: a few abbreviations are shared by a current and a
+  -- historical row, and the order between those follows uuids that change on every reset, so
+  -- without this the pick (and check 22's team_key) differed from run to run.
   where sport_id in ('nba', 'nfl') and abbreviation not in ('PHI', 'DAL')
+    and active and provider is not null and provider_team_id is not null
 ), pairs(k, sport, hn, an, hs, aws) as (
   values (21, 'nba', 1, 2, 101, 99), (22, 'nba', 3, 4, 110, 95), (23, 'nfl', 1, 2, 20, 10), (24, 'nfl', 3, 4, 17, 13)
 )
