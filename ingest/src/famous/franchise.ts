@@ -199,6 +199,8 @@ const PROVIDER: Record<string, string> = {
   mls: 'espn_mls',
   // College football rows carry their ESPN athlete id: nothing is looked up by name.
   ncaaf: 'espn_ncaaf',
+  ncaamb: 'espn_ncaamb',
+  ncaawb: 'espn_ncaawb',
 };
 
 export async function resolveFranchise(db: MinimalDb, file: FranchiseFile) {
@@ -269,10 +271,10 @@ export async function resolveFranchise(db: MinimalDb, file: FranchiseFile) {
         continue;
       }
       out.push({ entry: e, providerPlayerId: c[0]!.id, fullName: c[0]!.name, teamId });
-    } else if (e.sport === 'ncaaf') {
+    } else if (PROVIDER[e.sport]?.startsWith('espn_ncaa')) {
       // No name lookup for college: a host a runner cannot reach stopped the daily job for
       // seven weeks (STATE.md section 3). The id is ESPN's athlete id, the one a box score uses.
-      errors.push(`${at}: a college football row needs its ESPN athlete id`);
+      errors.push(`${at}: a college row needs its ESPN athlete id`);
     } else {
       errors.push(`${at}: unknown sport`);
     }
