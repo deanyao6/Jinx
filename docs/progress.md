@@ -272,3 +272,31 @@ empty database, the local run, or nothing. "The code exists" is not evidence.
 | Jobs | **written, off** | `.github/workflows/college-football.yml`, every step isolated, behind `COLLEGE_FOOTBALL_INGEST_ENABLED` |
 | Simulator | **not walked by session A** | No simulator named "Jinx cfb" and no dev client exist on this machine, and none was built (disk and memory). Session I walks football on the merged tree with its own simulator: Michigan at Ohio State, 2024-11-30, Ohio Stadium (13–10 Michigan, attendance 106,005), and the Celebration Bowl, 2024-12-14, Mercedes-Benz Stadium (Jackson State 28–7). That evidence belongs to session I, not to this row |
 | Hosted | **not done, by design** | README rule 9: no hosted change from session A |
+
+## College basketball (session B, 2026-11-29; database run 2026-12-01)
+
+Brief: `docs/prompts/college/02_basketball.md`, men's (`ncaamb`) and women's (`ncaawb`) Division I.
+Built with Docker off; the database steps ran in session B's two slots of the shared window on
+2026-12-01, against the loaded local database. Each row names its kind of evidence.
+
+| Area | Status | Evidence |
+|---|---|---|
+| Sources verified | **met** | `docs/verification.md`, "College basketball (session B)": the format change (women's halves through 2014-15, quarters from 2015-16), ESPN's curated rank as the seed in tournament games, wall clocks, the sportsdataverse columns. 18 fixtures in `ingest/fixtures/college/basketball/` |
+| Parsers, moments, lock, live | **met** (unit) | `packages/core`: `npx vitest run src/providers/ncaab` 79 tests on real ESPN summaries and boards (UMBC over Virginia, Villanova at the buzzer, overtime in halves and in quarters, Louisville in halves in 2014-15, a 2005 game with no plays). A level final is refused |
+| Schedules and finals, 2005 on | **met on local** | `node scripts/ncaab-local.mjs --from 2005 --to 2026 --max-mb 355`, newest first: 124,699 men's and 118,251 women's games, every season 2005-06 to 2026-27; 1,017 and 798 outside opponents (inactive, no school). The SQL and per-season counts are in verification.md. 234 MB to 336 MB after `VACUUM ANALYZE` of games. **Known gaps:** seeds and AP ranks only from 2022-23 (men) and 2023-24 (women), because older files carry no rank columns (detail fills a logged game's seed from the summary); women's venues mostly missing before 2013 and men's 500 to 750 a season before 2013 (87 ESPN venue ids not in the seed, sent to F); 14 women's 2016-17 games with no score anywhere free (ESPN also reads 0-0), not stored |
+| Detail on demand | **met on local** (by event id), `--pending` **not exercised** | `ingest/src/ncaab/detail.ts --events` for 5 men's and 5 women's games: box scores, timelines, plays and moments; 0 refused. No attendance was inserted, so the logged-game path has only its query |
+| Relive | **met on local** | `ingest/src/verify/relive.ts --only ncaab`: "all 10 games check out" against ESPN's scoreboard line score (a different endpoint): finals, every period end, overtime labelled, every late score shown. ESPN's line on 7, the state model on 3. Unit: `relive.test.ts` |
+| Elo | **met on local** | 480-point grid per sport (`elo_sweep.ts`): men's 0.5383 against 0.5577 for the brief's start, women's 0.4829 against 0.5086 (docs/elo-backtest.md). `elo/run.ts` wrote 124,699 and 118,251 frozen win probabilities |
+| Check-in and Pick a side | **met** (unit) | 8:00 left in the first half for men, the end of the first quarter for women; halftime locks too; estimates of 20 and 25 minutes (pgTAP 120) |
+| Live state | **met** (unit), **never seen live** | `ncaabLiveFeed`: the Division I board for the game's Eastern date, polled every 30 s; parsed from a real final and a half under way |
+| Storylines | **not run** | Keyed by `sport_id`; none generated for a college game |
+| Tickets | **met** (unit) | `TICKET_SPORTS` names both; `matcher.test.ts`: Duke's men's and women's games at Cameron on one Saturday stay apart by the ticket's sport; a title game in a dome. No real ticket parsed |
+| Honors and superstars | **in the seed, not loaded on local** | `seed/ncaab_awards.json`: 159 rows, 2016-17 to 2025-26, every row sourced with an ESPN college id (eight rechecked by hand against ESPN's athlete endpoint); `honors.ts --check` prints "159 rows, no problems". Women's All-Americans are the AP team (no consensus team exists), labelled so. Eight transcendent players in `seed/franchise_players.json`. Needs Dean's skim |
+| Famous games | **in the seed**, `famous/curated.ts` **not run** | Four entries: Villanova 2016, UMBC 2018, Gonzaga over UCLA 2021, Iowa over South Carolina 2023, home and away read from ESPN's boards |
+| Goals and bucket lists | **met** (pgTAP 120 on CI) | Each sport's Final Four, the March upset, a 40-point game, a conference's arenas by the conference in the season of the visit. Cathedrals from `seed/ncaab_cathedrals.json` (loader written, not run on local) |
+| Welcome wall and Wrapped | **met** (unit) | Both lists name basketball; Wrapped's season is the start year, like the NBA's |
+| RLS and tests | **met on CI and local** | Local `npm run db:test` before any other session applied: Files=65, Tests=946, one failure outside basketball (`046` check 5, college venues with no game: 315, 165 after the backfills). `120` and `101` pass. `db diff --schema public` empty. CI green on `65f4849` |
+| Jobs | **written, off** | `.github/workflows/college-basketball.yml`, behind `COLLEGE_BASKETBALL_INGEST_ENABLED` |
+| Rosters | **not done** | No basketball roster loader yet; the favorite-player picker has no college basketball players until one exists |
+| Simulator | **not walked by session B** | No "Jinx cbb" dev client on this machine; session I walks the merged tree |
+| Hosted | **not done, by design** | README rule 9 |
