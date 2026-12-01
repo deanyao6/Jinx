@@ -1,0 +1,172 @@
+{
+ "athletes": [
+  {
+   "id": "5311568",
+   "displayName": "Aaliyah Crump",
+   "fullName": "Aaliyah Crump",
+   "jersey": "7",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5174407",
+   "displayName": "Jadyn Donovan",
+   "fullName": "Jadyn Donovan",
+   "jersey": "2",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5455227",
+   "displayName": "Autumn Fleary",
+   "fullName": "Autumn Fleary",
+   "jersey": "11",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5455228",
+   "displayName": "Bella Flemings",
+   "fullName": "Bella Flemings",
+   "jersey": "22",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5238277",
+   "displayName": "Toby Fournier",
+   "fullName": "Toby Fournier",
+   "jersey": "35",
+   "position": {
+    "abbreviation": "F"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5455226",
+   "displayName": "Sanai Green",
+   "fullName": "Sanai Green",
+   "jersey": "0",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5106233",
+   "displayName": "Emma Koabel",
+   "fullName": "Emma Koabel",
+   "jersey": "15",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5195636",
+   "displayName": "Olivia Martin",
+   "fullName": "Olivia Martin",
+   "jersey": "53",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "4894357",
+   "displayName": "Riley Nelson",
+   "fullName": "Riley Nelson",
+   "jersey": "4",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5238276",
+   "displayName": "Arianna Roberson",
+   "fullName": "Arianna Roberson",
+   "jersey": "21",
+   "position": {
+    "abbreviation": "C"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5311970",
+   "displayName": "Emilee Skinner",
+   "fullName": "Emilee Skinner",
+   "jersey": "5",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5455229",
+   "displayName": "Taylor Sofilkanich",
+   "fullName": "Taylor Sofilkanich",
+   "jersey": "33",
+   "position": {
+    "abbreviation": "F"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5174409",
+   "displayName": "Delaney Thomas",
+   "fullName": "Delaney Thomas",
+   "jersey": "12",
+   "position": {
+    "abbreviation": "F"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5174410",
+   "displayName": "Jordan Wood",
+   "fullName": "Jordan Wood",
+   "jersey": "13",
+   "position": {
+    "abbreviation": "F"
+   },
+   "status": {
+    "type": "active"
+   }
+  }
+ ]
+}

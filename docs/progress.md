@@ -297,6 +297,6 @@ Built with Docker off; the database steps ran in session B's two slots of the sh
 | Welcome wall and Wrapped | **met** (unit) | Both lists name basketball; Wrapped's season is the start year, like the NBA's |
 | RLS and tests | **met on CI and local** | Local `npm run db:test` before any other session applied: Files=65, Tests=946, one failure outside basketball (`046` check 5, college venues with no game: 315, 165 after the backfills). `120` and `101` pass. `db diff --schema public` empty. CI green on `65f4849` |
 | Jobs | **written, off** | `.github/workflows/college-basketball.yml`, behind `COLLEGE_BASKETBALL_INGEST_ENABLED` |
-| Rosters | **not done** | No basketball roster loader yet; the favorite-player picker has no college basketball players until one exists |
+| Rosters | **written** (unit), **not loaded on local** | `ingest/src/ncaab/rosters.ts --sport ncaamb` (and `ncaawb`), one request per team with a school; `parseNcaabRoster` tested on Duke's real men's and women's rosters (15 and 14). In the nightly job's full run |
 | Simulator | **not walked by session B** | No "Jinx cbb" dev client on this machine; session I walks the merged tree |
 | Hosted | **not done, by design** | README rule 9 |

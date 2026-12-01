@@ -1,0 +1,184 @@
+{
+ "athletes": [
+  {
+   "id": "5454779",
+   "displayName": "Nick Arnold",
+   "fullName": "Nick Arnold",
+   "jersey": "55",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5103630",
+   "displayName": "John Blackwell",
+   "fullName": "John Blackwell",
+   "jersey": "13",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5041937",
+   "displayName": "Cayden Boozer",
+   "fullName": "Cayden Boozer",
+   "jersey": "2",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5347090",
+   "displayName": "Joaquim Boumtje Boumtje",
+   "fullName": "Joaquim Boumtje Boumtje",
+   "jersey": "30",
+   "position": {
+    "abbreviation": "C"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5341547",
+   "displayName": "Brock Davis",
+   "fullName": "Brock Davis",
+   "jersey": "50",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "4711256",
+   "displayName": "Caleb Foster",
+   "fullName": "Caleb Foster",
+   "jersey": "1",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5287512",
+   "displayName": "Bryson Howard",
+   "fullName": "Bryson Howard",
+   "jersey": "12",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5323930",
+   "displayName": "Maxime Meyer",
+   "fullName": "Maxime Meyer",
+   "jersey": "15",
+   "position": {
+    "abbreviation": "C"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "4873209",
+   "displayName": "Patrick Ngongba II",
+   "fullName": "Patrick Ngongba II",
+   "jersey": "21",
+   "position": {
+    "abbreviation": "C"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5144476",
+   "displayName": "Deron Rippey Jr.",
+   "fullName": "Deron Rippey Jr.",
+   "jersey": "3",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5287474",
+   "displayName": "Dame Sarr",
+   "fullName": "Dame Sarr",
+   "jersey": "7",
+   "position": {
+    "abbreviation": "F"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5176309",
+   "displayName": "Drew Scharnowski",
+   "fullName": "Drew Scharnowski",
+   "jersey": "8",
+   "position": {
+    "abbreviation": "F"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5176286",
+   "displayName": "Jacob Theodosiou",
+   "fullName": "Jacob Theodosiou",
+   "jersey": "26",
+   "position": {
+    "abbreviation": "G"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5144150",
+   "displayName": "Sebastian Wilkins",
+   "fullName": "Sebastian Wilkins",
+   "jersey": "5",
+   "position": {
+    "abbreviation": "F"
+   },
+   "status": {
+    "type": "active"
+   }
+  },
+  {
+   "id": "5210407",
+   "displayName": "Cameron Williams",
+   "fullName": "Cameron Williams",
+   "jersey": "14",
+   "position": {
+    "abbreviation": "F"
+   },
+   "status": {
+    "type": "active"
+   }
+  }
+ ]
+}
