@@ -488,3 +488,8 @@ begin
   on conflict (slug) do update set title = excluded.title, description = excluded.description, definition = excluded.definition;
 end;
 $function$;
+
+-- Session I at merge: this file holds the last body of rebuild_curated_bucket_lists, so it builds
+-- the lists once more. 20261201010100 called it with football's body only; without this call a
+-- database that takes these migrations (hosted) would get no basketball lists until the next seed.
+select public.rebuild_curated_bucket_lists();
