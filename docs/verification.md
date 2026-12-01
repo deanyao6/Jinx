@@ -1474,3 +1474,26 @@ with every College Cup full (47 men's, 63 women's; 35 and 47 in 2020). The 2026 
 live: 1,954 and 3,386 matches, of which 0 men's and 2 women's lack a venue. `ingest/src/elo/run.ts`
 wrote 325 and 463 ratings and a win probability for every match. Its log loss over the whole
 history is 0.9710 (men) and 0.9034 (women).
+
+**Why most 2025 matches have no venue (checked again 2026-12-01, for session I).** F wondered
+whether the lookup was wrong. It is not: ncaasoc writes with `venueLookup: ncaams | ncaaws`,
+which `COLLEGE_VENUE_MAP` sends to `byEspnSoccerVenueId`, the soccer map. 2026 is complete
+through that same path: 0 of 1,954 men's and 2 of 3,386 women's matches lack a venue. ESPN
+simply names none. For five 2025 finals left without a venue on local, all three of ESPN's
+sources were read fresh: the day's board (`competitions[0].venue`), the summary
+(`gameInfo.venue` and `header.competitions[0].venue`) and the core API
+(`events/{id}/competitions/{id}`, `venue`). Each answered with no venue and no id, so there
+is nothing to look up in `espn_soccer_venue_ids`:
+
+| Event | Sport | Date | Match |
+|---|---|---|---|
+| 749744 | ncaaws | 2025-10-10 | Oklahoma v Tennessee |
+| 743762 | ncaams | 2025-08-28 | St. Thomas v Utah Tech |
+| 737780 | ncaaws | 2025-09-26 | Minnesota v Michigan State |
+| 739774 | ncaams | 2025-10-12 | High Point v South Carolina Upstate |
+| 743763 | ncaams | 2025-09-01 | Pacific v Utah Tech |
+
+The summary's `gameInfo` carries only `attendance`. The same is true of every 2016-2024
+match. Local nulls (unchanged, since nothing was wrong to fix): men 6,225 of 8,198 (1,931 in
+2025, 0 in 2026), women 9,468 of 12,870 (3,374 in 2025, 2 in 2026). Filling them would mean
+taking the home side's field, which Dean has not decided (STATE.md).
