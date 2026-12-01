@@ -80,7 +80,7 @@ an empty, seeded database as well as on the loaded local one.
 |---|---|---|
 | **local** | Supabase on ports 54421-54427 | 118,831 games, 2000 onward (82,240 MLB + NFL, 36,591 NBA), plus 4,962 MLS 2016 onward. Every migration. Where you develop |
 | **hosted** | Supabase `vekdufflzklfxljqufbq` | What Dean's phone talks to. Games 2016 onward, his choice. **Every migration** (`migration list --linked`, 2026-12-01): social v2 since 2026-09-23, main's three fixes and all of college since 2026-12-01. College from 2016: football 16,895, men's basketball 65,239, women's 60,936, men's soccer 8,198, women's 12,870, with Elo, rosters, honors, famous games and Cathedrals. 230 MB of the free tier's 500 |
-| **TestFlight** | EAS `@deanyao/jinx` | Builds 4 and 5 predate social v2 and break against hosted's `reactions` (section 5). Build 8 (2026-09-23) carries social v2. **Build 10 (2026-12-01) carries college** and the SDK 57 patch updates. Built; **its submission was refused: a required Apple agreement is missing or expired** (EAS_ASC_REQUIRED_AGREEMENTS_MISSING_OR_EXPIRED). Dean accepts it at appstoreconnect.apple.com/business (and developer.apple.com/account if asked), then `eas submit --platform ios --id 51a6efa1-34f9-4975-aeb2-df7cd6d17ac6`. Build 9 died on a fingerprint mismatch (section 7) |
+| **TestFlight** | EAS `@deanyao/jinx` | Builds 4 and 5 predate social v2 and break against hosted's `reactions` (section 5). Build 8 (2026-09-23) carries social v2. **Build 10 (2026-12-01) carries college** and the SDK 57 patch updates. Submitted to TestFlight 2026-12-01 (the first try was refused until Dean accepted an expired Apple agreement). Build 9 died on a fingerprint mismatch (section 7) |
 
 **Hosted, as verified today:**
 
@@ -118,8 +118,8 @@ an empty, seeded database as well as on the loaded local one.
 as its argument runs only the read-only half. It is safe to rerun.
 
 **Builds so far: 10**, all iOS production. 1 errored (the Sentry plugin); 6, 7 and 9 died in
-CONFIGURE_EXPO_UPDATES on a fingerprint mismatch (section 7); 4, 5 and 8 went to TestFlight; 10 is
-built and waits on an Apple agreement (section 3's table).
+CONFIGURE_EXPO_UPDATES on a fingerprint mismatch (section 7); 4, 5, 8 and 10 went to TestFlight. An
+expired Apple agreement refuses a submission until Dean accepts it at appstoreconnect.apple.com/business.
 `eas build --auto-submit` submits by itself: EAS holds an App Store Connect API key.
 
 ```bash
