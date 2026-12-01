@@ -88,6 +88,26 @@ function Whistle(props: PieceProps) {
 }
 
 /** A sideline yard marker: a pole, a pennant, the lines it stands beside. */
+/** A felt pennant on its stick: a long triangle with a band at the hoist. No marks, no letters. */
+function Pennant(props: PieceProps) {
+  return (
+    <Frame {...props}>
+      <Path d="M5.5 5.5l14.5 5-14.5 5Z" fill={props.fill} />
+      <Path d="M5.5 21V3.2M8.6 6.6v7.8" />
+    </Frame>
+  );
+}
+
+/** A cheer megaphone: a cone, its mouthpiece and a handle. */
+function Megaphone(props: PieceProps) {
+  return (
+    <Frame {...props}>
+      <Path d="M8 9.2l11-4.4v14.4L8 14.8Z" fill={props.fill} />
+      <Path d="M8 9.2H5.2v5.6H8M10.2 15.7v3.6h2.6v-2.6" />
+    </Frame>
+  );
+}
+
 function YardFlag(props: PieceProps) {
   return (
     <Frame {...props}>
@@ -158,6 +178,8 @@ export const PIECES: Readonly<Record<PieceKind, (props: PieceProps) => React.Rea
   football: Football,
   whistle: Whistle,
   yardFlag: YardFlag,
+  pennant: Pennant,
+  megaphone: Megaphone,
   basketball: Basketball,
   soccerBall: SoccerBall,
   scarf: Scarf,

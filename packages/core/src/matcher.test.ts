@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  TICKET_SPORTS,
   aliasSimilarity,
   editDistance,
   localParts,
@@ -883,5 +884,171 @@ describe('MLS tickets', () => {
       mlsContext,
     );
     expect(result.decision).toBe('failed');
+  });
+});
+
+describe('college football tickets', () => {
+  const school = (id: string, name: string, abbreviation: string, aliases: string[]): TeamRef => ({
+    id,
+    sport: 'ncaaf',
+    name,
+    city: '',
+    abbreviation,
+    aliases,
+  });
+  const cfb: TeamRef[] = [
+    school('osu', 'Ohio State Buckeyes', 'OSU', ['Ohio State', 'Buckeyes', 'tOSU']),
+    school('mich', 'Michigan Wolverines', 'MICH', ['Michigan', 'Wolverines']),
+    school('msu', 'Michigan State Spartans', 'MSU', ['Michigan State', 'Spartans']),
+    school('miami', 'Miami Hurricanes', 'MIA', ['Miami', 'Hurricanes', 'The U']),
+    school('miamioh', 'Miami (OH) RedHawks', 'M-OH', ['Miami (OH)', 'Miami Ohio', 'RedHawks']),
+    school('ore', 'Oregon Ducks', 'ORE', ['Oregon', 'Ducks']),
+    school('jkst', 'Jackson State Tigers', 'JKST', ['Jackson State']),
+    school('scst', 'South Carolina State Bulldogs', 'SCST', ['South Carolina State', 'SC State']),
+  ];
+  const ctx: MatchContext = {
+    teams: [...teams, ...cfb],
+    venues: [
+      { id: 'shoe', name: 'Ohio Stadium', aliases: ['The Horseshoe'], tz: 'America/New_York' },
+      { id: 'rose', name: 'Rose Bowl', aliases: ['Rose Bowl Stadium'], tz: 'America/Los_Angeles' },
+      { id: 'mbs', name: 'Mercedes-Benz Stadium', aliases: [], tz: 'America/New_York' },
+      { id: 'yager', name: 'Yager Stadium', aliases: [], tz: 'America/New_York' },
+    ],
+  };
+  const game = (
+    id: string,
+    home: string,
+    away: string,
+    start: string,
+    venueId: string,
+    gameType: CandidateGame['gameType'] = 'regular',
+  ): CandidateGame => ({
+    id,
+    sport: 'ncaaf',
+    gameType,
+    status: 'final',
+    scheduledStart: start,
+    homeTeamId: home,
+    awayTeamId: away,
+    venueId,
+    doubleheaderNumber: null,
+    rescheduledToGameId: null,
+  });
+  const theGame = game('the-game', 'osu', 'mich', '2024-11-30T17:00:00Z', 'shoe');
+  const roseBowl = game('rose-2024', 'ore', 'osu', '2025-01-01T22:00:00Z', 'rose', 'postseason');
+  const celebration = game(
+    'celebration',
+    'scst',
+    'jkst',
+    '2024-12-14T17:00:00Z',
+    'mbs',
+    'postseason',
+  );
+  const miamiOhio = game('miami-oh', 'miamioh', 'msu', '2024-11-30T17:00:00Z', 'yager');
+  const all = [theGame, roseBowl, celebration, miamiOhio];
+  const ticket = (p: Partial<ParsedTicket>): ParsedTicket => ({
+    sport: 'ncaaf',
+    home_team: '',
+    away_team: '',
+    date_local: null,
+    time_local: null,
+    venue: '',
+    section: '',
+    row: '',
+    seat: '',
+    price: null,
+    ticketing_platform: '',
+    confidence: 0.9,
+    ...p,
+  });
+  const best = (t: ParsedTicket) => rankCandidates(t, all, ctx).candidates[0]?.game.id;
+
+  it('1. the school names, the date and the stadium', () => {
+    expect(
+      best(
+        ticket({
+          home_team: 'Ohio State',
+          away_team: 'Michigan',
+          date_local: '2024-11-30',
+          venue: 'Ohio Stadium',
+        }),
+      ),
+    ).toBe('the-game');
+  });
+  it('2. mascots alone', () => {
+    expect(
+      best(ticket({ home_team: 'Buckeyes', away_team: 'Wolverines', date_local: '2024-11-30' })),
+    ).toBe('the-game');
+  });
+  it('3. Michigan is not Michigan State on the same afternoon', () => {
+    expect(
+      best(
+        ticket({ home_team: 'Miami (OH)', away_team: 'Michigan State', date_local: '2024-11-30' }),
+      ),
+    ).toBe('miami-oh');
+    expect(
+      best(ticket({ home_team: 'Ohio State', away_team: 'Michigan', date_local: '2024-11-30' })),
+    ).toBe('the-game');
+  });
+  it('4. a bowl at a neutral site, by its stadium, with the sides the other way round', () => {
+    expect(
+      best(
+        ticket({
+          home_team: 'Ohio State',
+          away_team: 'Oregon',
+          date_local: '2025-01-01',
+          venue: 'Rose Bowl Stadium',
+        }),
+      ),
+    ).toBe('rose-2024');
+  });
+  it('5. an HBCU classic at an NFL stadium is a college game', () => {
+    expect(
+      best(
+        ticket({
+          home_team: 'SC State',
+          away_team: 'Jackson State',
+          date_local: '2024-12-14',
+          venue: 'Mercedes-Benz Stadium',
+        }),
+      ),
+    ).toBe('celebration');
+  });
+  it('6. the sport keeps a college ticket away from the pros, and the other way round', () => {
+    // "Miami" is a Hurricanes ticket here, never the Dolphins or the Marlins.
+    const matched = matchTeams('Miami', ctx.teams, 'ncaaf').map((m) => m.team.sport);
+    expect(matched.length).toBeGreaterThan(0);
+    expect(new Set(matched)).toEqual(new Set(['ncaaf']));
+    expect(matchTeams('Ohio State', ctx.teams, 'nfl')).toEqual([]);
+  });
+});
+
+describe('college soccer tickets (session C)', () => {
+  it('the parser can name both college soccer sports', () => {
+    expect(TICKET_SPORTS).toContain('ncaams');
+    expect(TICKET_SPORTS).toContain('ncaaws');
+  });
+
+  it("a women's ticket matches the women's team, not the men's of the same school", () => {
+    const teams: TeamRef[] = [
+      {
+        id: 'unc-w',
+        sport: 'ncaaws',
+        name: 'North Carolina Tar Heels',
+        city: 'Chapel Hill',
+        abbreviation: 'UNC',
+        aliases: ['North Carolina'],
+      },
+      {
+        id: 'unc-m',
+        sport: 'ncaams',
+        name: 'North Carolina Tar Heels',
+        city: 'Chapel Hill',
+        abbreviation: 'UNC',
+        aliases: ['North Carolina'],
+      },
+    ];
+    expect(matchTeams('North Carolina', teams, 'ncaaws')[0]?.team.id).toBe('unc-w');
+    expect(matchTeams('North Carolina', teams, 'ncaams')[0]?.team.id).toBe('unc-m');
   });
 });

@@ -10,6 +10,8 @@ export type WrappedSeason = { sport_id: string; season: number; generated_at: st
 export function currentSeasonFor(sport: string, now = new Date()): number {
   const year = now.getFullYear();
   if (sport === 'nfl' && now.getMonth() < 2) return year - 1;
+  // College football ends with the title game in January.
+  if (sport === 'ncaaf' && now.getMonth() < 2) return year - 1;
   if (sport === 'nba' && now.getMonth() < 7) return year - 1;
   // College basketball runs November to April, like the NBA: its season is the start year.
   if ((sport === 'ncaamb' || sport === 'ncaawb') && now.getMonth() < 7) return year - 1;
@@ -17,7 +19,7 @@ export function currentSeasonFor(sport: string, now = new Date()): number {
 }
 
 /** Every sport Wrapped is built for. */
-export const WRAPPED_SPORTS = ['mlb', 'nfl', 'nba', 'mls', 'ncaamb', 'ncaawb'] as const;
+export const WRAPPED_SPORTS = ['mlb', 'nfl', 'nba', 'mls', 'ncaaf', 'ncaamb', 'ncaawb'] as const;
 
 /** A Wrapped is a preview until the season is over and the publish job has run. */
 export function isPreviewSeason(sport: string, season: number, now = new Date()): boolean {

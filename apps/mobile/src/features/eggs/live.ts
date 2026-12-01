@@ -19,7 +19,9 @@ export type PieceKind =
   | 'sneaker'
   | 'towel'
   | 'soccerBall'
-  | 'scarf';
+  | 'scarf'
+  | 'pennant'
+  | 'megaphone';
 
 export type EggSport = {
   /**
@@ -69,6 +71,14 @@ export const EGG_SPORTS: Readonly<Record<string, EggSport>> = {
     signatureBreak: { name: 'Halftime', periods: [2], states: ['halftime'] },
     pieces: ['basketball', 'sneaker', 'towel'],
   },
+  ncaaf: {
+    // The phone reads ESPN's college scoreboard for the one event (features/live/feeds.ts).
+    // College has no two-minute warning; the signature break is halftime, when the band plays.
+    liveFeed: true,
+    lateFrom: 4,
+    signatureBreak: { name: 'Halftime', periods: [2], states: ['halftime'] },
+    pieces: ['football', 'pennant', 'megaphone'],
+  },
   mls: {
     // The phone reads ESPN's summary itself. Halves are periods; the second half is late.
     liveFeed: true,
@@ -90,6 +100,20 @@ export const EGG_SPORTS: Readonly<Record<string, EggSport>> = {
     lateFrom: 4,
     signatureBreak: { name: 'Halftime', periods: [2], states: ['halftime'] },
     pieces: ['basketball', 'sneaker', 'towel'],
+  },
+  // College soccer (session C): the phone reads ESPN's summary as it does for MLS, with the
+  // same periods and states (verified on the 2026-11-29 College Cup snapshots).
+  ncaams: {
+    liveFeed: true,
+    lateFrom: 2,
+    signatureBreak: { name: 'Halftime', periods: [1, 2], states: ['halftime'] },
+    pieces: ['soccerBall', 'scarf', 'whistle'],
+  },
+  ncaaws: {
+    liveFeed: true,
+    lateFrom: 2,
+    signatureBreak: { name: 'Halftime', periods: [1, 2], states: ['halftime'] },
+    pieces: ['soccerBall', 'scarf', 'whistle'],
   },
 };
 

@@ -6,6 +6,8 @@
  *   NFL  in the 4th quarter, before the two-minute warning.
  *   NBA  from the start of the 4th quarter.
  *   MLS  from the 70th minute (the brief's soccer rule).
+ *   College football  the NFL's window: the 4th quarter before the last two minutes (there is
+ *        no two-minute warning to wait for, but the last two minutes are the same no-go).
  *
  * Inside the window the prompt is not fired at a random moment: it waits for the window's
  * middle (the 8th, nine minutes left, eight minutes left, the 80th minute), so it lands as late
@@ -41,6 +43,14 @@ interface WindowRule {
 const period = (l: LiveSnapshot) => l.period ?? 0;
 const clock = (l: LiveSnapshot) => l.clockSeconds;
 
+/** Football: the 4th quarter before its last two minutes. Overtime never opens it. */
+const fourthQuarterWindow = (): WindowRule => ({
+  open: (l) => period(l) === 4 && (clock(l) == null || clock(l)! > 120),
+  closed: (l) => period(l) > 4 || (period(l) === 4 && clock(l) != null && clock(l)! <= 120),
+  middle: (l) => period(l) === 4 && clock(l) != null && clock(l)! <= 9 * 60 && clock(l)! > 120,
+  end: (l) => period(l) === 4 && clock(l) != null && clock(l)! <= 150 && clock(l)! > 120,
+});
+
 /** Keyed by sport_id, like every rule in the repo. */
 export const SCHEDULED_WINDOWS: Readonly<Record<string, WindowRule>> = {
   mlb: {
@@ -49,13 +59,8 @@ export const SCHEDULED_WINDOWS: Readonly<Record<string, WindowRule>> = {
     middle: (l) => period(l) >= 8,
     end: (l) => period(l) === 8 && l.periodState === 'end',
   },
-  nfl: {
-    // Overtime never opens it: the window is the 4th quarter before the two-minute warning.
-    open: (l) => period(l) === 4 && (clock(l) == null || clock(l)! > 120),
-    closed: (l) => period(l) > 4 || (period(l) === 4 && clock(l) != null && clock(l)! <= 120),
-    middle: (l) => period(l) === 4 && clock(l) != null && clock(l)! <= 9 * 60 && clock(l)! > 120,
-    end: (l) => period(l) === 4 && clock(l) != null && clock(l)! <= 150 && clock(l)! > 120,
-  },
+  nfl: fourthQuarterWindow(),
+  ncaaf: fourthQuarterWindow(),
   nba: {
     open: (l) => period(l) >= 4,
     closed: () => false,
@@ -83,6 +88,11 @@ export const SCHEDULED_WINDOWS: Readonly<Record<string, WindowRule>> = {
     middle: (l) => period(l) >= 3 || (period(l) === 2 && clock(l) != null && clock(l)! >= 80),
     end: (l) => period(l) >= 3 || (period(l) === 2 && clock(l) != null && clock(l)! >= 88),
   },
+  // College soccer (session C): no reactions. The phone reads the score and the clock, but the
+  // feed has no key events to gate a prompt on and no reaction rules were written for it
+  // (03_soccer.md), so the window never opens.
+  ncaams: { open: () => false, closed: () => true, middle: () => false, end: () => false },
+  ncaaws: { open: () => false, closed: () => true, middle: () => false, end: () => false },
 };
 
 export function isBlowout(homeWp: number | null | undefined): boolean {

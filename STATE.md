@@ -200,6 +200,31 @@ Not done by F, on purpose: games, parsers, Relive, Elo, pledges, live feeds, row
 sport-keyed tables (A, B, C). Soccer teams have no `team_seasons` (ESPN's soccer has no
 groups; session C). Hosted: nothing; the rollout is README section 7, after I merges.
 
+### College soccer (session C, 2026-11-30, branch `college-soccer`, not merged)
+
+Brief: `docs/prompts/college/03_soccer.md`. Men's (`ncaams`) and women's (`ncaaws`) soccer, built
+scores first. The evidence is in `docs/verification.md` under "College soccer".
+- **Coverage is real from 2025 only.** Before then ESPN's boards hold about a quarter of the
+  matches, though every College Cup since 2016 is whole. The backfill loads 2016 on: 8,197 men's
+  and 12,866 women's matches in a dry run over the cache (`ingest/src/ncaasoc/dryrun.ts`).
+  **Nothing is loaded yet**, on local or on hosted.
+- **Venues on the board from 2026 only.** Matches from 2025 and before load without a venue, so
+  they get no stamp. The summary has no venue either. 194 of the 370 soccer venues still lack
+  coordinates (F's second pass).
+- **The College Cup** comes from `seed/college_cup_{year}.json`, a hand-kept frame plus the
+  bracket (`ingest/src/ncaasoc/cup.ts`). Every final from 2016 to 2024 matches the NCAA champion.
+  When the 2026 final is played, run `college_cup.ts --write --season 2026`.
+- **Rules:** a draw is a draw and voids a pledge; a shootout counts for the side that won the
+  kicks; the lock is the first goal or halftime (estimate kickoff plus 45 minutes); three-way Elo
+  (`THREE_WAY_PARAMS`, provisional, one scored season). The phone reads live state from ESPN's
+  summary (D6).
+- **Not available, and the rows say so:** Relive, moments, players seen, good games, reactions,
+  Wrapped, the welcome wall, bucket lists, famous finals (the picker names a winner by score, so
+  shootout finals would read backwards). The game page shows "Play-by-play isn't available for
+  college soccer".
+- **Tennessee's and Colorado College's women** are missing from F's seed. F has a fix queued;
+  until it lands they load as inactive outside teams.
+
 ### Social v2: what it needs before anyone can use it (2026-09-23)
 
 It is on `main` and fully green locally, but **nothing of it reaches a phone yet**. In order:
@@ -263,6 +288,38 @@ Known gaps recorded by the sessions, none of them blockers for `main`:
 7. **Sentry** (a free account, then the DSN, org and project slugs and an auth token) and
    **ticket forwarding** (Email Routing on Cloudflare, `wrangler login` once): the exact steps
    are in `docs/prompts/next-wave.md` section H.
+
+**College football is built on branch `college-football` and loaded on local (session A,
+2026-11-29; database run 2026-12-01).** Brief: `docs/prompts/college/01_football.md`; the
+foundation it stands on is session F's (`college`). The code is proven by unit tests on real
+fixtures and CI's pgTAP; the local database holds 37,136 games from 2002 to 2026, rosters,
+honors, Elo and six detailed 2024 games. **Session A walked nothing on a simulator; session I does that on the merged tree.**
+What exists: the ESPN parsers (`packages/core/src/providers/ncaaf/`: scoreboard event, summary,
+roster), tested on ten real summaries from the 2006 Rose Bowl to 2024; postseason naming by
+bowl lineage over every note sportsdataverse has carried since 2001; moments (the NFL's, plus a
+21-point comeback, three or more overtimes, a final-play return touchdown, an upset of a
+top-10 team by an unranked one, 300 rushing and 500 passing yards); the pledge lock (first
+score or the end of the first quarter); scoring copy ("45-yard touchdown catch, Jeremiah
+Smith"); Relive on ESPN's own win probability, or a state model for games before about 2016;
+Elo fitted without a database (log loss 0.5197, `docs/elo-backtest.md`); the phone's live feed
+(`scoreboard/{eventId}`, 16 KB a poll), lock copy, halftime confetti, reactions; ticket
+parsing; the welcome wall (postseason and ranked-against-ranked only) and Wrapped; the ingest
+scripts (`ingest/src/ncaaf/`: backfill, detail, rosters, honors) and a workflow that stays off
+until hosted has the migrations (`COLLEGE_FOOTBALL_INGEST_ENABLED`); migrations
+`20261201010000` and `20261201010100`, pgTAP `110`.
+**Not done, and known:** session A walked nothing on a simulator (no client was built; session I walks the merged tree);
+storylines have not been generated for a college game; detail has run by event id only, not
+through an attendance and the queue; the live feed has only been read against a final. 2,129
+games before 2016 have no venue (the venue seed starts at 2016); hosted loads 2016 on, where 4
+do. The Relive check passed for five games against ESPN's core plays feed.
+ESPN's scoring list is unusable for some games (the 2024 eight-overtime
+Georgia Tech at Georgia game): those keep a score and a box score and get no timeline and no
+Relive. The FCS title game is not a schedule-famous game (the last postseason game of a season
+is the CFP's). 2002 has no bulk file with FCS games and is read from ESPN day by day. Facts:
+`docs/verification.md`, "College football".
+**A college card on the welcome wall breaks the wall for builds 4 and 5**: they accept four
+sports and ignore a payload that names a fifth, falling back to the six bundled cards. It only
+matters once hosted holds college games.
 
 **Social v2, prompt 1, on `main` since 2026-09-23 (merged as f014693; on local, not on hosted).**
 Briefs: `docs/prompts/social/`, and `00_repo_reality.md` wins where they disagree. Five tabs,
@@ -752,10 +809,12 @@ the ones that disagree with the file.
 ## 7. Traps, each of which cost a previous session real time
 
 **macOS evicts files under ~/Desktop to iCloud when the disk is nearly full, and a read of one
-can block for good** (2026-11-30, found by session F). At 99% full, `ls -lO` showed tens of
+can stall for minutes** (2026-11-30, found by session F). At 99% full, `ls -lO` showed tens of
 thousands of files flagged `compressed,dataless` across both checkouts' `node_modules`, source
-files, fixtures and 5,096 files inside `~/Desktop/Jinx/.git`; `brctl status` reported the
-container "SYNC DISABLED (app not installed)". Symptoms that look like code bugs and are not:
+files, fixtures and 5,096 files inside `~/Desktop/Jinx/.git`. iCloud Drive itself is caught up
+(`brctl status com.apple.CloudDocs`; the "SYNC DISABLED" lines there belong to other apps'
+containers), so every evicted file can be fetched back, slowly: `cat` a file to bring it home,
+which also clears git's "mmap failed: Operation timed out". Symptoms that look like code bugs and are not:
 `npx tsx` exits 0 and prints nothing, Metro dies with "startAsync is not a function", supabase-js
 throws "tslib_1.__importDefault is not a function", `git commit` sleeps at 0% CPU holding
 `index.lock`. Check first: `find <dir> -flags +dataless -type f | wc -l`. Never gc, prune or delete

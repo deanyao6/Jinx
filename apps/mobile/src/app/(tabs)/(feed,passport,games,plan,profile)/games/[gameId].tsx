@@ -1,4 +1,11 @@
-import { honorCaption, lineCaption, type BoxLine, type Sport } from '@jinx/core';
+import {
+  NO_PLAY_BY_PLAY_COPY,
+  honorCaption,
+  isThreeWaySport,
+  lineCaption,
+  type BoxLine,
+  type Sport,
+} from '@jinx/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, View, type ScrollView } from 'react-native';
@@ -72,6 +79,12 @@ const MOMENT_ICONS: Record<string, IconName> = {
   overtime: 'i-clock',
   late_go_ahead_score: 'i-trend',
   comeback_14: 'i-trend',
+  comeback_21: 'i-trend',
+  multi_overtime: 'i-clock',
+  upset: 'i-swords',
+  top5_upset: 'i-swords',
+  rush_300: 'i-route',
+  pass_500: 'i-target',
   long_field_goal: 'i-target',
   shutout: 'i-lock',
 };
@@ -226,8 +239,8 @@ export default function GameDetailScreen() {
   // The window runs to an hour after the game ended (games.final_at, filled since 2026-09-22).
   // A final whose end is not known yet is treated as closed rather than left open for the
   // six-hour fallback.
-  // MLS plays matches; the other three play games.
-  const noun = g.sport_id === 'mls' ? 'match' : 'game';
+  // Soccer (MLS and college soccer) plays matches; the other sports play games.
+  const noun = isThreeWaySport(g.sport_id) ? 'match' : 'game';
   const canCheckIn =
     g.status !== 'postponed' &&
     g.status !== 'cancelled' &&
@@ -402,6 +415,12 @@ export default function GameDetailScreen() {
           homeTeamId={g.home?.id ?? g.home_team_id}
           awayTeamId={g.away?.id ?? g.away_team_id}
         />
+
+        {/* A sport whose feed has no play-by-play says so once, where the scoring would be,
+            instead of leaving the fan to wonder why there is no story (college soccer). */}
+        {NO_PLAY_BY_PLAY_COPY[g.sport_id] ? (
+          <Notice>{NO_PLAY_BY_PLAY_COPY[g.sport_id]!}</Notice>
+        ) : null}
 
         {canCheckIn ? (
           <Card tone="accent">

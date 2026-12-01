@@ -51,8 +51,13 @@ export const CHART_LABELS: Readonly<Record<string, ReliveFixture['chartLabels']>
   nfl: { left: 'Kickoff', middle: 'Halftime', right: 'Final' },
   nba: { left: 'Tip-off', middle: 'Halftime', right: 'Final' },
   mls: { left: 'Kick-off', middle: 'Halftime', right: 'Full time' },
+  ncaaf: { left: 'Kickoff', middle: 'Halftime', right: 'Final' },
   ncaamb: { left: 'Tip-off', middle: 'Halftime', right: 'Final' },
   ncaawb: { left: 'Tip-off', middle: 'Halftime', right: 'Final' },
+  // College soccer has no Relive (no events in the feed, so no story steps, so no way in);
+  // the labels are the sport's words for the day a source exists.
+  ncaams: { left: 'Kick-off', middle: 'Halftime', right: 'Full time' },
+  ncaaws: { left: 'Kick-off', middle: 'Halftime', right: 'Full time' },
 };
 
 export function chartLabelsForSport(sportId: string): ReliveFixture['chartLabels'] {

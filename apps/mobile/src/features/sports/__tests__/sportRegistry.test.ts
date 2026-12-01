@@ -93,49 +93,38 @@ const college = (
   for (const [sport, why] of rows) if (why != null) out[`${table}|${sport}`] = why;
   return out;
 };
-const NO_LIVE_SOCCER = 'no live feed for college soccer (03_soccer.md): leave it out, say so';
 
 /** "table|sport" -> why it has no real row yet. */
 const ALLOWLIST: Record<string, string> = {
   // Pro gaps that are deliberate, kept here so they stay visible.
   'app CLIENT_LIVE_FEEDS|mlb': 'MLB live state is server-side (mlb-live writes game_live_state)',
-  ...college('core GOOD_GAME_RULES', A, DONE),
-  ...college('core LOCK_RULES', A, DONE),
-  ...college('core ELO_PARAMS + THREE_WAY_PARAMS', DONE, DONE),
-  ...college(
-    'core MOMENT_DETECTORS',
-    A,
-    DONE,
-    `${C}: no events in the soccer feed, so none, said plainly`,
-  ),
-  ...college(
-    'core EVENT_BY_SPORT (scoring copy)',
-    A,
-    DONE,
-    `${C}: no scoring plays in the soccer feed`,
-  ),
-  ...college('core SCHEDULED_WINDOWS (reactions)', A, DONE, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college(
-    'core SITE_LABEL (highlights)',
-    `${A}: until then it falls back to MLB.com`,
-    DONE,
-    `${C}: until then it falls back to MLB.com`,
-  ),
-  ...college(
-    'app LOCK_RULES (check-in)',
-    `${A}: until then it falls back to MLB's rule`,
-    DONE,
-    `${C}: until then it falls back to MLB's rule`,
-  ),
-  ...college('app LOCK_RULE_COPY', A, DONE),
-  ...college('app LOCK_NOTE_COPY', A, DONE),
-  ...college('app EGG_SPORTS', A, DONE, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CLIENT_LIVE_FEEDS', A, DONE, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CHART_LABELS (Relive)', A, DONE, `${C}: no Relive for college soccer`),
+  ...college('core GOOD_GAME_RULES', DONE, DONE, DONE),
+  ...college('core LOCK_RULES', DONE, DONE, DONE),
+  ...college('core ELO_PARAMS + THREE_WAY_PARAMS', DONE, DONE, DONE),
+  ...college('core MOMENT_DETECTORS', DONE, DONE, DONE),
+  ...college('core EVENT_BY_SPORT (scoring copy)', DONE, DONE, DONE),
+  ...college('core SCHEDULED_WINDOWS (reactions)', DONE, DONE, DONE),
+  ...college('core SITE_LABEL (highlights)', DONE, DONE, DONE),
+  ...college('app LOCK_RULES (check-in)', DONE, DONE, DONE),
+  ...college('app LOCK_RULE_COPY', DONE, DONE, DONE),
+  ...college('app LOCK_NOTE_COPY', DONE, DONE, DONE),
+  ...college('app EGG_SPORTS', DONE, DONE, DONE),
+  ...college('app CLIENT_LIVE_FEEDS', DONE, DONE, DONE),
+  ...college('app CHART_LABELS (Relive)', DONE, DONE, DONE),
 };
 
 /** Sports whose rows must all be real. A, B and C each add theirs as their last step. */
-const COMPLETE: readonly Sport[] = ['mlb', 'nfl', 'nba', 'mls'];
+const COMPLETE: readonly Sport[] = [
+  'mlb',
+  'nfl',
+  'nba',
+  'mls',
+  'ncaaf',
+  'ncaamb',
+  'ncaawb',
+  'ncaams',
+  'ncaaws',
+];
 
 function realRow(table: Readonly<Record<string, unknown>>, sport: string): boolean {
   if (!Object.prototype.hasOwnProperty.call(table, sport)) return false;
@@ -188,8 +177,6 @@ const SKIP = /(__tests__|\.test\.|node_modules|_shared|database\.types)/;
 const LITERAL = /\[\s*(['"](mlb|nfl|nba|mls)['"]\s*,\s*){3}['"](mlb|nfl|nba|mls)['"]\s*\]/;
 
 /** file -> why its hand-written list stays. Fix the list, or say why it is pros only. */
-// The welcome wall and Wrapped lists name college basketball now (session B), so they no longer
-// read as pros only; football joins them at merge (session A).
 const LITERAL_LISTS: Record<string, string> = {};
 
 function walk(dir: string, out: string[]): void {

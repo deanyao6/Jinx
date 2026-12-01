@@ -136,6 +136,7 @@ describe('seasons', () => {
       'mlb-2026',
       'mls-2026',
       'nba-2026',
+      'ncaaf-2026',
       'ncaamb-2026',
       'ncaawb-2026',
       'nfl-2026',

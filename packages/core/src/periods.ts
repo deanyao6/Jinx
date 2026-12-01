@@ -17,6 +17,7 @@ export interface PeriodEra {
 export const REGULATION_PERIODS: Readonly<Partial<Record<Sport, readonly PeriodEra[]>>> = {
   nfl: [{ fromSeason: 0, periods: 4 }],
   nba: [{ fromSeason: 0, periods: 4 }],
+  ncaaf: [{ fromSeason: 0, periods: 4 }],
   ncaamb: [{ fromSeason: 0, periods: 2 }],
   ncaawb: [
     { fromSeason: 0, periods: 2 },

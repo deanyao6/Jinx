@@ -3,6 +3,14 @@
 -- `college`; session I adds session A's and C's arms at merge so the last create-or-replace
 -- holds every sport. Each arm sits between two `-- ncaamb/ncaawb (session B)` lines.
 --
+-- Composed by session I at merge (2026-12-01): session A's `-- ncaaf (session A)` arms from
+-- 20261201010100 are copied in verbatim, after B's arm at the same place, in
+-- reaction_margin_bucket, reaction_period_phrase, estimated_pledge_lock,
+-- rebuild_curated_bucket_lists and welcome_wall_score_games (nine arms there, and its comeback
+-- test becomes A's `in ('comeback_14', ...)`). publish_wrapped_if_season_over keeps B's title
+-- arm alone (rule S9): it already names the sport from `sports` the way A's arm does, and adds
+-- the season label. Checked: with every arm removed, each body equals A's base token for token.
+--
 -- No arm, and why:
 --   generate_wrapped   no sport branch basketball changes (v_year is the season for every sport).
 --   goal_games         no sport branch at all; "opening day" is the first regular-season date
@@ -21,6 +29,9 @@ as $$
         -- Ten points is two possessions plus, as in the NBA.
         when 'ncaamb' then 10 when 'ncaawb' then 10
         -- ncaamb/ncaawb (session B)
+      -- ncaaf (session A)
+      when 'ncaaf' then 9
+      -- ncaaf (session A)
         else 3 end
       then case when p_margin < 0 then 'down_big' else 'up_big' end
     else case when p_margin < 0 then 'down' else 'up' end
@@ -54,6 +65,15 @@ begin
       return 'with ' || case when m[2]::int = 0 then 'under a minute' when m[2]::int = 1 then '1 minute' else m[2]::int || ' minutes' end || ' left';
     end if;
   -- ncaamb/ncaawb (session B)
+  -- ncaaf (session A)
+  elsif p_sport = 'ncaaf' then
+    -- "Q4 6:12" is "with 6 minutes left"; overtime has no clock ("OT", "2OT").
+    m := regexp_match(p_period_label, '^(Q\d)\s+(\d+):(\d+)');
+    if m is not null then
+      return 'with ' || case when m[2]::int = 0 then 'under a minute' when m[2]::int = 1 then '1 minute' else m[2]::int || ' minutes' end || ' left';
+    end if;
+    if p_period_label ~ '^(\d)?OT' then return 'in overtime'; end if;
+  -- ncaaf (session A)
   elsif p_sport = 'mls' then
     m := regexp_match(p_period_label, '^(\d+)''');
     if m is not null then return 'in the ' || m[1] || case when m[1]::int % 10 = 1 and m[1]::int <> 11 then 'st' when m[1]::int % 10 = 2 and m[1]::int <> 12 then 'nd' when m[1]::int % 10 = 3 and m[1]::int <> 13 then 'rd' else 'th' end || ' minute'; end if;
@@ -75,6 +95,9 @@ as $$
     when p_sport = 'ncaamb' then p_start + interval '20 minutes'
     when p_sport = 'ncaawb' then p_start + interval '25 minutes'
     -- ncaamb/ncaawb (session B)
+    -- ncaaf (session A)
+    when p_sport = 'ncaaf' then p_start + interval '12 minutes'
+    -- ncaaf (session A)
     else p_start + interval '30 minutes'
   end;
 $$;
@@ -140,6 +163,11 @@ as $$
            or g.game_type = 'postseason'
            or (g.home_rank is not null and g.away_rank is not null))
       -- ncaamb/ncaawb (session B)
+      -- ncaaf (session A)
+      -- D8: a college football game is eligible only in the postseason or between two ranked
+      -- teams, so the wall does not fill with 70-point non-conference games.
+      and (g.sport_id <> 'ncaaf' or g.game_type = 'postseason' or (g.home_rank is not null and g.away_rank is not null))
+      -- ncaaf (session A)
   ),
   facts as (
     select
@@ -154,6 +182,9 @@ as $$
                          -- ncaamb/ncaawb (session B)
                          'upset', 'seed_upset', 'fifty_points'
                          -- ncaamb/ncaawb (session B)
+                         -- ncaaf (session A)
+                         , 'final_play_return_td', 'top5_upset', 'multi_overtime'
+                         -- ncaaf (session A)
                          )
       ) as has_moment,
       exists (
@@ -161,7 +192,11 @@ as $$
         where e.game_id = b.id and e.type in ('overtime', 'extra_innings')
       ) as has_overtime_event,
       exists (
-        select 1 from public.game_events e where e.game_id = b.id and e.type = 'comeback_14'
+        select 1 from public.game_events e where e.game_id = b.id and e.type in ('comeback_14'
+          -- ncaaf (session A)
+          , 'comeback_21'
+          -- ncaaf (session A)
+          )
       ) as has_comeback_event,
       (
         -- The most the eventual winner trailed by, from the scoring timeline when it exists.
@@ -175,26 +210,41 @@ as $$
         -- ncaamb/ncaawb (session B)
         when 'ncaamb' then 2 when 'ncaawb' then 4
         -- ncaamb/ncaawb (session B)
+        -- ncaaf (session A)
+        when 'ncaaf' then 4
+        -- ncaaf (session A)
         else 2 end as regulation,
       case b.sport_id when 'mlb' then 1 when 'nfl' then 8 when 'nba' then 3
         -- ncaamb/ncaawb (session B)
         when 'ncaamb' then 3 when 'ncaawb' then 3
         -- ncaamb/ncaawb (session B)
+        -- ncaaf (session A)
+        when 'ncaaf' then 8
+        -- ncaaf (session A)
         else 1 end as one_score,
       case b.sport_id when 'mlb' then 15 when 'nfl' then 55 when 'nba' then 250
         -- ncaamb/ncaawb (session B)
         when 'ncaamb' then 170 when 'ncaawb' then 160
         -- ncaamb/ncaawb (session B)
+        -- ncaaf (session A)
+        when 'ncaaf' then 80
+        -- ncaaf (session A)
         else 5 end as high_combined,
       case b.sport_id when 'mlb' then 40000 when 'nfl' then 70000 when 'nba' then 19000
         -- ncaamb/ncaawb (session B)
         when 'ncaamb' then 15000 when 'ncaawb' then 10000
         -- ncaamb/ncaawb (session B)
+        -- ncaaf (session A)
+        when 'ncaaf' then 90000
+        -- ncaaf (session A)
         else 25000 end as big_crowd,
       case b.sport_id when 'mlb' then 5
         -- ncaamb/ncaawb (session B)
         when 'ncaamb' then 15 when 'ncaawb' then 15
         -- ncaamb/ncaawb (session B)
+        -- ncaaf (session A)
+        when 'ncaaf' then 21
+        -- ncaaf (session A)
         else 14 end as comeback_margin,
       -- The largest markets and the teams a casual fan knows, by abbreviation as the seed spells it.
       case b.sport_id
@@ -206,6 +256,10 @@ as $$
         when 'ncaamb' then array['DUKE', 'UNC', 'UK', 'KU', 'CONN', 'IU', 'MSU', 'UCLA', 'GONZ', 'VILL']
         when 'ncaawb' then array['CONN', 'SC', 'IOWA', 'LSU', 'STAN', 'TENN', 'ND', 'TEX', 'UCLA']
         -- ncaamb/ncaawb (session B)
+        -- ncaaf (session A)
+        -- The programmes a casual fan knows, by ESPN's abbreviation as the seed spells it.
+        when 'ncaaf' then array['ALA', 'OSU', 'MICH', 'ND', 'TEX', 'UGA', 'USC', 'LSU', 'PSU', 'OU', 'CLEM', 'FSU']
+        -- ncaaf (session A)
         else array['LAFC', 'LA', 'MIA', 'ATL', 'SEA', 'NYC', 'RBNY']
       end as markets
     from base b
@@ -384,6 +438,39 @@ begin
      '{"type":"exists","filter":{"event":"forty_points"}}')
   on conflict (slug) do update set title = excluded.title, description = excluded.description, definition = excluded.definition;
   -- ncaamb/ncaawb (session B)
+  -- ncaaf (session A)
+  -- College football lists are by conference, and by the conference in the season of the visit:
+  -- a 2019 game at Texas counts toward the Big 12's list, not the SEC's. So the list is a
+  -- filter (`home_conference`, read per game from team_seasons by goal_games), not a set of
+  -- venue ids, and its target is the conference's size in the latest season loaded.
+  insert into public.bucket_lists (slug, title, description, is_curated, definition)
+  select 'ncaaf-conference-' || c.key,
+         'Every ' || c.short_name || ' stadium',
+         'A home game at every school in the conference, counted by the conference each school was in that season.',
+         true,
+         jsonb_build_object('type', 'distinct_venues', 'target', count(*),
+                            'filter', jsonb_build_object('sport', 'ncaaf', 'home_conference', c.key, 'neutral_site', false))
+  from public.team_seasons ts
+  join public.teams t on t.id = ts.team_id and t.sport_id = 'ncaaf' and t.active
+  join public.conferences c on c.id = ts.conference_id
+  where ts.season = (select max(x.season) from public.team_seasons x join public.teams xt on xt.id = x.team_id where xt.sport_id = 'ncaaf')
+  group by c.key, c.short_name
+  having count(*) >= 4
+  on conflict (slug) do update set title = excluded.title, description = excluded.description, definition = excluded.definition;
+
+  insert into public.bucket_lists (slug, title, description, is_curated, definition) values
+    ('ncaaf-playoff-sites', 'The Playoff sites', 'See College Football Playoff games at five different stadiums.', true,
+     '{"type":"distinct_venues","target":5,"filter":{"sport":"ncaaf","postseason_rounds":["cfp_first_round","cfp_quarterfinal","cfp_semifinal","national_championship"]}}'),
+    ('ncaaf-ten-bowls', 'Ten bowls', 'See bowl games at ten different stadiums.', true,
+     '{"type":"distinct_venues","target":10,"filter":{"sport":"ncaaf","postseason_rounds":["bowl","cfp_quarterfinal","cfp_semifinal"]}}'),
+    ('see-a-21-point-comeback', 'See a 21-point comeback', 'Your side, down three touchdowns, wins.', true,
+     '{"type":"exists","filter":{"event":"comeback_21","result":"win"}}'),
+    ('see-a-top-ten-upset', 'See a top-ten upset', 'An unranked team beats one of the ten best in the country.', true,
+     '{"type":"exists","filter":{"event":"upset"}}'),
+    ('see-three-overtimes', 'See three overtimes', 'A game that needed at least three extra periods.', true,
+     '{"type":"exists","filter":{"event":"multi_overtime"}}')
+  on conflict (slug) do update set title = excluded.title, description = excluded.description, definition = excluded.definition;
+  -- ncaaf (session A)
 
   -- Achievement lists.
   insert into public.bucket_lists (slug, title, description, is_curated, definition) values
@@ -401,3 +488,8 @@ begin
   on conflict (slug) do update set title = excluded.title, description = excluded.description, definition = excluded.definition;
 end;
 $function$;
+
+-- Session I at merge: this file holds the last body of rebuild_curated_bucket_lists, so it builds
+-- the lists once more. 20261201010100 called it with football's body only; without this call a
+-- database that takes these migrations (hosted) would get no basketball lists until the next seed.
+select public.rebuild_curated_bucket_lists();

@@ -1,0 +1,2450 @@
+[
+  {
+    "season": 2016,
+    "honor": "heisman",
+    "espn_id": "3916387",
+    "name": "Lamar Jackson",
+    "school": "Louisville",
+    "source": "https://www.heisman.com/heisman-winners/lamar-jackson/"
+  },
+  {
+    "season": 2016,
+    "honor": "heisman_finalist",
+    "espn_id": "550373",
+    "name": "Baker Mayfield",
+    "school": "Oklahoma",
+    "source": "https://www.heisman.com/articles/notes-on-the-2016-heisman-finalists/"
+  },
+  {
+    "season": 2016,
+    "honor": "heisman_finalist",
+    "espn_id": "3892889",
+    "name": "Dede Westbrook",
+    "school": "Oklahoma",
+    "source": "https://www.heisman.com/articles/notes-on-the-2016-heisman-finalists/"
+  },
+  {
+    "season": 2016,
+    "honor": "heisman_finalist",
+    "espn_id": "3122840",
+    "name": "Deshaun Watson",
+    "school": "Clemson",
+    "source": "https://www.heisman.com/articles/notes-on-the-2016-heisman-finalists/"
+  },
+  {
+    "season": 2016,
+    "honor": "heisman_finalist",
+    "espn_id": "3115962",
+    "name": "Jabrill Peppers",
+    "school": "Michigan",
+    "source": "https://www.heisman.com/articles/notes-on-the-2016-heisman-finalists/"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3120347",
+    "name": "Adoree' Jackson",
+    "school": "USC",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3127287",
+    "name": "Budda Baker",
+    "school": "Washington",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "559701",
+    "name": "Cam Robinson",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "550638",
+    "name": "Cody O'Connell",
+    "school": "Washington State",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3821577",
+    "name": "Connor Williams",
+    "school": "Texas",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "545923",
+    "name": "Corey Davis",
+    "school": "Western Michigan",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3125116",
+    "name": "D'Onta Foreman",
+    "school": "Texas",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3116593",
+    "name": "Dalvin Cook",
+    "school": "Florida State",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "546814",
+    "name": "DeMarcus Walker",
+    "school": "Florida State",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3892889",
+    "name": "Dede Westbrook",
+    "school": "Oklahoma",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "559724",
+    "name": "Derek Barnett",
+    "school": "Tennessee",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3115962",
+    "name": "Jabrill Peppers",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "546731",
+    "name": "Jake Butt",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "551288",
+    "name": "Jonathan Allen",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "546713",
+    "name": "Jourdan Lewis",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3916387",
+    "name": "Lamar Jackson",
+    "school": "Louisville",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3121415",
+    "name": "Malik Hooker",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3925345",
+    "name": "Minkah Fitzpatrick",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "4035685",
+    "name": "Mitch Wishnowsky",
+    "school": "Utah",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3122132",
+    "name": "Myles Garrett",
+    "school": "Texas A&M",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "534290",
+    "name": "Pat Elflein",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3895789",
+    "name": "Quadree Henderson",
+    "school": "Pittsburgh",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "551292",
+    "name": "Reuben Foster",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "3917676",
+    "name": "Ryan Ramczyk",
+    "school": "Wisconsin",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "545878",
+    "name": "Tre'Davious White",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "549972",
+    "name": "Zach Cunningham",
+    "school": "Vanderbilt",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2016,
+    "honor": "all_american",
+    "espn_id": "546436",
+    "name": "Zane Gonzalez",
+    "school": "Arizona State",
+    "source": "https://en.wikipedia.org/wiki/2016_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "heisman",
+    "espn_id": "550373",
+    "name": "Baker Mayfield",
+    "school": "Oklahoma",
+    "source": "https://www.heisman.com/heisman-winners/baker-mayfield/"
+  },
+  {
+    "season": 2017,
+    "honor": "heisman_finalist",
+    "espn_id": "3931398",
+    "name": "Bryce Love",
+    "school": "Stanford",
+    "source": "https://www.heisman.com/the-2017-heisman-finalists-breaking-down-the-numbers/"
+  },
+  {
+    "season": 2017,
+    "honor": "heisman_finalist",
+    "espn_id": "3916387",
+    "name": "Lamar Jackson",
+    "school": "Louisville",
+    "source": "https://www.heisman.com/the-2017-heisman-finalists-breaking-down-the-numbers/"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "549623",
+    "name": "Anthony Miller",
+    "school": "Memphis",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "550373",
+    "name": "Baker Mayfield",
+    "school": "Oklahoma",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "549826",
+    "name": "Billy Price",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3116733",
+    "name": "Bradley Chubb",
+    "school": "North Carolina State",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3931398",
+    "name": "Bryce Love",
+    "school": "Stanford",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "550638",
+    "name": "Cody O'Connell",
+    "school": "Washington State",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3127306",
+    "name": "Dante Pettis",
+    "school": "Washington",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3929846",
+    "name": "DeShon Elliott",
+    "school": "Texas",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3915535",
+    "name": "Denzel Ward",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "4039303",
+    "name": "Ed Oliver",
+    "school": "Houston",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3127274",
+    "name": "Hercules Mata'afa",
+    "school": "Washington State",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3122449",
+    "name": "James Washington",
+    "school": "Oklahoma State",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "545427",
+    "name": "Josey Jewell",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3144984",
+    "name": "Josh Jackson",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3116365",
+    "name": "Mark Andrews",
+    "school": "Oklahoma",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "4249087",
+    "name": "Matt Gay",
+    "school": "Utah",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "546726",
+    "name": "Maurice Hurst Jr.",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3929851",
+    "name": "Michael Dickson",
+    "school": "Texas",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "4036348",
+    "name": "Michael Gallup",
+    "school": "Colorado State",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "550954",
+    "name": "Mike McGlinchey",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3925345",
+    "name": "Minkah Fitzpatrick",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3116370",
+    "name": "Orlando Brown Jr.",
+    "school": "Oklahoma",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3129308",
+    "name": "Quenton Nelson",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3139925",
+    "name": "Rashaad Penny",
+    "school": "San Diego State",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3915189",
+    "name": "Roquan Smith",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3929630",
+    "name": "Saquon Barkley",
+    "school": "Penn State",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2017,
+    "honor": "all_american",
+    "espn_id": "3921970",
+    "name": "Sutton Smith",
+    "school": "Northern Illinois",
+    "source": "https://en.wikipedia.org/wiki/2017_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "heisman",
+    "espn_id": "3917315",
+    "name": "Kyler Murray",
+    "school": "Oklahoma",
+    "source": "https://www.heisman.com/heisman-winners/kyler-murray/"
+  },
+  {
+    "season": 2018,
+    "honor": "heisman_finalist",
+    "espn_id": "4040616",
+    "name": "Dwayne Haskins",
+    "school": "Ohio State",
+    "source": "https://www.heisman.com/haskins-murray-and-tagovailoa-named-2018-heisman-finalists/"
+  },
+  {
+    "season": 2018,
+    "honor": "heisman_finalist",
+    "espn_id": "4241479",
+    "name": "Tua Tagovailoa",
+    "school": "Alabama",
+    "source": "https://www.heisman.com/haskins-murray-and-tagovailoa-named-2018-heisman-finalists/"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4258620",
+    "name": "Andre Szmyt",
+    "school": "Syracuse",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3914328",
+    "name": "Andy Isabella",
+    "school": "UMass",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3121537",
+    "name": "Beau Benzschawel",
+    "school": "Wisconsin",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4037650",
+    "name": "Ben Powers",
+    "school": "Oklahoma",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4035239",
+    "name": "Braden Mann",
+    "school": "Texas A&M",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3728266",
+    "name": "Christian Wilkins",
+    "school": "Clemson",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3728258",
+    "name": "Clelin Ferrell",
+    "school": "Clemson",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4039359",
+    "name": "Darrell Henderson",
+    "school": "Memphis",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3915163",
+    "name": "Deandre Baker",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3859100",
+    "name": "Deionte Thompson",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4036261",
+    "name": "Devin Bush",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4035434",
+    "name": "Devin White",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4039303",
+    "name": "Ed Oliver",
+    "school": "Houston",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3116729",
+    "name": "Garrett Bradbury",
+    "school": "NC State",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4242208",
+    "name": "Grant Delpit",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4035437",
+    "name": "Greedy Williams",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3917962",
+    "name": "Jace Sternberger",
+    "school": "Texas A&M",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4241463",
+    "name": "Jerry Jeudy",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4040726",
+    "name": "Jonah Williams",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4242335",
+    "name": "Jonathan Taylor",
+    "school": "Wisconsin",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3915239",
+    "name": "Josh Allen",
+    "school": "Kentucky",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4046675",
+    "name": "Julian Love",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "3728250",
+    "name": "Mitch Hyatt",
+    "school": "Clemson",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4040982",
+    "name": "Quinnen Williams",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4372485",
+    "name": "Rondale Moore",
+    "school": "Purdue",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4259240",
+    "name": "Savon Scarver",
+    "school": "Utah State",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2018,
+    "honor": "all_american",
+    "espn_id": "4241479",
+    "name": "Tua Tagovailoa",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2018_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "heisman",
+    "espn_id": "3915511",
+    "name": "Joe Burrow",
+    "school": "LSU",
+    "source": "https://www.heisman.com/heisman-winners/joe-burrow/"
+  },
+  {
+    "season": 2019,
+    "honor": "heisman_finalist",
+    "espn_id": "4241986",
+    "name": "Chase Young",
+    "school": "Ohio State",
+    "source": "https://www.heisman.com/notes-on-the-2019-heisman-finalists/"
+  },
+  {
+    "season": 2019,
+    "honor": "heisman_finalist",
+    "espn_id": "4040715",
+    "name": "Jalen Hurts",
+    "school": "Oklahoma",
+    "source": "https://www.heisman.com/notes-on-the-2019-heisman-finalists/"
+  },
+  {
+    "season": 2019,
+    "honor": "heisman_finalist",
+    "espn_id": "4362887",
+    "name": "Justin Fields",
+    "school": "Ohio State",
+    "source": "https://www.heisman.com/notes-on-the-2019-heisman-finalists/"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4259566",
+    "name": "Andrew Thomas",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4034790",
+    "name": "Antoine Winfield Jr.",
+    "school": "Minnesota",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4035660",
+    "name": "Bradlee Anae",
+    "school": "Utah",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4241389",
+    "name": "CeeDee Lamb",
+    "school": "Oklahoma",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4241986",
+    "name": "Chase Young",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4241416",
+    "name": "Chuba Hubbard",
+    "school": "Oklahoma State",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4426434",
+    "name": "Derek Stingley Jr.",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4035495",
+    "name": "Derrick Brown",
+    "school": "Auburn",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4035875",
+    "name": "Evan Weaver",
+    "school": "California",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4242208",
+    "name": "Grant Delpit",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4040774",
+    "name": "Harrison Bryant",
+    "school": "FAU",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4035462",
+    "name": "Isaiah Simmons",
+    "school": "Clemson",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "3917012",
+    "name": "J. R. Reed",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4362628",
+    "name": "Ja'Marr Chase",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4259181",
+    "name": "James Lynch",
+    "school": "Baylor",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4241984",
+    "name": "Jeff Okudah",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "3915511",
+    "name": "Joe Burrow",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4035479",
+    "name": "John Simpson",
+    "school": "Clemson",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4242335",
+    "name": "Jonathan Taylor",
+    "school": "Wisconsin",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4036130",
+    "name": "Keith Duncan",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4259979",
+    "name": "Lynn Bowden",
+    "school": "Kentucky",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4362606",
+    "name": "Max Duffy",
+    "school": "Kentucky",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4361423",
+    "name": "Micah Parsons",
+    "school": "Penn State",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4373825",
+    "name": "Penei Sewell",
+    "school": "Oregon",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4035788",
+    "name": "Tyler Biadasz",
+    "school": "Wisconsin",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "4241999",
+    "name": "Wyatt Davis",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2019,
+    "honor": "all_american",
+    "espn_id": "3917657",
+    "name": "Zack Baun",
+    "school": "Wisconsin",
+    "source": "https://en.wikipedia.org/wiki/2019_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "heisman",
+    "espn_id": "4241478",
+    "name": "DeVonta Smith",
+    "school": "Alabama",
+    "source": "https://www.heisman.com/heisman-winners/devonta-smith/"
+  },
+  {
+    "season": 2020,
+    "honor": "heisman_finalist",
+    "espn_id": "4034946",
+    "name": "Kyle Trask",
+    "school": "Florida",
+    "source": "https://www.heisman.com/2020-heisman-finalist-notes/"
+  },
+  {
+    "season": 2020,
+    "honor": "heisman_finalist",
+    "espn_id": "4241464",
+    "name": "Mac Jones",
+    "school": "Alabama",
+    "source": "https://www.heisman.com/2020-heisman-finalist-notes/"
+  },
+  {
+    "season": 2020,
+    "honor": "heisman_finalist",
+    "espn_id": "4360310",
+    "name": "Trevor Lawrence",
+    "school": "Clemson",
+    "source": "https://www.heisman.com/2020-heisman-finalist-notes/"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4242390",
+    "name": "Aaron Banks",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4241466",
+    "name": "Alex Leatherwood",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4048259",
+    "name": "Avery Williams",
+    "school": "Boise State",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4256062",
+    "name": "Brady Christensen",
+    "school": "BYU",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4569604",
+    "name": "Brandon Joseph",
+    "school": "Northwestern",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4427366",
+    "name": "Breece Hall",
+    "school": "Iowa State",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4241894",
+    "name": "Darius Stills",
+    "school": "West Virginia",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4360484",
+    "name": "Daviyon Nixon",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4241478",
+    "name": "DeVonta Smith",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4372414",
+    "name": "Elijah Moore",
+    "school": "Ole Miss",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4258599",
+    "name": "Jeremiah Owusu-Koramoah",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4362094",
+    "name": "Joseph Ossai",
+    "school": "Texas",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4046356",
+    "name": "José Borregales",
+    "school": "Miami (FL)",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4426327",
+    "name": "Kenyon Green",
+    "school": "Texas A&M",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4360248",
+    "name": "Kyle Pitts",
+    "school": "Florida",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4035624",
+    "name": "Landon Dickerson",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4046694",
+    "name": "Liam Eichenberg",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4241464",
+    "name": "Mac Jones",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4241457",
+    "name": "Najee Harris",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4036063",
+    "name": "Patrick Jones II",
+    "school": "Pittsburgh",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4372012",
+    "name": "Patrick Surtain II",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4240485",
+    "name": "Pressley Harvin III",
+    "school": "Georgia Tech",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4036076",
+    "name": "Rashad Weaver",
+    "school": "Pittsburgh",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4241995",
+    "name": "Shaun Wade",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4360853",
+    "name": "Talanoa Hufanga",
+    "school": "USC",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4052031",
+    "name": "Tarron Jackson",
+    "school": "Coastal Carolina",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4239996",
+    "name": "Travis Etienne",
+    "school": "Clemson",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4241999",
+    "name": "Wyatt Davis",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2020,
+    "honor": "all_american",
+    "espn_id": "4244606",
+    "name": "Zaven Collins",
+    "school": "Tulsa",
+    "source": "https://en.wikipedia.org/wiki/2020_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "heisman",
+    "espn_id": "4685720",
+    "name": "Bryce Young",
+    "school": "Alabama",
+    "source": "https://www.heisman.com/heisman-winners/bryce-young/"
+  },
+  {
+    "season": 2021,
+    "honor": "heisman_finalist",
+    "espn_id": "4372099",
+    "name": "Aidan Hutchinson",
+    "school": "Michigan",
+    "source": "https://www.sportskeeda.com/college-football/list-of-heisman-trophy-finalists-year-by-year"
+  },
+  {
+    "season": 2021,
+    "honor": "heisman_finalist",
+    "espn_id": "4432577",
+    "name": "C.J. Stroud",
+    "school": "Ohio State",
+    "source": "https://www.sportskeeda.com/college-football/list-of-heisman-trophy-finalists-year-by-year"
+  },
+  {
+    "season": 2021,
+    "honor": "heisman_finalist",
+    "espn_id": "4240703",
+    "name": "Kenny Pickett",
+    "school": "Pittsburgh",
+    "source": "https://www.sportskeeda.com/college-football/list-of-heisman-trophy-finalists-year-by-year"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4372099",
+    "name": "Aidan Hutchinson",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4427366",
+    "name": "Breece Hall",
+    "school": "Iowa State",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4685720",
+    "name": "Bryce Young",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4362611",
+    "name": "Darian Kinnard",
+    "school": "Kentucky",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4570409",
+    "name": "David Bell",
+    "school": "Purdue",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4426359",
+    "name": "DeMarvin Leal",
+    "school": "Texas A&M",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4431453",
+    "name": "Deuce Vaughn",
+    "school": "Kansas State",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4243256",
+    "name": "Devin Lloyd",
+    "school": "Utah",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4567134",
+    "name": "Evan Neal",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4427132",
+    "name": "Ikem Ekwonu",
+    "school": "NC State",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4372066",
+    "name": "Jake Moody",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4241223",
+    "name": "Jalen Pitre",
+    "school": "Baylor",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4429205",
+    "name": "Jordan Addison",
+    "school": "Pittsburgh",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4381558",
+    "name": "Jordan Davis",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4426326",
+    "name": "Kayvon Thibodeaux",
+    "school": "Oregon",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4567048",
+    "name": "Kenneth Walker III",
+    "school": "Michigan State",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4426327",
+    "name": "Kenyon Green",
+    "school": "Texas A&M",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4575517",
+    "name": "Kyle Hamilton",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4241720",
+    "name": "Marcus Jones",
+    "school": "Houston",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4361496",
+    "name": "Matt Araiza",
+    "school": "San Diego State",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4426340",
+    "name": "Nakobe Dean",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4427250",
+    "name": "Sauce Gardner",
+    "school": "Cincinnati",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4361307",
+    "name": "Trey McBride",
+    "school": "Colorado State",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4360499",
+    "name": "Tyler Linderbaum",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4360692",
+    "name": "Verone McKinley III",
+    "school": "Oregon",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2021,
+    "honor": "all_american",
+    "espn_id": "4685724",
+    "name": "Will Anderson Jr.",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2021_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "heisman",
+    "espn_id": "4431611",
+    "name": "Caleb Williams",
+    "school": "USC",
+    "source": "https://www.heisman.com/heisman-winners/caleb-williams/"
+  },
+  {
+    "season": 2022,
+    "honor": "heisman_finalist",
+    "espn_id": "4432577",
+    "name": "C.J. Stroud",
+    "school": "Ohio State",
+    "source": "https://www.heisman.com/notes-for-heisman-eve/"
+  },
+  {
+    "season": 2022,
+    "honor": "heisman_finalist",
+    "espn_id": "4427105",
+    "name": "Max Duggan",
+    "school": "TCU",
+    "source": "https://www.heisman.com/notes-for-heisman-eve/"
+  },
+  {
+    "season": 2022,
+    "honor": "heisman_finalist",
+    "espn_id": "4259553",
+    "name": "Stetson Bennett",
+    "school": "Georgia",
+    "source": "https://www.heisman.com/notes-for-heisman-eve/"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4430807",
+    "name": "Bijan Robinson",
+    "school": "Texas",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4429096",
+    "name": "Blake Corum",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4240545",
+    "name": "Bryce Baringer",
+    "school": "Michigan State",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4431611",
+    "name": "Caleb Williams",
+    "school": "USC",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4427673",
+    "name": "Calijah Kancey",
+    "school": "Pittsburgh",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4361665",
+    "name": "Christopher Dunn",
+    "school": "NC State",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4379413",
+    "name": "Christopher Smith II",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4429067",
+    "name": "Clark Phillips III",
+    "school": "Utah",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4431453",
+    "name": "Deuce Vaughn",
+    "school": "Kansas State",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4575431",
+    "name": "Devon Witherspoon",
+    "school": "Illinois",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4429767",
+    "name": "Emmanuel Forbes",
+    "school": "Mississippi State",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4426457",
+    "name": "Isaiah Foskey",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4430280",
+    "name": "Ivan Pace Jr.",
+    "school": "Cincinnati",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4569465",
+    "name": "Jack Campbell",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4685759",
+    "name": "Jalen Carter",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4692590",
+    "name": "Jalin Hyatt",
+    "school": "Tennessee",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4432708",
+    "name": "Marvin Harrison Jr.",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4429086",
+    "name": "Michael Mayer",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4428696",
+    "name": "O'Cyrus Torrence",
+    "school": "Florida",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4370807",
+    "name": "Olu Oluwatimi",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4428991",
+    "name": "Paris Johnson Jr.",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4429100",
+    "name": "Peter Skoronski",
+    "school": "Northwestern",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4362474",
+    "name": "Steve Avila",
+    "school": "TCU",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4431442",
+    "name": "Tuli Tuipulotu",
+    "school": "USC",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2022,
+    "honor": "all_american",
+    "espn_id": "4685724",
+    "name": "Will Anderson Jr.",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2022_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "heisman",
+    "espn_id": "4426348",
+    "name": "Jayden Daniels",
+    "school": "LSU",
+    "source": "https://www.heisman.com/heisman-winners/jayden-daniels/"
+  },
+  {
+    "season": 2023,
+    "honor": "heisman_finalist",
+    "espn_id": "4426338",
+    "name": "Bo Nix",
+    "school": "Oregon",
+    "source": "https://www.sportskeeda.com/college-football/list-of-heisman-trophy-finalists-year-by-year"
+  },
+  {
+    "season": 2023,
+    "honor": "heisman_finalist",
+    "espn_id": "4432708",
+    "name": "Marvin Harrison Jr.",
+    "school": "Ohio State",
+    "source": "https://www.sportskeeda.com/college-football/list-of-heisman-trophy-finalists-year-by-year"
+  },
+  {
+    "season": 2023,
+    "honor": "heisman_finalist",
+    "espn_id": "4360423",
+    "name": "Michael Penix Jr.",
+    "school": "Washington",
+    "source": "https://www.sportskeeda.com/college-football/list-of-heisman-trophy-finalists-year-by-year"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4432665",
+    "name": "Brock Bowers",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4391845",
+    "name": "Cody Schrader",
+    "school": "Missouri",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4426663",
+    "name": "Cooper Beebe",
+    "school": "Kansas State",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4682618",
+    "name": "Cooper DeJean",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4565190",
+    "name": "Dallas Turner",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4430438",
+    "name": "Edgerrin Cooper",
+    "school": "Texas A&M",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4880212",
+    "name": "Graham Nicholson",
+    "school": "Miami (OH)",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4875295",
+    "name": "Jackson Powers-Johnson",
+    "school": "Oregon",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4426348",
+    "name": "Jayden Daniels",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4683487",
+    "name": "Joe Alt",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4430560",
+    "name": "Johnny Newton",
+    "school": "Illinois",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4687592",
+    "name": "Jonah Elliss",
+    "school": "Utah",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4426473",
+    "name": "Laiatu Latu",
+    "school": "UCLA",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4685530",
+    "name": "Malaki Starks",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4595348",
+    "name": "Malik Nabers",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4432708",
+    "name": "Marvin Harrison Jr.",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4711533",
+    "name": "Ollie Gordon II",
+    "school": "Oklahoma State",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4431809",
+    "name": "Olu Fashanu",
+    "school": "Penn State",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4361652",
+    "name": "Payton Wilson",
+    "school": "NC State",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4431299",
+    "name": "Rome Odunze",
+    "school": "Washington",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4428617",
+    "name": "T'Vondre Sweat",
+    "school": "Texas",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4686889",
+    "name": "Tory Taylor",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4685415",
+    "name": "Travis Hunter",
+    "school": "Colorado",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4431005",
+    "name": "Xavier Watts",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2023,
+    "honor": "all_american",
+    "espn_id": "4433963",
+    "name": "Zak Zinter",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2023_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "heisman",
+    "espn_id": "4685415",
+    "name": "Travis Hunter",
+    "school": "Colorado",
+    "source": "https://www.heisman.com/heisman-winners/travis-hunter/"
+  },
+  {
+    "season": 2024,
+    "honor": "heisman_finalist",
+    "espn_id": "4890973",
+    "name": "Ashton Jeanty",
+    "school": "Boise State",
+    "source": "https://www.sportskeeda.com/college-football/list-of-heisman-trophy-finalists-year-by-year"
+  },
+  {
+    "season": 2024,
+    "honor": "heisman_finalist",
+    "espn_id": "4688380",
+    "name": "Cam Ward",
+    "school": "Miami (FL)",
+    "source": "https://www.sportskeeda.com/college-football/list-of-heisman-trophy-finalists-year-by-year"
+  },
+  {
+    "season": 2024,
+    "honor": "heisman_finalist",
+    "espn_id": "4427238",
+    "name": "Dillon Gabriel",
+    "school": "Oregon",
+    "source": "https://www.sportskeeda.com/college-football/list-of-heisman-trophy-finalists-year-by-year"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4725996",
+    "name": "Abdul Carter",
+    "school": "Penn State",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4428823",
+    "name": "Addison West",
+    "school": "Western Michigan",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4608749",
+    "name": "Alex Mastromanno",
+    "school": "Florida State",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4890973",
+    "name": "Ashton Jeanty",
+    "school": "Boise State",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4870706",
+    "name": "Caleb Downs",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4688380",
+    "name": "Cam Ward",
+    "school": "Miami (FL)",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4683215",
+    "name": "Danny Stutsman",
+    "school": "Oklahoma",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4683848",
+    "name": "Donovan Ezeiruaku",
+    "school": "Boston College",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "5083076",
+    "name": "Harold Fannin Jr.",
+    "school": "Bowling Green",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4430925",
+    "name": "Jahdae Barron",
+    "school": "Texas",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4565350",
+    "name": "Jay Higgins",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4819231",
+    "name": "Kaleb Johnson",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4685260",
+    "name": "Kelvin Banks",
+    "school": "Texas",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4373653",
+    "name": "Kenneth Almendares",
+    "school": "Louisiana",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4432333",
+    "name": "Kyle Kennard",
+    "school": "South Carolina",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4873232",
+    "name": "Mason Graham",
+    "school": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4570242",
+    "name": "Nick Nash",
+    "school": "San Jose State",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4610705",
+    "name": "Nohl Williams",
+    "school": "California",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4429187",
+    "name": "Seth McLaughlin",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4693848",
+    "name": "Shaun Dolac",
+    "school": "Buffalo",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4685472",
+    "name": "Tetairoa McMillan",
+    "school": "Arizona",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4685415",
+    "name": "Travis Hunter",
+    "school": "Colorado",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4685503",
+    "name": "Walter Nolen",
+    "school": "Ole Miss",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4685298",
+    "name": "Will Campbell",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4431463",
+    "name": "Wyatt Milum",
+    "school": "West Virginia",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4431353",
+    "name": "Xavier Restrepo",
+    "school": "Miami (FL)",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2024,
+    "honor": "all_american",
+    "espn_id": "4431005",
+    "name": "Xavier Watts",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2024_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "heisman",
+    "espn_id": "4837248",
+    "name": "Fernando Mendoza",
+    "school": "Indiana",
+    "source": "https://www.heisman.com/heisman-winners/fernando-mendoza/"
+  },
+  {
+    "season": 2025,
+    "honor": "heisman_finalist",
+    "espn_id": "5084180",
+    "name": "Diego Pavia",
+    "school": "Vanderbilt",
+    "source": "https://www.heisman.com/the-2025-heisman-trophy-weekend-blog-finalists-arriving-shortly/"
+  },
+  {
+    "season": 2025,
+    "honor": "heisman_finalist",
+    "espn_id": "4870808",
+    "name": "Jeremiyah Love",
+    "school": "Notre Dame",
+    "source": "https://www.heisman.com/the-2025-heisman-trophy-weekend-blog-finalists-arriving-shortly/"
+  },
+  {
+    "season": 2025,
+    "honor": "heisman_finalist",
+    "espn_id": "5079712",
+    "name": "Julian Sayin",
+    "school": "Ohio State",
+    "source": "https://www.heisman.com/the-2025-heisman-trophy-weekend-blog-finalists-arriving-shortly/"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "5197065",
+    "name": "Ahmad Hardy",
+    "school": "Missouri",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4950400",
+    "name": "Arvell Reese",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "5151810",
+    "name": "Bishop Fitzgerald",
+    "school": "USC",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870598",
+    "name": "CJ Allen",
+    "school": "Georgia",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870706",
+    "name": "Caleb Downs",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4819239",
+    "name": "Carter Smith",
+    "school": "Indiana",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4710752",
+    "name": "Cashius Howell",
+    "school": "Texas A&M",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4873687",
+    "name": "Cole Maynard",
+    "school": "Western Kentucky",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4685248",
+    "name": "David Bailey",
+    "school": "Texas Tech",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4431574",
+    "name": "Eli Stowers",
+    "school": "Vanderbilt",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4837248",
+    "name": "Fernando Mendoza",
+    "school": "Indiana",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870914",
+    "name": "Francis Mauigoa",
+    "school": "Miami (FL)",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4566094",
+    "name": "Jacob Rodriguez",
+    "school": "Texas Tech",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "5079720",
+    "name": "Jeremiah Smith",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870808",
+    "name": "Jeremiyah Love",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870653",
+    "name": "KC Concepcion",
+    "school": "Texas A&M",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "5081338",
+    "name": "Kaden Wetjen",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870976",
+    "name": "Kadyn Proctor",
+    "school": "Alabama",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "5158921",
+    "name": "Kansei Matsuzawa",
+    "school": "Hawaii",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870893",
+    "name": "Kayden McDonald",
+    "school": "Ohio State",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "5079629",
+    "name": "Leonard Moore",
+    "school": "Notre Dame",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4686907",
+    "name": "Logan Jones",
+    "school": "Iowa",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870795",
+    "name": "Makai Lemon",
+    "school": "USC",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4880124",
+    "name": "Mansoor Delane",
+    "school": "LSU",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870617",
+    "name": "Rueben Bain Jr.",
+    "school": "Miami (FL)",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4683153",
+    "name": "Skyler Bell",
+    "school": "UConn",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  },
+  {
+    "season": 2025,
+    "honor": "all_american",
+    "espn_id": "4870723",
+    "name": "Spencer Fano",
+    "school": "Utah",
+    "source": "https://en.wikipedia.org/wiki/2025_All-America_college_football_team"
+  }
+]

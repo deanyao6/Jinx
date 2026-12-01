@@ -7,6 +7,7 @@ import {
   regressForNewSeason,
   runElo,
   type EloGameInput,
+  type EloParams,
   threeWayProbabilities,
   runEloThreeWay,
   THREE_WAY_PARAMS,
@@ -188,5 +189,61 @@ describe('three-way Elo for MLS (draws)', () => {
     expect(c.homeWinProb + c.drawProb + c.awayWinProb).toBeCloseTo(1, 10);
     expect(run.scoredGames).toBe(2);
     expect(run.logLoss).toBeGreaterThan(0);
+  });
+});
+
+describe('college options: where a team starts and what it regresses toward', () => {
+  const params: EloParams = {
+    k: 35,
+    homeAdv: 55,
+    seasonRegression: 1 / 3,
+    base: 1500,
+    movMultiplier: true,
+  };
+  const game = (
+    id: string,
+    season: number,
+    home: string,
+    away: string,
+    hs: number | null,
+    as: number | null,
+  ): EloGameInput => ({
+    id,
+    season,
+    scheduledStart: `${season}-09-0${id.length}T00:00:00Z`,
+    homeTeamId: home,
+    awayTeamId: away,
+    homeScore: hs,
+    awayScore: as,
+    isNeutralSite: false,
+  });
+
+  it('starts a lower-division side below the base, so the favourite is a favourite from game one', () => {
+    const run = runElo([game('a', 2024, 'fbs', 'fcs', null, null)], params, {
+      startRating: (team) => (team === 'fcs' ? 1100 : 1500),
+    });
+    expect(run.results[0]!.awayEloPre).toBe(1100);
+    expect(run.results[0]!.homeWinProb).toBeGreaterThan(0.9);
+  });
+
+  it("regresses toward the mean of the team's group, not toward the base", () => {
+    const ratings = new Map([
+      ['a', 1700],
+      ['b', 1600],
+      ['c', 1300],
+    ]);
+    const run = runElo([game('x', 2025, 'a', 'c', null, null)], params, {
+      initialRatings: ratings,
+      initialSeason: 2024,
+      groupOf: (team) => (team === 'c' ? 'small' : 'big'),
+    });
+    // a moves a third of the way to the big group's mean, 1650; c is alone and stays put.
+    expect(run.results[0]!.homeEloPre).toBeCloseTo(1700 - 50 / 3, 6);
+    expect(run.results[0]!.awayEloPre).toBeCloseTo(1300, 6);
+  });
+
+  it('without the options nothing changes for the pros', () => {
+    const games = [game('a', 2024, 'h', 'v', 3, 1), game('bb', 2025, 'h', 'v', null, null)];
+    expect(runElo(games, params).results).toEqual(runElo(games, params, {}).results);
   });
 });

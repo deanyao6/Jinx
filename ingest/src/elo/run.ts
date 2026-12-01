@@ -21,6 +21,7 @@ import {
 } from '@jinx/core';
 
 import { createDb, selectAll, upsertRows, type Db } from '../db.js';
+import { NCAAF_ELO_SHAPE, collegeEloOptions, type TeamSeasons } from '../ncaaf/elo.js';
 import { NCAAB_ELO_SHAPE, basketballEloOptions, loadDivisionOneSeasons } from '../ncaab/elo.js';
 
 interface GameRow {
@@ -41,12 +42,39 @@ function arg(name: string): string | null {
   return i >= 0 && process.argv[i + 1] ? process.argv[i + 1]! : null;
 }
 
+/** team_seasons as the college Elo reads it: where each team sat, season by season. */
+async function loadTeamSeasons(db: Db, sport: Sport): Promise<TeamSeasons> {
+  const rows = await selectAll<{
+    team_id: string;
+    season: number;
+    conference_id: string | null;
+    division_level: string | null;
+    teams: { sport_id: string };
+  }>(
+    db,
+    'team_seasons',
+    'team_id, season, conference_id, division_level, teams!inner(sport_id)',
+    // Ordered by the unique pair: an unordered paged read repeats and skips rows.
+    (q) => q.eq('teams.sport_id', sport).order('team_id').order('season'),
+  );
+  const out: TeamSeasons = new Map();
+  for (const r of rows) {
+    const m = out.get(r.team_id) ?? new Map();
+    m.set(r.season, { level: r.division_level, conference: r.conference_id });
+    out.set(r.team_id, m);
+  }
+  return out;
+}
+
 /**
- * What a sport's Elo needs beyond its parameters, keyed by sport. College basketball starts a
- * team from outside Division I below a Division I one and regresses toward the conference's
- * mean (ingest/src/ncaab/elo.ts).
+ * What a sport's Elo needs beyond its parameters, keyed by sport. College football starts FCS
+ * teams below FBS (ingest/src/ncaaf/elo.ts); college basketball starts a team from outside
+ * Division I below a Division I one (ingest/src/ncaab/elo.ts). Both regress toward the
+ * conference's mean.
  */
 const ELO_OPTIONS: Partial<Record<Sport, (db: Db, base: number) => Promise<RunEloOptions>>> = {
+  ncaaf: async (db, base) =>
+    collegeEloOptions(await loadTeamSeasons(db, 'ncaaf'), base, NCAAF_ELO_SHAPE),
   ncaamb: async (db, base) =>
     basketballEloOptions(await loadDivisionOneSeasons(db, 'ncaamb'), base, NCAAB_ELO_SHAPE),
   ncaawb: async (db, base) =>

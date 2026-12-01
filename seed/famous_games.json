@@ -213,6 +213,56 @@
     "about": "league"
   },
   {
+    "sport": "ncaaf",
+    "local_date": "2013-11-30",
+    "home": "AUB",
+    "away": "ALA",
+    "category": "record",
+    "title": "The Kick Six",
+    "story": "Tied at 28 with one second left, Alabama tried a 57-yard field goal. It fell short, and Chris Davis ran it back from the back of his own end zone to win the Iron Bowl 34–28.",
+    "about": { "team": "AUB" }
+  },
+  {
+    "sport": "ncaaf",
+    "local_date": "2007-01-01",
+    "home": "OU",
+    "away": "BOIS",
+    "category": "record",
+    "title": "Boise State's Fiesta Bowl",
+    "story": "A hook and lateral to force overtime, then a Statue of Liberty run on the two-point try: Boise State beat Oklahoma 43–42.",
+    "about": { "team": "BOIS" }
+  },
+  {
+    "sport": "ncaaf",
+    "local_date": "2007-09-01",
+    "home": "MICH",
+    "away": "APP",
+    "category": "record",
+    "title": "Appalachian State at the Big House",
+    "story": "Appalachian State blocked a field goal on the final play and beat fifth-ranked Michigan 34–32, the first time an FCS team beat a ranked FBS team.",
+    "about": { "team": "APP" }
+  },
+  {
+    "sport": "ncaaf",
+    "local_date": "2006-01-04",
+    "home": "TEX",
+    "away": "USC",
+    "category": "championship",
+    "title": "The 2006 Rose Bowl",
+    "story": "Vince Young ran in from eight yards on fourth down with 19 seconds left, and Texas beat USC 41–38 for the national championship.",
+    "about": { "team": "TEX" }
+  },
+  {
+    "sport": "ncaaf",
+    "local_date": "2018-01-08",
+    "home": "UGA",
+    "away": "ALA",
+    "category": "championship",
+    "title": "Second and 26",
+    "story": "In overtime of the national championship game, Tua Tagovailoa threw 41 yards to DeVonta Smith on second and 26, and Alabama beat Georgia 26–23.",
+    "about": { "team": "ALA" }
+  },
+  {
     "sport": "ncaamb",
     "local_date": "2016-04-04",
     "home": "UNC",

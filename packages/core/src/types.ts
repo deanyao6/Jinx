@@ -190,7 +190,13 @@ export type NbaScoringKind =
   'three' | 'two' | 'dunk' | 'layup' | 'jumper' | 'free_throw' | 'and_one' | 'other';
 /** MLS: how a goal was scored (ESPN's key event types). */
 export type MlsScoringKind = 'goal' | 'header' | 'free_kick' | 'penalty' | 'own_goal';
-export type ScoringKind = NflScoringKind | MlbScoringKind | NbaScoringKind | MlsScoringKind;
+/**
+ * College football scores as the NFL does, plus the defensive two-point return: the defense
+ * runs a blocked or intercepted conversion try back the other way, worth 2.
+ */
+export type NcaafScoringKind = NflScoringKind | 'defensive_two_point';
+export type ScoringKind =
+  NflScoringKind | MlbScoringKind | NbaScoringKind | MlsScoringKind | NcaafScoringKind;
 
 export interface Appearance {
   providerPlayerId: string;
@@ -365,6 +371,8 @@ export interface CanonicalGameDetail extends CanonicalGame {
   plays:
     | { sport: 'mlb'; items: MlbPlay[] }
     | { sport: 'nfl'; items: NflPlay[] }
+    // College football plays map onto the NFL play (providers/ncaaf/parse.ts).
+    | { sport: 'ncaaf'; items: NflPlay[] }
     | { sport: 'nba'; items: NbaPlay[] }
     | { sport: 'ncaamb' | 'ncaawb'; items: NbaPlay[] }
     | { sport: 'mls'; items: MlsPlay[] };
@@ -416,6 +424,13 @@ export type MomentType =
   | 'safety'
   | 'long_field_goal'
   | 'comeback_14'
+  // College football (the NFL's too, where they apply; `upset` is shared with basketball)
+  | 'multi_overtime'
+  | 'comeback_21'
+  | 'top5_upset'
+  | 'final_play_return_td'
+  | 'rush_300'
+  | 'pass_500'
   // NBA
   | 'buzzer_beater'
   | 'fifty_points'

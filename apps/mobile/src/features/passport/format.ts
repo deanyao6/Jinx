@@ -220,6 +220,9 @@ function times(n: number): string {
   return `${n} ${n === 1 ? 'time' : 'times'}`;
 }
 
+/** Sports that score in points. */
+const POINT_SPORTS: ReadonlySet<string> = new Set(['nfl', 'nba', 'ncaaf']);
+
 /**
  * "From 4%" when the game has a win probability timeline. Otherwise the deficit, in the sport's
  * own unit, because four runs and fourteen points are not the same size of hole.
@@ -230,7 +233,7 @@ export function comebackValue(c: NonNullable<Superlatives['biggest_comeback']>):
     return pct < 1 ? 'Won from under 1%' : `Won from ${pct}%`;
   }
   if (c.sport_id === 'mlb') return `Down ${plural(c.deficit, 'run')}`;
-  if (c.sport_id === 'nfl' || c.sport_id === 'nba') return `Down ${plural(c.deficit, 'point')}`;
+  if (POINT_SPORTS.has(c.sport_id ?? '')) return `Down ${plural(c.deficit, 'point')}`;
   return `Down ${c.deficit}`;
 }
 

@@ -30,6 +30,9 @@ export const LOCK_RULES: Readonly<
   // so the estimate without a feed is a quarter of an hour.
   nba: { estimateMinutes: 30, firstScoreLocks: false, live: true },
   mls: { estimateMinutes: 15, firstScoreLocks: true, live: true },
+  // College football: the first score or the end of the 1st quarter (01_football.md); the
+  // phone reads ESPN's college scoreboard for one event (features/live/feeds.ts, D6).
+  ncaaf: { estimateMinutes: 12, firstScoreLocks: true, live: true },
   // College basketball: the phone reads ESPN's Division I scoreboard (features/live/feeds.ts).
   // Men lock at 8:00 left in the 1st half, women at the end of the 1st quarter (SPEC 6.4 for
   // college; pledge.ts LOCK_RULES).
@@ -40,6 +43,10 @@ export const LOCK_RULES: Readonly<
     lockAt: { period: 1, secondsRemaining: 8 * 60 },
   },
   ncaawb: { estimateMinutes: 25, firstScoreLocks: false, live: true },
+  // College soccer (session C): the MLS rule, read from ESPN's summary on the phone. Without a
+  // feed nothing reports the first goal, so the estimate is halftime, kickoff plus 45 minutes.
+  ncaams: { estimateMinutes: 45, firstScoreLocks: true, live: true },
+  ncaaws: { estimateMinutes: 45, firstScoreLocks: true, live: true },
 };
 
 /** "7:59" or "0:42.3" to whole seconds; null for anything else. */
@@ -172,8 +179,11 @@ export const LOCK_RULE_COPY: Readonly<Record<string, string>> = {
   nfl: 'Locks at the first score or 10:00 left in Q1 (estimated)',
   nba: 'Locks at the end of the 1st quarter',
   mls: 'Locks at the first goal or halftime',
+  ncaaf: 'Locks at the first score or the end of the 1st quarter',
   ncaamb: 'Locks at 8:00 left in the 1st half',
   ncaawb: 'Locks at the end of the 1st quarter',
+  ncaams: 'Locks at the first goal or halftime',
+  ncaaws: 'Locks at the first goal or halftime',
 };
 
 export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
@@ -181,8 +191,11 @@ export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
   nfl: 'or the moment anyone scores',
   nba: 'about 30 minutes after tip-off',
   mls: 'or the moment anyone scores',
+  ncaaf: 'or the moment anyone scores',
   ncaamb: 'about 20 minutes after tip-off',
   ncaawb: 'about 25 minutes after tip-off',
+  ncaams: 'or the moment anyone scores',
+  ncaaws: 'or the moment anyone scores',
 };
 
 /** Plain-language lock rule for the sport. */

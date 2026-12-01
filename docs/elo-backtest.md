@@ -91,6 +91,38 @@ is large because MLS home sides win almost half their matches; v = 0.8 gives 27.
 between equals, close to the league rate. Written to `game_win_prob` as `home_win_prob` and
 `draw_prob` (method `elo_draw_v1`); a pledge on the away side carries 1 - home - draw.
 
+## College football (2026-11-29)
+
+`npx tsx ingest/src/ncaaf/elo_sweep.ts` needs no database: it reads every game with a Division
+I side from sportsdataverse's `cfb_schedules`, 2003 to 2025 (34,023 games; 2003 is the first
+season with FCS games), runs one chronological pass per combination, and scores the 14,555
+finals from 2016 on that were between two Division I sides with 20 prior games each.
+Reference: the home side wins 60.0%, so the constant model scores 0.6730.
+
+College needs two things the pros do not, both options of `runElo` and both fitted here:
+where a team starts (`startRating`: FCS below FBS, a lower-division opponent 200 below that)
+and what it regresses toward between seasons (`groupOf`: its conference's mean that season,
+not 1500, so the SEC does not drift back to the Sun Belt every winter).
+
+| K | home_adv | Regression | MOV | FCS start | Regress toward | Log loss 2016-2025 | FBS against FBS | Picks |
+|---|---|---|---|---|---|---|---|---|
+| 35 | 55 | 1/3 | yes | -400 | conference mean | **0.5197** | 0.5482 | 73.1% |
+| 35 | 40 | 1/3 | yes | -400 | conference mean | 0.5198 | 0.5486 | 73.0% |
+| 40 | 55 | 1/3 | yes | -400 | conference mean | 0.5202 | 0.5491 | 73.0% |
+| 30 | 55 | 1/3 | yes | -400 | conference mean | 0.5205 | 0.5487 | 73.0% |
+| 35 | 55 | 1/3 | yes | -300 | conference mean | 0.5206 | 0.5481 | 73.1% |
+| 35 | 55 | 0.45 | yes | -400 | conference mean | 0.5208 | 0.5486 | 72.9% |
+| 25 | 55 | 1/3 | yes | 0 | conference mean | 0.5321 (the brief's start) | 0.5511 | 72.6% |
+| 20 | 40 | 0.45 | no | 0 | division start | 0.6137 (the worst of 1,152) | 0.6192 | 69.7% |
+
+Chosen: K = 35, home_adv = 55, 1/3 toward the conference mean, multiplier on, FCS starting
+400 below FBS (`ELO_PARAMS.ncaaf`, and `NCAAF_ELO_SHAPE` in `ingest/src/ncaaf/elo.ts`). The
+floor is flat: K from 30 to 40 and a home edge of 40 to 65 land within 0.001. Every one of the
+best 15 uses the conference mean and the margin multiplier. 400 was the edge of the FCS grid
+(0, 200, 300, 400) and 300 scores 0.0009 worse, so the true floor may sit a little lower; it
+was not chased. Neutral-site games get no home advantage. The nightly run
+(`ingest/src/elo/run.ts --sport ncaaf`) reads the same shape from `team_seasons`; **it has not
+run against a database yet**, so `game_win_prob` holds no college football rows.
 ## College basketball (session B, 2026-12-01)
 
 `node --import tsx ingest/src/ncaab/elo_sweep.ts --sport ncaamb` (and `ncaawb`) over the local load:
@@ -116,3 +148,22 @@ log loss over final games from 2016 between two Division I sides that season (`t
 - A trap found here: `selectAll` pages by range, and an unordered read of 124,699 games repeated
   a row (the upsert refused it) while an unordered `team_seasons` join found 33,696 of 55,661
   pairs. Every paged read in the basketball code and in `run.ts` is now ordered.
+## College soccer: three outcomes (session C, 2026-11-30)
+
+`npx tsx ingest/src/ncaasoc/elo_sweep.ts --sport ncaams|ncaaws` reads ESPN's boards through the
+soccer cache, not the database. It runs the 2016-2024 seasons, which are thin (about a quarter
+of the matches, docs/verification.md) but include every College Cup, then 2025, as warm-up. It
+scores 2026 by three-way log loss, counting every final where both sides have 10 or more matches
+behind them. Draws and shootouts count as draws. The grid was K 30 to 130, home 30 to 90, draw
+0.5 to 0.7, regression 0 to 0.2, margin multiplier on and off: 1,600 combinations a sport.
+
+| | Finals scored | Base rates (home, draw, away) | Constant model | Chosen | Log loss |
+|---|---|---|---|---|---|
+| Men | 1,853 | 0.495, 0.213, 0.292 | 1.0370 | K=50, home 60, draw 0.6, regression 0, MOV | 0.9720 |
+| Women | 3,252 | 0.481, 0.205, 0.314 | 1.0406 | K=90, home 60, draw 0.6, regression 0, MOV | 0.9040 |
+
+Without the thin seasons, warming up on 2025 alone, the best scores were 0.9827 for the men and
+0.9194 for the women, so the thin history earns its place. Regression 0 sits at the edge of the
+grid, and only one season is scored. Read both rows as provisional and refit when 2027 can be
+scored. The rows are `THREE_WAY_PARAMS.ncaams` and `.ncaaws` in packages/core/src/elo.ts, and
+`ingest/src/elo/run.ts --sport ncaams` writes the ratings and `game_win_prob`.

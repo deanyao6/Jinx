@@ -41,6 +41,7 @@ export type RareMoment = { type: string; needsWin?: boolean };
  * MLB: a no-hitter, a perfect game, a cycle, any walk-off, an immaculate inning.
  * NFL: an overtime win, a score as time expires, a comeback from 14 down.
  * NBA: a buzzer-beater, a 50-point game, a quadruple-double, an overtime win.
+ * College football: three or more overtimes, a final-play return touchdown, a top-five upset.
  */
 export const RARE_MOMENTS: Readonly<Record<string, readonly RareMoment[]>> = {
   mlb: [
@@ -52,6 +53,9 @@ export const RARE_MOMENTS: Readonly<Record<string, readonly RareMoment[]>> = {
     { type: 'immaculate_inning' },
   ],
   nfl: [{ type: 'overtime', needsWin: true }, { type: 'walk_off_score' }, { type: 'comeback_14' }],
+  // College football (01_football.md): three or more overtimes, a return touchdown on the
+  // final play, an unranked team over a top-five one.
+  ncaaf: [{ type: 'multi_overtime' }, { type: 'final_play_return_td' }, { type: 'top5_upset' }],
   nba: [
     { type: 'buzzer_beater' },
     { type: 'fifty_points' },

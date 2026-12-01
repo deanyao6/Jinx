@@ -28,8 +28,11 @@ describe('the sport table', () => {
       'mlb',
       'mls',
       'nba',
+      'ncaaf',
       'ncaamb',
+      'ncaams',
       'ncaawb',
+      'ncaaws',
       'nfl',
     ]);
     for (const row of Object.values(EGG_SPORTS)) {
@@ -42,6 +45,8 @@ describe('the sport table', () => {
     expect(hasLiveFeed('nba')).toBe(true);
     expect(hasLiveFeed('mls')).toBe(true);
     expect(hasLiveFeed('nfl')).toBe(true);
+    expect(hasLiveFeed('ncaaf')).toBe(true);
+    expect(hasLiveFeed('ncaaws')).toBe(true);
     expect(hasLiveFeed('nhl')).toBe(false);
     expect(hasLiveFeed(null)).toBe(false);
   });

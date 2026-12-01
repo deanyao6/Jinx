@@ -45,7 +45,7 @@ describe('stampWear', () => {
 
 describe('rare moments', () => {
   it('has a row per sport in v1', () => {
-    expect(Object.keys(RARE_MOMENTS).sort()).toEqual(['mlb', 'nba', 'nfl']);
+    expect(Object.keys(RARE_MOMENTS).sort()).toEqual(['mlb', 'nba', 'ncaaf', 'nfl']);
   });
 
   it.each([
@@ -98,11 +98,14 @@ describe('rare moments', () => {
       'comeback_14',
       'cycle',
       'fifty_points',
+      'final_play_return_td',
       'immaculate_inning',
+      'multi_overtime',
       'no_hitter',
       'overtime',
       'perfect_game',
       'quadruple_double',
+      'top5_upset',
       'walk_off',
       'walk_off_home_run',
       'walk_off_score',

@@ -9,7 +9,6 @@
  * game (Dean, 2026-09-17): the NFL line counts touchdowns reached, not points kicked.
  */
 import type { Sport } from './types.js';
-import { pending } from './sports.js';
 
 /** A box-score line, the handful of numbers the rule reads. Absent numbers are zero. */
 export type BoxLine = {
@@ -52,11 +51,6 @@ export type GoodGameRule = {
 };
 
 const n = (v: number | undefined): number => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
-
-// Until the owning session writes the rule, nobody has a good game in that sport.
-function pendingRule(owner: string): GoodGameRule {
-  return pending({ summary: '', isGood: () => false }, `filled by session ${owner}`);
-}
 
 const COLLEGE_BASKETBALL_GOOD_GAME: GoodGameRule = {
   summary: '25+ points, a triple-double, 15+ rebounds or 10+ assists',
@@ -102,13 +96,26 @@ export const GOOD_GAME_RULES: Readonly<Record<Sport, GoodGameRule>> = {
     isGood: (l) =>
       n(l.goals) >= 1 || n(l.assists) >= 1 || (l.gk === true && l.clean_sheet === true),
   },
-  ncaaf: pendingRule('A'),
+  // College football reads the same line as the NFL, from ESPN's box score.
+  ncaaf: {
+    summary:
+      'a touchdown, 100+ rushing yards, 100+ receiving yards, 300+ passing yards, 2+ sacks or an interception; never a kick',
+    isGood: (l) =>
+      n(l.td) >= 1 ||
+      n(l.rush_yds) >= 100 ||
+      n(l.rec_yds) >= 100 ||
+      n(l.pass_yds) >= 300 ||
+      n(l.sacks) >= 2 ||
+      n(l.int) >= 1,
+  },
   // College basketball (session B): 40 minutes, not 48, so the bar sits below the NBA's.
   // A product call for Dean to check; the same line for both sports.
   ncaamb: COLLEGE_BASKETBALL_GOOD_GAME,
   ncaawb: COLLEGE_BASKETBALL_GOOD_GAME,
-  ncaams: pendingRule('C'),
-  ncaaws: pendingRule('C'),
+  // College soccer (session C): ESPN's soccer summary has no box score, so no line exists to
+  // judge; the row is real and says so, and nobody has a good game until a source does.
+  ncaams: { summary: 'no box score in the college soccer feed', isGood: () => false },
+  ncaaws: { summary: 'no box score in the college soccer feed', isGood: () => false },
 };
 
 /** How many good games a fan must have seen from a non-superstar for the player to earn a row. */
@@ -134,7 +141,7 @@ export function lineCaption(sport: Sport, line: BoxLine | null | undefined): str
       parts.push(`${n(line.er)} ER`);
       if (l(line.sv)) parts.push('save');
     }
-  } else if (sport === 'nfl') {
+  } else if (sport === 'nfl' || sport === 'ncaaf') {
     if (l(line.td)) parts.push(`${line.td} TD`);
     if (l(line.pass_yds)) parts.push(`${line.pass_yds} pass yds`);
     if (l(line.rush_yds)) parts.push(`${line.rush_yds} rush yds`);
