@@ -3,7 +3,7 @@
 -- database and on the loaded local one (the conference list uses season 2099, past any real one).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(18);
+select plan(19);
 
 -- 1. A basketball season spans two years, and a game written without a label gets one.
 select ok((select bool_and(season_spans_years) from public.sports where id in ('ncaamb', 'ncaawb')),
@@ -30,6 +30,8 @@ select is((select count(*) from public.honor_kinds where sport_id in ('ncaamb', 
   'four honors for each sport');
 select is((select array_agg(honor order by rank) from public.honor_kinds where sport_id = 'ncaawb'),
   array['wooden', 'naismith', 'most_outstanding_player', 'all_american'], 'player of the year first, All-Americans last');
+select is((select label from public.honor_kinds where sport_id = 'ncaawb' and honor = 'all_american'),
+  'AP All-American', 'women''s All-Americans are the AP team: there is no consensus team');
 select is((select count(*) from public.famous_rounds where sport_id in ('ncaamb', 'ncaawb')), 4::bigint,
   'a final and a semifinal for each sport');
 select ok((select story like '%women''s national championship.' from public.famous_rounds where sport_id = 'ncaawb' and round = 'final'),

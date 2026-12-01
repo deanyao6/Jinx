@@ -1,5 +1,5 @@
 {
-  "_about": "Dean owns this file. A player listed here is a superstar for every season from `from` to `to` (null = still), on top of the award bars in player_honors. `team` null is the transcendent tier: a star wherever they play. `id` (MLB person id or nflverse gsis id) is only needed when the name alone is ambiguous; ingest/src/famous/franchise.ts refuses to load a name that matches more than one player and says which ids to choose from. First draft by an agent on 2026-09-17: edit freely. NBA and MLS rows merged from an agent's draft on 2026-09-22 (tenures read from each player's Wikipedia infobox; NBA seasons are start years, MLS calendar years, clipped at 2000 and 2016). College football rows (session A, 2026-11-29) are the transcendent tier only and each carries its ESPN college athlete id, the one a college box score uses (for players who enrolled before about 2014 it differs from their NFL id); from and to are the seasons they played for that school. Every NBA row carries its stats.nba.com PERSON_ID (pinned 2026-11-29 from the cached commonallplayers list): GitHub's runners cannot reach stats.nba.com, so a name-only NBA row would fail the daily job. Give any new NBA row its id.",
+  "_about": "Dean owns this file. A player listed here is a superstar for every season from `from` to `to` (null = still), on top of the award bars in player_honors. `team` null is the transcendent tier: a star wherever they play. `id` (MLB person id or nflverse gsis id) is only needed when the name alone is ambiguous; ingest/src/famous/franchise.ts refuses to load a name that matches more than one player and says which ids to choose from. First draft by an agent on 2026-09-17: edit freely. NBA and MLS rows merged from an agent's draft on 2026-09-22 (tenures read from each player's Wikipedia infobox; NBA seasons are start years, MLS calendar years, clipped at 2000 and 2016). College football rows (session A, 2026-11-29) are the transcendent tier only and each carries its ESPN college athlete id, the one a college box score uses (for players who enrolled before about 2014 it differs from their NFL id); from and to are the seasons they played for that school. College basketball rows (session B, 2026-12-01) are the same tier, men's and women's, every id taken from seed/ncaab_awards.json (ESPN's college athlete id, verified there); JuJu Watkins ends at 2024, her last season with an honor, to extend when she plays again. Every NBA row carries its stats.nba.com PERSON_ID (pinned 2026-11-29 from the cached commonallplayers list): GitHub's runners cannot reach stats.nba.com, so a name-only NBA row would fail the daily job. Give any new NBA row its id.",
   "transcendent": [
     {
       "sport": "mlb",
@@ -320,6 +320,62 @@
       "from": 2005,
       "to": 2009,
       "id": "175300"
+    },
+    {
+      "sport": "ncaamb",
+      "name": "Zion Williamson",
+      "from": 2018,
+      "to": 2018,
+      "id": "4395628"
+    },
+    {
+      "sport": "ncaamb",
+      "name": "Jalen Brunson",
+      "from": 2015,
+      "to": 2017,
+      "id": "3934672"
+    },
+    {
+      "sport": "ncaamb",
+      "name": "Zach Edey",
+      "from": 2020,
+      "to": 2023,
+      "id": "4600663"
+    },
+    {
+      "sport": "ncaamb",
+      "name": "Cooper Flagg",
+      "from": 2024,
+      "to": 2024,
+      "id": "5041939"
+    },
+    {
+      "sport": "ncaawb",
+      "name": "A'ja Wilson",
+      "from": 2014,
+      "to": 2017,
+      "id": "3149391"
+    },
+    {
+      "sport": "ncaawb",
+      "name": "Caitlin Clark",
+      "from": 2020,
+      "to": 2023,
+      "id": "4433403"
+    },
+    {
+      "sport": "ncaawb",
+      "name": "Paige Bueckers",
+      "from": 2020,
+      "to": 2024,
+      "id": "4433730"
+    },
+    {
+      "sport": "ncaawb",
+      "name": "JuJu Watkins",
+      "from": 2023,
+      "to": 2024,
+      "id": "5175946"
     }
   ],
   "teams": [
