@@ -52,14 +52,14 @@ of all three environments. Highlights that change how you work:
   `eas init`: it rewrites the slug and injects Android permissions.
 - **The repo is public** at `deanyao6/Jinx`. No secrets are tracked; keep it that way.
 
-## College (branch `college`, merged by session I on 2026-12-01; not on `main`)
+## College (on `main` and hosted since 2026-12-01)
 
 Five sports (`ncaaf`, `ncaamb`, `ncaawb`, `ncaams`, `ncaaws`) built by parallel sessions from
 `docs/prompts/college/` (README first; the integrator's log is `LOG.md` there). F laid down what
 they share: `schools` that `teams` point at, `conferences`, `team_seasons` (membership and
 division per season), the ESPN college client, the sportsdataverse reader, palettes per school,
-venues, D7 communities and the school picker; A, B and C built the sports. **Loaded on local,
-nothing on hosted** (STATE.md section 5). Shared SQL functions keep each sport's arm between
+venues, D7 communities and the school picker; A, B and C built the sports. **Loaded on local
+from 2002-2005, on hosted from 2016, with three daily workflows** (STATE.md sections 3 and 5). Shared SQL functions keep each sport's arm between
 `-- <sports> (session X)` lines, and the last migration to define a function holds every
 sport's arm. Patch a function in place (`pg_get_functiondef` plus `replace`), never by copying an
 older body. `selectAll` pages by a unique key: pass `order` for a table without `id`. The sport registry test
@@ -73,12 +73,9 @@ streaks, badges and four favorites on branch `social-v2`, then merged. The brief
 `docs/prompts/social/`, and **`00_repo_reality.md` wins wherever a brief disagrees with the
 repo**. 22 migrations (`20260924*`), pgTAP `060` to `090`.
 
-**None of it is on hosted and no build carries it.** Deploying takes three steps in this order:
-push the 22 migrations, redeploy `mlb-live`, then cut a native build (`expo-camera` and
-`expo-contacts` are new, so the fingerprint policy correctly refuses to deliver this JS to
-builds 4 and 5). Read STATE.md section 3 before doing any of it: **builds 4 and 5 write emoji
-to `reactions`, which is now the photo table**, so those builds break against a hosted database
-that has these migrations.
+**On hosted since 2026-09-23 and in builds 8 and later.** Builds 4 and 5 write emoji to
+`reactions`, which is now the photo table, so they break against hosted; anyone still on them
+needs build 8 or later.
 
 ## Reactions (social v2, prompt 3, 2026-09-23)
 

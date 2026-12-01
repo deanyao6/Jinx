@@ -12,7 +12,8 @@ sessions on `social-v2` and merged only after the whole gate passed on the merge
 `npm test` 1,030 across 105 suites, `npm run db:test` 837 across 55 files, typecheck, lint and
 `functions:check` clean, and `npx supabase db diff --schema public` applying all 22
 `20260924*` migrations to a fresh shadow database in numeric order and returning an **empty
-diff**. **None of it is on hosted, and no build carries it.** Section 3 says what that means.
+diff**. **It is on hosted** (found there 2026-12-01: the 22 migrations and every function were
+pushed on 2026-09-23, after this file last said otherwise) and in build 8 and later. Section 3.
 Keep it that way: when you change what is true, change this file in the same commit.
 
 ---
@@ -78,8 +79,8 @@ an empty, seeded database as well as on the loaded local one.
 | | What it is | State |
 |---|---|---|
 | **local** | Supabase on ports 54421-54427 | 118,831 games, 2000 onward (82,240 MLB + NFL, 36,591 NBA), plus 4,962 MLS 2016 onward. Every migration. Where you develop |
-| **hosted** | Supabase `vekdufflzklfxljqufbq` | What Dean's phone talks to. Games 2016 onward, his choice, 14,826 of them NBA and 4,962 MLS. Every migration through `20260923110000`. **None of the 22 `20260924*` social v2 migrations are on hosted** (verified `npx supabase migration list --linked`, 2026-09-23 02:00 PDT) |
-| **TestFlight** | EAS `@deanyao/jinx` | Build 4 submitted 2026-09-17, waiting on Apple processing. **No build carries social v2**, and none can over the air: `expo-camera` and `expo-contacts` were added, so the fingerprint runtime policy will correctly refuse to deliver this JS to builds 4 and 5. Social v2 needs a native build |
+| **hosted** | Supabase `vekdufflzklfxljqufbq` | What Dean's phone talks to. Games 2016 onward, his choice. **Every migration** (`migration list --linked`, 2026-12-01): social v2 since 2026-09-23, main's three fixes and all of college since 2026-12-01. College from 2016: football 16,895, men's basketball 65,239, women's 60,936, men's soccer 8,198, women's 12,870, with Elo, rosters, honors, famous games and Cathedrals. 230 MB of the free tier's 500 |
+| **TestFlight** | EAS `@deanyao/jinx` | Builds 4 and 5 predate social v2 and break against hosted's `reactions` (section 5). Build 8 (2026-09-23) carries social v2. **Build 10 (2026-12-01) carries college** and the SDK 57 patch updates. Built; **its submission was refused: a required Apple agreement is missing or expired** (EAS_ASC_REQUIRED_AGREEMENTS_MISSING_OR_EXPIRED). Dean accepts it at appstoreconnect.apple.com/business (and developer.apple.com/account if asked), then `eas submit --platform ios --id 51a6efa1-34f9-4975-aeb2-df7cd6d17ac6`. Build 9 died on a fingerprint mismatch (section 7) |
 
 **Hosted, as verified today:**
 
@@ -116,8 +117,10 @@ an empty, seeded database as well as on the loaded local one.
 `bash scripts/hosted-rollout.sh` does the whole hosted sequence and verifies each step; `verify`
 as its argument runs only the read-only half. It is safe to rerun.
 
-**Builds so far: 4 of the 15 EAS builds a month**, all iOS production. 1 errored (the Sentry
-plugin), 2 and 3 finished, 4 was submitted to TestFlight on 2026-09-17.
+**Builds so far: 10**, all iOS production. 1 errored (the Sentry plugin); 6, 7 and 9 died in
+CONFIGURE_EXPO_UPDATES on a fingerprint mismatch (section 7); 4, 5 and 8 went to TestFlight; 10 is
+built and waits on an Apple agreement (section 3's table).
+`eas build --auto-submit` submits by itself: EAS holds an App Store Connect API key.
 
 ```bash
 cd apps/mobile
@@ -148,10 +151,18 @@ npx tsx ingest/src/verify/relive.ts          # 10 real games against independent
 
 ## 5. What is left
 
-### College: merged on `college` (session I, 2026-12-01; not on `main`, nothing on hosted)
+### College: on `main` and on hosted (2026-12-01)
 
-Football (A), men's and women's basketball (B) and men's and women's soccer (C) are merged on
-`college` over F's foundation, by session I. The log of every finding and decision is
+Football (A), men's and women's basketball (B) and men's and women's soccer (C) were merged on
+`college` over F's foundation by session I, then to `main` (f45bc1f). **On hosted since
+2026-12-01**: the 20 migrations, reference data, games from 2016 (counts in section 3), Elo,
+rosters, honors, famous games, Cathedrals; `parse-ticket` redeployed. The three workflows
+(`college-football.yml`, `college-basketball.yml`, `college-soccer.yml`) are on through their
+repository variables, and each passed a dispatched run against hosted. The rollout found two bugs
+the local runs could not: the basketball backfill paged `team_seasons` by a missing `id`, and the
+curated famous games refused their file over five entries older than hosted's 2016 start
+(`withinLoadedHistory` in `ingest/src/famous/knownSports.ts` now leaves those out and says so).
+After the 2026 College Cup final: `college_cup.ts --write --season 2026`. The log of every finding and decision is
 `docs/prompts/college/LOG.md`. The sections below are each session's own record.
 
 - **Gate on the merged tree** (local, 2026-12-01): typecheck, lint and format clean; `npm test`
@@ -174,7 +185,7 @@ Football (A), men's and women's basketball (B) and men's and women's soccer (C) 
   seeds and AP ranks only from 2022-23 (men) and 2023-24 (women); storylines for a college game
   and the live feeds against a game in progress were not run.
 
-### College: the foundation (session F, 2026-11-29, branch `college`, not on `main`)
+### College: the foundation (session F, 2026-11-29; on `main` and hosted since 2026-12-01)
 
 Briefs: `docs/prompts/college/` (README first; Dean's answers in its section 3). Session F built
 what football (A), basketball (B) and soccer (C) share. (At F's time no college game was loaded;
@@ -243,7 +254,7 @@ scores first. The evidence is in `docs/verification.md` under "College soccer".
 - **Coverage is real from 2025 only.** Before then ESPN's boards hold about a quarter of the
   matches, though every College Cup since 2016 is whole. The backfill loads 2016 on: 8,197 men's
   and 12,866 women's matches in a dry run over the cache (`ingest/src/ncaasoc/dryrun.ts`).
-  Loaded on local since (8,198 and 12,870, session I's recount); nothing on hosted.
+  Loaded on local since (8,198 and 12,870, session I's recount), and on hosted since 2026-12-01 (the same counts).
 - **Venues on the board from 2026 only.** Matches from 2025 and before load without a venue, so
   they get no stamp. The summary has no venue either. 194 of the 370 soccer venues still lack
   coordinates (F's second pass).
@@ -861,7 +872,12 @@ land meanwhile can be built with plumbing on a temporary index (`git hash-object
 file but the ones named. **Fixed 2026-12-01 by moving the repo to `~/Jinx`**, outside iCloud; the
 trap returns only if a checkout or worktree is made under ~/Desktop again. iCloud also left conflict
 copies inside `.git` (`refs/heads/main 2`, `index 3`), which broke `git fetch` with "bad object";
-they were moved to `~/Jinx-git-icloud-dupes`.
+they were moved to `~/Jinx-git-icloud-dupes`. **It also left 5,957 copies inside `node_modules`**
+(`package 2.json`, `ios 2`), which changed the fingerprint and killed EAS build 9 in
+CONFIGURE_EXPO_UPDATES ("Runtime version mismatch", seven react-native packages "changed").
+`rm -rf node_modules */*/node_modules && npm ci` fixed it. **Before any EAS build, run
+`npx expo-updates fingerprint:generate --platform ios` and compare with the last build's**: EAS
+recomputes it on a clean install and refuses the build when they differ.
 
 **Building locally can break the next EAS build, through the fingerprint** (2026-09-23, builds 6
 and 7). The iOS build writes files back into `node_modules`: react-native-maps' podspec has a

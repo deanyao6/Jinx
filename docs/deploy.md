@@ -439,10 +439,12 @@ keyless, about 20 requests on a weekday and about 300 on the daily run (the rost
 `parse-ticket` needs a redeploy for the sport enum. No Edge Function reads a college feed:
 Supabase's egress cannot reach ESPN (STATE.md section 3), so live state is the phone's.
 
-### College: all five sports to hosted (session I, 2026-12-01; not run, needs Dean)
+### College: all five sports to hosted (session I's runbook; run 2026-12-01)
 
 The order is README section 7's, and each step is proven by reading hosted, never by a job
-saying it succeeded. Nothing here has been run against hosted.
+saying it succeeded. **Run against hosted on 2026-12-01**, all of it, with every count read back
+from hosted (STATE.md section 3). Functions deploy with `--use-api --import-map
+supabase/functions/deno.json`, so no Docker is needed (`hosted-rollout.sh` does this).
 
 1. **Social v2 first, or with it.** STATE.md says none of the 22 `20260924*` migrations are on
    hosted (last checked 2026-09-23), and builds 4 and 5 break against them (section 3). College
@@ -486,7 +488,7 @@ node --import tsx ingest/src/ncaab/cathedrals.ts
    sports). No other Edge Function changed.
 6. **Workflows:** `college-football.yml` and `college-basketball.yml` stay off until the
    repository variables `COLLEGE_FOOTBALL_INGEST_ENABLED` and `COLLEGE_BASKETBALL_INGEST_ENABLED`
-   are `true`; set each only after its backfill is on hosted. **College soccer has no workflow
-   yet** (`ncaasoc/backfill.ts --recent 3` is its daily job, unscheduled).
+   are `true`; set each only after its backfill is on hosted. College soccer's is
+   `college-soccer.yml` (`COLLEGE_SOCCER_INGEST_ENABLED`). All three are `true` since 2026-12-01.
 7. **Builds:** no native dependency changed, so the fingerprint policy lets an OTA update carry
    the JS. Trust the policy.
