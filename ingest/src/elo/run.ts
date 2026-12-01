@@ -15,11 +15,13 @@ import {
   THREE_WAY_PARAMS,
   runElo,
   runEloThreeWay,
+  type RunEloOptions,
   type EloGameInput,
   type Sport,
 } from '@jinx/core';
 
-import { createDb, selectAll, upsertRows } from '../db.js';
+import { createDb, selectAll, upsertRows, type Db } from '../db.js';
+import { NCAAB_ELO_SHAPE, basketballEloOptions, loadDivisionOneSeasons } from '../ncaab/elo.js';
 
 interface GameRow {
   id: string;
@@ -38,6 +40,18 @@ function arg(name: string): string | null {
   const i = process.argv.indexOf(`--${name}`);
   return i >= 0 && process.argv[i + 1] ? process.argv[i + 1]! : null;
 }
+
+/**
+ * What a sport's Elo needs beyond its parameters, keyed by sport. College basketball starts a
+ * team from outside Division I below a Division I one and regresses toward the conference's
+ * mean (ingest/src/ncaab/elo.ts).
+ */
+const ELO_OPTIONS: Partial<Record<Sport, (db: Db, base: number) => Promise<RunEloOptions>>> = {
+  ncaamb: async (db, base) =>
+    basketballEloOptions(await loadDivisionOneSeasons(db, 'ncaamb'), base, NCAAB_ELO_SHAPE),
+  ncaawb: async (db, base) =>
+    basketballEloOptions(await loadDivisionOneSeasons(db, 'ncaawb'), base, NCAAB_ELO_SHAPE),
+};
 
 export async function computeElo(sport: Sport, opts: { write: boolean }): Promise<void> {
   const db = createDb();
@@ -62,7 +76,7 @@ export async function computeElo(sport: Sport, opts: { write: boolean }): Promis
   const params = threeWay ?? ELO_PARAMS[sport as BinaryEloSport];
   const run = threeWay
     ? runEloThreeWay(games, threeWay, sport === 'mls' ? { scoreFromSeason: 2018 } : {})
-    : runElo(games, params);
+    : runElo(games, params, (await ELO_OPTIONS[sport]?.(db, params.base)) ?? {});
   const drawNote = threeWay ? `, draw=${threeWay.draw}` : '';
   console.log(
     `${sport}: ${games.length} games, ${run.scoredGames} scored; log loss ${run.logLoss?.toFixed(4) ?? 'n/a'} (K=${params.k}, home_adv=${params.homeAdv}, regression=${params.seasonRegression.toFixed(3)}${drawNote})`,

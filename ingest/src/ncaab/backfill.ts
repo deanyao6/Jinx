@@ -191,6 +191,33 @@ function refuseTies(games: CanonicalGame[]): { games: CanonicalGame[]; ties: str
   return { games: kept, ties };
 }
 
+/** ESPN's board keys a day by the Eastern date. */
+const easternYmd = (iso: string) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' })
+    .format(new Date(iso))
+    .replace(/-/g, '');
+
+async function fromEspnBoard(
+  w: Writer,
+  ids: readonly string[],
+  built: readonly CanonicalGame[],
+): Promise<CanonicalGame[]> {
+  if (ids.length === 0) return [];
+  const want = built.filter((g) => ids.includes(g.providerGameId));
+  const client = espnCollege();
+  const out: CanonicalGame[] = [];
+  for (const day of new Set(want.map((g) => easternYmd(g.scheduledStart)))) {
+    // A past day is cached for good.
+    const board = await client.scoreboard(w.sport, day, Number.POSITIVE_INFINITY);
+    for (const e of board.events) {
+      if (!ids.includes(e.id)) continue;
+      const g = ncaabEventToGame(w.sport, e, { conferenceNames: w.conferenceNames });
+      if (refuseTies([g]).games.length === 1) out.push(g);
+    }
+  }
+  return out;
+}
+
 async function season(w: Writer, year: number): Promise<Record<string, unknown>> {
   const divisionOne = await w.divisionOne(year);
   if (divisionOne.size === 0) throw new Error(`${w.sport} ${year}: no Division I team seasons`);
@@ -213,13 +240,19 @@ async function season(w: Writer, year: number): Promise<Record<string, unknown>>
   const built = rows
     .map((r) => historyGame(w.sport, r, w.conferenceNames))
     .filter((g): g is CanonicalGame => g != null);
-  const { games, ties } = refuseTies(built);
+  const refused = refuseTies(built);
+  // A file "final" level on points is a gap in the file (18 women's games on 2017-01-07 read
+  // 0-0): the game's own ESPN event, from that day's board, replaces it when it is not level.
+  const fromBoard = await fromEspnBoard(w, refused.ties, built);
+  const games = [...refused.games, ...fromBoard];
+  const ties = refused.ties.filter((id) => !fromBoard.some((g) => g.providerGameId === id));
   await w.write(games);
   return {
     file_rows: all.length,
     games: games.length,
     no_date: rows.length - built.length,
     tie_refused: ties.length,
+    tie_from_espn: fromBoard.length,
     finals: games.filter((g) => g.status === 'final').length,
     scheduled: games.filter((g) => g.status === 'scheduled').length,
     cancelled: games.filter((g) => g.status === 'cancelled' || g.status === 'postponed').length,
