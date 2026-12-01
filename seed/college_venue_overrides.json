@@ -2,7 +2,8 @@
   "_comment": [
     "Hand-checked coordinates for college venues the geocoder could not place (session F, 2026-12-01), applied before it, keyed by ESPN's per-sport venue id.",
     "Each article was chosen by hand for the building ESPN names (renamed buildings under their current title: Tower Hill Arena is the O'Connell Center, Purcell Pavilion the Joyce Center) and its infobox coordinate read from Wikipedia; each was checked against the venue's city by eye where Nominatim's city was wrong (Bethlehem PA, University Park PA).",
-    "Left out: a complex or resort coordinate for an arena inside it (HP Field House at ESPN Wide World of Sports, Colonial Hall at the Greenbrier), whose geofence would miss the building. The home-venue rule still holds every override to 50 km of its school."
+    "Left out: a complex or resort coordinate for an arena inside it (HP Field House at ESPN Wide World of Sports, Colonial Hall at the Greenbrier), whose geofence would miss the building. The home-venue rule still holds every override to 50 km of its school.",
+    "Added 2026-12-01: ten pre-2016 basketball venues from seed/college_venue_extra.json (Bison Sports Arena is now the Scheels Center, Rabobank Arena Dignity Health Arena, Peter Aquilone Court is in the Generoso Pope Athletic Complex). Left out: Schwartz Athletic Center, LIU's older gym, whose article is not its own."
   ],
   "venues": [
     {
@@ -553,6 +554,96 @@
       "lat": 40.810453,
       "lng": -77.860785,
       "source": "https://en.wikipedia.org/wiki/Jeffrey_Field"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2074",
+      "name": "CFE Federal Credit Union Arena",
+      "city": "Orlando",
+      "lat": 28.6068,
+      "lng": -81.1976,
+      "source": "https://en.wikipedia.org/wiki/Addition_Financial_Arena"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2060",
+      "name": "Peter Aquilone Court",
+      "city": "Brooklyn",
+      "lat": 40.693147,
+      "lng": -73.992164,
+      "source": "https://en.wikipedia.org/wiki/Generoso_Pope_Athletic_Complex"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2035",
+      "name": "Bison Sports Arena",
+      "city": "Fargo",
+      "lat": 46.900442,
+      "lng": -96.799025,
+      "source": "https://en.wikipedia.org/wiki/Scheels_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "434",
+      "name": "Bob Devaney Sports Center",
+      "city": "Lincoln",
+      "lat": 40.830207,
+      "lng": -96.697644,
+      "source": "https://en.wikipedia.org/wiki/Bob_Devaney_Sports_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1242",
+      "name": "Rabobank Arena",
+      "city": "Bakersfield",
+      "lat": 35.37208,
+      "lng": -119.013723,
+      "source": "https://en.wikipedia.org/wiki/Dignity_Health_Arena"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "3495",
+      "name": "Georgia Dome",
+      "city": "Atlanta",
+      "lat": 33.758,
+      "lng": -84.401,
+      "source": "https://en.wikipedia.org/wiki/Georgia_Dome"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2034",
+      "name": "C.E. Gaines Center",
+      "city": "Winston-Salem",
+      "lat": 36.089,
+      "lng": -80.2236,
+      "source": "https://en.wikipedia.org/wiki/C._E._Gaines_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2224",
+      "name": "Los Angeles Memorial Sports Arena",
+      "city": "Los Angeles",
+      "lat": 34.013,
+      "lng": -118.285,
+      "source": "https://en.wikipedia.org/wiki/Los_Angeles_Memorial_Sports_Arena"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2219",
+      "name": "Bob Martinez Sports Center",
+      "city": "Tampa",
+      "lat": 27.946944,
+      "lng": -82.468889,
+      "source": "https://en.wikipedia.org/wiki/Bob_Martinez_Sports_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2102",
+      "name": "Pritchard Gymnasium",
+      "city": "Stony Brook",
+      "lat": 40.917238,
+      "lng": -73.124638,
+      "source": "https://en.wikipedia.org/wiki/Pritchard_Gymnasium"
     }
   ]
 }
