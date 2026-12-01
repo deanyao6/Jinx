@@ -1545,6 +1545,49 @@ ESPN's site API (`groups=50&limit=500`) and the sportsdataverse release CSVs, pr
 **Communities.** `seed_official_communities` made team communities for active teams with no
 school, which included non-Division I opponents. Session F fixed the source
 (`sports.team_communities`). Outside teams are also written `active: false`.
+
+### The history load, checked 2026-12-01
+
+- **Coverage.** The sportsdataverse season files hold every division. A game is kept when either
+  side was Division I that season (`team_seasons`). In 2025-26 that kept every row, and 6,076 of
+  6,076 men's file rows became 6,071 games (5 had no Division I side).
+- **Rank and seed columns** (`home_current_rank`, `tournament_id`) exist only in the files from
+  2022-23 for men and 2023-24 for women. Older games carry no rank and no seed, while the bracket
+  round is still named from the headline (title games from 2006-07 on). A logged game's seeds come
+  from its summary, through detail.
+- **Venue ids.** Women's venue ids are mostly missing before 2013 (4,475 of 4,538 games in
+  2005-06). Men's are missing in 500 to 750 games a season before 2013. 87 ESPN venue ids that
+  appear in the files are not in the venues seed (2,879 file rows, all divisions). Many are
+  former home courts: Towson Center, Roberts Stadium, McArthur Court.
+- **Neutral site** is empty for women's 2005-06 to 2007-08 and men's 2005-06 to 2006-07.
+- **Level finals.** 18 women's games on 2017-01-07 read 0-0 "final". ESPN's day board gave the
+  scores for 4. It reads the other 14 as 0-0 too, so those are not stored.
+- **A suspended game** (401700685, Nicholls and Grambling, stopped in the 2nd quarter) lists two
+  periods. An unfinished game proves nothing about the format, so its line score is not checked.
+- **Per-season counts** (the query session I reran independently):
+
+  ```sql
+  select g.sport_id, g.season, count(*) games, count(*) filter (where g.status='final') finals,
+         count(*) filter (where g.venue_id is null) no_venue,
+         count(*) filter (where g.postseason_round='national_championship') title_games
+  from public.games g where g.sport_id in ('ncaamb','ncaawb') group by 1, 2 order by 1, 2;
+  ```
+
+- **Paged reads must be ordered.** `selectAll` pages with `range()`. An unordered read of 124,699
+  games returned one twice, and an unordered `team_seasons` join found 33,696 of 55,661 pairs.
+  Every basketball read and `elo/run.ts`'s games read now order by a unique key.
+
+### Honors, checked 2026-12-01
+
+The Wooden winners come from woodenaward.com, and the Naismith winners, Most Outstanding Players
+and All-America teams from Wikipedia's yearly pages. Women's 2016-17 comes from the NCAA record
+book (`fs.ncaa.org/Docs/stats/w_basketball_RB/2019/Awards.pdf`). No consensus women's All-America
+team has ever been organized, so the women's rows are the AP first team (`"selector": "AP"`), and
+the honor reads "AP All-American". Every ESPN id comes from the player's own box scores and was
+checked against `site.web.api.espn.com/.../athletes/{id}`. ESPN now names two players differently
+from when they won: Megan Gustafson (3934218, now "Megan DiLeo") and Asia Durr (3904553,
+"AD Durr"). The file keeps the names they won under.
+
 ## College soccer (session C, 03_soccer.md) — VERIFIED 2026-11-30
 
 Every number below was read from ESPN's site API on 2026-11-30, from this laptop, one board a day
