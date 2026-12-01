@@ -1306,6 +1306,19 @@ look the event up by id. A second loop captures it on 11-30 under `2026-11-30/us
 
 ### College venues (session F, step 5) — PLACED 2026-11-30
 
+**Update, pre-2016 basketball and the loader (2026-12-01, later).** Session B's 2005-2026
+basketball backfill met 87 ESPN venue ids the collector (2016 on) never saw: former homes such as
+Bob Devaney Sports Center, Towson Center and Bison Sports Arena, and old neutral sites.
+`seed/college_venue_extra.json` holds them in the collector's shape and `college_venues.py` places
+them like the rest; ten more overrides cover the largest. Two corrections to the merge rule of the
+update below: a basketball row joins a football or soccer row only under the same full name, so a
+dome used for both stays one row (Holt Arena, the DakotaDome, the Fargodome) while UCCU Center and
+UCCU Stadium, 300 m apart, stay two. Now 1,634 rows, 123 pro; 279 without coordinates, 4,938 of
+151,621 games (3.3%); 1,405 team homes. `load.ts` now makes the seed authoritative for every college
+ESPN id (`ingest/src/college/venueIds.ts`, session I's finding 22): an id the seed moved leaves its
+old row and that row's games of the sport follow it. On the merged tree's local database: ids held
+by two rows 14, 0; a second load changes nothing.
+
 **Update, hand-checked overrides (2026-12-01).** `seed/college_venue_overrides.json` gives 61
 venues a coordinate before any geocoding: for each of the largest misses an article was chosen by
 hand for the building ESPN names (renamed ones under their current title: Tower Hill Arena is the
