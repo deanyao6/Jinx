@@ -752,10 +752,12 @@ the ones that disagree with the file.
 ## 7. Traps, each of which cost a previous session real time
 
 **macOS evicts files under ~/Desktop to iCloud when the disk is nearly full, and a read of one
-can block for good** (2026-11-30, found by session F). At 99% full, `ls -lO` showed tens of
+can stall for minutes** (2026-11-30, found by session F). At 99% full, `ls -lO` showed tens of
 thousands of files flagged `compressed,dataless` across both checkouts' `node_modules`, source
-files, fixtures and 5,096 files inside `~/Desktop/Jinx/.git`; `brctl status` reported the
-container "SYNC DISABLED (app not installed)". Symptoms that look like code bugs and are not:
+files, fixtures and 5,096 files inside `~/Desktop/Jinx/.git`. iCloud Drive itself is caught up
+(`brctl status com.apple.CloudDocs`; the "SYNC DISABLED" lines there belong to other apps'
+containers), so every evicted file can be fetched back, slowly: `cat` a file to bring it home,
+which also clears git's "mmap failed: Operation timed out". Symptoms that look like code bugs and are not:
 `npx tsx` exits 0 and prints nothing, Metro dies with "startAsync is not a function", supabase-js
 throws "tslib_1.__importDefault is not a function", `git commit` sleeps at 0% CPU holding
 `index.lock`. Check first: `find <dir> -flags +dataless -type f | wc -l`. Never gc, prune or delete
