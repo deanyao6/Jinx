@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: recent (scores, detail and Relive) or full (Elo and honors too)
+        description: recent (scores, detail and Relive) or full (Elo, rosters and honors too)
         type: choice
         options: [recent, full]
         default: recent
@@ -64,6 +64,13 @@ jobs:
         run: |
           node --import tsx ingest/src/elo/run.ts --sport ncaamb
           node --import tsx ingest/src/elo/run.ts --sport ncaawb
+      - name: Current rosters for the favorite-player picker (about 730 requests)
+        id: rosters
+        if: github.event.schedule == '20 10 * * *' || inputs.mode == 'full'
+        continue-on-error: true
+        run: |
+          node --import tsx ingest/src/ncaab/rosters.ts --sport ncaamb
+          node --import tsx ingest/src/ncaab/rosters.ts --sport ncaawb
       - name: Honors from the hand-kept seed
         id: honors
         if: github.event.schedule == '20 10 * * *' || inputs.mode == 'full'
@@ -72,7 +79,7 @@ jobs:
       - name: Fail the run if any step failed, after all of them have had their turn
         if: always()
         run: |
-          echo "men=${{ steps.men.outcome }} women=${{ steps.women.outcome }} detail=${{ steps.detail.outcome }} elo=${{ steps.elo.outcome }} honors=${{ steps.honors.outcome }}"
-          for o in "${{ steps.men.outcome }}" "${{ steps.women.outcome }}" "${{ steps.detail.outcome }}" "${{ steps.elo.outcome }}" "${{ steps.honors.outcome }}"; do
+          echo "men=${{ steps.men.outcome }} women=${{ steps.women.outcome }} detail=${{ steps.detail.outcome }} elo=${{ steps.elo.outcome }} rosters=${{ steps.rosters.outcome }} honors=${{ steps.honors.outcome }}"
+          for o in "${{ steps.men.outcome }}" "${{ steps.women.outcome }}" "${{ steps.detail.outcome }}" "${{ steps.elo.outcome }}" "${{ steps.rosters.outcome }}" "${{ steps.honors.outcome }}"; do
             if [ "$o" = "failure" ]; then exit 1; fi
           done
