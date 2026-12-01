@@ -50,7 +50,7 @@ async function timeline(
     db,
     'game_scoring_timeline',
     'seq, occurred_at, period, clock, home_score, away_score, scoring_side, description, kind, scorer_player_id, scorer_name',
-    (q) => q.eq('game_id', gameId).order('seq'),
+    { filter: (q) => q.eq('game_id', gameId), order: ['game_id', 'seq'] },
   );
   return rows.map((r) => ({
     seq: r.seq,

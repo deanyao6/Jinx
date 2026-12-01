@@ -32,11 +32,12 @@ export async function loadDivisionOneSeasons(db: Db, sport: string): Promise<Div
     team_id: string;
     season: number;
     conference_id: string | null;
-  }>(db, 'team_seasons', 'team_id, season, conference_id, teams!inner(sport_id)', (q) =>
-    // Paged by range: without a total order a page can repeat or skip rows (it did: 33,696 of
-    // 55,661 men's pairs were found before the order was added).
-    q.eq('teams.sport_id', sport).eq('division_level', 'd1').order('team_id').order('season'),
-  );
+  }>(db, 'team_seasons', 'team_id, season, conference_id, teams!inner(sport_id)', {
+    // Paged by the unique pair (team_seasons has no id): without a total order a page can repeat
+    // or skip rows (it did: 33,696 of 55,661 men's pairs were found before the order was added).
+    filter: (q) => q.eq('teams.sport_id', sport).eq('division_level', 'd1'),
+    order: ['team_id', 'season'],
+  });
   const out: DivisionOneSeasons = new Map();
   for (const r of rows) {
     const m = out.get(r.team_id) ?? new Map<number, string | null>();

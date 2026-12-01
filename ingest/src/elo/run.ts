@@ -54,8 +54,8 @@ async function loadTeamSeasons(db: Db, sport: Sport): Promise<TeamSeasons> {
     db,
     'team_seasons',
     'team_id, season, conference_id, division_level, teams!inner(sport_id)',
-    // Ordered by the unique pair: an unordered paged read repeats and skips rows.
-    (q) => q.eq('teams.sport_id', sport).order('team_id').order('season'),
+    // Paged by the unique pair: team_seasons has no id, and an unordered read repeats and skips.
+    { filter: (q) => q.eq('teams.sport_id', sport), order: ['team_id', 'season'] },
   );
   const out: TeamSeasons = new Map();
   for (const r of rows) {

@@ -69,25 +69,52 @@ export async function upsertRows(
   }
 }
 
+export interface SelectAllOptions {
+  filter?: (q: DbBuilder) => DbBuilder;
+  /**
+   * The table's unique key, applied after any order the filter sets. Offset pages are only a
+   * partition of the result when the order is total: without one Postgres may return the same
+   * row on two pages and skip another (a college game read twice, 33,696 of 55,661 team_seasons
+   * pairs found; session I, finding 20). Default `id`; a table keyed otherwise names its key,
+   * e.g. `['team_id', 'alias']`.
+   */
+  order?: string | string[];
+  pageSize?: number;
+}
+
 /** Pages through a select so results never hit the default 1000-row cap. */
 export async function selectAll<T>(
   db: MinimalDb,
   table: string,
   columns: string,
-  filter?: (q: DbBuilder) => DbBuilder,
+  filterOrOptions?: ((q: DbBuilder) => DbBuilder) | SelectAllOptions,
   pageSize = 1000,
 ): Promise<T[]> {
+  const opts: SelectAllOptions =
+    typeof filterOrOptions === 'function' ? { filter: filterOrOptions } : (filterOrOptions ?? {});
+  const size = opts.pageSize ?? pageSize;
+  const order = typeof opts.order === 'string' ? [opts.order] : (opts.order ?? ['id']);
   const out: T[] = [];
   let from = 0;
   for (;;) {
     let q = db.from(table).select(columns);
-    if (filter) q = filter(q);
-    const { data, error } = await q.range(from, from + pageSize - 1);
-    if (error) throw new Error(`select ${table}: ${error.message}`);
+    if (opts.filter) q = opts.filter(q);
+    for (const column of order) q = q.order(column, { ascending: true });
+    const { data, error } = await q.range(from, from + size - 1);
+    if (error) {
+      // PostgREST names the missing column ("column team_seasons.id does not exist"): say why it
+      // was asked for, so a table keyed otherwise fails here once instead of paging wrongly.
+      const missing = order.find((c) => error.message.includes(`${table}.${c}`));
+      throw new Error(
+        missing
+          ? `select ${table}: no column "${missing}" to page by; pass selectAll its unique key as \`order\` (${error.message})`
+          : `select ${table}: ${error.message}`,
+      );
+    }
     const rows = (data ?? []) as T[];
     out.push(...rows);
-    if (rows.length < pageSize) break;
-    from += pageSize;
+    if (rows.length < size) break;
+    from += size;
   }
   return out;
 }
@@ -136,6 +163,7 @@ export async function loadVenueMaps(db: MinimalDb): Promise<VenueMaps> {
     db,
     'venue_aliases',
     'venue_id, alias',
+    { order: ['venue_id', 'alias'] },
   );
   const maps: VenueMaps = {
     byMlbVenueId: new Map(),

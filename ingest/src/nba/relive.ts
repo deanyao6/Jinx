@@ -47,9 +47,10 @@ async function existingGames(
     if (res.error) throw new Error(res.error.message);
     data = res.data ?? [];
   } else {
-    const withStory = await selectAll<{ game_id: string }>(db, 'game_story_steps', 'game_id', (q) =>
-      q.eq('seq', 1),
-    );
+    const withStory = await selectAll<{ game_id: string }>(db, 'game_story_steps', 'game_id', {
+      filter: (q) => q.eq('seq', 1),
+      order: ['game_id', 'seq'],
+    });
     const ids = withStory.map((r) => r.game_id);
     for (let i = 0; i < ids.length; i += 200) {
       const res = await db
