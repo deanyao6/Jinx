@@ -88,7 +88,7 @@ class Writer {
       this.db,
       'teams',
       'id, provider_team_id, abbreviation',
-      (q) => q.eq('sport_id', this.sport),
+      (q) => q.eq('sport_id', this.sport).order('id'),
     );
     this.teamMap = await loadTeamMap(this.db, this.provider);
     this.providerId = new Map(teams.map((t) => [t.id, t.provider_team_id]));
@@ -105,7 +105,7 @@ class Writer {
   /** ESPN ids of the sport's Division I teams that season. */
   async divisionOne(season: number): Promise<Set<string>> {
     const rows = await selectAll<{ team_id: string }>(this.db, 'team_seasons', 'team_id', (q) =>
-      q.eq('season', season).eq('division_level', 'd1'),
+      q.eq('season', season).eq('division_level', 'd1').order('team_id'),
     );
     const out = new Set<string>();
     for (const r of rows) {

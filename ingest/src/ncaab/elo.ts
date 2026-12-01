@@ -18,8 +18,11 @@ export interface BasketballEloShape {
   conferenceMean: boolean;
 }
 
-/** The fitted shape (docs/elo-backtest.md). */
-export const NCAAB_ELO_SHAPE: BasketballEloShape = { outsideOffset: 300, conferenceMean: true };
+/**
+ * The fitted shape (docs/elo-backtest.md, 2026-12-01): the conference mean beat regressing toward
+ * the start at every grid point; the outside offset is flat from 300 to 500 in both sports.
+ */
+export const NCAAB_ELO_SHAPE: BasketballEloShape = { outsideOffset: 400, conferenceMean: true };
 
 /** team id -> season -> conference id (Division I seasons only). */
 export type DivisionOneSeasons = Map<string, Map<number, string | null>>;
@@ -30,7 +33,9 @@ export async function loadDivisionOneSeasons(db: Db, sport: string): Promise<Div
     season: number;
     conference_id: string | null;
   }>(db, 'team_seasons', 'team_id, season, conference_id, teams!inner(sport_id)', (q) =>
-    q.eq('teams.sport_id', sport).eq('division_level', 'd1'),
+    // Paged by range: without a total order a page can repeat or skip rows (it did: 33,696 of
+    // 55,661 men's pairs were found before the order was added).
+    q.eq('teams.sport_id', sport).eq('division_level', 'd1').order('team_id').order('season'),
   );
   const out: DivisionOneSeasons = new Map();
   for (const r of rows) {

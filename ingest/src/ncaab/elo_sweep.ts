@@ -7,7 +7,7 @@
  * scores log loss over final games from 2016 on between two Division I sides (the games a fan
  * will log, and the years hosted carries), against the brief's start and the home base rate.
  */
-import { ELO_PARAMS, runElo, type EloGameInput, type EloParams } from '@jinx/core';
+import { runElo, type EloGameInput, type EloParams } from '@jinx/core';
 
 import { createDb, selectAll } from '../db.js';
 import { basketballEloOptions, loadDivisionOneSeasons, type BasketballEloShape } from './elo.js';
@@ -37,7 +37,7 @@ async function main(): Promise<void> {
     db,
     'games',
     'id, season, scheduled_start, home_team_id, away_team_id, status, home_score, away_score, is_neutral_site',
-    (q) => q.eq('sport_id', sport).neq('game_type', 'preseason'),
+    (q) => q.eq('sport_id', sport).neq('game_type', 'preseason').order('id'),
   );
   const games: EloGameInput[] = rows.map((r) => ({
     id: r.id,
@@ -87,7 +87,14 @@ async function main(): Promise<void> {
   console.log(
     `${sport}: ${games.length} games, ${scored.size} scored (Division I pairs, ${SCORE_FROM} on); non-neutral home win rate ${homeRate.toFixed(4)}`,
   );
-  const brief = ELO_PARAMS[sport];
+  // The brief's starting point, which the pending rows carried before the fit.
+  const brief: EloParams = {
+    k: 20,
+    homeAdv: 50,
+    seasonRegression: 1 / 3,
+    base: 1500,
+    movMultiplier: true,
+  };
   console.log(
     `brief start (K=${brief.k}, home=${brief.homeAdv}, 1/3, MOV, no shape): ${logLoss(brief, null).toFixed(4)}`,
   );

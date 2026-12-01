@@ -101,7 +101,7 @@ const ALLOWLIST: Record<string, string> = {
   'app CLIENT_LIVE_FEEDS|mlb': 'MLB live state is server-side (mlb-live writes game_live_state)',
   ...college('core GOOD_GAME_RULES', A, DONE),
   ...college('core LOCK_RULES', A, DONE),
-  ...college('core ELO_PARAMS + THREE_WAY_PARAMS'),
+  ...college('core ELO_PARAMS + THREE_WAY_PARAMS', DONE, DONE),
   ...college(
     'core MOMENT_DETECTORS',
     A,
