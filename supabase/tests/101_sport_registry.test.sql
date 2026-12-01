@@ -15,9 +15,10 @@ select plan(6);
 
 -- Sports whose gaps must all be closed or explicitly allowed.
 create temp table registry_complete (sport text primary key) on commit drop;
--- College football (session A, 20261201010100) and basketball (session B, 20261201020100)
--- joined on 2026-11-29 and 2026-11-30; the functions they need no arm in are allowlisted below.
-insert into registry_complete values ('mlb'), ('nfl'), ('nba'), ('mls'), ('ncaaf'), ('ncaamb'), ('ncaawb');
+-- College football (session A, 20261201010100), basketball (session B, 20261201020100) and
+-- soccer (session C, 20261201030000) joined on 2026-11-29 and 2026-11-30; the functions they
+-- need no arm in are allowlisted below, each with why.
+insert into registry_complete values ('mlb'), ('nfl'), ('nba'), ('mls'), ('ncaaf'), ('ncaamb'), ('ncaawb'), ('ncaams'), ('ncaaws');
 
 create temp table registry_allow (object text, sport text, reason text, primary key (object, sport)) on commit drop;
 insert into registry_allow (object, sport, reason) values
@@ -83,7 +84,36 @@ insert into registry_allow (object, sport, reason) values
   ('validate_pledges_for_game', 'ncaamb', 'only an MLS draw voids a pledge; basketball cannot draw'),
   ('validate_pledges_for_game', 'ncaawb', 'only an MLS draw voids a pledge; basketball cannot draw'),
   ('generate_wrapped', 'ncaamb', 'one season rule for every sport but the NFL; the year a goal counts in is the start year, as for the NBA'),
-  ('generate_wrapped', 'ncaawb', 'one season rule for every sport but the NFL; the year a goal counts in is the start year, as for the NBA');
+  ('generate_wrapped', 'ncaawb', 'one season rule for every sport but the NFL; the year a goal counts in is the start year, as for the NBA'),
+  -- College soccer (session C): read on college's bodies, no arm needed.
+  ('honor_kinds', 'ncaams', 'no honors source for college soccer (03_soccer.md: scores first)'),
+  ('honor_kinds', 'ncaaws', 'no honors source for college soccer (03_soccer.md: scores first)'),
+  ('famous_rounds', 'ncaams', 'the schedule picker names a final''s winner by score, so a College Cup final on penalties (2016, 2019, 2022 men) would read backwards; needs winner_team_id first'),
+  ('famous_rounds', 'ncaaws', 'the schedule picker names a final''s winner by score, so a College Cup final on penalties (2016, 2019, 2022 men) would read backwards; needs winner_team_id first'),
+  ('games_needing_live_poll', 'ncaams', 'the phone reads college soccer live itself (features/live/feeds.ts); Supabase cannot reach ESPN'),
+  ('games_needing_live_poll', 'ncaaws', 'the phone reads college soccer live itself (features/live/feeds.ts); Supabase cannot reach ESPN'),
+  ('generate_wrapped', 'ncaams', 'no Wrapped for college soccer: the wrapped-daily cron names its sports and soccer is not one'),
+  ('generate_wrapped', 'ncaaws', 'no Wrapped for college soccer: the wrapped-daily cron names its sports and soccer is not one'),
+  ('reaction_margin_bucket', 'ncaams', 'no reactions for college soccer (core SCHEDULED_WINDOWS never opens)'),
+  ('reaction_margin_bucket', 'ncaaws', 'no reactions for college soccer (core SCHEDULED_WINDOWS never opens)'),
+  ('reaction_period_phrase', 'ncaams', 'no reactions for college soccer (core SCHEDULED_WINDOWS never opens)'),
+  ('reaction_period_phrase', 'ncaaws', 'no reactions for college soccer (core SCHEDULED_WINDOWS never opens)'),
+  ('rebuild_curated_bucket_lists', 'ncaams', 'no league-wide list for college soccer, and ESPN''s soccer feed has no conference groups to make one per conference'),
+  ('rebuild_curated_bucket_lists', 'ncaaws', 'no league-wide list for college soccer, and ESPN''s soccer feed has no conference groups to make one per conference'),
+  ('recompute_user_leaderboard_stats', 'ncaams', 'generic stats only; per-sport stats are a follow-up after the merge (session I)'),
+  ('recompute_user_leaderboard_stats', 'ncaaws', 'generic stats only; per-sport stats are a follow-up after the merge (session I)'),
+  ('report_live_moment', 'ncaams', 'refuses MLB reports only; college soccer reports no moments'),
+  ('report_live_moment', 'ncaaws', 'refuses MLB reports only; college soccer reports no moments'),
+  ('school_directory', 'ncaams', 'college only: prefers a school''s football or men''s basketball team for its palette; every team of a school shares one'),
+  ('school_directory', 'ncaaws', 'college only: prefers a school''s football or men''s basketball team for its palette; every team of a school shares one'),
+  ('seed_official_communities', 'ncaams', 'its only literal is FBS stadiums (ncaaf); team communities follow sports.team_communities'),
+  ('seed_official_communities', 'ncaaws', 'its only literal is FBS stadiums (ncaaf); team communities follow sports.team_communities'),
+  ('venue_noun', 'ncaams', 'stadium is the else arm'),
+  ('venue_noun', 'ncaaws', 'stadium is the else arm'),
+  -- Session I at merge: publish_wrapped_if_season_over carries B's title arm, which names every
+  -- sport but the four pros from sports (C's db:test caught the missing rows).
+  ('publish_wrapped_if_season_over', 'ncaams', 'the title reads the season from games.season_label and the name from sports; only the four pros are named, for their initials'),
+  ('publish_wrapped_if_season_over', 'ncaaws', 'the title reads the season from games.season_label and the name from sports; only the four pros are named, for their initials');
 
 -- Every public function that compares against a quoted sport id.
 create temp view registry_functions as

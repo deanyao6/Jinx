@@ -410,6 +410,10 @@ export const EVENT_BY_SPORT: Record<string, (input: ScoringNoteInput) => string>
   // College basketball shares the NBA's kinds and words (session B).
   ncaamb: (input) => EVENT_BY_SPORT['nba']!(input),
   ncaawb: (input) => EVENT_BY_SPORT['nba']!(input),
+  // College soccer (session C): the feed has no scoring plays, so no timeline row is ever
+  // written and the note is always empty.
+  ncaams: () => '',
+  ncaaws: () => '',
 };
 
 /** "Goal, Lionel Messi"; "Penalty, ..."; "Own goal" (the scorer named is the unlucky one). */

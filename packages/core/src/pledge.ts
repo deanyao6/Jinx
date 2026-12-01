@@ -8,7 +8,6 @@ import { clockToSeconds } from './providers/nba/ids.js';
 import { ncaabTrueLock } from './providers/ncaab/lock.js';
 import { BASKETBALL_FORMATS } from './providers/ncaab/rules.js';
 import type { CanonicalGameDetail, LiveState, MlbPlay, NbaPlay, NflPlay, Sport } from './types.js';
-import { pending } from './sports.js';
 
 export const PLEDGE_GRACE_MS = 60_000;
 
@@ -114,14 +113,11 @@ export const LOCK_RULES: Record<
     firstScoreLocks: false,
     live: true,
   },
-  ncaams: pending(
-    { estimateMinutes: 45, firstScoreLocks: true, live: false },
-    'filled by session C',
-  ),
-  ncaaws: pending(
-    { estimateMinutes: 45, firstScoreLocks: true, live: false },
-    'filled by session C',
-  ),
+  // College soccer (session C): the MLS rule, the first goal or halftime. The phone reads the
+  // match from ESPN's summary (features/live/feeds.ts); without it, nothing reports the first
+  // goal, so the estimate is halftime: kickoff plus 45 minutes (03_soccer.md section 2).
+  ncaams: { estimateMinutes: 45, firstScoreLocks: true, live: true },
+  ncaaws: { estimateMinutes: 45, firstScoreLocks: true, live: true },
 };
 
 /**

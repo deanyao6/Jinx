@@ -88,6 +88,11 @@ export const SCHEDULED_WINDOWS: Readonly<Record<string, WindowRule>> = {
     middle: (l) => period(l) >= 3 || (period(l) === 2 && clock(l) != null && clock(l)! >= 80),
     end: (l) => period(l) >= 3 || (period(l) === 2 && clock(l) != null && clock(l)! >= 88),
   },
+  // College soccer (session C): no reactions. The phone reads the score and the clock, but the
+  // feed has no key events to gate a prompt on and no reaction rules were written for it
+  // (03_soccer.md), so the window never opens.
+  ncaams: { open: () => false, closed: () => true, middle: () => false, end: () => false },
+  ncaaws: { open: () => false, closed: () => true, middle: () => false, end: () => false },
 };
 
 export function isBlowout(homeWp: number | null | undefined): boolean {

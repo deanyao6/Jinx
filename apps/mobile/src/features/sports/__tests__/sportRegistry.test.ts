@@ -93,49 +93,38 @@ const college = (
   for (const [sport, why] of rows) if (why != null) out[`${table}|${sport}`] = why;
   return out;
 };
-const NO_LIVE_SOCCER = 'no live feed for college soccer (03_soccer.md): leave it out, say so';
 
 /** "table|sport" -> why it has no real row yet. */
 const ALLOWLIST: Record<string, string> = {
   // Pro gaps that are deliberate, kept here so they stay visible.
   'app CLIENT_LIVE_FEEDS|mlb': 'MLB live state is server-side (mlb-live writes game_live_state)',
-  ...college('core GOOD_GAME_RULES', DONE, DONE),
-  ...college('core LOCK_RULES', DONE, DONE),
-  ...college('core ELO_PARAMS + THREE_WAY_PARAMS', DONE, DONE),
-  ...college(
-    'core MOMENT_DETECTORS',
-    DONE,
-    DONE,
-    `${C}: no events in the soccer feed, so none, said plainly`,
-  ),
-  ...college(
-    'core EVENT_BY_SPORT (scoring copy)',
-    DONE,
-    DONE,
-    `${C}: no scoring plays in the soccer feed`,
-  ),
-  ...college('core SCHEDULED_WINDOWS (reactions)', DONE, DONE, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college(
-    'core SITE_LABEL (highlights)',
-    DONE,
-    DONE,
-    `${C}: until then it falls back to MLB.com`,
-  ),
-  ...college(
-    'app LOCK_RULES (check-in)',
-    DONE,
-    DONE,
-    `${C}: until then it falls back to MLB's rule`,
-  ),
-  ...college('app LOCK_RULE_COPY', DONE, DONE),
-  ...college('app LOCK_NOTE_COPY', DONE, DONE),
-  ...college('app EGG_SPORTS', DONE, DONE, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CLIENT_LIVE_FEEDS', DONE, DONE, `${C}: ${NO_LIVE_SOCCER}`),
-  ...college('app CHART_LABELS (Relive)', DONE, DONE, `${C}: no Relive for college soccer`),
+  ...college('core GOOD_GAME_RULES', DONE, DONE, DONE),
+  ...college('core LOCK_RULES', DONE, DONE, DONE),
+  ...college('core ELO_PARAMS + THREE_WAY_PARAMS', DONE, DONE, DONE),
+  ...college('core MOMENT_DETECTORS', DONE, DONE, DONE),
+  ...college('core EVENT_BY_SPORT (scoring copy)', DONE, DONE, DONE),
+  ...college('core SCHEDULED_WINDOWS (reactions)', DONE, DONE, DONE),
+  ...college('core SITE_LABEL (highlights)', DONE, DONE, DONE),
+  ...college('app LOCK_RULES (check-in)', DONE, DONE, DONE),
+  ...college('app LOCK_RULE_COPY', DONE, DONE, DONE),
+  ...college('app LOCK_NOTE_COPY', DONE, DONE, DONE),
+  ...college('app EGG_SPORTS', DONE, DONE, DONE),
+  ...college('app CLIENT_LIVE_FEEDS', DONE, DONE, DONE),
+  ...college('app CHART_LABELS (Relive)', DONE, DONE, DONE),
 };
 
 /** Sports whose rows must all be real. A, B and C each add theirs as their last step. */
-const COMPLETE: readonly Sport[] = ['mlb', 'nfl', 'nba', 'mls', 'ncaaf', 'ncaamb', 'ncaawb'];
+const COMPLETE: readonly Sport[] = [
+  'mlb',
+  'nfl',
+  'nba',
+  'mls',
+  'ncaaf',
+  'ncaamb',
+  'ncaawb',
+  'ncaams',
+  'ncaaws',
+];
 
 function realRow(table: Readonly<Record<string, unknown>>, sport: string): boolean {
   if (!Object.prototype.hasOwnProperty.call(table, sport)) return false;

@@ -14,6 +14,10 @@ export const TICKET_SPORTS = [
   'nba',
   'mls',
   'ncaaf',
+  // ncaams/ncaaws (session C)
+  'ncaams',
+  'ncaaws',
+  // ncaams/ncaaws (session C)
 ] as const satisfies readonly Sport[];
 export type TicketSport = (typeof TICKET_SPORTS)[number];
 

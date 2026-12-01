@@ -1,3 +1,5 @@
+import { COLLEGE_SOCCER_SUMMARY_URL } from '@jinx/core';
+
 import {
   CLIENT_LIVE_FEEDS,
   MLS_SUMMARY_URL,
@@ -102,13 +104,15 @@ describe("college basketball reads ESPN's Division I board", () => {
 });
 
 describe('the feeds the app reads itself', () => {
-  it('are the NBA, MLS, the NFL and college football and basketball, keyed by sport; MLB stays server-side', () => {
+  it('are the NBA, MLS, the NFL and college football, basketball and soccer, keyed by sport; MLB stays server-side', () => {
     expect(Object.keys(CLIENT_LIVE_FEEDS).sort()).toEqual([
       'mls',
       'nba',
       'ncaaf',
       'ncaamb',
+      'ncaams',
       'ncaawb',
+      'ncaaws',
       'nfl',
     ]);
     expect(clientLiveFeed('mlb')).toBeUndefined();
@@ -248,6 +252,42 @@ describe('the feeds the app reads itself', () => {
     row = await nbaLiveFeed.fetchLive({ provider_game_id: 'g', scheduled_start: '' });
     expect(row?.status).toBe('final');
     expect(liveStatusLabel('nba', row)).toBeNull();
+  });
+
+  it("college soccer: the summary by event id, the men at the men's path, a match under way", async () => {
+    // Trimmed from ingest/fixtures/college/soccer/2026-11-29/usa.ncaa.m.1/
+    // summary-401932613-2026-11-30T0012Z-in.json: Kansas City 0, Vermont 0, 49 minutes.
+    const summary = {
+      header: {
+        competitions: [
+          {
+            date: '2026-11-29T23:00Z',
+            status: {
+              displayClock: "49'",
+              period: 2,
+              type: { name: 'STATUS_SECOND_HALF', state: 'in', completed: false },
+            },
+            competitors: [
+              { homeAway: 'home', score: '0' },
+              { homeAway: 'away', score: '0' },
+            ],
+          },
+        ],
+      },
+    };
+    const calls = mockFetch(() => ({ status: 200, body: summary }));
+    const row = await CLIENT_LIVE_FEEDS['ncaams']!.fetchLive(
+      { provider_game_id: '401932613', scheduled_start: '2026-11-29T23:00:00Z' },
+      '2026-11-30T00:12:00Z',
+    );
+    expect(calls[0]!.url).toBe(`${COLLEGE_SOCCER_SUMMARY_URL.ncaams}?event=401932613`);
+    expect(row?.status).toBe('live');
+    expect(row?.inning).toBe(2);
+    expect(row?.clock).toBe("49'");
+    expect(liveStatusLabel('ncaams', row)).toBe("49'");
+    mockFetch(() => ({ status: 200, body: summary }));
+    await CLIENT_LIVE_FEEDS['ncaaws']!.fetchLive({ provider_game_id: '1', scheduled_start: '' });
+    expect(COLLEGE_SOCCER_SUMMARY_URL.ncaaws).toContain('usa.ncaa.w.1');
   });
 
   it('MLS: the summary header of a finished match, fetched by event id with no custom User-Agent', async () => {

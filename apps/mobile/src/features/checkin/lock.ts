@@ -43,6 +43,10 @@ export const LOCK_RULES: Readonly<
     lockAt: { period: 1, secondsRemaining: 8 * 60 },
   },
   ncaawb: { estimateMinutes: 25, firstScoreLocks: false, live: true },
+  // College soccer (session C): the MLS rule, read from ESPN's summary on the phone. Without a
+  // feed nothing reports the first goal, so the estimate is halftime, kickoff plus 45 minutes.
+  ncaams: { estimateMinutes: 45, firstScoreLocks: true, live: true },
+  ncaaws: { estimateMinutes: 45, firstScoreLocks: true, live: true },
 };
 
 /** "7:59" or "0:42.3" to whole seconds; null for anything else. */
@@ -178,6 +182,8 @@ export const LOCK_RULE_COPY: Readonly<Record<string, string>> = {
   ncaaf: 'Locks at the first score or the end of the 1st quarter',
   ncaamb: 'Locks at 8:00 left in the 1st half',
   ncaawb: 'Locks at the end of the 1st quarter',
+  ncaams: 'Locks at the first goal or halftime',
+  ncaaws: 'Locks at the first goal or halftime',
 };
 
 export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
@@ -188,6 +194,8 @@ export const LOCK_NOTE_COPY: Readonly<Record<string, string>> = {
   ncaaf: 'or the moment anyone scores',
   ncaamb: 'about 20 minutes after tip-off',
   ncaawb: 'about 25 minutes after tip-off',
+  ncaams: 'or the moment anyone scores',
+  ncaaws: 'or the moment anyone scores',
 };
 
 /** Plain-language lock rule for the sport. */

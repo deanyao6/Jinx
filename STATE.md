@@ -200,6 +200,31 @@ Not done by F, on purpose: games, parsers, Relive, Elo, pledges, live feeds, row
 sport-keyed tables (A, B, C). Soccer teams have no `team_seasons` (ESPN's soccer has no
 groups; session C). Hosted: nothing; the rollout is README section 7, after I merges.
 
+### College soccer (session C, 2026-11-30, branch `college-soccer`, not merged)
+
+Brief: `docs/prompts/college/03_soccer.md`. Men's (`ncaams`) and women's (`ncaaws`) soccer, built
+scores first. The evidence is in `docs/verification.md` under "College soccer".
+- **Coverage is real from 2025 only.** Before then ESPN's boards hold about a quarter of the
+  matches, though every College Cup since 2016 is whole. The backfill loads 2016 on: 8,197 men's
+  and 12,866 women's matches in a dry run over the cache (`ingest/src/ncaasoc/dryrun.ts`).
+  **Nothing is loaded yet**, on local or on hosted.
+- **Venues on the board from 2026 only.** Matches from 2025 and before load without a venue, so
+  they get no stamp. The summary has no venue either. 194 of the 370 soccer venues still lack
+  coordinates (F's second pass).
+- **The College Cup** comes from `seed/college_cup_{year}.json`, a hand-kept frame plus the
+  bracket (`ingest/src/ncaasoc/cup.ts`). Every final from 2016 to 2024 matches the NCAA champion.
+  When the 2026 final is played, run `college_cup.ts --write --season 2026`.
+- **Rules:** a draw is a draw and voids a pledge; a shootout counts for the side that won the
+  kicks; the lock is the first goal or halftime (estimate kickoff plus 45 minutes); three-way Elo
+  (`THREE_WAY_PARAMS`, provisional, one scored season). The phone reads live state from ESPN's
+  summary (D6).
+- **Not available, and the rows say so:** Relive, moments, players seen, good games, reactions,
+  Wrapped, the welcome wall, bucket lists, famous finals (the picker names a winner by score, so
+  shootout finals would read backwards). The game page shows "Play-by-play isn't available for
+  college soccer".
+- **Tennessee's and Colorado College's women** are missing from F's seed. F has a fix queued;
+  until it lands they load as inactive outside teams.
+
 ### Social v2: what it needs before anyone can use it (2026-09-23)
 
 It is on `main` and fully green locally, but **nothing of it reaches a phone yet**. In order:

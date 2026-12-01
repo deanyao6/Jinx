@@ -148,3 +148,22 @@ log loss over final games from 2016 between two Division I sides that season (`t
 - A trap found here: `selectAll` pages by range, and an unordered read of 124,699 games repeated
   a row (the upsert refused it) while an unordered `team_seasons` join found 33,696 of 55,661
   pairs. Every paged read in the basketball code and in `run.ts` is now ordered.
+## College soccer: three outcomes (session C, 2026-11-30)
+
+`npx tsx ingest/src/ncaasoc/elo_sweep.ts --sport ncaams|ncaaws` reads ESPN's boards through the
+soccer cache, not the database. It runs the 2016-2024 seasons, which are thin (about a quarter
+of the matches, docs/verification.md) but include every College Cup, then 2025, as warm-up. It
+scores 2026 by three-way log loss, counting every final where both sides have 10 or more matches
+behind them. Draws and shootouts count as draws. The grid was K 30 to 130, home 30 to 90, draw
+0.5 to 0.7, regression 0 to 0.2, margin multiplier on and off: 1,600 combinations a sport.
+
+| | Finals scored | Base rates (home, draw, away) | Constant model | Chosen | Log loss |
+|---|---|---|---|---|---|
+| Men | 1,853 | 0.495, 0.213, 0.292 | 1.0370 | K=50, home 60, draw 0.6, regression 0, MOV | 0.9720 |
+| Women | 3,252 | 0.481, 0.205, 0.314 | 1.0406 | K=90, home 60, draw 0.6, regression 0, MOV | 0.9040 |
+
+Without the thin seasons, warming up on 2025 alone, the best scores were 0.9827 for the men and
+0.9194 for the women, so the thin history earns its place. Regression 0 sits at the edge of the
+grid, and only one season is scored. Read both rows as provisional and refit when 2027 can be
+scored. The rows are `THREE_WAY_PARAMS.ncaams` and `.ncaaws` in packages/core/src/elo.ts, and
+`ingest/src/elo/run.ts --sport ncaams` writes the ratings and `game_win_prob`.
