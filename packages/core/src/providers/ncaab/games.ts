@@ -311,7 +311,11 @@ export function outsideTeamRow(
   takenAbbreviations: ReadonlySet<string>,
 ): OutsideTeamRow {
   const nickname = team.location || team.shortDisplayName || team.displayName || team.id;
-  const base = (team.abbreviation || nickname.slice(0, 4)).toUpperCase();
+  const base = (
+    team.abbreviation?.trim() ||
+    nickname.replace(/[^A-Za-z]/g, '').slice(0, 4) ||
+    team.id
+  ).toUpperCase();
   return {
     sport_id: sport,
     provider: `espn_${sport}`,

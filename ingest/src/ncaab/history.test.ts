@@ -6,7 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { parseSdv } from '../college/sdv.js';
-import { historyGame, historyPeriodsVerdict } from './history.js';
+import type { SdvCbbGame } from '../college/sdv.js';
+import {
+  divisionOneRows,
+  historyGame,
+  historyPeriodsVerdict,
+  ncaabSeasonOf,
+  outsideSides,
+} from './history.js';
 
 const SDV = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -70,5 +77,58 @@ describe('sportsdataverse history to games', () => {
         formatRegulationPeriods: 4,
       }),
     ).toBe('format_disagrees');
+  });
+});
+
+describe('what the backfill keeps', () => {
+  const row = (homeId: string, awayId: string, homeLocation: string | null = null) =>
+    ({ homeId, awayId, homeLocation, awayLocation: `Loc ${awayId}` }) as SdvCbbGame;
+
+  it('keeps a game with one Division I side and drops two Division II schools', () => {
+    const kept = divisionOneRows(
+      [row('1', '900'), row('900', '901'), row('902', '2')],
+      new Set(['1', '2']),
+    );
+    expect(kept.map((r) => r.homeId)).toEqual(['1', '902']);
+  });
+
+  it('names each outside side once, by the place the file gives', () => {
+    const sides = outsideSides(
+      [row('1', '900'), row('900', '1', 'Bob Jones'), row('1', '901')],
+      new Map([['1', 'uuid']]),
+    );
+    expect(sides).toEqual([
+      { id: '900', location: 'Loc 900' },
+      { id: '901', location: 'Loc 901' },
+    ]);
+  });
+
+  it('a December game and a March game share the season that started in the autumn', () => {
+    expect(ncaabSeasonOf(new Date('2026-12-01T00:00:00Z'))).toBe(2026);
+    expect(ncaabSeasonOf(new Date('2027-03-20T00:00:00Z'))).toBe(2026);
+  });
+});
+
+describe('the format check on history rows', () => {
+  const base = {
+    season: 2024,
+    formatRegulationPeriods: 4,
+    homeLinescoreCount: 2,
+  } as SdvCbbGame;
+
+  it('a final with two periods in a season of quarters stops the backfill', () => {
+    expect(historyPeriodsVerdict('ncaawb', { ...base, statusCompleted: true })).toBe(
+      'played_contradicts',
+    );
+  });
+
+  it('a game suspended in the 2nd quarter proves nothing (Nicholls and Grambling, 401700685)', () => {
+    expect(
+      historyPeriodsVerdict('ncaawb', {
+        ...base,
+        statusCompleted: false,
+        statusName: 'STATUS_SUSPENDED',
+      }),
+    ).toBe('agree');
   });
 });

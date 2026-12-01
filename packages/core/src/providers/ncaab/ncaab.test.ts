@@ -969,6 +969,11 @@ describe('opponents outside Division I', () => {
       ).city,
     ).toBe('Due West');
   });
+
+  it('an abbreviation made from a place name is letters only ("San Francisco State" is SANF)', () => {
+    const row = outsideTeamRow('ncaamb', { id: '22', location: 'San Francisco State' }, new Set());
+    expect(row.abbreviation).toBe('SANF');
+  });
 });
 
 describe('bucket lists, as the migration writes them, through the real goals.ts', () => {
