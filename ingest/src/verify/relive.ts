@@ -28,11 +28,16 @@ import {
   buildStorySteps,
   clockToSeconds,
   easternDateOf,
+  formatFor,
+  ncaabSecondsLeft,
+  regulationPeriods,
+  type NcaabSport,
   espnKey,
   parseEspnScoreboard,
   parseWinProbability,
 } from '@jinx/core';
 
+import { espnCollege } from '../college/espn.js';
 import { createDb } from '../db.js';
 import { mlsProvider } from '../mls/provider.js';
 import { diskCache } from '../nba/cache.js';
@@ -71,6 +76,19 @@ const NCAAF = ['401635595', '401636912', '401635568', '401677076', '401729786'];
 const NCAAF_OVERTIME = new Set(['401635595']);
 const NCAAF_WALK_OFF = new Set(['401636912']);
 const NCAAF_COMEBACK = new Set(['401635568']);
+/**
+ * College basketball, ESPN event ids. Men's: 400873651 Villanova at the buzzer (2016 final),
+ * 401025813 UMBC over Virginia (16 over 1), 401708437 an overtime game, 401745972 Houston and
+ * SIUE (2025 tournament), 401263397 a game whose wall clock runs five hours late (no trusted
+ * times). Women's: 400873690 the 2016 final, 401746004 a tournament game in quarters,
+ * 401757006 overtime, 400511380 Louisville in halves (2014-15, no ESPN line: the model's), and
+ * 401528027 Iowa over South Carolina (2023 semifinal).
+ */
+const NCAAB: Record<NcaabSport, string[]> = {
+  ncaamb: ['400873651', '401025813', '401708437', '401745972', '401263397'],
+  ncaawb: ['400873690', '401746004', '401757006', '400511380', '401528027'],
+};
+const NCAAB_OVERTIME = new Set(['401708437', '401757006']);
 /** Two overtime games among them. */
 const NFL = [
   '2025_16_GB_CHI',
@@ -500,6 +518,145 @@ async function checkMls(db: ReturnType<typeof createDb>, id: string): Promise<vo
   );
 }
 
+type CollegeLine = { homeAway: string; score?: string; linescores?: { value?: number }[] };
+
+async function checkNcaab(
+  db: ReturnType<typeof createDb>,
+  sport: NcaabSport,
+  id: string,
+): Promise<void> {
+  const g = (
+    await db
+      .from('games')
+      .select(
+        'id, season, scheduled_start, home_score, away_score, innings_or_periods, home:home_team_id(name), away:away_team_id(name)',
+      )
+      .eq('provider', `espn_${sport}`)
+      .eq('provider_game_id', id)
+      .maybeSingle()
+  ).data as {
+    id: string;
+    season: number;
+    scheduled_start: string;
+    home_score: number;
+    away_score: number;
+    innings_or_periods: number | null;
+    home: { name: string };
+    away: { name: string };
+  } | null;
+  if (!g) return fail(id, 'not in games');
+  const format = formatFor(sport, regulationPeriods(sport, g.season));
+  console.log(
+    `${id} ${g.away.name} ${g.away_score}, ${g.home.name} ${g.home_score} (${g.innings_or_periods ?? '?'} periods, ${format.periodNoun}s)`,
+  );
+
+  // The independent source: the day's scoreboard event, its line score and final.
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' })
+    .format(new Date(g.scheduled_start))
+    .replace(/-/g, '');
+  const board = await espnCollege().scoreboard(sport, day, Number.POSITIVE_INFINITY);
+  const event = board.events.find((e) => e.id === id);
+  if (!event) return fail(id, `not on ESPN's board for ${day}`);
+  const sides = event.competitions[0]!.competitors as unknown as CollegeLine[];
+  const home = sides.find((c) => c.homeAway === 'home')!;
+  const away = sides.find((c) => c.homeAway === 'away')!;
+  if (Number(home.score) !== g.home_score || Number(away.score) !== g.away_score)
+    fail(id, `the board's final is ${away.score}-${home.score}`);
+  const lines = (c: CollegeLine) => (c.linescores ?? []).map((l) => Number(l.value ?? 0));
+  const hl = lines(home);
+  const al = lines(away);
+  const periodEnds: string[] = [];
+  let ha = 0;
+  let aa = 0;
+  for (let i = 0; i < Math.max(hl.length, al.length); i++) {
+    ha += hl[i] ?? 0;
+    aa += al[i] ?? 0;
+    periodEnds.push(`${aa}-${ha}`);
+  }
+
+  const steps = ((
+    await db
+      .from('game_story_steps')
+      .select('seq, wp_seq, away_score, home_score, label')
+      .eq('game_id', g.id)
+      .order('seq')
+  ).data ?? []) as {
+    seq: number;
+    wp_seq: number;
+    away_score: number;
+    home_score: number;
+    label: string;
+  }[];
+  const rows = ((
+    await db
+      .from('game_scoring_timeline')
+      .select('seq, period, clock, away_score, home_score')
+      .eq('game_id', g.id)
+      .order('seq')
+  ).data ?? []) as {
+    seq: number;
+    period: number;
+    clock: string | null;
+    away_score: number;
+    home_score: number;
+  }[];
+  const wp = ((
+    await db.from('game_wp_timeline').select('seq, home_wp').eq('game_id', g.id).order('seq')
+  ).data ?? []) as { seq: number; home_wp: number }[];
+  if (steps.length === 0)
+    return fail(id, 'no story; run ingest/src/ncaab/relive.ts --events first');
+
+  // The timeline ends each period where the board's line score does.
+  if (periodEnds.length > 0) {
+    const timelineEnds = periodEnds.map((_, i) => {
+      const inPeriod = rows.filter((r) => r.period <= i + 1);
+      const last = inPeriod.at(-1);
+      return last ? `${last.away_score}-${last.home_score}` : '0-0';
+    });
+    if (timelineEnds.join(' ') !== periodEnds.join(' '))
+      fail(
+        id,
+        `periods end differently\n    timeline ${timelineEnds.join(' ')}\n    board    ${periodEnds.join(' ')}`,
+      );
+    const played = Math.max(...rows.map((r) => r.period));
+    if (played !== periodEnds.length)
+      fail(id, `the timeline plays ${played} periods, the board ${periodEnds.length}`);
+  }
+  const states = new Set(rows.map((r) => `${r.away_score}-${r.home_score}`));
+  const story = steps.slice(1, -1).map((s) => `${s.away_score}-${s.home_score}`);
+  const invented = story.filter((x) => !states.has(x));
+  if (invented.length) fail(id, `scores the timeline never reached: ${invented.join(' ')}`);
+  const late = rows.filter(
+    (r) =>
+      ncaabSecondsLeft(r.period, clockToSeconds(r.clock), format) <= 180 ||
+      r.period > format.regulationPeriods,
+  );
+  const shown = new Set(story);
+  const missingLate = late.filter((r) => !shown.has(`${r.away_score}-${r.home_score}`));
+  if (missingLate.length)
+    fail(
+      id,
+      `late scores not shown: ${missingLate.map((r) => `${r.away_score}-${r.home_score}`).join(' ')}`,
+    );
+  if (story.at(-1) !== `${g.away_score}-${g.home_score}`)
+    fail(id, `last scoring step ${story.at(-1)} is not the final`);
+  const seqs = new Set(wp.map((p) => p.seq));
+  if (!steps.every((x) => seqs.has(x.wp_seq))) fail(id, 'a step points at no probability point');
+  const end = Number(wp.at(-1)?.home_wp);
+  const homeWon = g.home_score > g.away_score;
+  if (homeWon ? end < 0.9 : end > 0.1)
+    fail(id, `the line ends at ${end} but the ${homeWon ? 'home' : 'away'} team won`);
+  const noun = new RegExp(`${format.periodNoun}$|^Overtime|^Pregame$|^Final$`);
+  const wrong = steps.filter((x) => !noun.test(x.label)).map((x) => x.label);
+  if (wrong.length)
+    fail(id, `labels not in ${format.periodNoun}s: ${[...new Set(wrong)].join(', ')}`);
+  if (NCAAB_OVERTIME.has(id) && !steps.some((x) => /^Overtime/.test(x.label)))
+    fail(id, 'overtime, and no step is labelled with it');
+  console.log(
+    `  ${wp.length} points, ${steps.length} steps, ${periodEnds.length} period ends matched, ${late.length} late scores shown`,
+  );
+}
+
 async function checkNcaaf(db: ReturnType<typeof createDb>, id: string): Promise<void> {
   const { data: game } = await db
     .from('games')
@@ -590,21 +747,39 @@ async function checkNcaaf(db: ReturnType<typeof createDb>, id: string): Promise<
 }
 
 async function main() {
-  const client = new MlbClient();
-  console.log('MLB, story vs the game feed');
-  for (const pk of MLB) await checkMlb(client, pk);
-  console.log('\nNFL, story vs game_scoring_timeline');
+  // `--only ncaaf` or `--only ncaab` runs one college arm alone (a session's own slot).
+  const only = process.argv.includes('--only')
+    ? process.argv[process.argv.indexOf('--only') + 1]
+    : null;
   const db = createDb();
-  for (const id of NFL) await checkNfl(db, id);
-  console.log("\nNBA, story vs ESPN's play list");
-  const nba = new NbaClient({ cache: diskCache() });
-  for (const id of NBA) await checkNba(db, nba, id);
-  console.log("\nMLS, story vs the scoreboard's details");
-  for (const id of MLS) await checkMls(db, id);
-  console.log('\nCollege football, story vs the core plays feed');
-  for (const id of NCAAF) await checkNcaaf(db, id);
+  let games = 0;
+  if (only == null) {
+    const client = new MlbClient();
+    console.log('MLB, story vs the game feed');
+    for (const pk of MLB) await checkMlb(client, pk);
+    console.log('\nNFL, story vs game_scoring_timeline');
+    for (const id of NFL) await checkNfl(db, id);
+    console.log("\nNBA, story vs ESPN's play list");
+    const nba = new NbaClient({ cache: diskCache() });
+    for (const id of NBA) await checkNba(db, nba, id);
+    console.log("\nMLS, story vs the scoreboard's details");
+    for (const id of MLS) await checkMls(db, id);
+    games += MLB.length + NFL.length + NBA.length + MLS.length;
+  }
+  if (only == null || only === 'ncaaf') {
+    console.log('\nCollege football, story vs the core plays feed');
+    for (const id of NCAAF) await checkNcaaf(db, id);
+    games += NCAAF.length;
+  }
+  if (only == null || only === 'ncaab') {
+    console.log("\nCollege basketball, story vs ESPN's scoreboard line score");
+    for (const sport of ['ncaamb', 'ncaawb'] as const)
+      for (const id of NCAAB[sport]) await checkNcaab(db, sport, id);
+    games += NCAAB.ncaamb.length + NCAAB.ncaawb.length;
+  }
+  if (games === 0) throw new Error(`--only ${String(only)}: expected ncaaf or ncaab`);
   console.log(
-    problems.length === 0 ? '\nall 20 games check out' : `\n${problems.length} problem(s)`,
+    problems.length === 0 ? `\nall ${games} games check out` : `\n${problems.length} problem(s)`,
   );
   process.exit(problems.length === 0 ? 0 : 1);
 }

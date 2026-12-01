@@ -24,7 +24,15 @@ const live = (over: Partial<EggLive> = {}): EggLive => ({
 
 describe('the sport table', () => {
   it('has a complete row for each sport, each with a live feed', () => {
-    expect(Object.keys(EGG_SPORTS).sort()).toEqual(['mlb', 'mls', 'nba', 'ncaaf', 'nfl']);
+    expect(Object.keys(EGG_SPORTS).sort()).toEqual([
+      'mlb',
+      'mls',
+      'nba',
+      'ncaaf',
+      'ncaamb',
+      'ncaawb',
+      'nfl',
+    ]);
     for (const row of Object.values(EGG_SPORTS)) {
       expect(row.lateFrom).toBeGreaterThan(0);
       expect(row.signatureBreak.periods.length).toBeGreaterThan(0);

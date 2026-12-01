@@ -123,3 +123,28 @@ best 15 uses the conference mean and the margin multiplier. 400 was the edge of 
 was not chased. Neutral-site games get no home advantage. The nightly run
 (`ingest/src/elo/run.ts --sport ncaaf`) reads the same shape from `team_seasons`; **it has not
 run against a database yet**, so `game_win_prob` holds no college football rows.
+## College basketball (session B, 2026-12-01)
+
+`node --import tsx ingest/src/ncaab/elo_sweep.ts --sport ncaamb` (and `ncaawb`) over the local load:
+2005-06 to 2026-27, 124,699 men's and 118,251 women's games, outside opponents included. Scored by
+log loss over final games from 2016 between two Division I sides that season (`team_seasons`):
+55,661 men's and 53,388 women's. Grid: K 15/20/25/30/40, home 60/80/100/120, regression 1/4, 1/3,
+1/2, outside start 200 to 500 below, regression toward the conference mean or the start rating
+(480 points a sport). All with the margin multiplier.
+
+| | Men's | Women's |
+|---|---|---|
+| Home base rate (non-neutral games) | 0.6486 | 0.6054 |
+| The brief's start (K 20, home 50, 1/3, no shape) | 0.5577 | 0.5086 |
+| Fitted | **0.5383** | **0.4829** |
+| Parameters | K 20, home 80, 1/3 | K 30, home 60, 1/3 |
+| Worst grid point | 0.5637 | 0.5328 |
+
+- Regressing toward the conference's mean beat regressing toward the start at every grid point.
+- The outside start is flat from 300 to 500 below in both sports (0.5383 to 0.5386 men's, 0.4829
+  to 0.4832 women's); 400 is used for both (`NCAAB_ELO_SHAPE`).
+- The nightly run (`ingest/src/elo/run.ts --sport ncaamb`) scores every final with 20 prior games
+  each, outside games included: 0.5272 men's over 108,597, 0.4857 women's over 105,238.
+- A trap found here: `selectAll` pages by range, and an unordered read of 124,699 games repeated
+  a row (the upsert refused it) while an unordered `team_seasons` join found 33,696 of 55,661
+  pairs. Every paged read in the basketball code and in `run.ts` is now ordered.

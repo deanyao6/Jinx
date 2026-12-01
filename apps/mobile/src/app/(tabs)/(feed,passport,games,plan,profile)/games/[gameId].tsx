@@ -403,6 +403,7 @@ export default function GameDetailScreen() {
             timeline exists, so a game without detail shows no empty section. */}
         <ScoringSection
           sport={g.sport_id}
+          season={g.season}
           rows={scoring.data ?? []}
           homeTeamId={g.home?.id ?? g.home_team_id}
           awayTeamId={g.away?.id ?? g.away_team_id}

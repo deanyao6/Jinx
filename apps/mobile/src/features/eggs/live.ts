@@ -86,6 +86,21 @@ export const EGG_SPORTS: Readonly<Record<string, EggSport>> = {
     signatureBreak: { name: 'Halftime', periods: [1, 2], states: ['halftime'] },
     pieces: ['soccerBall', 'scarf', 'whistle'],
   },
+  // College basketball: the phone reads ESPN's Division I scoreboard (features/live/feeds.ts),
+  // the NBA's columns. Men play halves, so the second half is late and halftime follows the
+  // 1st period; women play quarters, as the NBA does.
+  ncaamb: {
+    liveFeed: true,
+    lateFrom: 2,
+    signatureBreak: { name: 'Halftime', periods: [1], states: ['halftime'] },
+    pieces: ['basketball', 'sneaker', 'towel'],
+  },
+  ncaawb: {
+    liveFeed: true,
+    lateFrom: 4,
+    signatureBreak: { name: 'Halftime', periods: [2], states: ['halftime'] },
+    pieces: ['basketball', 'sneaker', 'towel'],
+  },
 };
 
 /** Whether the app has live state to read for this sport today. */

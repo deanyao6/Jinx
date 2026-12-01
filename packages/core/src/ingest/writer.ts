@@ -5,6 +5,7 @@ import { detectMlbMoments } from '../providers/mlb/moments.js';
 import { detectMlsMoments } from '../providers/mls/detail.js';
 import { detectNbaMoments } from '../providers/nba/moments.js';
 import { detectNcaafMoments } from '../providers/ncaaf/moments.js';
+import { ncaabMomentsFromDetail } from '../providers/ncaab/detail.js';
 import { detectNflMoments } from '../providers/nfl/moments.js';
 import {
   appearanceRows,
@@ -209,6 +210,8 @@ export const MOMENT_DETECTORS: Record<
   nba: detectNbaMoments,
   mls: detectMlsMoments,
   ncaaf: detectNcaafMoments,
+  ncaamb: ncaabMomentsFromDetail,
+  ncaawb: ncaabMomentsFromDetail,
 };
 
 /**

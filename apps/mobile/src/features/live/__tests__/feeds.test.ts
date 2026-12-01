@@ -52,9 +52,65 @@ function mockFetch(
   return calls;
 }
 
+describe("college basketball reads ESPN's Division I board", () => {
+  // Trimmed from ingest/fixtures/college/basketball/mcbb-scoreboard-event-400873651.json, with
+  // the status of a game under way (Metro tests cannot read files).
+  const board = {
+    events: [
+      {
+        id: '400873651',
+        date: '2016-04-05T01:19Z',
+        competitions: [
+          {
+            status: {
+              period: 1,
+              displayClock: '7:58',
+              type: { name: 'STATUS_IN_PROGRESS', state: 'in', completed: false },
+            },
+            competitors: [
+              { homeAway: 'home', score: '20', team: { id: '153', abbreviation: 'UNC' } },
+              { homeAway: 'away', score: '22', team: { id: '222', abbreviation: 'VILL' } },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  it('asks for the board of the Eastern date and finds the game by ESPN id', async () => {
+    const calls = mockFetch(() => ({ status: 200, body: board }));
+    const live = await clientLiveFeed('ncaamb')!.fetchLive(
+      { provider_game_id: '400873651', scheduled_start: '2016-04-05T01:19:00Z' },
+      '2016-04-05T01:40:00Z',
+    );
+    expect(calls[0]!.url).toBe(
+      'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=500&dates=20160404',
+    );
+    expect(live).toMatchObject({
+      status: 'live',
+      inning: 1,
+      inning_state: 'live',
+      clock: '7:58',
+      home_score: 20,
+      away_score: 22,
+    });
+    const none = await clientLiveFeed('ncaawb')!.fetchLive(
+      { provider_game_id: '1', scheduled_start: '2016-04-05T01:19:00Z' },
+      '2016-04-05T01:40:00Z',
+    );
+    expect(none).toBeNull();
+  });
+});
+
 describe('the feeds the app reads itself', () => {
-  it('are the NBA, MLS and the NFL, keyed by sport; MLB stays server-side', () => {
-    expect(Object.keys(CLIENT_LIVE_FEEDS).sort()).toEqual(['mls', 'nba', 'ncaaf', 'nfl']);
+  it('are the NBA, MLS, the NFL and college football and basketball, keyed by sport; MLB stays server-side', () => {
+    expect(Object.keys(CLIENT_LIVE_FEEDS).sort()).toEqual([
+      'mls',
+      'nba',
+      'ncaaf',
+      'ncaamb',
+      'ncaawb',
+      'nfl',
+    ]);
     expect(clientLiveFeed('mlb')).toBeUndefined();
     expect(clientLiveFeed('nfl')?.sport).toBe('nfl');
     expect(clientLiveFeed(null)).toBeUndefined();

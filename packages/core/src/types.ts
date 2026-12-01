@@ -374,6 +374,7 @@ export interface CanonicalGameDetail extends CanonicalGame {
     // College football plays map onto the NFL play (providers/ncaaf/parse.ts).
     | { sport: 'ncaaf'; items: NflPlay[] }
     | { sport: 'nba'; items: NbaPlay[] }
+    | { sport: 'ncaamb' | 'ncaawb'; items: NbaPlay[] }
     | { sport: 'mls'; items: MlsPlay[] };
   /** Hits by side, for no-hitter and cycle detection (MLB). */
   hits?: { home: number; away: number } | undefined;
@@ -445,7 +446,10 @@ export type MomentType =
   | 'comeback_2'
   // College, shared by football and basketball: an unranked team beats a top-10 team.
   // Each college session adds its sport's own moments in its own branch.
-  | 'upset';
+  | 'upset'
+  // College basketball (session B)
+  | 'forty_points'
+  | 'seed_upset';
 
 export interface GameEvent {
   type: MomentType;

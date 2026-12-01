@@ -5,6 +5,7 @@ import {
   formatCountdown,
   isTodayAtVenue,
   isWithinCheckInWindow,
+  lockNoteCopy,
   lockRuleCopy,
   pledgeConfirmationCopy,
   underdogTeamId,
@@ -219,5 +220,32 @@ describe('estimateLock for the sports the phone reads itself (2026-09-22)', () =
       'end_of_first',
     );
     expect(lockRuleCopy('mls')).toBe('Locks at the first goal or halftime');
+  });
+  it("men's college basketball: 8:00 left in the 1st half, or halftime if that is the first look", () => {
+    const now = Date.parse('2026-10-21T23:41:00Z');
+    expect(estimateLock('ncaamb', start, null, now)).toEqual({
+      at: '2026-10-21T23:50:00.000Z',
+      locked: false,
+      reason: 'estimate',
+    });
+    const at = (clock: string | null, inning_state = 'live') =>
+      estimateLock('ncaamb', start, row({ inning: 1, inning_state, clock, home_score: 9 }), now);
+    expect(at('8:01').locked).toBe(false);
+    expect(at('8:00')).toEqual({
+      at: '2026-10-21T23:40:00Z',
+      locked: true,
+      reason: 'end_of_first',
+    });
+    expect(at(null, 'halftime').locked).toBe(true);
+    expect(lockRuleCopy('ncaamb')).toBe('Locks at 8:00 left in the 1st half');
+  });
+  it("women's college basketball: the end of the 1st quarter, not the clock", () => {
+    const now = Date.parse('2026-10-21T23:41:00Z');
+    const r = (inning: number, inning_state: string, clock: string | null) =>
+      estimateLock('ncaawb', start, row({ inning, inning_state, clock }), now);
+    expect(r(1, 'live', '0:30').locked).toBe(false);
+    expect(r(1, 'end', null).locked).toBe(true);
+    expect(lockRuleCopy('ncaawb')).toBe('Locks at the end of the 1st quarter');
+    expect(lockNoteCopy('ncaawb')).toBe('about 25 minutes after tip-off');
   });
 });

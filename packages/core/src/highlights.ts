@@ -15,6 +15,7 @@
  * When a piece is missing the league's video hub is returned instead. A hub is a weaker link,
  * but it opens; a guessed per-game URL that 404s is a broken button.
  */
+import type { Sport } from './types.js';
 
 export interface HighlightsGame {
   sport: 'mlb' | 'nfl' | 'nba' | string;
@@ -69,7 +70,24 @@ export function nflWeekSlug(season: number, week: number, gameType: string): str
   return `reg-${week}`;
 }
 
+/**
+ * College sports have no league site, so the link is ESPN's public game page (a link out; no
+ * marks are shown). Keyed by sport: the ESPN path segment. A numeric event id opens the game,
+ * anything else the sport's front page.
+ */
+export const ESPN_GAME_PATH: Partial<Record<Sport, string>> = {
+  ncaamb: 'mens-college-basketball',
+  ncaawb: 'womens-college-basketball',
+};
+
 export function officialHighlightsUrl(game: HighlightsGame): string {
+  const espnPath = ESPN_GAME_PATH[game.sport as Sport];
+  if (espnPath) {
+    const id = (game.providerGameId ?? '').trim();
+    return /^\d+$/.test(id)
+      ? `https://www.espn.com/${espnPath}/game/_/gameId/${id}`
+      : `https://www.espn.com/${espnPath}/`;
+  }
   if (game.sport === 'mlb') {
     const pk = (game.providerGameId ?? '').trim();
     return /^\d+$/.test(pk) ? `https://www.mlb.com/gameday/${pk}/final/video` : MLB_VIDEO_HUB;
@@ -104,6 +122,8 @@ export const SITE_LABEL: Record<string, string> = {
   nba: 'Opens on NBA.com',
   mls: 'Opens on MLSsoccer.com',
   ncaaf: 'Opens on ESPN.com',
+  ncaamb: 'Opens on ESPN.com',
+  ncaawb: 'Opens on ESPN.com',
 };
 
 /** What the row under the link says, so it never promises MLB's site for an NFL game. */

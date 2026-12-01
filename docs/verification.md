@@ -1455,3 +1455,93 @@ Griffin, Winston, Mariota, Henry, Watson, Tagovailoa, Lawrence, DeVonta Smith, S
 its college id pinned and the seasons he played for that school from his Wikipedia article.
 `ingest/src/famous/franchise.ts` refuses a college row without an id, so no name is ever looked
 up on a host a runner might not reach. **Dean owns this list**: it is a first draft.
+## College basketball (session B) — VERIFIED 2026-11-29
+
+ESPN's site API (`groups=50&limit=500`) and the sportsdataverse release CSVs, probed for both
+`ncaamb` and `ncaawb`. Fixtures for every case below are in `ingest/fixtures/college/basketball/`.
+
+**Periods are a fact of each game, not of the sport.**
+- Men play two halves in every season probed (2005 to 2026).
+- Women played two halves through 2014-15 (2014-01-15 Louisville, 2015-01-15 Missouri) and four
+  quarters from 2015-16 (2016-01-15 Arizona State, 2025). `packages/core/src/periods.ts` holds that
+  as a table by season.
+- `competitions[0].format.regulation.periods` is a hint, not a fact. The summary for 401025813
+  (UMBC over Virginia, 2018) says 4 periods, but its plays are "1st Half" and "2nd Half" and its line
+  score has 2. In `mbb_schedule_2018.csv`, 31 of 6,003 rows say 4. The same game's sdv row says 2,
+  so the two ESPN-derived sources disagree.
+- The rule (`checkPeriods`): if the plays or the line score contradict the table, the game stops.
+  A disagreement in the format field alone is counted per season and does not stop the game.
+
+**Coverage by era.**
+- Plays: there are none in 2005 (250150077 has 0 plays, an 11-athlete box score and attendance
+  8,117). They are present from 2010. Some 2019 women's games have none (401095162, 401095412).
+  `competitions[0].playByPlayAvailable` exists per game.
+- Win probability: none in 2016-17 (checked 2017-01-21, 3 men's and 3 women's games). It is present
+  from 2017-18 (all 6 games on 2018-01-21), and through 2019, 2020, 2021 and 2025. Earlier seasons
+  use the state model.
+- Attendance (`gameInfo.attendance`) is often 0, meaning missing: 2021 (COVID) and some 2025
+  tournament games. It is stored as null.
+
+**Wallclocks.**
+- 401263397 (Wisconsin at Rutgers, 2021-01-15) tipped at 2021-01-16T02:00Z. Its first play's
+  wallclock is 07:02:09Z, exactly 5 hours late (Eastern time read as UTC), and wallclocks are
+  missing after the first few plays.
+- 2025 wallclocks are correct: tip 18:00Z with the first play at 18:00:24Z, and for women 19:00Z
+  with the first play at 19:03:04Z.
+- The true lock trusts a game's wallclocks only when the first one is within 90 minutes of the tip,
+  and each play's within 30 minutes before to 4 hours after it. Otherwise the timestamps are
+  treated as missing.
+- The clock is in whole seconds only: Kris Jenkins' 2016 winner shows 0:01.
+
+**Plays and the box score.**
+- A play has `type.text` (JumpShot, LayUpShot, DunkShot, TipShot, MadeFreeThrow, End Period and
+  others, varying by era), `scoringPlay`, `scoreValue` (3 for a three) and `team.id`.
+  `participants[0]` is the shooter and `participants[1]` the assister. `period.displayValue` is
+  "1st Half" or "1st Quarter".
+- The parser keys on `scoringPlay` and `scoreValue`, never on the type name. Free throws carry no
+  "1 of 2", so the parser counts the trip.
+- The box score can fall short of the final. In 401025813 UMBC won 74-54, but UMBC's player lines
+  sum to 72. The score always comes from the game.
+
+**Ranks and seeds.**
+- `competitors[].curatedRank.current` is the AP rank, with 99 meaning unranked.
+- In an NCAA tournament game it is the seed instead (2025-03-20 Houston 1, SIUE 16; SIUE was not
+  ranked). There is no separate `seed` key.
+- In the summary header, `competitors[].rank` is also the seed in tournament games (the 2016 final
+  400873651: UNC 1, Villanova 2).
+- sdv men's files before 2025 have no rank columns (checked 2006, 2010, 2018). mbb 2025 and wbb
+  2010, 2015, 2016 and 2025 have them.
+
+**Postseason.**
+- `season.type` is 3 for the NCAA tournament, NIT, Crown, WBIT and Women's NIT. Conference
+  tournaments are type 2 with `competitions[0].type.abbreviation` TRNMNT.
+- `tournamentId` values:
+  - 22: NCAA tournament (both genders)
+  - 21: NIT
+  - 37: Women's NIT
+  - 62: WBIT
+  - 161: College Basketball Crown
+  - Each conference tournament has its own id (ACC 3, Big 12 5, SEC 27 men and 28 women,
+    Big Ten 9, Big East 6). November events have their own ids too (Paradise Jam 52), and many
+    have none.
+- The round is the last " - " segment of `notes[0].headline`, for example "Men's Basketball
+  Championship - South Region - First Four", or "... - 1st Round", "... - Final Four", "... - National
+  Championship". The WBIT final is "WBIT Championship Game", with no " - ".
+- 2016 headlines are all upper case. 2018 headlines are upper case with some lower-case letters
+  ("SOUTH REGION - 1st ROUND"), so `unshout()` works word by word.
+- NIT early rounds are campus games (`neutralSite` false).
+- The earliest conference tournament game seen is the men's ASUN first round on 2025-03-02
+  (401743798). None was found from 02-25 to 03-01 in 2024 or 2025, for either gender.
+
+**sportsdataverse.**
+- Game counts: `mbb_schedule_2025.csv` has 6,299 games (unique ids), `wbb_schedule_2025.csv` 5,648
+  and `mbb_schedule_2006` 5,172.
+- The columns include `format_regulation_periods`, `tournament_id`, `notes_headline`,
+  `neutral_site`, `venue_id`, `venue_address_city` and `_state`, `home/away_current_rank`,
+  `away_non_div1_team`, `groups_id` and `attendance`.
+- Booleans vary in case (true, TRUE), ranks are written as 99 or 99.0, and `type_abbreviation`
+  is 'N/A' in 2006.
+
+**Communities.** `seed_official_communities` made team communities for active teams with no
+school, which included non-Division I opponents. Session F fixed the source
+(`sports.team_communities`). Outside teams are also written `active: false`.

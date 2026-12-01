@@ -22,6 +22,7 @@ import {
 
 import { createDb, selectAll, upsertRows, type Db } from '../db.js';
 import { NCAAF_ELO_SHAPE, collegeEloOptions, type TeamSeasons } from '../ncaaf/elo.js';
+import { NCAAB_ELO_SHAPE, basketballEloOptions, loadDivisionOneSeasons } from '../ncaab/elo.js';
 
 interface GameRow {
   id: string;
@@ -67,11 +68,17 @@ async function loadTeamSeasons(db: Db, sport: Sport): Promise<TeamSeasons> {
 
 /**
  * What a sport's Elo needs beyond its parameters, keyed by sport. College football starts FCS
- * teams below FBS and regresses toward the conference's mean (ingest/src/ncaaf/elo.ts).
+ * teams below FBS (ingest/src/ncaaf/elo.ts); college basketball starts a team from outside
+ * Division I below a Division I one (ingest/src/ncaab/elo.ts). Both regress toward the
+ * conference's mean.
  */
 const ELO_OPTIONS: Partial<Record<Sport, (db: Db, base: number) => Promise<RunEloOptions>>> = {
   ncaaf: async (db, base) =>
     collegeEloOptions(await loadTeamSeasons(db, 'ncaaf'), base, NCAAF_ELO_SHAPE),
+  ncaamb: async (db, base) =>
+    basketballEloOptions(await loadDivisionOneSeasons(db, 'ncaamb'), base, NCAAB_ELO_SHAPE),
+  ncaawb: async (db, base) =>
+    basketballEloOptions(await loadDivisionOneSeasons(db, 'ncaawb'), base, NCAAB_ELO_SHAPE),
 };
 
 export async function computeElo(sport: Sport, opts: { write: boolean }): Promise<void> {
@@ -80,6 +87,7 @@ export async function computeElo(sport: Sport, opts: { write: boolean }): Promis
     db,
     'games',
     'id, season, scheduled_start, home_team_id, away_team_id, status, home_score, away_score, is_neutral_site, game_type',
+    // Paged by range, so ordered: unordered pages repeated a game on 124,699 men's games.
     (q) => q.eq('sport_id', sport).neq('game_type', 'preseason').order('id'),
   );
   const games: EloGameInput[] = rows.map((r) => ({

@@ -10,6 +10,8 @@
  *        scored 0.638 over 2016-2025; a 150-point grid found this at 0.624 (docs/elo-backtest.md).
  *   College football: K = 35, home_adv = 55, regress 1/3 toward the conference's mean, margin
  *        multiplier, FCS teams start 400 below FBS (docs/elo-backtest.md).
+ *   College basketball: men's K = 20, home_adv = 80; women's K = 30, home_adv = 60; both regress
+ *        1/3 toward the conference's mean, margin multiplier, an outside team starts 400 below.
  *   Neutral-site games use home_adv = 0.
  */
 import type { Sport } from './types.js';
@@ -28,13 +30,6 @@ export interface EloParams {
 export type ThreeWaySport = 'mls' | 'ncaams' | 'ncaaws';
 export type BinaryEloSport = Exclude<Sport, ThreeWaySport>;
 
-// The college rows are pending until sessions A and B backtest them (docs/elo-backtest.md).
-const PENDING_ELO = (owner: string): EloParams =>
-  pending(
-    { k: 20, homeAdv: 50, seasonRegression: 1 / 3, base: 1500, movMultiplier: true },
-    `filled by session ${owner}`,
-  );
-
 export const ELO_PARAMS: Record<BinaryEloSport, EloParams> = {
   mlb: { k: 4, homeAdv: 24, seasonRegression: 1 / 3, base: 1500, movMultiplier: false },
   nfl: { k: 20, homeAdv: 48, seasonRegression: 1 / 3, base: 1505, movMultiplier: true },
@@ -44,8 +39,12 @@ export const ELO_PARAMS: Record<BinaryEloSport, EloParams> = {
   // 0.6730 for the home side's base rate. It also needs where a team starts and what it
   // regresses toward (`groupOf`, `startRating`; ingest/src/ncaaf/elo.ts holds the shape).
   ncaaf: { k: 35, homeAdv: 55, seasonRegression: 1 / 3, base: 1500, movMultiplier: true },
-  ncaamb: PENDING_ELO('B'),
-  ncaawb: PENDING_ELO('B'),
+  // College basketball, fitted 2026-12-01 on 2005-2026 (docs/elo-backtest.md), scored over the
+  // final games between two Division I sides from 2016: men's 0.5383 over 55,661 games against
+  // 0.5577 for the brief's start, women's 0.4829 over 53,388 against 0.5086. Both also start an
+  // outside team 400 below and regress toward the conference's mean (ingest/src/ncaab/elo.ts).
+  ncaamb: { k: 20, homeAdv: 80, seasonRegression: 1 / 3, base: 1500, movMultiplier: true },
+  ncaawb: { k: 30, homeAdv: 60, seasonRegression: 1 / 3, base: 1500, movMultiplier: true },
 };
 
 export interface EloGameInput {

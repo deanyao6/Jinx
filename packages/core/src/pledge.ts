@@ -4,6 +4,9 @@
  *  - True lock: computed from play-by-play after the game, used to validate pledges.
  */
 import { mlsTrueLock } from './providers/mls/detail.js';
+import { clockToSeconds } from './providers/nba/ids.js';
+import { ncaabTrueLock } from './providers/ncaab/lock.js';
+import { BASKETBALL_FORMATS } from './providers/ncaab/rules.js';
 import type { CanonicalGameDetail, LiveState, MlbPlay, NbaPlay, NflPlay, Sport } from './types.js';
 import { pending } from './sports.js';
 
@@ -57,7 +60,13 @@ export interface EstimatedLock {
   /** True when the lock has already happened according to live data. */
   locked: boolean;
   /** Copy for the UI. */
-  reason: 'first_score' | 'end_of_first' | 'ten_minutes_q1' | 'estimate' | 'live_fallback';
+  reason:
+    | 'first_score'
+    | 'end_of_first'
+    | 'ten_minutes_q1'
+    | 'eight_minutes_h1'
+    | 'estimate'
+    | 'live_fallback';
 }
 
 /**
@@ -70,7 +79,16 @@ export interface EstimatedLock {
  */
 export const LOCK_RULES: Record<
   Sport,
-  { estimateMinutes: number; firstScoreLocks: boolean; live: boolean }
+  {
+    estimateMinutes: number;
+    firstScoreLocks: boolean;
+    live: boolean;
+    /**
+     * A lock inside the first period: this period, at this many seconds left (college
+     * basketball in halves locks with 8:00 left in the first half). Absent: the end of the first.
+     */
+    lockAt?: { period: number; secondsRemaining: number };
+  }
 > = {
   mlb: { estimateMinutes: 30, firstScoreLocks: true, live: true },
   nfl: { estimateMinutes: 12, firstScoreLocks: true, live: false },
@@ -82,14 +100,20 @@ export const LOCK_RULES: Record<
   // (01_football.md section 2). Live state comes from the phone (ESPN's college scoreboard, D6).
   ncaaf: { estimateMinutes: 12, firstScoreLocks: true, live: true },
   // Pending: each owning session writes the real rule and its pledge.test.ts cases.
-  ncaamb: pending(
-    { estimateMinutes: 30, firstScoreLocks: false, live: false },
-    'filled by session B',
-  ),
-  ncaawb: pending(
-    { estimateMinutes: 30, firstScoreLocks: false, live: false },
-    'filled by session B',
-  ),
+  // College basketball (session B): the format's lock point (providers/ncaab/rules.ts).
+  // Men, halves: 8:00 left in the first half, estimate tip + 20. Women, quarters: the end of
+  // the first quarter, as the NBA, estimate tip + 25. Live from the phone (feeds.ts, D6).
+  ncaamb: {
+    estimateMinutes: BASKETBALL_FORMATS[2].lockEstimateMinutes,
+    firstScoreLocks: false,
+    live: true,
+    lockAt: BASKETBALL_FORMATS[2].lockAt,
+  },
+  ncaawb: {
+    estimateMinutes: BASKETBALL_FORMATS[4].lockEstimateMinutes,
+    firstScoreLocks: false,
+    live: true,
+  },
   ncaams: pending(
     { estimateMinutes: 45, firstScoreLocks: true, live: false },
     'filled by session C',
@@ -124,11 +148,23 @@ export function estimatedLock(
   if (live) {
     if (rule.firstScoreLocks && (live.homeScore > 0 || live.awayScore > 0))
       return { at: live.fetchedAt, locked: true, reason: 'first_score' };
+    const inLockPeriod = rule.lockAt != null && (live.inning ?? 0) === rule.lockAt.period;
+    const clockLeft = clockToSeconds(live.clock ?? null);
     const pastFirst =
       (live.inning ?? 0) > 1 ||
       ((live.inning ?? 0) === 1 && live.inningState === 'end') ||
+      // A lock inside the period: the clock reaches it, or the period is over (halftime ends the
+      // 1st half, and the clock is gone by then).
+      (inLockPeriod &&
+        (live.inningState === 'halftime' ||
+          (clockLeft != null && clockLeft <= rule.lockAt!.secondsRemaining))) ||
       live.status === 'final';
-    if (pastFirst) return { at: live.fetchedAt, locked: true, reason: 'end_of_first' };
+    if (pastFirst)
+      return {
+        at: live.fetchedAt,
+        locked: true,
+        reason: rule.lockAt != null ? 'eight_minutes_h1' : 'end_of_first',
+      };
     // Still in the first: keep the fallback timer as the visible target.
     const at = new Date(
       Math.max(start + rule.estimateMinutes * MIN, Date.parse(live.fetchedAt) + MIN),
@@ -143,7 +179,7 @@ export interface TrueLock {
   /** Null when the timeline lacks usable timestamps. */
   at: string | null;
   reliable: boolean;
-  reason: 'first_score' | 'end_of_first' | 'ten_minutes_q1' | 'unknown';
+  reason: 'first_score' | 'end_of_first' | 'ten_minutes_q1' | 'eight_minutes_h1' | 'unknown';
 }
 
 function mlbTrueLock(plays: MlbPlay[]): TrueLock {
@@ -259,6 +295,9 @@ export function trueLock(detail: CanonicalGameDetail): TrueLock {
       return mlsTrueLock(detail.plays.items);
     case 'ncaaf':
       return ncaafTrueLock(detail.plays.items);
+    case 'ncaamb':
+    case 'ncaawb':
+      return ncaabTrueLock(detail.plays.sport, detail.season, detail.plays.items);
   }
 }
 
