@@ -17,6 +17,8 @@ For each venue ESPN names (per namespace: football, basketball, soccer):
 3. A placed venue within 300 m of a pro venue whose name shares a word is that venue (Ford
    Field for a bowl, Lincoln Financial Field for Temple). A football and a soccer venue of the
    same school within 300 m sharing a word are one row (soccer on the football field).
+   (Before 2: a venue in seed/college_venue_overrides.json takes its hand-checked coordinate and
+   skips geocoding; the pro-venue merge in step 3 still applies.)
 4. Zone from timezonefinder, elevation from USGS (US) or Open-Elevation, like fill_*.py.
 
 Every network answer is cached under ingest/.cache/college-venues/, so a rerun is free and
@@ -32,6 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CACHE = os.path.join(ROOT, "ingest", ".cache", "college-venues")
 COLLECTED = os.path.join(CACHE, "collected.json")
 OUT = os.path.join(ROOT, "seed", "college_venues.json")
+OVERRIDES = os.path.join(ROOT, "seed", "college_venue_overrides.json")
 UA = "Jinx-fan-passport/0.1"
 NS_KEY = {"football": "espn_football_venue_ids", "basketball": "espn_venue_ids", "soccer": "espn_soccer_venue_ids"}
 GEOFENCE = {"football": 500, "basketball": 250, "soccer": 300}
@@ -95,9 +98,20 @@ def words(name):
 def city_point(city, state, country):
     if not city:
         return None
-    hits = nominatim(", ".join(x for x in (city, state, country if country not in (None, "USA") else None) if x))
+    q = ", ".join(x for x in (city, state, country if country not in (None, "USA") else None) if x)
+    hits = nominatim(q)
     if isinstance(hits, dict) or not hits:
         return None
+    # The first hit is not always the town: "Davidson, NC" was Davidson County, "Hamilton, NY"
+    # Hamilton County, "Bethlehem, PA" Belem in Brazil, "University Park, PA" a hamlet in
+    # Alabama, and a right coordinate then failed the 30 or 50 km check. With a US state, take
+    # the first hit in that state that is not a county.
+    if state and re.fullmatch(r"[A-Z]{2}", state) and country in (None, "USA"):
+        def in_state(h):
+            return (h.get("address") or {}).get("ISO3166-2-lvl4") == f"US-{state}"
+        for h in hits:
+            if in_state(h) and h.get("addresstype") != "county":
+                return (float(h["lat"]), float(h["lon"]))
     return (float(hits[0]["lat"]), float(hits[0]["lon"]))
 
 
@@ -234,6 +248,8 @@ def main():
             for i in p["provider_ids"].get(field, []) or []:
                 by_pro_id[(ns, str(i))] = k
 
+    # Hand-checked coordinates (seed/college_venue_overrides.json) come before any geocoding.
+    overrides = {(o["namespace"], o["espn_venue_id"]): o for o in json.load(open(OVERRIDES))["venues"]}
     rows, misses = {}, []
     for n, v in enumerate(sorted(collected, key=lambda x: -x["games"])):
         if n and n % 50 == 0:
@@ -244,6 +260,9 @@ def main():
         if pro:
             p = pros[pro]
             lat, lng, source = p.get("lat"), p.get("lng"), f"pro venue {pro}"
+        elif (v["namespace"], v["espn_venue_id"]) in overrides:
+            o = overrides[(v["namespace"], v["espn_venue_id"])]
+            lat, lng, source = o["lat"], o["lng"], f"override: {o['source']}"
         elif not report_only:
             got = place(v)
             if got:
@@ -267,6 +286,11 @@ def main():
         if not pro and lat is not None:
             for k, r in rows.items():
                 if r["merge_into"] or r["lat"] is None:
+                    continue
+                # Only football and soccer share a field. An arena next to its stadium is its
+                # own building (the O'Connell Center beside Florida's stadium shares "Hill").
+                spaces = set(r["provider_ids"]) | {field}
+                if len(spaces) > 1 and not spaces <= {NS_KEY["football"], NS_KEY["soccer"]}:
                     continue
                 if km((lat, lng), (r["lat"], r["lng"])) <= 0.3 and words(v["name"]) & set().union(*(words(a) for a in r["aliases"])):
                     target = k

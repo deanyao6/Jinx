@@ -168,13 +168,16 @@ nothing college is on hosted or in a build. What exists, on `college`:
   every team of a school wears it; in `seed:colors:check` and the welcome wall's fill map.
 - **Venues** (`seed/college_venues.json`, `ingest/src/college/venues.ts` then
   `seed/scripts/college_venues.py`): 1,600 ESPN venue ids from every 2016-on game with a
-  Division I side became 1,556 rows. 119 are pro venues the college ids join (Lincoln Financial
-  Field for Temple, Ford Field, MSG); 1,122 are placed (Nominatim or Wikipedia, every hit naming
-  the building and within 30 km of ESPN's city, or 50 km of the school for a home venue); **315
-  have no coordinates** (13,714 games), kept as rows so games link and stamps name them, but
-  check-in cannot verify there. 1,397 teams have a home venue within 50 km of their school; 77
-  teams' homes are unplaced (Purcell Pavilion, Stabler Arena, Bryce Jordan Center lead the
-  list). A hand-kept coordinate file, as MLS had, would close the top of `misses` quickly.
+  Division I side became 1,561 rows. 122 are pro venues the college ids join (Lincoln Financial
+  Field for Temple, Ford Field, MSG, Levi's Stadium); the rest are placed by hand
+  (`seed/college_venue_overrides.json`: 61 venues, each a Wikipedia article chosen for the
+  building, 2026-12-01) or by Nominatim or Wikipedia, every hit naming the building and within
+  30 km of ESPN's city, or 50 km of the school for a home venue. **248 have no coordinates**
+  (4,587 of 148,742 games, 3.1%), kept as rows so games link and stamps name them, but check-in
+  cannot verify there; most are neutral-site tournaments abroad and small opponents' fields.
+  1,405 teams have a home venue within 50 km of their school; 17 teams' homes are unplaced.
+  After the game backfills, `node scripts/college-local.mjs --prune-unused` drops unplaced
+  college venues no game used (pgTAP 046).
 - **Communities** (D7): one per school, one per conference, FBS stadiums only;
   `seed_official_communities()` keeps its pro branches to pro teams (migration `20261130000400`).
 - **The school picker**: onboarding's teams step keeps the pros' tiles and adds College below
