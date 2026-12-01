@@ -133,9 +133,9 @@ interface VenueRow {
 export async function loadMatchContext(db: MinimalDb): Promise<MatchContext> {
   const [teams, teamAliases, venues, venueAliases] = await Promise.all([
     selectAll<TeamRow>(db, 'teams', 'id, sport_id, name, city, abbreviation'),
-    selectAll<AliasRow>(db, 'team_aliases', 'team_id, alias'),
+    selectAll<AliasRow>(db, 'team_aliases', 'team_id, alias', { order: ['team_id', 'alias'] }),
     selectAll<VenueRow>(db, 'venues', 'id, name, tz'),
-    selectAll<AliasRow>(db, 'venue_aliases', 'venue_id, alias'),
+    selectAll<AliasRow>(db, 'venue_aliases', 'venue_id, alias', { order: ['venue_id', 'alias'] }),
   ]);
   const ta = new Map<string, string[]>();
   for (const a of teamAliases) ta.set(a.team_id!, [...(ta.get(a.team_id!) ?? []), a.alias]);
