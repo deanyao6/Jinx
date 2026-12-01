@@ -3,7 +3,7 @@
  *
  *   npx tsx ingest/src/ncaasoc/backfill.ts --sport ncaaws --from 2016 --to 2026   # history
  *   npx tsx ingest/src/ncaasoc/backfill.ts --sport ncaams --recent 3              # the daily job
- *   node scripts/ncaasoc-local.mjs --from 2016 --to 2026                          # both, into local
+ *   node scripts/ncaasoc-local.mjs --from 2016 --to 2026 --max-mb 398             # both, into local, stopping before 398 MB
  *
  * One ESPN board a day (a range answers 400), cached for good once a week old. Coverage is real
  * from 2025 only (docs/verification.md: about a quarter of the matches before, though every
@@ -16,6 +16,8 @@
  * the last `--settle-days` (default 14) go through process_game_final, so records and Going
  * entries move; history has nobody waiting on it. Never fetches detail: there is none.
  */
+import { execFileSync } from 'node:child_process';
+
 import { COLLEGE_SOCCER_PROVIDER, type CollegeSoccerSport } from '@jinx/core';
 
 import {
@@ -35,6 +37,30 @@ import { missingTeams, outsideTeamRow, planGames, uniqueAbbreviations } from './
 import { divisionOneTeams } from './teams.js';
 
 const FIRST_SEASON = 2016;
+
+/**
+ * `--max-mb N` stops the load before the database passes N megabytes (session I's ceiling for the
+ * college load on local). It reads the size with psql through SUPABASE_DB_URL, which
+ * scripts/ncaasoc-local.mjs sets; without that URL the flag refuses to run rather than guess.
+ */
+function databaseMb(): number {
+  const url = process.env['SUPABASE_DB_URL'];
+  if (!url) throw new Error('--max-mb needs SUPABASE_DB_URL (scripts/ncaasoc-local.mjs sets it)');
+  const out = execFileSync('psql', [url, '-Atc', 'select pg_database_size(current_database())'], {
+    encoding: 'utf8',
+  });
+  return Number(out.trim()) / 1024 / 1024;
+}
+
+function checkSize(maxMb: number | null, where: string): void {
+  if (maxMb == null) return;
+  const mb = databaseMb();
+  if (mb >= maxMb)
+    throw new Error(
+      `Stopped at ${where}: the database is ${mb.toFixed(1)} MB, the ceiling ${maxMb} MB`,
+    );
+  console.log(`size ${mb.toFixed(1)} MB of ${maxMb} (${where})`);
+}
 const DAY = 86_400_000;
 
 function num(name: string): number | null {
@@ -66,6 +92,8 @@ async function run(sport: CollegeSoccerSport) {
   const force = process.argv.includes('--force');
   const settleDays = num('settle-days') ?? 14;
   const recent = num('recent');
+  const maxMb = num('max-mb');
+  checkSize(maxMb, 'the start');
   const nowMs = Date.now();
 
   // Which seasons, and which days of them: the whole season, or the daily job's window.
@@ -133,12 +161,14 @@ async function run(sport: CollegeSoccerSport) {
 
       const cup = cupMap(readCupFile(season)?.[sport]);
       const games = planGames(sport, events, cup);
-      for (let i = 0; i < games.length; i += 500)
+      for (let i = 0; i < games.length; i += 500) {
+        checkSize(maxMb, `${key}, before rows ${i} to ${i + 499}`);
         await upsertGames(db, games.slice(i, i + 500), {
           teamMap,
           venueMaps,
           venueLookup: sport,
         });
+      }
 
       // Recent finals refresh records and flip Going entries.
       let settled = 0;

@@ -19,6 +19,7 @@ const result = spawnSync(process.execPath, ['--import', 'tsx', script, ...args],
     ...process.env,
     SUPABASE_URL: status.API_URL,
     SUPABASE_SERVICE_ROLE_KEY: status.SERVICE_ROLE_KEY,
+    SUPABASE_DB_URL: status.DB_URL,
   },
 });
 process.exitCode = result.status ?? 1;
