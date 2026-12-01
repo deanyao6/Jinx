@@ -1338,3 +1338,120 @@ placed them into **1,556 rows**:
   supplies it only where it placed the venue. The `new_state` badge treats null as never new.
 - Checked on local after the load: Ohio State plays at Ohio Stadium and the Schottenstein Center,
   Temple at Lincoln Financial Field, Illinois at Memorial Stadium (Gies) in Champaign.
+
+## College football (session A) — VERIFIED 2026-11-29
+
+Every VERIFY item of `docs/prompts/college/01_football.md`, checked from this laptop with Node
+`fetch` and Python over the release files. Fixtures: `ingest/fixtures/ncaaf/` (ten real ESPN
+summaries, one single-event scoreboard response, a roster sample, a sample of the 2024 bulk
+schedule, and every distinct postseason note of 2001 to 2025). **Nothing here was run against
+a database**: Docker was off (CLAUDE.md, "Docker stays off"); the per-season row counts and
+the database size are the batched run's to record.
+
+**Bulk schedules: sportsdataverse `cfb_schedules_{season}.csv.gz`** (2001 to 2026, read with
+`csv` over the gz, a game kept when `home_division` or `away_division` is `fbs` or `fcs`):
+
+| Fact | Found |
+|---|---|
+| Games with a Division I side | 709 (2001), 772 (2002), 1,338 (2003), about 1,300 to 1,620 through 2019, 850 (2020), 1,570 (2021), 1,598, 1,603, 1,670 (2024), 1,687 (2025), 1,638 so far in 2026 |
+| FCS coverage | **None in 2001 and 2002**: no game between two FCS teams (498 in 2003). The backfill reads 2002 from ESPN's scoreboard (`groups=80` and `81`, one cached request a day and group) |
+| Ties | None. Six rows are `completed = true` at 0-0 with an empty status (401421096 in 2022, 401539982 in 2023, 401637161, 401638341, 401638672 and 401655664 in 2024); all six are `STATUS_CANCELED` on ESPN's summary. One more 2024 row says `STATUS_CANCELED` itself. A completed 0-0 is stored as cancelled and kept; a completed game level at any other score stops the backfill |
+| Postseason | `season_type = postseason` covers bowls, the CFP, the FCS semifinals and final only. **The FCS first round, second round and quarterfinals, and every conference championship, are `regular`**, with the round in `notes`. The note decides, never the type |
+| Postseason notes | 286 distinct notes, sponsor and all, in two cases ("ALLSTATE SUGAR BOWL - CFP SEMIFINAL", "CFP Semifinal at the Allstate Sugar Bowl"). `parseNcaafPostseason` names all 286 (test `postseason.test.ts` walks the list). 20 to 32 postseason games a season before 2010 and up to 14 from 2013 to 2021 have no note; the backfill takes it from the game's ESPN event |
+| Sponsor changes | A bowl keeps one lineage key through its names (Capital One Bowl and Cheez-It Citrus Bowl are `citrus`; Outback and ReliaQuest are `reliaquest`). **"Cheez-It Bowl" was the Phoenix bowl in 2018 and 2019 and the Orlando bowl from 2020 to 2022**, so a lineage can depend on the season |
+| AP rank per game | `home_rank`, `away_rank` from 2004 (243 to 290 games a season, 200 in 2020), none 2001 to 2003. **In a playoff game the column holds the seed**: the 2024 first round reads 5 against 12, 8 against 9, and `playoff_home_seed` agrees. ESPN's `curatedRank` does the same (Ohio State is 8 in the 2025 Rose Bowl, its seed; it was ranked 6th) |
+| Venue | `venue_id` (ESPN's) is missing on 56 to 286 Division I games a season before 2014 and on 0 to 2 after; the backfill takes it from the ESPN event |
+| Attendance | Present on about 55% of rows before 2024 and 97% from 2024 |
+
+**ESPN's summary** (`summary?event=`), read for logged games only:
+
+- `scoringPlays[]` joins to `drives.previous[].plays[]` by play id. From about 2014 a touchdown
+  and its try are one scoring play worded "Jeremiah Smith 45 Yd pass from Will Howard (Jayden
+  Fielding Kick)"; before that the try is its own row and the summary names nobody ("Texas rush
+  for a touchdown."), so the scorer is read from the play's own sentence.
+- **The score printed on a scoring row is not always the score after that play.** The 2024
+  Celebration Bowl (401677076) prints 28-7 on the touchdown that made it 21-7 and lists the
+  touchdown that made it 28-7 with no change. The parser adds each play's own points to its
+  own team and accepts that reading when it reaches the final and the regulation linescore;
+  otherwise it falls back to the printed scores when they are a legal sequence (older games,
+  where a row silently includes the extra point).
+- **Some lists cannot be read at all.** The 2024 eight-overtime Georgia Tech at Georgia game
+  (401628439) lists a touchdown that never happened, lacks one that did, and its plays read
+  42-50 in a game that ended 44-42. Neither reading reaches the regulation score, so the game
+  keeps its score, box score and game-level moments (overtime, eight overtimes) and gets no
+  scoring timeline and no Relive. `ncaafDetailProblems` says so in the ingest log.
+- Periods: overtime is numbered 5 and up and the plays can skip periods; the count of periods
+  played is the length of the header's linescores (12 for eight overtimes).
+- Wall clocks (`wallclock` on each play) and `winprobability[]` exist from about 2014 to 2016
+  on and not before (none in the 2006 Rose Bowl, the 2010 Iron Bowl or the 2013 Kick Six).
+  Three quirks, each handled: the quarter's closing marker carries a stale time (the 2024
+  Michigan at Ohio State marker has the kickoff's), so the first quarter ends at the earliest
+  stamp of the second; some plays are stamped a calendar day early (2024 Miami at Cal); and
+  midnight UTC to the second is a placeholder.
+- The box score names players the play text spells differently ("Cameron Newton" and "Cam
+  Newton", "Andres" and "Andy Borregales"); the scorer is matched by first initial and surname
+  within the team when the full name fails.
+- The score always comes from the header (or the game row), never from the box score or from
+  summing scoring plays.
+
+**ESPN's scoreboard for one event**: `scoreboard/{eventId}` answers the single event, about
+16 KB, with the day's board's shape (the full FBS board for 2024-11-30 is 806 KB and the
+summary 412 KB). It is what the phone polls (`features/live/feeds.ts`, D6). **Not seen with a
+game under way**: checked against a final only, so the in-progress status names and
+`situation.lastPlay` are read with the NFL parser on the strength of the shared shape.
+
+**ESPN's core plays** (`sports.core.api.espn.com/.../events/{id}/competitions/{id}/plays?limit=1000`):
+one page, every play with `scoringPlay`, `scoreValue` and the running score. It is the
+independent source `ingest/src/verify/relive.ts` checks five football stories against.
+
+**Rosters**: `teams/{id}/roster` groups athletes by unit (`offense` 47, `defense` 46,
+`specialTeam` 7 for Ohio State, plus `injuredReserveOrOut`, `suspended`, `practiceSquad`),
+each with `items`.
+
+**From a GitHub runner**: the foundation's probe (run 46319808775) reached
+`site.api.espn.com`, `sports.core.api.espn.com` and the sportsdataverse release assets. The
+football scripts themselves have not run on a runner: the workflow
+(`.github/workflows/college-football.yml`) is off until hosted has the migrations.
+
+## College football honors and superstars (session A) — SOURCED 2026-11-29
+
+`seed/ncaaf_awards.json`, 306 rows for 2016 to 2025: the Heisman winner (10), the other
+finalists at the ceremony (29) and consensus All-Americans (267), each with ESPN's athlete id
+and the page it was read from. `npx tsx ingest/src/ncaaf/honors.ts --check` passes. Compiled by
+a research agent and checked afterwards; **Dean should skim it**, as he did the NFL file.
+
+- **Sources.** Consensus All-Americans: the "Consensus All-Americans" table of Wikipedia's
+  `YYYY All-America college football team` page, cross-checked against Wikipedia's consensus
+  navbox for all ten years. Winners: heisman.com's winner pages. Finalists: heisman.com for
+  2016 to 2020, 2022 and 2025; for 2021, 2023 and 2024 a Sportskeeda year-by-year table (no
+  heisman.com post names all of them), and every finalist set equals the top of that year's
+  vote table on Wikipedia.
+- **The id is the college id, which is not always the NFL id.** For a player who enrolled before
+  about 2014, ESPN's college box scores use an older id: Baker Mayfield is `550373` in a college
+  box score and `3052587` in the NFL. 20 rows of 2016 and 2017 and 12 of the 20 transcendent
+  players are on the college id, each found in a real box score or season roster and confirmed
+  by `athlete.proAthlete.id` on the college record. Newer players have one id.
+- **Checked independently against this repo's own fixtures**: 20 ids in the two files appear in
+  the box scores under `ingest/fixtures/`, and every one carries the same name there (Reggie
+  Bush `145158`, Vince Young `135107` and Matt Leinart `120511` in the 2006 Rose Bowl, Cam
+  Newton `232016` in the 2010 Iron Bowl, Cam Ward, Fernando Mendoza, Jeremiah Smith and others
+  in 2024). No name in the files appears in a fixture under a different id.
+- **Three players on weaker evidence** (four rows; delete them to be strict): Cody O'Connell,
+  Washington State, 2016 and 2017 (`550638`; ESPN has a second record, `4055183`, and a lineman
+  is in no box score); Graham Nicholson, Miami (OH), 2023 (`4880212`; his profile now says
+  Alabama, where he transferred); J. R. Reed, Georgia, 2019 (`3917012`; another J.R. Reed,
+  `5654`, played at South Florida).
+- **Names.** The file keeps the name the honor was given under; ESPN spells a few differently
+  (Kentucky's Josh Allen is "Josh Hines-Allen", `3915239`). A player already in `players` keeps
+  the name the detail pipeline gave him.
+- **Endpoints used for the ids**: `site.web.api.espn.com/apis/common/v3/search?query=&type=player`,
+  `site.web.api.espn.com/apis/search/v2?query=&type=player` where the first found nobody (23
+  rows), `.../common/v3/sports/football/college-football/athletes/{id}` and the NFL equivalent
+  to confirm name and school, and team schedules, summaries and season rosters for the older ids.
+
+`seed/franchise_players.json` gained 20 college football rows in the transcendent tier (Tebow,
+Bush, Young, Newton, Manziel, Jackson, Mayfield, Burrow, Caleb Williams, Travis Hunter, Leinart,
+Griffin, Winston, Mariota, Henry, Watson, Tagovailoa, Lawrence, DeVonta Smith, Suh), each with
+its college id pinned and the seasons he played for that school from his Wikipedia article.
+`ingest/src/famous/franchise.ts` refuses a college row without an id, so no name is ever looked
+up on a host a runner might not reach. **Dean owns this list**: it is a first draft.

@@ -8,6 +8,8 @@
 
 **ESPN** supplies NBA historical schedules and venues, in-game win probability, MLS schedules, results and venues, and live NFL scores. ESPN is a trademark of ESPN, Inc. Used for personal, non-commercial purposes. Jinx is not affiliated with, endorsed by, or sponsored by ESPN.
 
+**College football game data** comes from two sources. Schedules, results, rankings and attendance come from sportsdataverse-data (github.com/sportsdataverse/sportsdataverse-data), licensed under the MIT License. Scores for the current season, game detail, in-game win probability, rosters and live state come from ESPN's college football services. Jinx is not affiliated with, endorsed by, or sponsored by any college, university, conference, bowl game or collegiate athletic association. Schools, conferences and bowls appear by name as plain text for identification only; no logos, wordmarks or other marks are used.
+
 **MLS game data** comes from ESPN's soccer scoreboard service. Jinx is not affiliated with, endorsed by, or sponsored by Major League Soccer or any of its clubs.
 
 Team and league names appear as plain text for identification only. No logos, wordmarks, or other marks are used. Team colors are the clubs' published colors, adjusted for contrast.

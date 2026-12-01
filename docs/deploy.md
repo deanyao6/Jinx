@@ -416,3 +416,25 @@ Run that in GitHub to prove runner access, then verify hosted schema/reference r
 setting repository variable `MLS_INGEST_ENABLED=true`. Both scheduled and manual syncs stay
 gated until then. No Supabase MLS cron is installed. 2027+ stops intentionally until season
 identity is verified. App release still needs simulator validation and the ordinary EAS flow.
+
+### College football (session A, 2026-11-29)
+
+`.github/workflows/college-football.yml` runs daily at 09:20 UTC and every two hours on
+Saturdays in season, and does nothing until the repository variable
+`COLLEGE_FOOTBALL_INGEST_ENABLED` is `true`. Set it only after the college migrations are on
+hosted and the backfill from 2016 has run there (docs/prompts/college/README.md section 7):
+
+```bash
+set -a; . /tmp/hosted.env; set +a
+npx tsx ingest/src/ncaaf/backfill.ts --from 2016 --to 2026
+npx tsx ingest/src/ncaaf/rosters.ts
+npx tsx ingest/src/ncaaf/honors.ts
+npx tsx ingest/src/elo/run.ts --sport ncaaf
+npx tsx ingest/src/famous/curated.ts
+```
+
+Each step of the workflow is isolated: a failed step does not skip the ones after it, and the
+run fails at the end if any did. Costs nothing: ESPN's and sportsdataverse's endpoints are
+keyless, about 20 requests on a weekday and about 300 on the daily run (the rosters).
+`parse-ticket` needs a redeploy for the sport enum. No Edge Function reads a college feed:
+Supabase's egress cannot reach ESPN (STATE.md section 3), so live state is the phone's.

@@ -8,6 +8,8 @@
  *   NBA: K = 8, home_adv = 50, regress 1/3 toward 1500 at each new season, margin-of-victory
  *        multiplier. The brief's starting point (K = 20, home_adv = 100, 1/4, no multiplier)
  *        scored 0.638 over 2016-2025; a 150-point grid found this at 0.624 (docs/elo-backtest.md).
+ *   College football: K = 35, home_adv = 55, regress 1/3 toward the conference's mean, margin
+ *        multiplier, FCS teams start 400 below FBS (docs/elo-backtest.md).
  *   Neutral-site games use home_adv = 0.
  */
 import type { Sport } from './types.js';
@@ -37,7 +39,11 @@ export const ELO_PARAMS: Record<BinaryEloSport, EloParams> = {
   mlb: { k: 4, homeAdv: 24, seasonRegression: 1 / 3, base: 1500, movMultiplier: false },
   nfl: { k: 20, homeAdv: 48, seasonRegression: 1 / 3, base: 1505, movMultiplier: true },
   nba: { k: 8, homeAdv: 50, seasonRegression: 1 / 3, base: 1500, movMultiplier: true },
-  ncaaf: PENDING_ELO('A'),
+  // College football, fitted 2026-11-29 on 2003-2025 (docs/elo-backtest.md): log loss 0.5197 over
+  // 14,555 games between Division I sides from 2016, against 0.5321 for the brief's start and
+  // 0.6730 for the home side's base rate. It also needs where a team starts and what it
+  // regresses toward (`groupOf`, `startRating`; ingest/src/ncaaf/elo.ts holds the shape).
+  ncaaf: { k: 35, homeAdv: 55, seasonRegression: 1 / 3, base: 1500, movMultiplier: true },
   ncaamb: PENDING_ELO('B'),
   ncaawb: PENDING_ELO('B'),
 };
@@ -96,6 +102,47 @@ export interface RunEloOptions {
   initialRatings?: Map<string, number>;
   /** Season of the seed ratings, so the first season boundary regresses correctly. */
   initialSeason?: number;
+  /**
+   * College: the group a team regresses toward between seasons (its conference that season)
+   * instead of the sport's base, so the SEC does not drift back to the Sun Belt every winter.
+   * Null leaves the team regressing toward its own starting rating.
+   */
+  groupOf?: (teamId: string, season: number) => string | null;
+  /** College: where a team starts the first time it is seen (FCS below FBS, lower divisions below that). */
+  startRating?: (teamId: string, season: number) => number;
+}
+
+/**
+ * The season boundary. Without `groupOf` every rating moves toward the base, as it always has.
+ * With it, each team moves toward the mean of the teams sharing its group in the new season.
+ */
+function regressAll(
+  ratings: Map<string, number>,
+  params: EloParams,
+  season: number,
+  opts: RunEloOptions,
+): void {
+  if (!opts.groupOf) {
+    for (const [team, r] of ratings) ratings.set(team, regressForNewSeason(r, params));
+    return;
+  }
+  const sums = new Map<string, { total: number; n: number }>();
+  const groups = new Map<string, string | null>();
+  for (const [team, r] of ratings) {
+    const g = opts.groupOf(team, season);
+    groups.set(team, g);
+    if (g == null) continue;
+    const s = sums.get(g) ?? { total: 0, n: 0 };
+    s.total += r;
+    s.n += 1;
+    sums.set(g, s);
+  }
+  for (const [team, r] of ratings) {
+    const g = groups.get(team);
+    const s = g != null ? sums.get(g) : undefined;
+    const target = s ? s.total / s.n : (opts.startRating?.(team, season) ?? params.base);
+    ratings.set(team, r + (target - r) * params.seasonRegression);
+  }
 }
 
 /**
@@ -116,13 +163,14 @@ export function runElo(games: EloGameInput[], params: EloParams, opts: RunEloOpt
   );
 
   for (const g of sorted) {
-    if (currentSeason !== null && g.season !== currentSeason) {
-      for (const [team, r] of ratings) ratings.set(team, regressForNewSeason(r, params));
-    }
+    if (currentSeason !== null && g.season !== currentSeason)
+      regressAll(ratings, params, g.season, opts);
     currentSeason = g.season;
 
-    const home = ratings.get(g.homeTeamId) ?? params.base;
-    const away = ratings.get(g.awayTeamId) ?? params.base;
+    const home =
+      ratings.get(g.homeTeamId) ?? opts.startRating?.(g.homeTeamId, g.season) ?? params.base;
+    const away =
+      ratings.get(g.awayTeamId) ?? opts.startRating?.(g.awayTeamId, g.season) ?? params.base;
     const adv = g.isNeutralSite ? 0 : params.homeAdv;
     const p = homeWinProbability(home, away, adv);
     results.push({ id: g.id, homeWinProb: p, homeEloPre: home, awayEloPre: away });

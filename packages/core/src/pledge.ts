@@ -78,11 +78,10 @@ export const LOCK_RULES: Record<
   // The first goal or halftime locks; kick-offs run about 13 minutes late, so the estimate is a
   // quarter of an hour. Live state comes from the phone (features/live/feeds.ts).
   mls: { estimateMinutes: 15, firstScoreLocks: true, live: true },
+  // College football: the first score or the end of the first quarter, whichever comes first
+  // (01_football.md section 2). Live state comes from the phone (ESPN's college scoreboard, D6).
+  ncaaf: { estimateMinutes: 12, firstScoreLocks: true, live: true },
   // Pending: each owning session writes the real rule and its pledge.test.ts cases.
-  ncaaf: pending(
-    { estimateMinutes: 12, firstScoreLocks: true, live: false },
-    'filled by session A',
-  ),
   ncaamb: pending(
     { estimateMinutes: 30, firstScoreLocks: false, live: false },
     'filled by session B',
@@ -217,6 +216,36 @@ function nbaTrueLock(plays: NbaPlay[]): TrueLock {
   return { at: last.timeActual, reliable: true, reason: 'end_of_first' };
 }
 
+/**
+ * College football: the first score, or the end of the first quarter, whichever came first. ESPN's plays carry a wall clock from about 2014; an older game has none and stays valid.
+ */
+function ncaafTrueLock(plays: NflPlay[]): TrueLock {
+  let firstScore: string | null = null;
+  let firstScoreMissing = false;
+  for (const p of plays) {
+    if (p.homeScore > 0 || p.awayScore > 0) {
+      if (p.timeOfDay) firstScore = p.timeOfDay;
+      else firstScoreMissing = true;
+      break;
+    }
+  }
+  // ESPN stamps the quarter's closing marker with a stale time (the 2024 Michigan at Ohio State
+  // marker carries the kickoff's), so the quarter ends when the second quarter's first play is
+  // stamped: the earliest wall clock in the second quarter. That is late by a commercial
+  // break, which only ever favours the fan.
+  const second = plays.filter((p) => p.qtr === 2);
+  const stamps = second.map((p) => p.timeOfDay).filter((t): t is string => t != null);
+  const endOfFirst = stamps.length > 0 ? [...stamps].sort()[0]! : null;
+  const endOfFirstMissing = second.length > 0 && stamps.length === 0;
+  const candidates: { at: string; reason: TrueLock['reason'] }[] = [];
+  if (firstScore) candidates.push({ at: firstScore, reason: 'first_score' });
+  if (endOfFirst) candidates.push({ at: endOfFirst, reason: 'end_of_first' });
+  if (candidates.length === 0) return { at: null, reliable: false, reason: 'unknown' };
+  candidates.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const best = candidates[0]!;
+  return { at: best.at, reliable: !firstScoreMissing && !endOfFirstMissing, reason: best.reason };
+}
+
 /** Authoritative lock time from play-by-play (SPEC 6.5.1). */
 export function trueLock(detail: CanonicalGameDetail): TrueLock {
   switch (detail.plays.sport) {
@@ -228,6 +257,8 @@ export function trueLock(detail: CanonicalGameDetail): TrueLock {
       return nbaTrueLock(detail.plays.items);
     case 'mls':
       return mlsTrueLock(detail.plays.items);
+    case 'ncaaf':
+      return ncaafTrueLock(detail.plays.items);
   }
 }
 

@@ -19,7 +19,9 @@ export type PieceKind =
   | 'sneaker'
   | 'towel'
   | 'soccerBall'
-  | 'scarf';
+  | 'scarf'
+  | 'pennant'
+  | 'megaphone';
 
 export type EggSport = {
   /**
@@ -68,6 +70,14 @@ export const EGG_SPORTS: Readonly<Record<string, EggSport>> = {
     lateFrom: 4,
     signatureBreak: { name: 'Halftime', periods: [2], states: ['halftime'] },
     pieces: ['basketball', 'sneaker', 'towel'],
+  },
+  ncaaf: {
+    // The phone reads ESPN's college scoreboard for the one event (features/live/feeds.ts).
+    // College has no two-minute warning; the signature break is halftime, when the band plays.
+    liveFeed: true,
+    lateFrom: 4,
+    signatureBreak: { name: 'Halftime', periods: [2], states: ['halftime'] },
+    pieces: ['football', 'pennant', 'megaphone'],
   },
   mls: {
     // The phone reads ESPN's summary itself. Halves are periods; the second half is late.

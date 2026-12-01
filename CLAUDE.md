@@ -210,6 +210,13 @@ npx tsx ingest/src/college/crosscheck.ts                   # conference membersh
 npx tsx ingest/src/college/venues.ts && python3 seed/scripts/college_venues.py   # collect every college venue since 2016, then geocode into seed/college_venues.json
 node scripts/design/college-palettes.mjs [--check]        # one palette per school from ESPN colours, tuned to 4.5:1
 node scripts/college-local.mjs                             # load all of the above into the LOCAL database (ingest/src/college/load.ts; idempotent)
+npx tsx ingest/src/ncaaf/backfill.ts --from 2002 --to 2026 [--force]  # college football schedules + finals: bulk files by season, ESPN for 2002 and for what a file lacks (resumable)
+npx tsx ingest/src/ncaaf/backfill.ts --recent 3 --ahead 14  # the daily refresh: ESPN's board only
+npx tsx ingest/src/ncaaf/detail.ts --queue                 # college football detail + Relive from ESPN's summary for queued games (--events ids, --attended [--rebuild])
+npx tsx ingest/src/ncaaf/rosters.ts                        # college football current rosters (ESPN, one request a team) into team_rosters
+npx tsx ingest/src/ncaaf/honors.ts [--check]               # Heisman, finalists and consensus All-Americans from seed/ncaaf_awards.json
+npx tsx ingest/src/ncaaf/elo_sweep.ts                      # college football Elo grid from the bulk files, no database (docs/elo-backtest.md)
+npx tsx ingest/src/elo/run.ts --sport ncaaf                # college football Elo: conference-mean regression, FCS starts below FBS
 ```
 
 ## Conventions

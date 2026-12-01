@@ -123,6 +123,11 @@ const LOCK_STEP: Readonly<Record<string, { time: string; text: string; minutes: 
     text: 'Picks lock at the first score or 10:00 in the 1st quarter.',
     minutes: 12,
   },
+  ncaaf: {
+    time: 'End of Q1',
+    text: 'Picks lock at the first score or the end of the 1st quarter, whichever comes first.',
+    minutes: 12,
+  },
   nba: {
     time: 'End of Q1',
     text: 'Picks lock at the end of the 1st quarter.',
