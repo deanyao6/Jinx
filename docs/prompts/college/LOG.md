@@ -631,3 +631,8 @@ Seams to handle at merge (I):
 - ncaams: 401932617, Indiana 3-2 Washington (2026 College Cup), logged through the same insert after the simulator was shut down. It counts, with no side because Indiana isn't a favorite, and it's queued for detail. The user reads back 8 attendances across all five college sports.
 - Observations, not merge findings: kickoff times show in the device's zone for every sport (formatGameTime, existing behavior, pros included). The game page shows "POSTSEASON" but not postseason_note ("College Cup, first round"); a follow-up for the game-page owner.
 - Metro stopped, and F's simulator shut down.
+
+## 2026-12-01: main is college (jinx-71, on Dean's instruction given to it directly)
+- jinx-71 fast-forwarded main to 22ce819 and added f45bc1f: curated.ts and franchise.ts keep to the sports the database's sports table has (ingest/src/famous/knownSports.ts, with a test), so hosted's daily job doesn't refuse the college rows in the seeds. This was done before Dean read I's report, which I had asked for; it isn't reverted, since that would need a force push and that is Dean's call.
+- Verified by I: CI on main f45bc1f is green in all three jobs (pgTAP 992). Only CI runs on a push to main; there is no automatic EAS or OTA. The scheduled jobs that run main's code on hosted are checked against a hosted database without the college migrations: the pro providers set none of the new game columns, so rows.ts writes the same keys as before; the scripts that read college tables run only from the gated college workflows; pro selectAll reads use tables with id; the famous and franchise loaders are guarded.
+- Still nothing on hosted, and nothing deleted.
