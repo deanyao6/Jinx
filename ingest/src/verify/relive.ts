@@ -653,6 +653,19 @@ async function checkNcaab(
 }
 
 async function main() {
+  // `--only ncaab` runs the college basketball arm alone (a session's own slot).
+  if (
+    process.argv.includes('--only') &&
+    process.argv[process.argv.indexOf('--only') + 1] === 'ncaab'
+  ) {
+    const db = createDb();
+    for (const sport of ['ncaamb', 'ncaawb'] as const)
+      for (const id of NCAAB[sport]) await checkNcaab(db, sport, id);
+    console.log(
+      problems.length === 0 ? '\nall 10 games check out' : `\n${problems.length} problem(s)`,
+    );
+    process.exit(problems.length === 0 ? 0 : 1);
+  }
   const client = new MlbClient();
   console.log('MLB, story vs the game feed');
   for (const pk of MLB) await checkMlb(client, pk);
