@@ -178,8 +178,27 @@ export interface StepCandidate {
 /** Why a scoring row was kept as a step. Ranked: a lower number is dropped first under the cap. */
 export type StepReason = 'final_score' | 'late' | 'lead_change' | 'period_end' | 'tie';
 
-export function stepReason(c: StepCandidate): StepReason | null {
-  const overtime = c.event.period > REGULATION_PERIODS;
+/**
+ * What the step rule needs to know about a game's format. The NBA's is the default; college
+ * basketball passes its own (two halves or four quarters, providers/ncaab/relive.ts).
+ */
+export interface StoryShape {
+  regulationPeriods: number;
+  secondsLeft: (period: number, periodSecondsRemaining: number | null) => number;
+  label: (period: number) => string;
+}
+
+export const NBA_STORY_SHAPE: StoryShape = {
+  regulationPeriods: REGULATION_PERIODS,
+  secondsLeft: secondsLeftInGame,
+  label: nbaPeriodLabel,
+};
+
+export function stepReason(
+  c: StepCandidate,
+  regulationPeriods: number = REGULATION_PERIODS,
+): StepReason | null {
+  const overtime = c.event.period > regulationPeriods;
   if (overtime || c.secondsLeft <= LATE_SECONDS) return 'late';
   const beforeSign = Math.sign(c.leadBefore);
   const afterSign = Math.sign(c.leadAfter);
@@ -200,6 +219,7 @@ const RANK: Record<StepReason, number> = {
 /** The rows the rule keeps, in game order, at most MAX_STEPS. */
 export function selectStepRows(
   rows: readonly ScoringEvent[],
+  shape: StoryShape = NBA_STORY_SHAPE,
 ): { event: ScoringEvent; reason: StepReason }[] {
   const candidates: StepCandidate[] = [];
   rows.forEach((event, i) => {
@@ -207,14 +227,14 @@ export function selectStepRows(
     const next = rows[i + 1];
     candidates.push({
       event,
-      secondsLeft: secondsLeftInGame(event.period, clockToSeconds(event.clock)),
+      secondsLeft: shape.secondsLeft(event.period, clockToSeconds(event.clock)),
       leadBefore: prev ? prev.homeScore - prev.awayScore : 0,
       leadAfter: event.homeScore - event.awayScore,
       lastOfPeriod: next == null || next.period !== event.period,
     });
   });
   let kept = candidates
-    .map((c) => ({ event: c.event, reason: stepReason(c) }))
+    .map((c) => ({ event: c.event, reason: stepReason(c, shape.regulationPeriods) }))
     .filter((c): c is { event: ScoringEvent; reason: StepReason } => c.reason != null);
   if (kept.length > 0) kept[kept.length - 1]!.reason = 'final_score';
   while (kept.length > MAX_STEPS) {
@@ -238,6 +258,7 @@ export function buildNbaStorySteps(
   points: readonly WpPoint[],
   final: { awayScore: number; homeScore: number; awayName: string; homeName: string },
   pointFor: (event: ScoringEvent, index: number) => number,
+  shape: StoryShape = NBA_STORY_SHAPE,
 ): NbaStoryStep[] {
   const steps: NbaStoryStep[] = [];
   const first = points[0];
@@ -256,7 +277,7 @@ export function buildNbaStorySteps(
   });
   const indexOf = new Map<ScoringEvent, number>();
   rows.forEach((r, i) => indexOf.set(r, i));
-  for (const { event } of selectStepRows(rows)) {
+  for (const { event } of selectStepRows(rows, shape)) {
     const text = event.description.trim();
     if (!text) continue;
     steps.push({
@@ -264,7 +285,7 @@ export function buildNbaStorySteps(
       wpSeq: pointFor(event, indexOf.get(event) ?? 0),
       awayScore: event.awayScore,
       homeScore: event.homeScore,
-      label: nbaPeriodLabel(event.period),
+      label: shape.label(event.period),
       text,
       kind: event.kind ?? null,
       scorerProviderId: event.scorerProviderId ?? null,

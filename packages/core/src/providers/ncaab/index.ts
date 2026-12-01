@@ -6,3 +6,4 @@ export * from './detail.js';
 export * from './lock.js';
 export * from './games.js';
 export * from './live.js';
+export * from './relive.js';
