@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { createDb, selectAll, upsertRows } from '../db.js';
 
 import type { ConferenceRow, SchoolRow, TeamRow, TeamSeasonsFile } from './reference.js';
+import { planVenueIds, type DbVenueIds } from './venueIds.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const read = async <T>(f: string): Promise<T> =>
@@ -51,17 +52,8 @@ interface PaletteSeed {
   source: string;
 }
 
-function mergeIds(
-  a: Record<string, unknown>,
-  b: Record<string, string[]>,
-): Record<string, unknown> {
-  const out: Record<string, unknown> = { ...a };
-  for (const [k, ids] of Object.entries(b)) {
-    const have = Array.isArray(out[k]) ? (out[k] as unknown[]).map(String) : [];
-    out[k] = [...new Set([...have, ...ids])].sort();
-  }
-  return out;
-}
+const sortKeys = (o: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
 
 export async function load(log: (s: string) => void = console.log): Promise<void> {
   const db = createDb();
@@ -126,24 +118,30 @@ export async function load(log: (s: string) => void = console.log): Promise<void
   await upsertRows(db, 'school_aliases', aliasRows, 'school_id,alias', { ignoreDuplicates: true });
   log(`school aliases: ${aliasRows.length}`);
 
-  // Venues: college ids join a pro venue's row; the rest are new rows.
-  const existing = await selectAll<{
-    id: string;
-    key: string;
-    provider_ids: Record<string, unknown>;
-  }>(db, 'venues', 'id, key, provider_ids');
+  // Venues: college ids join a pro venue's row; the rest are new rows. The seed decides which
+  // row holds each college ESPN id (venueIds.ts): an id it moved leaves the old row, and that
+  // row's games of the sport follow it, so a rerun of the geocoder never leaves an id on two
+  // rows or games on the wrong building (session I, finding 22).
+  const existing = await selectAll<DbVenueIds>(db, 'venues', 'id, key, provider_ids');
+  const plan = planVenueIds(venues, existing);
   const byKey = new Map(existing.map((v) => [v.key, v]));
   const merged = venues.filter((v) => v.merge_into);
-  for (const v of merged) {
-    const row = byKey.get(v.merge_into!);
-    if (!row) throw new Error(`college venue merges into unknown venue "${v.merge_into}"`);
-    const { error } = await db
-      .from('venues')
-      .update({ provider_ids: mergeIds(row.provider_ids, v.provider_ids) })
-      .eq('id', row.id);
-    if (error) throw new Error(`venue ${row.key}: ${error.message}`);
-  }
+  for (const key of new Set(merged.map((v) => v.merge_into!)))
+    if (!byKey.has(key)) throw new Error(`college venue merges into unknown venue "${key}"`);
   const fresh = venues.filter((v) => !v.merge_into);
+  const freshKeys = new Set(fresh.map((v) => v.key));
+  // Rows outside the seed's own (pro venues, rows that left the seed) first, so an id is off its
+  // old row before its new one claims it.
+  let patched = 0;
+  for (const [key, ids] of plan.providerIds) {
+    const row = byKey.get(key);
+    if (!row || freshKeys.has(key)) continue;
+    if (JSON.stringify(sortKeys(row.provider_ids ?? {})) === JSON.stringify(sortKeys(ids)))
+      continue;
+    const { error } = await db.from('venues').update({ provider_ids: ids }).eq('id', row.id);
+    if (error) throw new Error(`venue ${key}: ${error.message}`);
+    patched++;
+  }
   await upsertRows(
     db,
     'venues',
@@ -158,36 +156,32 @@ export async function load(log: (s: string) => void = console.log): Promise<void
       tz: v.tz ?? null,
       elevation_ft: v.elevation_ft ?? null,
       geofence_m: v.geofence_m,
-      provider_ids: mergeIds(byKey.get(v.key)?.provider_ids ?? {}, v.provider_ids),
+      provider_ids: plan.providerIds.get(v.key) ?? v.provider_ids,
     })),
     'key',
   );
-  // A college venue an earlier load wrote under a key the seed no longer has (a rerun of the
-  // geocoder can rename or merge one) goes, when nothing refers to it.
-  const keep = new Set(fresh.map((v) => v.key));
-  const stale = (
-    await selectAll<{ id: string; key: string }>(db, 'venues', 'id, key', (q) =>
-      q.like('key', 'college-%'),
-    )
-  ).filter((v) => !keep.has(v.key));
-  let pruned = 0;
-  for (const v of stale) {
-    const used = await db.from('games').select('id').eq('venue_id', v.id).limit(1);
-    const home = await db.from('teams').select('id').eq('home_venue_id', v.id).limit(1);
-    if ((used.data ?? []).length || (home.data ?? []).length) continue;
-    await db.from('communities').delete().eq('venue_id', v.id);
-    const { error } = await db.from('venues').delete().eq('id', v.id);
-    if (error) throw new Error(`prune venue ${v.key}: ${error.message}`);
-    pruned++;
-  }
-  if (stale.length)
-    log(`venues: pruned ${pruned} of ${stale.length} no longer in the seed (the rest are in use)`);
   const venueId = new Map(
     (await selectAll<{ id: string; key: string }>(db, 'venues', 'id, key')).map((r) => [
       r.key,
       r.id,
     ]),
   );
+  for (const m of plan.moves) {
+    const to = venueId.get(m.toKey);
+    if (!to) throw new Error(`venue ${m.toKey} missing after load`);
+    const { data, error } = await db
+      .from('games')
+      .update({ venue_id: to })
+      .eq('venue_id', m.fromId)
+      .in('sport_id', [...m.sports])
+      .select('id');
+    if (error) throw new Error(`games ${m.fromKey} -> ${m.toKey}: ${error.message}`);
+    log(
+      `venues: ${m.field} moved ${m.fromKey} -> ${m.toKey}, ${(data ?? []).length} ${m.sports.join('/')} games`,
+    );
+  }
+  for (const a of plan.ambiguous) log(`venues: games left in place, ids went two ways: ${a}`);
+  log(`venues: ${patched} rows outside the seed had their college ESPN ids corrected`);
   const aliasesOut = venues.flatMap((v) => {
     const id = venueId.get(v.merge_into ?? v.key);
     return id ? v.aliases.map((alias) => ({ venue_id: id, alias })) : [];
@@ -220,6 +214,27 @@ export async function load(log: (s: string) => void = console.log): Promise<void
     })),
     'provider,provider_team_id',
   );
+  // A college venue an earlier load wrote under a key the seed no longer has (a rerun of the
+  // geocoder can rename or merge one) goes, when nothing refers to it: after the game moves
+  // above took its games and the team homes above stopped pointing at it.
+  const keep = new Set(fresh.map((v) => v.key));
+  const stale = (
+    await selectAll<{ id: string; key: string }>(db, 'venues', 'id, key', (q) =>
+      q.like('key', 'college-%'),
+    )
+  ).filter((v) => !keep.has(v.key));
+  let pruned = 0;
+  for (const v of stale) {
+    const used = await db.from('games').select('id').eq('venue_id', v.id).limit(1);
+    const home = await db.from('teams').select('id').eq('home_venue_id', v.id).limit(1);
+    if ((used.data ?? []).length || (home.data ?? []).length) continue;
+    await db.from('communities').delete().eq('venue_id', v.id);
+    const { error } = await db.from('venues').delete().eq('id', v.id);
+    if (error) throw new Error(`prune venue ${v.key}: ${error.message}`);
+    pruned++;
+  }
+  if (stale.length)
+    log(`venues: pruned ${pruned} of ${stale.length} no longer in the seed (the rest are in use)`);
   const collegeTeams = await selectAll<{
     id: string;
     provider: string;
