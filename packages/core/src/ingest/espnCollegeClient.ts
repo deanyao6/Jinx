@@ -89,13 +89,14 @@ export function refId(ref: string | undefined | null): string | null {
 /**
  * The school a soccer team belongs to. ESPN numbers soccer teams apart from football and
  * basketball, but a team's default logo URL carries the school's id
- * (`.../teamlogos/ncaa/500/194.png`). We read the number and never keep the URL.
+ * (`.../teamlogos/ncaa/500/194.png`), sometimes with a women's-mark suffix (Tennessee women's
+ * soccer is `2633_ncw.png`, the Lady Vols mark). We read the number and never keep the URL.
  */
 export function schoolIdFromLogo(
   logos: ReadonlyArray<{ href?: string }> | undefined,
 ): string | null {
   for (const l of logos ?? []) {
-    const m = /\/teamlogos\/ncaa\/500\/(\d+)\.png/.exec(l.href ?? '');
+    const m = /\/teamlogos\/ncaa\/500\/(\d+)(?:_[a-z]+)?\.png/.exec(l.href ?? '');
     if (m) return m[1]!;
   }
   return null;

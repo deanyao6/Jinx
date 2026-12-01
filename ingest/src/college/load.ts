@@ -4,6 +4,7 @@
  *
  *   node scripts/college-local.mjs                      # local, keys read from `supabase status`
  *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npx tsx ingest/src/college/load.ts   # hosted rollout
+ *   ... load.ts --prune-unused   # after the game backfills: drop unplaced venues no game used
  *
  * Order: conferences, schools, aliases, venues (new rows, and college ESPN ids merged into the
  * pro venues they share), teams with school and home venue, team seasons, palettes (one per
@@ -275,4 +276,34 @@ export async function load(log: (s: string) => void = console.log): Promise<void
   log('communities: seeded');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await load();
+/**
+ * After the game backfills: a college venue with no coordinates that no game uses goes (pgTAP
+ * 046, "no venue without coordinates is left without a game"). ESPN lists venues for games the
+ * backfills keep out (a Division II opponent's field: Burke-Tarr Stadium, Younts Stadium), and the
+ * seed cannot know which until the games are loaded. A team whose home it was loses that home;
+ * with no game there it was never visited. A placed venue stays whether used or not.
+ */
+export async function pruneUnused(db = createDb(), log = console.log): Promise<number> {
+  const unplaced = await selectAll<{ id: string; key: string }>(db, 'venues', 'id, key', (q) =>
+    q.like('key', 'college-%').is('lat', null),
+  );
+  let pruned = 0;
+  for (const v of unplaced) {
+    const used = await db.from('games').select('id').eq('venue_id', v.id).limit(1);
+    if (used.error) throw new Error(`games at ${v.key}: ${used.error.message}`);
+    if ((used.data ?? []).length) continue;
+    const homes = await db.from('teams').update({ home_venue_id: null }).eq('home_venue_id', v.id);
+    if (homes.error) throw new Error(`teams at ${v.key}: ${homes.error.message}`);
+    await db.from('communities').delete().eq('venue_id', v.id);
+    const { error } = await db.from('venues').delete().eq('id', v.id);
+    if (error) throw new Error(`prune venue ${v.key}: ${error.message}`);
+    pruned++;
+  }
+  log(`venues: pruned ${pruned} of ${unplaced.length} without coordinates (no game uses them)`);
+  return pruned;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  if (process.argv.includes('--prune-unused')) await pruneUnused();
+  else await load();
+}

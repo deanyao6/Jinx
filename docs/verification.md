@@ -1189,6 +1189,12 @@ football games have no venue at all (Miami at Florida, 2002-09-07, event 2225000
   with one `location` mismatch ("College of Charleston" against "Charleston"); the misses are
   non-D-I schools (Adrian, Bob Jones, Central Baptist). We read the number out of the URL and
   never store the URL.
+  Two more since (2026-12-01): Tennessee women's soccer's logo is `2633_ncw.png` (a women's
+  mark suffix), so the parser takes `{id}` with an optional `_suffix`; and Colorado College
+  (`2144`) is Division I in women's soccer only (Mountain West, team `20507`) and Division III
+  otherwise, so no FBS, FCS or basketball group lists it. `SOCCER_ONLY_SCHOOLS` in
+  `reference.ts` names it with its city, and the school row comes from the soccer team. Now
+  375 schools and 1,588 teams.
 - ESPN's `nickname` here equals `shortDisplayName` ("Miami OH", "Penn", "UConn"), and `name` is
   the mascot ("RedHawks"). `location` is the school ("Miami (OH)", "Pennsylvania", "UConn",
   "Ohio State"). The two Miamis are `2390` (Miami, the Hurricanes) and `193` (Miami (OH)).
@@ -1299,6 +1305,26 @@ reader that syncs one day at a time must not treat a match missing from its boar
 look the event up by id. A second loop captures it on 11-30 under `2026-11-30/usa.ncaa.m.1/`.
 
 ### College venues (session F, step 5) — PLACED 2026-11-30
+
+**Update, hand-checked overrides (2026-12-01).** `seed/college_venue_overrides.json` gives 61
+venues a coordinate before any geocoding: for each of the largest misses an article was chosen by
+hand for the building ESPN names (renamed ones under their current title: Tower Hill Arena is the
+O'Connell Center, Purcell Pavilion the Joyce Center, Jones AT&T Stadium now Galaxy Stadium) and its
+infobox coordinate read through the Wikipedia API, with the source URL on each row. HP Field House
+and Colonial Hall were left out: their articles are the whole complex or resort. The run also
+fixed two faults the overrides exposed: a city's first Nominatim hit was sometimes not the town
+("Davidson, NC" was Davidson County, "Bethlehem, PA" Belem in Brazil, "University Park, PA" a
+hamlet in Alabama), so the first hit in the named state that is not a county is used, which had
+kept Penn State, Lehigh, Colgate and Davidson's homes "1,000 km from campus"; and an arena within
+300 m of its school's stadium with a word in common merged into it (the O'Connell Center and
+Florida's stadium), so now only football and soccer rows merge. **Before, after: venues without
+coordinates 315, 248; their games 13,714, 4,587 (3.1% of 148,742); home venues without 44, 9;
+teams whose home has none 77, 17; teams with a home venue 1,397, 1,405.** What is left is mostly
+neutral sites abroad (Cancun, Nassau, Bimini, the Cayman Islands) and opponents' small fields.
+Pro venues that took college ids rose from 119 to 122 (Levi's Stadium, Choctaw Stadium and
+Children's Mercy Park for football, once placed). `load.ts --prune-unused`, run after the game
+backfills, drops a college venue with no coordinates that no game used (pgTAP 046): ESPN lists
+fields for games the backfills leave out.
 
 **Update, second pass (same day).** Session I asked for one more pass on the home venues: each
 unplaced home venue was searched on Wikipedia with its school's name and on Nominatim in the

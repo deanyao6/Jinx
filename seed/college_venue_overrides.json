@@ -1,0 +1,558 @@
+{
+  "_comment": [
+    "Hand-checked coordinates for college venues the geocoder could not place (session F, 2026-12-01), applied before it, keyed by ESPN's per-sport venue id.",
+    "Each article was chosen by hand for the building ESPN names (renamed buildings under their current title: Tower Hill Arena is the O'Connell Center, Purcell Pavilion the Joyce Center) and its infobox coordinate read from Wikipedia; each was checked against the venue's city by eye where Nominatim's city was wrong (Bethlehem PA, University Park PA).",
+    "Left out: a complex or resort coordinate for an arena inside it (HP Field House at ESPN Wide World of Sports, Colonial Hall at the Greenbrier), whose geofence would miss the building. The home-venue rule still holds every override to 50 km of its school."
+  ],
+  "venues": [
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "282",
+      "name": "Purcell Pavilion",
+      "city": "South Bend",
+      "lat": 41.6984,
+      "lng": -86.2313,
+      "source": "https://en.wikipedia.org/wiki/Joyce_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2120",
+      "name": "LJVM Coliseum",
+      "city": "Winston-Salem",
+      "lat": 36.127866,
+      "lng": -80.257628,
+      "source": "https://en.wikipedia.org/wiki/Lawrence_Joel_Veterans_Memorial_Coliseum"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "360",
+      "name": "Tower Hill Arena",
+      "city": "Gainesville",
+      "lat": 29.649444,
+      "lng": -82.351111,
+      "source": "https://en.wikipedia.org/wiki/O'Connell_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2141",
+      "name": "Stabler Arena",
+      "city": "Bethlehem",
+      "lat": 40.585278,
+      "lng": -75.3575,
+      "source": "https://en.wikipedia.org/wiki/Stabler_Arena"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1942",
+      "name": "Bryce Jordan Center",
+      "city": "University Park",
+      "lat": 40.808889,
+      "lng": -77.855833,
+      "source": "https://en.wikipedia.org/wiki/Bryce_Jordan_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2061",
+      "name": "b1Bank Fant Coliseum",
+      "city": "Monroe",
+      "lat": 32.531,
+      "lng": -92.069,
+      "source": "https://en.wikipedia.org/wiki/B1Bank_Fant_Coliseum"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2020",
+      "name": "M.A.C. Center",
+      "city": "Kent",
+      "lat": 41.148,
+      "lng": -81.344,
+      "source": "https://en.wikipedia.org/wiki/Memorial_Athletic_and_Convocation_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "194",
+      "name": "John M. Belk Arena",
+      "city": "Davidson",
+      "lat": 35.499278,
+      "lng": -80.840521,
+      "source": "https://en.wikipedia.org/wiki/John_M._Belk_Arena"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2015",
+      "name": "VyStar Arena",
+      "city": "Kennesaw",
+      "lat": 34.036924,
+      "lng": -84.580329,
+      "source": "https://en.wikipedia.org/wiki/Convocation_Center_(Kennesaw_State_University)"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2188",
+      "name": "Cotterell Court",
+      "city": "Hamilton",
+      "lat": 42.814957,
+      "lng": -75.542754,
+      "source": "https://en.wikipedia.org/wiki/Cotterell_Court"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2065",
+      "name": "Worthington Arena",
+      "city": "Bozeman",
+      "lat": 45.6633,
+      "lng": -111.0506,
+      "source": "https://en.wikipedia.org/wiki/Brick_Breeden_Fieldhouse"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2090",
+      "name": "NIU Convocation Center",
+      "city": "Dekalb",
+      "lat": 41.935106,
+      "lng": -88.785569,
+      "source": "https://en.wikipedia.org/wiki/Convocation_Center_(Northern_Illinois_University)"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1919",
+      "name": "First Community Arena",
+      "city": "Edwardsville",
+      "lat": 38.795989,
+      "lng": -89.999883,
+      "source": "https://en.wikipedia.org/wiki/Vadalabene_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "5994",
+      "name": "Dale E. and Sarah Ann Fowler Events Center",
+      "city": "Riverside",
+      "lat": 33.927501,
+      "lng": -117.423266,
+      "source": "https://en.wikipedia.org/wiki/Fowler_Events_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2165",
+      "name": "H&PE Arena",
+      "city": "Houston",
+      "lat": 29.722778,
+      "lng": -95.365278,
+      "source": "https://en.wikipedia.org/wiki/Health_and_Physical_Education_Arena"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2113",
+      "name": "Gentry Center",
+      "city": "Nashville",
+      "lat": 36.1691,
+      "lng": -86.8294,
+      "source": "https://en.wikipedia.org/wiki/Gentry_Complex"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2082",
+      "name": "SRC Arena",
+      "city": "Riverside",
+      "lat": 33.9789,
+      "lng": -117.32813,
+      "source": "https://en.wikipedia.org/wiki/UC_Riverside_Student_Recreation_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1944",
+      "name": "Alumni Gymnasium (Rider)",
+      "city": "Lawrenceville",
+      "lat": 40.2788,
+      "lng": -74.7354,
+      "source": "https://en.wikipedia.org/wiki/Canastra_Hammer_Arena"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1923",
+      "name": "John J. Lee Amphitheater",
+      "city": "New Haven",
+      "lat": 41.313611,
+      "lng": -72.930556,
+      "source": "https://en.wikipedia.org/wiki/Payne_Whitney_Gymnasium"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2105",
+      "name": "H.O. Clemmons Arena",
+      "city": "Pine Bluff",
+      "lat": 34.24604,
+      "lng": -92.024274,
+      "source": "https://en.wikipedia.org/wiki/K._L._Johnson_Complex"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1996",
+      "name": "Frost Arena",
+      "city": "Brookings",
+      "lat": 44.317984,
+      "lng": -96.779058,
+      "source": "https://en.wikipedia.org/wiki/First_Bank_and_Trust_Arena"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "6853",
+      "name": "LionTree Arena",
+      "city": "San Diego",
+      "lat": 32.885278,
+      "lng": -117.239223,
+      "source": "https://en.wikipedia.org/wiki/RIMAC"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "688",
+      "name": "Harrah's Cherokee Center",
+      "city": "Asheville",
+      "lat": 35.597547,
+      "lng": -82.555384,
+      "source": "https://en.wikipedia.org/wiki/Harrah's_Cherokee_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1261",
+      "name": "Hilliard Gates Sports Center",
+      "city": "Fort Wayne",
+      "lat": 41.119,
+      "lng": -85.1076,
+      "source": "https://en.wikipedia.org/wiki/Hilliard_Gates_Sports_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2225",
+      "name": "UVI Sports & Fitness Center",
+      "city": "Saint Thomas",
+      "lat": 18.340096,
+      "lng": -64.97306,
+      "source": "https://en.wikipedia.org/wiki/UVI_Sports_and_Fitness_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "7264",
+      "name": "ICCU Arena",
+      "city": "Moscow",
+      "lat": 46.7275,
+      "lng": -117.018056,
+      "source": "https://en.wikipedia.org/wiki/Idaho_Central_Credit_Union_Arena"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "7094",
+      "name": "Wisdom Gym",
+      "city": "Stephenville",
+      "lat": 32.215438,
+      "lng": -98.220617,
+      "source": "https://en.wikipedia.org/wiki/Wisdom_Gymnasium"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "6285",
+      "name": "Hammel Court",
+      "city": "North Andover",
+      "lat": 42.667843,
+      "lng": -71.119995,
+      "source": "https://en.wikipedia.org/wiki/Merrimack_Athletics_Complex"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "4606",
+      "name": "Skip Chappelle Court in Memorial Gymnasium",
+      "city": "Orono",
+      "lat": 44.9037,
+      "lng": -68.67,
+      "source": "https://en.wikipedia.org/wiki/Memorial_Gymnasium_(University_of_Maine)"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2018",
+      "name": "Cowan Spectrum",
+      "city": "Moscow",
+      "lat": 46.726,
+      "lng": -117.017,
+      "source": "https://en.wikipedia.org/wiki/Kibbie_Dome"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1943",
+      "name": "Lahaina Civic Center",
+      "city": "Maui",
+      "lat": 20.904995,
+      "lng": -156.683852,
+      "source": "https://en.wikipedia.org/wiki/Lahaina_Civic_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2567",
+      "name": "South Point Arena",
+      "city": "Las Vegas",
+      "lat": 36.011426,
+      "lng": -115.1753,
+      "source": "https://en.wikipedia.org/wiki/South_Point_Hotel,_Casino_&_Spa"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "2050",
+      "name": "RAC Arena",
+      "city": "Baltimore",
+      "lat": 39.252899,
+      "lng": -76.712267,
+      "source": "https://en.wikipedia.org/wiki/Retriever_Activities_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "3313",
+      "name": "Ruben Rodriguez Coliseum",
+      "city": "Bayamon",
+      "lat": 18.394958,
+      "lng": -66.150833,
+      "source": "https://en.wikipedia.org/wiki/Coliseo_Rub%C3%A9n_Rodr%C3%ADguez"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "5066",
+      "name": "Roberto Clemente Coliseum",
+      "city": "San Juan",
+      "lat": 18.4159,
+      "lng": -66.0754,
+      "source": "https://en.wikipedia.org/wiki/Roberto_Clemente_Coliseum"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "5322",
+      "name": "Savannah Civic Center",
+      "city": "M M",
+      "lat": 32.076728,
+      "lng": -81.097014,
+      "source": "https://en.wikipedia.org/wiki/Savannah_Civic_Center"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1628",
+      "name": "Rec Hall",
+      "city": "University Park",
+      "lat": 40.79578,
+      "lng": -77.869399,
+      "source": "https://en.wikipedia.org/wiki/Rec_Hall"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "7395",
+      "name": "Place Bell",
+      "city": "Laval",
+      "lat": 45.5558,
+      "lng": -73.7218,
+      "source": "https://en.wikipedia.org/wiki/Place_Bell"
+    },
+    {
+      "namespace": "basketball",
+      "espn_venue_id": "1475",
+      "name": "Wells Fargo Arena (IA)",
+      "city": "Des Moines",
+      "lat": 41.592667,
+      "lng": -93.621139,
+      "source": "https://en.wikipedia.org/wiki/Casey's_Center"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3632",
+      "name": "Beaver Stadium",
+      "city": "University Park",
+      "lat": 40.8121,
+      "lng": -77.856,
+      "source": "https://en.wikipedia.org/wiki/Beaver_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3784",
+      "name": "Jones AT&T Stadium",
+      "city": "Lubbock",
+      "lat": 33.591111,
+      "lng": -101.872778,
+      "source": "https://en.wikipedia.org/wiki/Galaxy_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3815",
+      "name": "M. M. Roberts Stadium",
+      "city": "Hattiesburg",
+      "lat": 31.328889,
+      "lng": -89.331389,
+      "source": "https://en.wikipedia.org/wiki/Renasant_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3965",
+      "name": "UB Stadium",
+      "city": "Buffalo",
+      "lat": 42.999167,
+      "lng": -78.7775,
+      "source": "https://en.wikipedia.org/wiki/Broadview_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3742",
+      "name": "Governors Stadium",
+      "city": "Clarksville",
+      "lat": 36.536111,
+      "lng": -87.352778,
+      "source": "https://en.wikipedia.org/wiki/Fortera_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3741",
+      "name": "Goodman Stadium",
+      "city": "Bethlehem",
+      "lat": 40.588889,
+      "lng": -75.355278,
+      "source": "https://en.wikipedia.org/wiki/Goodman_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3661",
+      "name": "Bulldog Stadium",
+      "city": "Smithfield",
+      "lat": 41.924289,
+      "lng": -71.538575,
+      "source": "https://en.wikipedia.org/wiki/Beirne_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3631",
+      "name": "BBVA Compass Stadium",
+      "city": "Houston",
+      "lat": 29.7522,
+      "lng": -95.3524,
+      "source": "https://en.wikipedia.org/wiki/Shell_Energy_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3617",
+      "name": "Andy Kerr Stadium",
+      "city": "Hamilton",
+      "lat": 42.816944,
+      "lng": -75.5452,
+      "source": "https://en.wikipedia.org/wiki/Crown_Field_at_Andy_Kerr_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3754",
+      "name": "High Point Solutions Stadium",
+      "city": "Piscataway",
+      "lat": 40.513611,
+      "lng": -74.465278,
+      "source": "https://en.wikipedia.org/wiki/SHI_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "4738",
+      "name": "Levi's Stadium",
+      "city": "Santa Clara",
+      "lat": 37.403,
+      "lng": -121.97,
+      "source": "https://en.wikipedia.org/wiki/Levi's_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "4258",
+      "name": "Dignity Health Sports Park",
+      "city": "Arlington",
+      "lat": 32.751389,
+      "lng": -97.082778,
+      "source": "https://en.wikipedia.org/wiki/Choctaw_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "6061",
+      "name": "Younts Stadium",
+      "city": "Tigerville",
+      "lat": 35.063889,
+      "lng": -82.374722,
+      "source": "https://en.wikipedia.org/wiki/Younts_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3486",
+      "name": "Children's Mercy Park",
+      "city": "Kansas City",
+      "lat": 39.12174,
+      "lng": -94.82318,
+      "source": "https://en.wikipedia.org/wiki/Sporting_Park"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "5403",
+      "name": "Orlando City Stadium",
+      "city": "Orlando",
+      "lat": 28.5411,
+      "lng": -81.3893,
+      "source": "https://en.wikipedia.org/wiki/Inter.co_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3790",
+      "name": "Kessler Field",
+      "city": "West Long Branch",
+      "lat": 40.279313,
+      "lng": -74.009464,
+      "source": "https://en.wikipedia.org/wiki/Kessler_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "4430",
+      "name": "Mihalik-Thompson Stadium",
+      "city": "Slippery Rock",
+      "lat": 41.0633,
+      "lng": -80.0375,
+      "source": "https://en.wikipedia.org/wiki/Mihalik-Thompson_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "4293",
+      "name": "Guaranteed Rate Field",
+      "city": "Chicago",
+      "lat": 41.83,
+      "lng": -87.633889,
+      "source": "https://en.wikipedia.org/wiki/Rate_Field"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "4433",
+      "name": "George P. Miller Stadium",
+      "city": "Indiana",
+      "lat": 40.613496,
+      "lng": -79.162266,
+      "source": "https://en.wikipedia.org/wiki/Miller_Stadium"
+    },
+    {
+      "namespace": "football",
+      "espn_venue_id": "3663",
+      "name": "Burke-Tarr Stadium",
+      "city": "Jefferson City",
+      "lat": 36.122031,
+      "lng": -83.485597,
+      "source": "https://en.wikipedia.org/wiki/Burke%E2%80%93Tarr_Stadium"
+    },
+    {
+      "namespace": "soccer",
+      "espn_venue_id": "10701",
+      "name": "Klockner Stadium",
+      "city": "Charlottesville",
+      "lat": 38.046778,
+      "lng": -78.512464,
+      "source": "https://en.wikipedia.org/wiki/Kl%C3%B6ckner_Stadium"
+    },
+    {
+      "namespace": "soccer",
+      "espn_venue_id": "11182",
+      "name": "Jeffrey Field",
+      "city": "University Park",
+      "lat": 40.810453,
+      "lng": -77.860785,
+      "source": "https://en.wikipedia.org/wiki/Jeffrey_Field"
+    }
+  ]
+}

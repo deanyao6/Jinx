@@ -33,6 +33,7 @@ import {
   hex,
   isNotAConference,
   schoolIdOf,
+  slugify,
   type SchoolDraft,
 } from './schools.js';
 
@@ -54,6 +55,17 @@ export const SEASONS: Readonly<
 };
 const MEMBERSHIP_SPORTS = ['ncaamb', 'ncaawb', 'ncaaf'] as const;
 const SOCCER = ['ncaams', 'ncaaws'] as const;
+
+/**
+ * Schools that are Division I in soccer only, so no FBS, FCS or basketball group lists them, by
+ * ESPN school id: where they play. The rest of the row comes from the soccer team. Colorado
+ * College women's soccer is in the Mountain West (ESPN team 20507); the school is Division III
+ * otherwise. Saint Francis (PA) and Mississippi Valley State women stay out: their schools are
+ * Division I already under other ids, or not on ESPN's list at all.
+ */
+export const SOCCER_ONLY_SCHOOLS: Readonly<Record<string, { home_city: string; state: string }>> = {
+  '2144': { home_city: 'Colorado Springs', state: 'CO' },
+};
 
 export interface ConferenceRow {
   key: string;
@@ -295,7 +307,29 @@ export async function crawl(log: (s: string) => void = console.log) {
     soccerMisses[sport] = [];
     for (const t of lists[sport]) {
       const schoolId = schoolIdFromLogo(t.logos);
-      const s = schoolId ? bySchoolId.get(schoolId) : undefined;
+      let s = schoolId ? bySchoolId.get(schoolId) : undefined;
+      const soccerOnly = schoolId ? SOCCER_ONLY_SCHOOLS[schoolId] : undefined;
+      if (!s && schoolId && soccerOnly && t.location) {
+        const place = t.location.trim();
+        const display = t.displayName?.trim() || place;
+        // ESPN's soccer `name` repeats the place ("Colorado College"); the mascot is the rest
+        // of the display name ("Colorado College Tigers").
+        const mascot = display.startsWith(`${place} `) ? display.slice(place.length + 1) : null;
+        s = {
+          key: slugify(place),
+          espn_school_id: schoolId,
+          short_name: place,
+          name: display,
+          espn_location: place,
+          mascot,
+          color_hex: hex(t.color),
+          alternate_color_hex: hex(t.alternateColor),
+          sports: [],
+          ...soccerOnly,
+        };
+        schools.push(s);
+        bySchoolId.set(schoolId, s);
+      }
       if (!s) {
         soccerMisses[sport]!.push(t.displayName ?? t.id);
         continue;
@@ -323,6 +357,9 @@ export async function crawl(log: (s: string) => void = console.log) {
     s.alternate_color_hex ??= hex(w?.alternateColor);
   }
   for (const s of schools) s.sports.sort();
+  schools.sort(
+    (a, b) => a.key.localeCompare(b.key) || a.espn_school_id.localeCompare(b.espn_school_id),
+  );
   teams.sort(
     (a, b) => a.sport_id.localeCompare(b.sport_id) || a.school_key.localeCompare(b.school_key),
   );

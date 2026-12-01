@@ -1462,6 +1462,7 @@ export const TEAM_FILLS: Readonly<Record<string, string>> = {
   'espn_ncaaws:20489': '#790000', // Lafayette Leopards
   'espn_ncaaws:20490': '#990000', // Oklahoma Sooners
   'espn_ncaaws:20491': '#500000', // Texas A&M Aggies
+  'espn_ncaaws:20492': '#FF8200', // Tennessee Volunteers
   'espn_ncaaws:20493': '#A60F2D', // Washington State Cougars
   'espn_ncaaws:20494': '#0051BA', // Kansas Jayhawks
   'espn_ncaaws:20495': '#A32136', // Arkansas Razorbacks
@@ -1476,6 +1477,7 @@ export const TEAM_FILLS: Readonly<Record<string, string>> = {
   'espn_ncaaws:20504': '#B4A169', // UCF Knights
   'espn_ncaaws:20505': '#782F40', // Florida State Seminoles
   'espn_ncaaws:20506': '#154734', // Ohio Bobcats
+  'espn_ncaaws:20507': '#D09B2C', // Colorado College Tigers
   'espn_ncaaws:20508': '#00205B', // Rice Owls
   'espn_ncaaws:20509': '#13294B', // Ole Miss Rebels
   'espn_ncaaws:20510': '#C41230', // Miami (OH) RedHawks

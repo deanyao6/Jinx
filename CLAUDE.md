@@ -221,6 +221,7 @@ npx tsx ingest/src/ncaaf/rosters.ts                        # college football cu
 npx tsx ingest/src/ncaaf/honors.ts [--check]               # Heisman, finalists and consensus All-Americans from seed/ncaaf_awards.json
 npx tsx ingest/src/ncaaf/elo_sweep.ts                      # college football Elo grid from the bulk files, no database (docs/elo-backtest.md)
 npx tsx ingest/src/elo/run.ts --sport ncaaf                # college football Elo: conference-mean regression, FCS starts below FBS
+node scripts/college-local.mjs --prune-unused              # after the college game backfills: drop unplaced college venues no game used
 ```
 
 ## Conventions
