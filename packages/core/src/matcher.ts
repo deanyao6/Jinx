@@ -14,6 +14,9 @@ export const TICKET_SPORTS = [
   'nba',
   'mls',
   'ncaaf',
+  // ncaamb/ncaawb (session B)
+  'ncaamb',
+  'ncaawb',
   // ncaams/ncaaws (session C)
   'ncaams',
   'ncaaws',

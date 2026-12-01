@@ -1023,6 +1023,123 @@ describe('college football tickets', () => {
   });
 });
 
+describe('college basketball tickets (session B)', () => {
+  const school = (
+    id: string,
+    sport: 'ncaamb' | 'ncaawb',
+    name: string,
+    aliases: string[],
+  ): TeamRef => ({
+    id,
+    sport,
+    name,
+    city: '',
+    abbreviation: id.toUpperCase().slice(0, 4),
+    aliases,
+  });
+  const cbb: TeamRef[] = [
+    school('duke-m', 'ncaamb', 'Duke Blue Devils', ['Duke', 'Blue Devils']),
+    school('unc-m', 'ncaamb', 'North Carolina Tar Heels', ['North Carolina', 'UNC', 'Tar Heels']),
+    school('duke-w', 'ncaawb', 'Duke Blue Devils', ['Duke', 'Blue Devils']),
+    school('unc-w', 'ncaawb', 'North Carolina Tar Heels', ['North Carolina', 'UNC', 'Tar Heels']),
+    school('uconn-m', 'ncaamb', 'UConn Huskies', ['UConn', 'Connecticut', 'Huskies']),
+    school('fla-m', 'ncaamb', 'Florida Gators', ['Florida', 'Gators']),
+  ];
+  const ctx: MatchContext = {
+    teams: [...teams, ...cbb],
+    venues: [
+      {
+        id: 'cameron',
+        name: 'Cameron Indoor Stadium',
+        aliases: ['Cameron'],
+        tz: 'America/New_York',
+      },
+      { id: 'dome', name: 'Alamodome', aliases: [], tz: 'America/Chicago' },
+    ],
+  };
+  const game = (
+    id: string,
+    sport: 'ncaamb' | 'ncaawb',
+    home: string,
+    away: string,
+    start: string,
+    venueId: string,
+    gameType: CandidateGame['gameType'] = 'regular',
+  ): CandidateGame => ({
+    id,
+    sport,
+    gameType,
+    status: 'final',
+    scheduledStart: start,
+    homeTeamId: home,
+    awayTeamId: away,
+    venueId,
+    doubleheaderNumber: null,
+    rescheduledToGameId: null,
+  });
+  // A Saturday on which both Duke teams host North Carolina at Cameron.
+  const men = game('men', 'ncaamb', 'duke-m', 'unc-m', '2025-03-08T23:30:00Z', 'cameron');
+  const women = game('women', 'ncaawb', 'duke-w', 'unc-w', '2025-03-08T17:00:00Z', 'cameron');
+  const final = game(
+    'final',
+    'ncaamb',
+    'fla-m',
+    'uconn-m',
+    '2025-04-08T01:50:00Z',
+    'dome',
+    'postseason',
+  );
+  const all = [men, women, final];
+  const ticket = (p: Partial<ParsedTicket>): ParsedTicket => ({
+    sport: 'ncaamb',
+    home_team: '',
+    away_team: '',
+    date_local: null,
+    time_local: null,
+    venue: '',
+    section: '',
+    row: '',
+    seat: '',
+    price: null,
+    ticketing_platform: '',
+    confidence: 0.9,
+    ...p,
+  });
+  const best = (t: ParsedTicket) => rankCandidates(t, all, ctx).candidates[0]?.game.id;
+
+  it('the parser can name both basketball sports', () => {
+    expect(TICKET_SPORTS).toContain('ncaamb');
+    expect(TICKET_SPORTS).toContain('ncaawb');
+  });
+  it("the same schools at the same arena on the same day: the ticket's sport decides", () => {
+    const t = {
+      home_team: 'Duke',
+      away_team: 'North Carolina',
+      date_local: '2025-03-08',
+      venue: 'Cameron Indoor Stadium',
+    };
+    expect(best(ticket(t))).toBe('men');
+    expect(best(ticket({ ...t, sport: 'ncaawb' }))).toBe('women');
+  });
+  it('a title game in a dome, by the school names', () => {
+    expect(
+      best(
+        ticket({
+          home_team: 'Florida',
+          away_team: 'UConn',
+          date_local: '2025-04-07',
+          venue: 'Alamodome',
+        }),
+      ),
+    ).toBe('final');
+  });
+  it('a college ticket never matches the pros', () => {
+    const sports = matchTeams('Duke', ctx.teams, 'ncaawb').map((m) => m.team.sport);
+    expect(sports.length).toBeGreaterThan(0);
+    expect(new Set(sports)).toEqual(new Set(['ncaawb']));
+  });
+});
+
 describe('college soccer tickets (session C)', () => {
   it('the parser can name both college soccer sports', () => {
     expect(TICKET_SPORTS).toContain('ncaams');
