@@ -1,0 +1,12 @@
+{
+  "slug": "ncaab-cathedrals",
+  "title": "Cathedrals",
+  "description": "A game at each of college basketball's storied arenas.",
+  "venues": [
+    { "key": "college-cameron-indoor-stadium", "name": "Cameron Indoor Stadium" },
+    { "key": "college-the-palestra", "name": "The Palestra" },
+    { "key": "college-allen-fieldhouse", "name": "Allen Fieldhouse" },
+    { "key": "hinkle-fieldhouse", "name": "Hinkle Fieldhouse" },
+    { "key": "college-pauley-pavilion", "name": "Pauley Pavilion" }
+  ]
+}
