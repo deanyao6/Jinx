@@ -51,13 +51,17 @@ of all three environments. Highlights that change how you work:
   `eas init`: it rewrites the slug and injects Android permissions.
 - **The repo is public** at `deanyao6/Jinx`. No secrets are tracked; keep it that way.
 
-## College (branch `college`, session F's foundation, 2026-11-29)
+## College (branch `college`, merged by session I on 2026-12-01; not on `main`)
 
 Five sports (`ncaaf`, `ncaamb`, `ncaawb`, `ncaams`, `ncaaws`) built by parallel sessions from
-`docs/prompts/college/` (README first). F laid down what they share: `schools` that `teams`
-point at, `conferences`, `team_seasons` (membership and division per season), the ESPN college
-client, the sportsdataverse reader, palettes per school, venues, D7 communities and the school
-picker. **No college game is loaded and nothing is on hosted.** The sport registry test
+`docs/prompts/college/` (README first; the integrator's log is `LOG.md` there). F laid down what
+they share: `schools` that `teams` point at, `conferences`, `team_seasons` (membership and
+division per season), the ESPN college client, the sportsdataverse reader, palettes per school,
+venues, D7 communities and the school picker; A, B and C built the sports. **Loaded on local,
+nothing on hosted** (STATE.md section 5). Shared SQL functions keep each sport's arm between
+`-- <sports> (session X)` lines, and the last migration to define a function holds every
+sport's arm. Patch a function in place (`pg_get_functiondef` plus `replace`), never by copying an
+older body. `selectAll` pages by a unique key: pass `order` for a table without `id`. The sport registry test
 (`features/sports/__tests__/sportRegistry.test.ts`, pgTAP `101`) lists every gap and who fills
 it. College provider ids are per league (`espn_ncaaf`, ...), as MLS's are (`espn_mls`).
 
@@ -122,7 +126,9 @@ and several sessions run here at once.
 - Non-goals: betting or wagering, ticket marketplace, live chat, team or league logos and marks.
 - Never call the MLB Stats API or the Anthropic API from the client. Never ship service-role or Anthropic keys in the app bundle.
 - **The app may read free public live feeds directly** (Dean, 2026-09-22): the NBA CDN
-  (`cdn.nba.com` scoreboard and boxscore) and ESPN's soccer summary for MLS, from
+  (`cdn.nba.com` scoreboard and boxscore) and ESPN's soccer summary for MLS, and (Dean's D6,
+  2026-11-29) ESPN's college scoreboards and summaries: football's event scoreboard, the Division I
+  basketball board (`groups=50`) and the college soccer summary, all from
   `apps/mobile/src/features/live/feeds.ts`, keyless, polled only while a fan is checked in or on a
   game page with a game under way, never writing to the database. MLB stays server-side
   (`mlb-live` writes `game_live_state`). Any other provider, and anything with a key, stays server-side.

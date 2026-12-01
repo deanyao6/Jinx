@@ -438,3 +438,55 @@ run fails at the end if any did. Costs nothing: ESPN's and sportsdataverse's end
 keyless, about 20 requests on a weekday and about 300 on the daily run (the rosters).
 `parse-ticket` needs a redeploy for the sport enum. No Edge Function reads a college feed:
 Supabase's egress cannot reach ESPN (STATE.md section 3), so live state is the phone's.
+
+### College: all five sports to hosted (session I, 2026-12-01; not run, needs Dean)
+
+The order is README section 7's, and each step is proven by reading hosted, never by a job
+saying it succeeded. Nothing here has been run against hosted.
+
+1. **Social v2 first, or with it.** STATE.md says none of the 22 `20260924*` migrations are on
+   hosted (last checked 2026-09-23), and builds 4 and 5 break against them (section 3). College
+   must not be what pushes them by accident: `npx supabase migration list --linked` shows what
+   `db push` would apply.
+2. **Main's three** (`20261129230000` to `230200`: anon can no longer execute `goal_games` and
+   `community_leaderboard`, sign-up never fails on a name, split-season labels) go before
+   college's. `20261129230000` refers to `community_leaderboard`, which only exists with social
+   v2, so it fails on a hosted database without step 1.
+3. **College's migrations**, in order: F's `20261130000100` to `001100`, A's `20261201010000`
+   and `010100`, B's `20261201020000`, `020100` and `020200`, C's `20261201030000`. B's `020100`
+   ends with `select public.rebuild_curated_bucket_lists();`, so the basketball lists exist
+   right after the push.
+4. **Reference data**, then games from 2016, then the prune, then everything that reads games
+   (hosted credentials in the environment, as for the football steps above):
+
+```bash
+node --import tsx ingest/src/college/load.ts                       # schools, conferences, teams, seasons, venues, palettes, communities
+node --import tsx ingest/src/ncaaf/backfill.ts --from 2016 --to 2026
+node --import tsx ingest/src/ncaab/backfill.ts --sport ncaamb --from 2016 --to 2026
+node --import tsx ingest/src/ncaab/backfill.ts --sport ncaawb --from 2016 --to 2026
+node --import tsx ingest/src/ncaasoc/backfill.ts --sport ncaams --from 2016 --to 2026
+node --import tsx ingest/src/ncaasoc/backfill.ts --sport ncaaws --from 2016 --to 2026
+node --import tsx ingest/src/college/load.ts --prune-unused        # after the backfills, never before
+for s in ncaaf ncaamb ncaawb ncaams ncaaws; do node --import tsx ingest/src/elo/run.ts --sport $s; done
+node --import tsx ingest/src/ncaaf/rosters.ts
+node --import tsx ingest/src/ncaab/rosters.ts --sport ncaamb
+node --import tsx ingest/src/ncaab/rosters.ts --sport ncaawb
+node --import tsx ingest/src/ncaaf/honors.ts
+node --import tsx ingest/src/ncaab/honors.ts
+node --import tsx ingest/src/famous/franchise.ts
+node --import tsx ingest/src/famous/curated.ts
+node --import tsx ingest/src/ncaab/cathedrals.ts
+```
+
+   Use `node --import tsx`, not `npx tsx`: on this machine `npx tsx` has run nothing and printed
+   nothing. Size: the local load of every season is 412 MB; hosted takes 2016 on, which the
+   README measured at about 80 MB for football and basketball, on top of hosted's ~115 MB. Measure
+   `pg_database_size` on hosted after the backfills.
+5. **Functions:** redeploy `parse-ticket` (its prompt and sport enum name all five college
+   sports). No other Edge Function changed.
+6. **Workflows:** `college-football.yml` and `college-basketball.yml` stay off until the
+   repository variables `COLLEGE_FOOTBALL_INGEST_ENABLED` and `COLLEGE_BASKETBALL_INGEST_ENABLED`
+   are `true`; set each only after its backfill is on hosted. **College soccer has no workflow
+   yet** (`ncaasoc/backfill.ts --recent 3` is its daily job, unscheduled).
+7. **Builds:** no native dependency changed, so the fingerprint policy lets an OTA update carry
+   the JS. Trust the policy.

@@ -4,7 +4,7 @@
 works, what is half done, what is deliberately switched off, and what only Dean can do. Anyone
 picking the project up, person or agent, should be able to start from here and nothing else.
 
-Last verified: **2026-09-17, 22:05 PDT**; famous games **2026-09-18, 00:20 PDT**; the NBA **2026-09-18, 01:10 PDT**; venue timezones and search **2026-09-18, 09:40 PDT**; the MLS merge **2026-09-22**; **social v2 on main 2026-09-23, 02:00 PDT**, by running the commands quoted, not by reading commits.
+Last verified: **2026-09-17, 22:05 PDT**; famous games **2026-09-18, 00:20 PDT**; the NBA **2026-09-18, 01:10 PDT**; venue timezones and search **2026-09-18, 09:40 PDT**; the MLS merge **2026-09-22**; **social v2 on main 2026-09-23, 02:00 PDT**; **college merged on `college` 2026-12-01** (section 5), by running the commands quoted, not by reading commits.
 
 **Social v2 landed on `main` on 2026-09-23 as `f014693`** (feed and posts, reactions, communities
 and leaderboards, streaks, badges, four favorites, five tabs). It was built by four parallel
@@ -142,11 +142,37 @@ npx tsx ingest/src/verify/relive.ts          # 10 real games against independent
 
 ## 5. What is left
 
+### College: merged on `college` (session I, 2026-12-01; not on `main`, nothing on hosted)
+
+Football (A), men's and women's basketball (B) and men's and women's soccer (C) are merged on
+`college` over F's foundation, by session I. The log of every finding and decision is
+`docs/prompts/college/LOG.md`. The sections below are each session's own record.
+
+- **Gate on the merged tree** (local, 2026-12-01): typecheck, lint and format clean; `npm test`
+  mobile 1,071, core 720, ingest 121; `functions:check` clean, `functions:test` 27; `db:test`
+  992 across 67 files, all passing; `npx supabase db diff --schema public` "No schema changes
+  found". CI green on the same tree.
+- **Loaded on local** (412 MB): football 37,136 games 2002 to 2026, men's basketball 124,699 and
+  women's 118,251 from 2005-06, soccer 8,198 men's and 12,870 women's matches 2016 on; Elo and
+  frozen win probabilities for all five; rosters for football and basketball; honors (football
+  306, basketball 159), franchise players, famous games, Cathedrals. Every count recounted by
+  session I from the database, not from a script's output.
+- **Shared SQL functions** (rule S5): each sport's arm sits between `-- <sports> (session X)`
+  lines. The file that applies last holds every sport's arms: `20261201020100` carries A's beside
+  B's, and `20261201030000`'s two shared functions carry A's, B's and C's. With the arms removed,
+  each body equals the one before college, token for token. Patch a function in place
+  (`pg_get_functiondef` plus `replace`) rather than copying a body from an older migration: social
+  v2 patched seven functions that way, and a copied body undoes them.
+- **Not loaded or not done:** venues for 2016 to 2025 college soccer (ESPN carries none; a stamp
+  needs the home team's field, Dean's call); 279 venues without coordinates (3.3% of games);
+  seeds and AP ranks only from 2022-23 (men) and 2023-24 (women); storylines for a college game
+  and the live feeds against a game in progress were not run.
+
 ### College: the foundation (session F, 2026-11-29, branch `college`, not on `main`)
 
 Briefs: `docs/prompts/college/` (README first; Dean's answers in its section 3). Session F built
-what football (A), basketball (B) and soccer (C) share; **no college game is loaded anywhere** and
-nothing college is on hosted or in a build. What exists, on `college`:
+what football (A), basketball (B) and soccer (C) share. (At F's time no college game was loaded;
+see the merged section above for now.) Nothing college is on hosted or in a build. What exists, on `college`:
 
 - **Five sport rows** `ncaaf`, `ncaamb`, `ncaawb`, `ncaams`, `ncaaws` (migration
   `20261130000100`), `Sport` and `SPORTS` in core, `SPORT_LABEL` / `SPORT_SHORT_LABEL` ("College
@@ -211,7 +237,7 @@ scores first. The evidence is in `docs/verification.md` under "College soccer".
 - **Coverage is real from 2025 only.** Before then ESPN's boards hold about a quarter of the
   matches, though every College Cup since 2016 is whole. The backfill loads 2016 on: 8,197 men's
   and 12,866 women's matches in a dry run over the cache (`ingest/src/ncaasoc/dryrun.ts`).
-  **Nothing is loaded yet**, on local or on hosted.
+  Loaded on local since (8,198 and 12,870, session I's recount); nothing on hosted.
 - **Venues on the board from 2026 only.** Matches from 2025 and before load without a venue, so
   they get no stamp. The summary has no venue either. 194 of the 370 soccer venues still lack
   coordinates (F's second pass).
@@ -227,8 +253,8 @@ scores first. The evidence is in `docs/verification.md` under "College soccer".
   shootout finals would read backwards). The game page shows "Play-by-play isn't available for
   college soccer".
 - **Tennessee's and Colorado College's women** were missing from F's seed; F added them in
-  831d662. Local loaded them as inactive outside teams before that: rerun
-  `node scripts/college-local.mjs` and the soccer backfill to move their games to the seed rows.
+  831d662. Reloading the reference data upgraded their outside-team rows in place (same ESPN
+  id), so their matches moved with them; no backfill rerun was needed (session I, 2026-12-01).
 
 ### Social v2: what it needs before anyone can use it (2026-09-23)
 

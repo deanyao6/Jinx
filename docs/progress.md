@@ -300,3 +300,20 @@ Built with Docker off; the database steps ran in session B's two slots of the sh
 | Rosters | **written** (unit), **not loaded on local** | `ingest/src/ncaab/rosters.ts --sport ncaamb` (and `ncaawb`), one request per team with a school; `parseNcaabRoster` tested on Duke's real men's and women's rosters (15 and 14). In the nightly job's full run |
 | Simulator | **not walked by session B** | No "Jinx cbb" dev client on this machine; session I walks the merged tree |
 | Hosted | **not done, by design** | README rule 9 |
+
+## College merged (session I, 2026-12-01; branch `college`, not on `main`, nothing on hosted)
+
+All five college sports on one tree, over F's foundation. The integrator's log, every finding
+and decision with its evidence, is `docs/prompts/college/LOG.md`.
+
+| Check | Status | Evidence |
+|---|---|---|
+| Unit tests, typecheck, lint, format | **met** | mobile 1,071 (110 suites), core 720, ingest 121; all clean |
+| Edge Functions | **met** | `functions:check` clean, `functions:test` 27 |
+| Database | **met on local and CI** | `db:test` 992 across 67 files, all passing; `db diff --schema public` "No schema changes found" with the composed functions applied |
+| Shared SQL functions (S5) | **met** | every sport's arm in the last defining migration; with the arms removed, each body equals the one before college, token for token; `pg_proc` on local carries every sport's marker |
+| Loaded on local | **met** | football 37,136 games, men's basketball 124,699, women's 118,251, soccer 8,198 and 12,870; Elo and win probabilities, rosters, honors, franchise players, famous games, Cathedrals; 412 MB. Every count recounted from the database |
+| One action per sport, as a real user | **met** | `walk-i-college@example.test` signed in on the simulator through a local magic link; onboarding, favorites and logging through the app's own calls under RLS (the simulator cannot be typed into); a game logged in each of the five sports, results W for the football, both basketball and the shootout soccer fan, a draw for Yale's fan; Passport and three game pages screenshotted in `docs/evidence/college/walk/` |
+| College soccer venues 2016 to 2025 | **not available** | ESPN carries no venue for them (five examples in `verification.md`); no stamp for those matches until Dean decides on the home team's field |
+| Storylines, live feeds in a live game | **not run** | no college game was in progress, and storylines were not exercised |
+| Hosted | **not done, by design** | `docs/deploy.md`, "College: all five sports to hosted"; Dean's go first |
