@@ -27,6 +27,7 @@ import {
 } from '@jinx/core';
 
 import { createDb } from '../db.js';
+import { forKnownSports, knownSports } from './knownSports.js';
 import { flag } from './players.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -87,8 +88,11 @@ export interface Resolved {
 /** Every entry to exactly one game, or an error listing every entry that did not. */
 export async function resolveCurated(
   db: MinimalDb,
-  entries: readonly CuratedFamousGame[],
+  all: readonly CuratedFamousGame[],
 ): Promise<Resolved[]> {
+  // Only the sports this database has: hosted lacked college when it merged (knownSports.ts).
+  const { kept: entries, note } = forKnownSports(all, await knownSports(db), 'famous games');
+  if (note) console.log(note);
   const teams = await selectAll<TeamRow>(db, 'teams', 'id, sport_id, abbreviation');
   const teamId = (sport: string, abbr: string) =>
     teams.find((t) => t.sport_id === sport && t.abbreviation === abbr)?.id;

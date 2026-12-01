@@ -21,6 +21,7 @@ import { NbaClient, STATS_BASE, upsertRows, type MinimalDb } from '@jinx/core';
 import { createDb } from '../db.js';
 import { MlbClient } from '../mlb/client.js';
 import { diskCache } from '../nba/cache.js';
+import { forKnownSports, knownSports } from './knownSports.js';
 import {
   ensurePlayers,
   flag,
@@ -204,7 +205,13 @@ const PROVIDER: Record<string, string> = {
 };
 
 export async function resolveFranchise(db: MinimalDb, file: FranchiseFile) {
-  const entries = [...file.transcendent.map((e) => ({ ...e, team: null })), ...file.teams];
+  // Only the sports this database has: hosted lacked college when it merged (knownSports.ts).
+  const { kept: entries, note } = forKnownSports(
+    [...file.transcendent.map((e) => ({ ...e, team: null })), ...file.teams],
+    await knownSports(db),
+    'franchise players',
+  );
+  if (note) console.log(note);
   const { data: teamRows, error } = await db.from('teams').select('id, sport_id, abbreviation');
   if (error) throw new Error(error.message);
   const teams = (teamRows ?? []) as { id: string; sport_id: string; abbreviation: string }[];

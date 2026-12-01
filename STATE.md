@@ -62,6 +62,11 @@ the franchise players step: `ingest/src/famous/franchise.ts` looked NBA names up
 on a cache). Every later step was skipped: MLB detail, Elo, the NBA schedule and detail, MLB and
 NBA Relive. Fixed 2026-11-29 by pinning every NBA row of `seed/franchise_players.json` to its
 PERSON_ID, so nothing asks stats.nba.com; **a new NBA row needs its `id`**.
+**The famous-games and franchise loaders skip sports the database lacks (2026-12-01).** College
+merged to `main` before hosted had any college migration, and both seed files now carry college
+rows; `ingest/src/famous/knownSports.ts` keeps each loader to the sports in that database's
+`sports` table and logs what it left out, so the daily job on hosted does not refuse its file
+the way it did for seven weeks. Once `db push` brings the college sports, the same step loads them.
 
 **CI had been red since 2026-09-22** without anyone looking: Prettier found 113 unformatted
 files, and three pgTAP files (`046`, `050`, `090`) passed only on a database holding real games,

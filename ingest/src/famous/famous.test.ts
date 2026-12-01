@@ -24,6 +24,7 @@ import { MLS_AWARDS } from '../mls/honors.js';
 import { NBA_AWARDS } from '../nba/honors.js';
 import { validateAwards, type AwardRow } from './awards.js';
 import { espnSoccerAthletes, nbaCandidates, nflCandidates, normName } from './franchise.js';
+import { forKnownSports } from './knownSports.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MLB = path.resolve(HERE, '../../fixtures/mlb');
@@ -275,5 +276,28 @@ describe('NBA and MLS franchise resolvers', () => {
     expect(mls.length).toBeGreaterThan(100);
     for (const name of ['Carlos Vela', 'Luciano Acosta', 'Riqui Puig', 'Valentín Castellanos'])
       expect(mls.filter((e) => e.name === name).every((e) => /^\d+$/.test(e.id ?? ''))).toBe(true);
+  });
+});
+
+describe('loaders keep to the sports the database has (knownSports.ts)', () => {
+  const entries = [
+    { sport: 'mlb', title: 'a' },
+    { sport: 'ncaaf', title: 'b' },
+    { sport: 'ncaaf', title: 'c' },
+    { sport: 'ncaamb', title: 'd' },
+  ];
+
+  it('keeps only known sports and names what it left out', () => {
+    const { kept, note } = forKnownSports(entries, new Set(['mlb', 'nfl']), 'famous games');
+    expect(kept.map((e) => e.title)).toEqual(['a']);
+    expect(note).toBe(
+      "famous games: left out 3 entries for ncaaf, ncaamb, not in this database's sports yet",
+    );
+  });
+
+  it('says nothing when every sport is known', () => {
+    const { kept, note } = forKnownSports(entries, new Set(['mlb', 'ncaaf', 'ncaamb']), 'x');
+    expect(kept).toHaveLength(4);
+    expect(note).toBeNull();
   });
 });

@@ -1,0 +1,31 @@
+/**
+ * The seed files list every sport Jinx knows (seed/famous_games.json, seed/franchise_players.json),
+ * but a database may not have all of them yet: hosted had no college sports when college merged
+ * to main (2026-12-01). A loader that refused the whole file on one unknown team would stop the
+ * daily job at its step, the way an unreachable host did from 2026-10-12 to 2026-11-29. So the
+ * loaders keep only the entries whose sport is a row in this database's `sports` table, and say
+ * how many they left out. Once the sport is migrated, the same run picks its entries up.
+ */
+import type { MinimalDb } from '@jinx/core';
+
+export async function knownSports(db: MinimalDb): Promise<Set<string>> {
+  const { data, error } = await db.from('sports').select('id');
+  if (error) throw new Error(`sports: ${error.message}`);
+  return new Set(((data ?? []) as { id: string }[]).map((r) => r.id));
+}
+
+/** Entries for sports this database has, and a log line naming the sports it left out. */
+export function forKnownSports<T extends { sport: string }>(
+  entries: readonly T[],
+  known: ReadonlySet<string>,
+  what: string,
+): { kept: T[]; note: string | null } {
+  const kept = entries.filter((e) => known.has(e.sport));
+  const skipped = entries.filter((e) => !known.has(e.sport));
+  if (skipped.length === 0) return { kept, note: null };
+  const sports = [...new Set(skipped.map((e) => e.sport))].sort().join(', ');
+  return {
+    kept,
+    note: `${what}: left out ${skipped.length} entr${skipped.length === 1 ? 'y' : 'ies'} for ${sports}, not in this database's sports yet`,
+  };
+}
