@@ -132,21 +132,21 @@ describe('the backfill plan', () => {
   void day;
 
   it('a team the seed lacks becomes an inactive outside team, named by its school', () => {
-    const known = new Set(divisionOneTeams('ncaaws').keys());
-    const add = missingTeams(events, known);
-    // Tennessee's women (20492) played the 2025 College Cup and are not in the foundation's seed.
-    expect(add.map((t) => t.id)).toContain('20492');
-    const row = outsideTeamRow(
-      'ncaaws',
-      add.find((t) => t.id === '20492')!,
+    // St. Francis Brooklyn (5738) played Division I men's soccer in 2016 and has left it, so the
+    // current seed lacks it (events.json, 468349: Dartmouth 1, St Francis BK 0, 2OT).
+    const men = (fixture('events.json') as { ncaams: CollegeSoccerEvent[] }).ncaams;
+    const add = missingTeams(
+      men.filter((e) => e.id === '468349'),
+      new Set(divisionOneTeams('ncaams').keys()),
     );
-    expect(row).toMatchObject({
-      sport_id: 'ncaaws',
+    expect(add.map((t) => t.id)).toEqual(['5738']);
+    expect(outsideTeamRow('ncaams', add[0]!)).toMatchObject({
+      sport_id: 'ncaams',
       active: false,
-      provider: 'espn_ncaaws',
-      provider_team_id: '20492',
-      franchise_id: 'ncaaws-20492',
-      nickname: 'Tennessee',
+      provider: 'espn_ncaams',
+      provider_team_id: '5738',
+      franchise_id: 'ncaams-5738',
+      nickname: 'St. Francis Brooklyn',
     });
   });
 

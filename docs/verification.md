@@ -1642,8 +1642,8 @@ quarterfinal) is 2-2 after two overtimes with no kicks, and North Carolina playe
 semifinal. 621683 (2021 women's first round) was never finished on ESPN, and Duke played on.
 
 **Seed gaps found (reported to session I).** Tennessee's women (ESPN 20492) and Colorado
-College's women (20507) are Division I and missing from `seed/college_teams.json`. Until F's
-row lands, the backfill gives them inactive outside-team rows.
+College's women (20507) are Division I and were missing from `seed/college_teams.json`; F added
+both in 831d662. Before that the backfill gave them inactive outside-team rows.
 
 **Live state.** The summary header of a match under way has the MLS shape: period 1 and 2, then
 3 and 4 for overtime, `displayClock` "49'" and HALFTIME with period 1. `parseMlsLiveState`
