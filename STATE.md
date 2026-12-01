@@ -225,8 +225,9 @@ scores first. The evidence is in `docs/verification.md` under "College soccer".
   Wrapped, the welcome wall, bucket lists, famous finals (the picker names a winner by score, so
   shootout finals would read backwards). The game page shows "Play-by-play isn't available for
   college soccer".
-- **Tennessee's and Colorado College's women** are missing from F's seed. F has a fix queued;
-  until it lands they load as inactive outside teams.
+- **Tennessee's and Colorado College's women** were missing from F's seed; F added them in
+  831d662. Local loaded them as inactive outside teams before that: rerun
+  `node scripts/college-local.mjs` and the soccer backfill to move their games to the seed rows.
 
 ### Social v2: what it needs before anyone can use it (2026-09-23)
 
