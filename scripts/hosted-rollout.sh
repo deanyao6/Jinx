@@ -99,10 +99,14 @@ SQL
   # evaluate-social recomputes leaderboards, counts, streaks and badges; process_game_final calls
   # it through call_edge_function. It was missing from this list on 2026-09-23, so the first
   # social rollout left pg_net answering 404 and nothing on hosted ever recomputed.
+  # Bundled server-side, so Docker stays off (Dean's rule). The bundler does not find
+  # supabase/functions/deno.json by itself: without --import-map every function fails on the bare
+  # "@supabase/supabase-js" import (2026-12-01).
+  DEPLOY_FLAGS="--use-api --import-map supabase/functions/deno.json"
   npx supabase functions deploy cleanup-imports delete-account mlb-sync mlb-live nba-sync nba-live send-push \
-    evaluate-goals evaluate-social storylines parse-ticket --project-ref "$REF"
+    evaluate-goals evaluate-social storylines parse-ticket $DEPLOY_FLAGS --project-ref "$REF"
   # The one public function: the signed-out welcome screen reads it with no session.
-  npx supabase functions deploy welcome-wall --no-verify-jwt --project-ref "$REF"
+  npx supabase functions deploy welcome-wall --no-verify-jwt $DEPLOY_FLAGS --project-ref "$REF"
 }
 
 # ---------------------------------------------------------------------------------------------

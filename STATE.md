@@ -42,7 +42,8 @@ npm test && npm run typecheck && npm run lint && npm run db:test
 Sign in locally with "Continue with email", any address, and read the code from Mailpit at
 http://127.0.0.1:54424. Nothing is emailed anywhere from local.
 
-The repo folder is `~/Desktop/Jinx` on Dean's machine. `supabase/config.toml` keeps
+The repo folder is `~/Jinx` on Dean's machine, moved out of iCloud's Desktop on 2026-12-01
+(`~/Desktop/Jinx` is a symlink to it, the way `~/Desktop/OLI` is). `supabase/config.toml` keeps
 `project_id = "name_tbd"` on purpose: it names the local Docker volumes, and changing it would
 orphan a loaded database.
 
@@ -857,7 +858,10 @@ throws "tslib_1.__importDefault is not a function", `git commit` sleeps at 0% CP
 to "fix" it; free disk or change the Desktop & Documents setting (Dean's call). A commit that must
 land meanwhile can be built with plumbing on a temporary index (`git hash-object -w`,
 `update-index --cacheinfo`, `write-tree`, `commit-tree`, `update-ref`), which reads no worktree
-file but the ones named.
+file but the ones named. **Fixed 2026-12-01 by moving the repo to `~/Jinx`**, outside iCloud; the
+trap returns only if a checkout or worktree is made under ~/Desktop again. iCloud also left conflict
+copies inside `.git` (`refs/heads/main 2`, `index 3`), which broke `git fetch` with "bad object";
+they were moved to `~/Jinx-git-icloud-dupes`.
 
 **Building locally can break the next EAS build, through the fingerprint** (2026-09-23, builds 6
 and 7). The iOS build writes files back into `node_modules`: react-native-maps' podspec has a

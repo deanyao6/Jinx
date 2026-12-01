@@ -33,7 +33,8 @@ of all three environments. Highlights that change how you work:
 - **Develop against local Supabase**, ports 54421-54427, loaded with 82,240 games from 2000 on.
   Sign in with "Continue with email", any address, and read the code from Mailpit at
   http://127.0.0.1:54424. Nothing is emailed anywhere from local.
-- **The repo folder is `~/Desktop/Jinx`**, renamed from `name_tbd` on 2026-09-17, but
+- **The repo folder is `~/Jinx`** (moved out of iCloud's Desktop on 2026-12-01; `~/Desktop/Jinx`
+  is a symlink to it), renamed from `name_tbd` on 2026-09-17, but
   `supabase/config.toml` keeps `project_id = "name_tbd"` on purpose: it names the local Docker
   volumes, and changing it would orphan the loaded database.
 - **The presentation layer is the reference design system.** Tokens, 19 static Archivo instances,
