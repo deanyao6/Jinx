@@ -124,7 +124,7 @@ const ALLOWLIST: Record<string, string> = {
 };
 
 /** Sports whose rows must all be real. A, B and C each add theirs as their last step. */
-const COMPLETE: readonly Sport[] = ['mlb', 'nfl', 'nba', 'mls'];
+const COMPLETE: readonly Sport[] = ['mlb', 'nfl', 'nba', 'mls', 'ncaaf'];
 
 function realRow(table: Readonly<Record<string, unknown>>, sport: string): boolean {
   if (!Object.prototype.hasOwnProperty.call(table, sport)) return false;
