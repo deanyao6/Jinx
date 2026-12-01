@@ -27,7 +27,7 @@ import {
 } from '@jinx/core';
 
 import { createDb } from '../db.js';
-import { forKnownSports, knownSports } from './knownSports.js';
+import { firstGameDates, forKnownSports, knownSports, withinLoadedHistory } from './knownSports.js';
 import { flag } from './players.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -91,8 +91,15 @@ export async function resolveCurated(
   all: readonly CuratedFamousGame[],
 ): Promise<Resolved[]> {
   // Only the sports this database has: hosted lacked college when it merged (knownSports.ts).
-  const { kept: entries, note } = forKnownSports(all, await knownSports(db), 'famous games');
+  const { kept: known, note } = forKnownSports(all, await knownSports(db), 'famous games');
   if (note) console.log(note);
+  // And only the seasons it holds: hosted keeps games from 2016 on, the seed reaches back to 2006.
+  const firsts = await firstGameDates(
+    db,
+    known.map((e) => e.sport),
+  );
+  const { kept: entries, note: older } = withinLoadedHistory(known, firsts, 'famous games');
+  if (older) console.log(older);
   const teams = await selectAll<TeamRow>(db, 'teams', 'id, sport_id, abbreviation');
   const teamId = (sport: string, abbr: string) =>
     teams.find((t) => t.sport_id === sport && t.abbreviation === abbr)?.id;

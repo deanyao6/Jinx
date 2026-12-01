@@ -29,3 +29,53 @@ export function forKnownSports<T extends { sport: string }>(
     note: `${what}: left out ${skipped.length} entr${skipped.length === 1 ? 'y' : 'ies'} for ${sports}, not in this database's sports yet`,
   };
 }
+
+/**
+ * The UTC date of each sport's earliest game in this database, for the sports named. Hosted keeps
+ * games from 2016 on (Dean's choice), local from 2000, so a curated famous game from 2006 is real
+ * on one and absent from the other; a sport with no games yet is absent from the map.
+ */
+export async function firstGameDates(
+  db: MinimalDb,
+  sports: Iterable<string>,
+): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  for (const sport of new Set(sports)) {
+    const { data, error } = await db
+      .from('games')
+      .select('scheduled_start')
+      .eq('sport_id', sport)
+      .order('scheduled_start', { ascending: true })
+      .limit(1);
+    if (error) throw new Error(`first ${sport} game: ${error.message}`);
+    const first = (data ?? [])[0] as { scheduled_start: string } | undefined;
+    if (first) out.set(sport, first.scheduled_start.slice(0, 10));
+  }
+  return out;
+}
+
+/**
+ * Entries on or after the first loaded game of their sport, and a log line naming what it left
+ * out. A game's local date is its UTC date or the day before, so an entry is left out only when
+ * its date is before the day before the first game's UTC date: never one the database could hold.
+ */
+export function withinLoadedHistory<T extends { sport: string; local_date: string }>(
+  entries: readonly T[],
+  firstDate: ReadonlyMap<string, string>,
+  what: string,
+): { kept: T[]; note: string | null } {
+  const dayBefore = (d: string) =>
+    new Date(Date.parse(`${d}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+  const loaded = (e: T) => {
+    const first = firstDate.get(e.sport);
+    return first != null && e.local_date >= dayBefore(first);
+  };
+  const kept = entries.filter(loaded);
+  const skipped = entries.filter((e) => !loaded(e));
+  if (skipped.length === 0) return { kept, note: null };
+  const list = skipped.map((e) => `${e.sport} ${e.local_date}`).join(', ');
+  return {
+    kept,
+    note: `${what}: left out ${skipped.length} entr${skipped.length === 1 ? 'y' : 'ies'} older than this database's games (${list})`,
+  };
+}

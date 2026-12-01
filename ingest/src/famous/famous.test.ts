@@ -24,7 +24,7 @@ import { MLS_AWARDS } from '../mls/honors.js';
 import { NBA_AWARDS } from '../nba/honors.js';
 import { validateAwards, type AwardRow } from './awards.js';
 import { espnSoccerAthletes, nbaCandidates, nflCandidates, normName } from './franchise.js';
-import { forKnownSports } from './knownSports.js';
+import { forKnownSports, withinLoadedHistory } from './knownSports.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MLB = path.resolve(HERE, '../../fixtures/mlb');
@@ -299,5 +299,27 @@ describe('loaders keep to the sports the database has (knownSports.ts)', () => {
     const { kept, note } = forKnownSports(entries, new Set(['mlb', 'ncaaf', 'ncaamb']), 'x');
     expect(kept).toHaveLength(4);
     expect(note).toBeNull();
+  });
+});
+
+describe('curated games keep to the seasons the database holds (withinLoadedHistory)', () => {
+  const entries = [
+    { sport: 'ncaaf', local_date: '2006-01-04', title: 'Rose Bowl' },
+    { sport: 'ncaaf', local_date: '2016-08-31', title: 'the day before the first game' },
+    { sport: 'ncaaf', local_date: '2019-01-07', title: 'a title game' },
+    { sport: 'ncaams', local_date: '2024-12-09', title: 'no games yet' },
+  ];
+  const firsts = new Map([['ncaaf', '2016-09-01']]);
+
+  it('leaves out what predates the first game, and a sport with no games', () => {
+    const { kept, note } = withinLoadedHistory(entries, firsts, 'famous games');
+    expect(kept.map((e) => e.title)).toEqual(['the day before the first game', 'a title game']);
+    expect(note).toBe(
+      "famous games: left out 2 entries older than this database's games (ncaaf 2006-01-04, ncaams 2024-12-09)",
+    );
+  });
+
+  it('says nothing when every entry is within history', () => {
+    expect(withinLoadedHistory(entries.slice(1, 3), firsts, 'x').note).toBeNull();
   });
 });
