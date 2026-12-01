@@ -547,7 +547,7 @@ async function checkNcaab(
   if (!g) return fail(id, 'not in games');
   const format = formatFor(sport, regulationPeriods(sport, g.season));
   console.log(
-    `${id} ${g.away.name} ${g.away_score}, ${g.home.name} ${g.home_score} (${g.innings_or_periods ?? '?'} periods, ${format.periodNoun}s)`,
+    `${id} ${g.away.name} ${g.away_score}, ${g.home.name} ${g.home_score} (${g.innings_or_periods ?? '?'} periods, in ${format.periodNoun === 'half' ? 'halves' : 'quarters'})`,
   );
 
   // The independent source: the day's scoreboard event, its line score and final.
