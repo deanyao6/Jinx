@@ -1058,6 +1058,21 @@
   "state": "CO"
  },
  {
+  "key": "colorado-college",
+  "espn_school_id": "2144",
+  "short_name": "Colorado College",
+  "name": "Colorado College Tigers",
+  "espn_location": "Colorado College",
+  "mascot": "Tigers",
+  "color_hex": "#000000",
+  "alternate_color_hex": "#d09b2c",
+  "sports": [
+   "ncaaws"
+  ],
+  "home_city": "Colorado Springs",
+  "state": "CO"
+ },
+ {
   "key": "colorado-state",
   "espn_school_id": "36",
   "short_name": "Colorado State",
@@ -5487,7 +5502,8 @@
   "sports": [
    "ncaaf",
    "ncaamb",
-   "ncaawb"
+   "ncaawb",
+   "ncaaws"
   ],
   "home_city": "Knoxville",
   "state": "TN"

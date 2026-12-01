@@ -14225,6 +14225,17 @@
  {
   "sport_id": "ncaaws",
   "provider": "espn_ncaaws",
+  "provider_team_id": "20507",
+  "school_key": "colorado-college",
+  "name": "Colorado College Tigers",
+  "nickname": "Colorado College",
+  "abbreviation": "COLC",
+  "city": "Colorado Springs",
+  "franchise_id": "ncaaws-20507"
+ },
+ {
+  "sport_id": "ncaaws",
+  "provider": "espn_ncaaws",
   "provider_team_id": "20604",
   "school_key": "colorado-state",
   "name": "Colorado State Rams",
@@ -16696,6 +16707,17 @@
   "abbreviation": "TEM",
   "city": "Philadelphia",
   "franchise_id": "ncaaws-20420"
+ },
+ {
+  "sport_id": "ncaaws",
+  "provider": "espn_ncaaws",
+  "provider_team_id": "20492",
+  "school_key": "tennessee",
+  "name": "Tennessee Volunteers",
+  "nickname": "Tennessee",
+  "abbreviation": "TENN",
+  "city": "Knoxville",
+  "franchise_id": "ncaaws-20492"
  },
  {
   "sport_id": "ncaaws",

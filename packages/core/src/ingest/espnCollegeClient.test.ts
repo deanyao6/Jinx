@@ -200,6 +200,9 @@ describe('ids out of ESPN URLs', () => {
       '194',
     );
     expect(
+      schoolIdFromLogo([{ href: 'https://a.espncdn.com/i/teamlogos/ncaa/500/2633_ncw.png' }]),
+    ).toBe('2633');
+    expect(
       schoolIdFromLogo([{ href: 'https://a.espncdn.com/guid/x/logos/primary.png' }]),
     ).toBeNull();
   });

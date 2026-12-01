@@ -210,6 +210,7 @@ npx tsx ingest/src/college/crosscheck.ts                   # conference membersh
 npx tsx ingest/src/college/venues.ts && python3 seed/scripts/college_venues.py   # collect every college venue since 2016, then geocode into seed/college_venues.json
 node scripts/design/college-palettes.mjs [--check]        # one palette per school from ESPN colours, tuned to 4.5:1
 node scripts/college-local.mjs                             # load all of the above into the LOCAL database (ingest/src/college/load.ts; idempotent)
+node scripts/college-local.mjs --prune-unused              # after the college game backfills: drop unplaced college venues no game used
 ```
 
 ## Conventions

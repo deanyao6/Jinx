@@ -703,6 +703,18 @@
    "source": "espn_tuned"
   },
   {
+   "school_key": "colorado-college",
+   "espn_school_id": "2144",
+   "team": "Colorado College",
+   "fill_hex": "#d09b2c",
+   "on_fill_hex": "#0e1115",
+   "primary_light_hex": "#9c6e00",
+   "secondary_light_hex": "#c7ccd2",
+   "primary_dark_hex": "#d09b2c",
+   "secondary_dark_hex": "#c7ccd2",
+   "source": "espn_tuned"
+  },
+  {
    "school_key": "colorado-state",
    "espn_school_id": "36",
    "team": "Colorado State",
