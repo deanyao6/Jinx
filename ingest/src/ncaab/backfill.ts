@@ -104,9 +104,11 @@ class Writer {
 
   /** ESPN ids of the sport's Division I teams that season. */
   async divisionOne(season: number): Promise<Set<string>> {
-    const rows = await selectAll<{ team_id: string }>(this.db, 'team_seasons', 'team_id', (q) =>
-      q.eq('season', season).eq('division_level', 'd1').order('team_id'),
-    );
+    // team_seasons has no id: (team_id, season) is its key, and team_id alone within one season.
+    const rows = await selectAll<{ team_id: string }>(this.db, 'team_seasons', 'team_id', {
+      filter: (q) => q.eq('season', season).eq('division_level', 'd1'),
+      order: 'team_id',
+    });
     const out = new Set<string>();
     for (const r of rows) {
       const id = this.providerId.get(r.team_id);
