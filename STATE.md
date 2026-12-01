@@ -264,11 +264,11 @@ Known gaps recorded by the sessions, none of them blockers for `main`:
    **ticket forwarding** (Email Routing on Cloudflare, `wrangler login` once): the exact steps
    are in `docs/prompts/next-wave.md` section H.
 
-**College football is built on branch `college-football`, without a database yet (session A,
-2026-11-29).** Brief: `docs/prompts/college/01_football.md`; the foundation it stands on is
-session F's (`college`). Docker stayed off (CLAUDE.md), so **everything below is proven by unit
-tests on real fixtures and by CI's pgTAP on an empty database, and nothing has been loaded,
-logged or walked on a simulator**: no college football game is in any database.
+**College football is built on branch `college-football` and loaded on local (session A,
+2026-11-29; database run 2026-12-01).** Brief: `docs/prompts/college/01_football.md`; the
+foundation it stands on is session F's (`college`). The code is proven by unit tests on real
+fixtures and CI's pgTAP; the local database holds 37,136 games from 2002 to 2026, rosters,
+honors, Elo and six detailed 2024 games. **Session A walked nothing on a simulator; session I does that on the merged tree.**
 What exists: the ESPN parsers (`packages/core/src/providers/ncaaf/`: scoreboard event, summary,
 roster), tested on ten real summaries from the 2006 Rose Bowl to 2024; postseason naming by
 bowl lineage over every note sportsdataverse has carried since 2001; moments (the NFL's, plus a
@@ -282,11 +282,12 @@ parsing; the welcome wall (postseason and ranked-against-ranked only) and Wrappe
 scripts (`ingest/src/ncaaf/`: backfill, detail, rosters, honors) and a workflow that stays off
 until hosted has the migrations (`COLLEGE_FOOTBALL_INGEST_ENABLED`); migrations
 `20261201010000` and `20261201010100`, pgTAP `110`.
-**Not done, and known:** the backfill has never run (per-season counts and the database size
-are unrecorded); no game has been detailed, so Relive's five-game check against ESPN's core
-plays feed (`ingest/src/verify/relive.ts`) has not run; storylines have not been generated for
-a college game; nothing has been seen on a simulator or a device; the live feed has only been
-read against a final. ESPN's scoring list is unusable for some games (the 2024 eight-overtime
+**Not done, and known:** session A walked nothing on a simulator (no client was built; session I walks the merged tree);
+storylines have not been generated for a college game; detail has run by event id only, not
+through an attendance and the queue; the live feed has only been read against a final. 2,129
+games before 2016 have no venue (the venue seed starts at 2016); hosted loads 2016 on, where 4
+do. The Relive check passed for five games against ESPN's core plays feed.
+ESPN's scoring list is unusable for some games (the 2024 eight-overtime
 Georgia Tech at Georgia game): those keep a score and a box score and get no timeline and no
 Relive. The FCS title game is not a schedule-famous game (the last postseason game of a season
 is the CFP's). 2002 has no bulk file with FCS games and is read from ESPN day by day. Facts:

@@ -53,7 +53,8 @@ async function loadTeamSeasons(db: Db, sport: Sport): Promise<TeamSeasons> {
     db,
     'team_seasons',
     'team_id, season, conference_id, division_level, teams!inner(sport_id)',
-    (q) => q.eq('teams.sport_id', sport),
+    // Ordered by the unique pair: an unordered paged read repeats and skips rows.
+    (q) => q.eq('teams.sport_id', sport).order('team_id').order('season'),
   );
   const out: TeamSeasons = new Map();
   for (const r of rows) {
@@ -79,7 +80,7 @@ export async function computeElo(sport: Sport, opts: { write: boolean }): Promis
     db,
     'games',
     'id, season, scheduled_start, home_team_id, away_team_id, status, home_score, away_score, is_neutral_site, game_type',
-    (q) => q.eq('sport_id', sport).neq('game_type', 'preseason'),
+    (q) => q.eq('sport_id', sport).neq('game_type', 'preseason').order('id'),
   );
   const games: EloGameInput[] = rows.map((r) => ({
     id: r.id,
