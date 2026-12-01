@@ -1422,3 +1422,16 @@ the men's third round). The phone polls `summary?event=` (decision D6).
 **Highlights.** `https://www.espn.com/soccer/match/_/gameId/{id}` answered 200 with the match's
 own title for 401932613 and 761399, and 404 for a made-up 999999999. The sport's scoreboard page
 is the fallback.
+
+**Loaded on local, 2026-12-01 (session C's Docker slot).** `node scripts/ncaasoc-local.mjs --from
+2016 --to 2026 --max-mb 425` wrote 8,198 men's and 12,870 women's matches (21,068). The added
+team rows are 115 men's and 119 women's inactive outside teams. The database grew from 396 MB to
+407 MB. Per season, from
+`select sport_id, season, count(*), count(*) filter (where status = 'final'), count(*) filter
+(where is_tie), count(*) filter (where decision_method = 'shootout'), count(*) filter (where
+game_type = 'postseason'), count(*) filter (where venue_id is null) from public.games where
+sport_id in ('ncaams', 'ncaaws') group by 1, 2 order by 1, 2`: the same counts as the dry run,
+with every College Cup full (47 men's, 63 women's; 35 and 47 in 2020). The 2026 rows are
+live: 1,954 and 3,386 matches, of which 0 men's and 2 women's lack a venue. `ingest/src/elo/run.ts`
+wrote 325 and 463 ratings and a win probability for every match. Its log loss over the whole
+history is 0.9710 (men) and 0.9034 (women).
