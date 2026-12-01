@@ -11,7 +11,9 @@
 
 import { teamFill } from './teamFills';
 
-export const SPORTS = ['mlb', 'nfl', 'nba', 'mls'] as const;
+// College basketball joins the wall for the postseason and ranked-against-ranked games only (D8;
+// `welcome_wall_score_games`, 20261201020100). Its teams' fills come from the school palettes.
+export const SPORTS = ['mlb', 'nfl', 'nba', 'mls', 'ncaamb', 'ncaawb'] as const;
 export type WallSport = (typeof SPORTS)[number];
 
 /** One game card on the wall. Only what the card draws; nothing about any user. */

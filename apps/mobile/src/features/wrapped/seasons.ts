@@ -11,11 +11,13 @@ export function currentSeasonFor(sport: string, now = new Date()): number {
   const year = now.getFullYear();
   if (sport === 'nfl' && now.getMonth() < 2) return year - 1;
   if (sport === 'nba' && now.getMonth() < 7) return year - 1;
+  // College basketball runs November to April, like the NBA: its season is the start year.
+  if ((sport === 'ncaamb' || sport === 'ncaawb') && now.getMonth() < 7) return year - 1;
   return year;
 }
 
 /** Every sport Wrapped is built for. */
-export const WRAPPED_SPORTS = ['mlb', 'nfl', 'nba', 'mls'] as const;
+export const WRAPPED_SPORTS = ['mlb', 'nfl', 'nba', 'mls', 'ncaamb', 'ncaawb'] as const;
 
 /** A Wrapped is a preview until the season is over and the publish job has run. */
 export function isPreviewSeason(sport: string, season: number, now = new Date()): boolean {
