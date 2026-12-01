@@ -1,0 +1,78 @@
+name: College basketball ingest
+
+# Off until the college migrations are on hosted (docs/prompts/college/README.md section 7): set
+# the repository variable COLLEGE_BASKETBALL_INGEST_ENABLED to "true" after `db push` and the
+# backfill. Men's and women's run as separate steps, each isolated (`continue-on-error` plus a
+# final check), so one unreachable host or one sport's failure cannot take the rest down.
+
+on:
+  schedule:
+    # 10:20 UTC daily: after the late West Coast tips have gone final.
+    - cron: '20 10 * * *'
+    # Evenings in season (November to April), every two hours: finals within the hour or two.
+    - cron: '10 1,3,5 * 11,12,1,2,3,4 *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: recent (scores, detail and Relive) or full (Elo and honors too)
+        type: choice
+        options: [recent, full]
+        default: recent
+
+permissions:
+  contents: read
+
+concurrency:
+  group: college-basketball-ingest
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: vars.COLLEGE_BASKETBALL_INGEST_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Men's scores for the last three days and the schedule two weeks out (ESPN)
+        id: men
+        continue-on-error: true
+        run: node --import tsx ingest/src/ncaab/backfill.ts --sport ncaamb --recent 3 --ahead 14
+      - name: Women's scores for the last three days and the schedule two weeks out (ESPN)
+        id: women
+        continue-on-error: true
+        run: node --import tsx ingest/src/ncaab/backfill.ts --sport ncaawb --recent 3 --ahead 14
+      - name: Detail and Relive for the games someone logged
+        id: detail
+        continue-on-error: true
+        run: |
+          for s in ncaamb ncaawb; do
+            node --import tsx ingest/src/ncaab/detail.ts --sport "$s" --pending
+            node --import tsx ingest/src/ncaab/relive.ts --sport "$s" --attended
+          done
+      - name: Elo and frozen win probabilities
+        id: elo
+        if: github.event.schedule == '20 10 * * *' || inputs.mode == 'full'
+        continue-on-error: true
+        run: |
+          node --import tsx ingest/src/elo/run.ts --sport ncaamb
+          node --import tsx ingest/src/elo/run.ts --sport ncaawb
+      - name: Honors from the hand-kept seed
+        id: honors
+        if: github.event.schedule == '20 10 * * *' || inputs.mode == 'full'
+        continue-on-error: true
+        run: node --import tsx ingest/src/ncaab/honors.ts
+      - name: Fail the run if any step failed, after all of them have had their turn
+        if: always()
+        run: |
+          echo "men=${{ steps.men.outcome }} women=${{ steps.women.outcome }} detail=${{ steps.detail.outcome }} elo=${{ steps.elo.outcome }} honors=${{ steps.honors.outcome }}"
+          for o in "${{ steps.men.outcome }}" "${{ steps.women.outcome }}" "${{ steps.detail.outcome }}" "${{ steps.elo.outcome }}" "${{ steps.honors.outcome }}"; do
+            if [ "$o" = "failure" ]; then exit 1; fi
+          done
